@@ -1,0 +1,12 @@
+{
+  width: 390,
+  embedded: true,
+  completeOfflinePlayback: true,
+  synchronizedJumps: true
+}
+{
+  width: 1440,
+  embedded: true,
+  completeOfflinePlayback: true,
+  synchronizedJumps: true
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "source": "board",
+    "target": "sink",
+    "arrival_s": 69.8,
+    "sequence": 698,
+    "source_evaluation": {
+      "scoring_protocol": "full36_close_v3_surface_gap_and_3deg",
+      "category": "board",
+      "GT_position_error_m": 0.14559307753461184,
+      "GT_yaw_error_rad": 0.039794094762133636,
+      "GT_end_xy": [
+        1.4408835172653198,
+        4.0071916580200195
+      ],
+      "reference_xy": [
+        1.55306174993515,
+        4.1
+      ],
+      "reference_yaw": -0.0,
+      "GT_nearest_body_front_gap_m": 0.2233272648511091,
+      "GT_lateral_error_m": 0.09280834197998011,
+      "strict_success": false,
+      "practical_success": true,
+      "only_used_after_policy_execution": true
+    },
+    "teleport": false,
+    "new_start_prior_added": false,
+    "original_prior_anchor_retained": true,
+    "GT_metric_not_input_to_policy": true,
+    "dispatched": true,
+    "deadline_s": 240.0
+  },
+  {
+    "source": "sink",
+    "target": "board",
+    "arrival_s": 130.7,
+    "sequence": 1307,
+    "source_evaluation": {
+      "scoring_protocol": "full36_close_v3_surface_gap_and_3deg",
+      "category": "sink",
+      "GT_position_error_m": 0.16422049222292828,
+      "GT_yaw_error_rad": 0.08220629287266135,
+      "GT_end_xy": [
+        1.4459210634231567,
+        2.7982616424560547
+      ],
+      "reference_xy": [
+        1.5775000119209288,
+        2.7
+      ],
+      "reference_yaw": -0.0,
+      "GT_nearest_body_front_gap_m": 0.23379414427561418,
+      "GT_lateral_error_m": 0.09826164245605451,
+      "strict_success": false,
+      "practical_success": true,
+      "only_used_after_policy_execution": true
+    },
+    "teleport": false,
+    "new_start_prior_added": false,
+    "original_prior_anchor_retained": true,
+    "GT_metric_not_input_to_policy": true,
+    "dispatched": true,
+    "deadline_s": 250.7
+  }
+]

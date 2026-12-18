@@ -1,0 +1,8 @@
+{
+  "selected_version": "v6-sim",
+  "entry": "depth_method/scripts/run_v6_sim.py",
+  "entry_sha256": "b5a6e3658628d5058aa6143ddbb92bc0c2fbde12c8cc7d51bb652d81d2edd219",
+  "release": "depth_method/releases/v6-sim/release_selection.json",
+  "release_sha256": "0f04daa34f12e2a5626bca8afdc5ff0928faeb62ec47013fcaeb8d72d9e687bf",
+  "user_requested_final": true
+}
