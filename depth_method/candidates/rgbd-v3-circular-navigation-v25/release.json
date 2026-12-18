@@ -1,0 +1,34 @@
+{
+  "selected_version": "rgbd-v3-circular-navigation-dev-v25",
+  "policy_revision": "rgbd-v3-circular-navigation-dev-v25",
+  "release_kind": "next_generation_development_candidate",
+  "source_manifest_sha256": "afcb9a11505d5da998fdd9d008ca40cf55733854f6373550be25d43aa6e6a57f",
+  "entry_sha256": "ffc6dfc5fb646489f3a4ed26678bee85f6a4ddaf3e4ccc07bf91b62706d4b08b",
+  "baseline_source_manifest_sha256": "4b90eefa9c8ea4586ead2d8c6310231b40040a87f5c2c4a912ad4629c1a33b9c",
+  "parent_source_manifest_sha256": "0e678cbfad1fcac01a9e62b73ee3c2a997381ce573c0f882564e2d0c186a3d6d",
+  "expected_test_cases_sha256": "b08ea54eb395b254bb09a00f6b2799a7628ebf0642159afb6c760085913f20d4",
+  "frozen_source_files": 415,
+  "modified_parent_source_files": 4,
+  "added_parent_source_files": 1,
+  "modified_parent_paths": [
+    "depth_method/rgbd_v3/__init__.py",
+    "depth_method/scripts/run_femto_nav3d_native.py",
+    "depth_method/scripts/synchronous_scene_evaluation.py",
+    "depth_method/rgbd_v3/approach_reference.py"
+  ],
+  "added_parent_paths": [
+    "depth_method/config/femto_depth_v3_circular_navigation_v25.json"
+  ],
+  "algorithm_changed": true,
+  "map_generation_changed": false,
+  "localization_thresholds_changed": false,
+  "default_release_changed": false,
+  "reverse_scope": "stage3_retrace_exit_only",
+  "validation_scope": "synchronous_single_control_loop",
+  "real_time_accepted": false,
+  "hardware_accepted": false,
+  "pre_native_revision": "source_anchored_approach_lock_live_plane_identity_and_explicit_stop_causes",
+  "localization_acceptance_relaxed": false,
+  "map_geometric_rule_changed": false,
+  "multi_goal_budget_user_authorized": true
+}

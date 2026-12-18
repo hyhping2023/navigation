@@ -1,0 +1,124 @@
+{
+  "scene": "/data2/share/huangyehua/navigation/classroom_scene/scenes/classroom_v1.usda",
+  "composition_errors": [],
+  "assets": [
+    {
+      "source": "/data2/share/huangyehua/navigation/classroom_scene/assets/nvidia/table_metal_stainless_a03/simready_usd/sm_table_metal_stainless_a03_01.usd",
+      "source_units_m": 1.0,
+      "source_bounds_m": [
+        [
+          -0.9005391600658096,
+          -0.35043650912120505,
+          -0.7947681546
+        ],
+        [
+          0.8994091150234543,
+          0.34843999100849465,
+          0.055237174055242866
+        ]
+      ],
+      "world_path": "/World/Workstations/TableA",
+      "center_xy_m": [
+        1.75,
+        5.5
+      ],
+      "bottom_z_m": 0,
+      "yaw_deg": 0
+    },
+    {
+      "source": "/data2/share/huangyehua/navigation/classroom_scene/assets/nvidia/table_metal_stainless_a03/simready_usd/sm_table_metal_stainless_a03_01.usd",
+      "source_units_m": 1.0,
+      "source_bounds_m": [
+        [
+          -0.9005391600658096,
+          -0.35043650912120505,
+          -0.7947681546
+        ],
+        [
+          0.8994091150234543,
+          0.34843999100849465,
+          0.055237174055242866
+        ]
+      ],
+      "world_path": "/World/Workstations/TableB",
+      "center_xy_m": [
+        2.3,
+        4.25
+      ],
+      "bottom_z_m": 0,
+      "yaw_deg": 90
+    },
+    {
+      "source": "/data2/share/huangyehua/navigation/legacy_navigation/assets/lightwheel/Collected_KichenRoom/InteractiveAsset/SM_P_Choppingboard_01/Collected_SM_P_Choppingboard_01/SM_P_Choppingboard_01.usd",
+      "source_units_m": 0.01,
+      "source_bounds_m": [
+        [
+          -0.1825721184257418,
+          -0.26000003814697265,
+          0.0
+        ],
+        [
+          0.4201453399658203,
+          -9.5367431640625e-09,
+          0.024138208627700806
+        ]
+      ],
+      "world_path": "/World/Workstations/CuttingBoard",
+      "center_xy_m": [
+        2.3,
+        4.1
+      ],
+      "bottom_z_m": 0.852,
+      "yaw_deg": 90
+    },
+    {
+      "source": "/data2/share/huangyehua/navigation/classroom_scene/assets/derived/Sink054.usda",
+      "source_units_m": 1.0,
+      "source_bounds_m": [
+        [
+          -0.43723949790000916,
+          -0.26886698603630066,
+          -0.2940422594547272
+        ],
+        [
+          0.43723949790000916,
+          0.26886698603630066,
+          0.29284700899553295
+        ]
+      ],
+      "world_path": "/World/Workstations/Sink",
+      "center_xy_m": [
+        2.3,
+        2.7
+      ],
+      "bottom_z_m": 0.5066809639334678,
+      "yaw_deg": 90
+    },
+    {
+      "source": "/data2/share/huangyehua/navigation/classroom_scene/assets/palatial/D00201/simready_usd/D00201.usd",
+      "source_units_m": 1.0,
+      "source_bounds_m": [
+        [
+          -0.23999999463558197,
+          -0.27900001406669617,
+          0.0
+        ],
+        [
+          0.23999999463558197,
+          0.223899707198143,
+          0.5
+        ]
+      ],
+      "world_path": "/World/Workstations/MiniFridge",
+      "center_xy_m": [
+        1.25,
+        5.5
+      ],
+      "bottom_z_m": 0.851,
+      "yaw_deg": 0
+    }
+  ],
+  "fridge_hinge": "/World/Workstations/MiniFridge/Asset/Joints/door_hinge",
+  "student_desks": 6,
+  "sha256": "2d5c2c8df94eba2d34226cf8fc342e975a385012e5c5f446bacf25a0ad52d9db"
+}

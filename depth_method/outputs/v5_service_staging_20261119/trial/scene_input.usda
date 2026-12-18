@@ -1,0 +1,10 @@
+#usda 1.0
+(
+ defaultPrim="World"
+ metersPerUnit=1
+ upAxis="Z"
+ timeCodesPerSecond=120
+ startTimeCode=0
+ endTimeCode=28800
+ subLayers=[@/workspace/navigation/depth_method/outputs/v5_service_staging_20261119/trial/resolved_scene_layers/36eed6b1f3cc84e0.usdc@]
+)

@@ -1,0 +1,12 @@
+{
+  "id": "nearfield_table_b_probe_v1",
+  "scope": "setup-only initial pose for a separate primitive and memory probe, not a kitchen20 result",
+  "start_xy": [0.9505617499351502, 4.1],
+  "start_yaw": 0.0,
+  "reference_asset": "/World/Workstations/TableB",
+  "reference_asset_front_x_m": 1.9505617499351502,
+  "center_distance_from_table_front_m": 1.0,
+  "native_fixed_disk_recheck_required": true,
+  "reuse_original_start_certificate": false,
+  "policy_receives_setup_coordinates": false
+}

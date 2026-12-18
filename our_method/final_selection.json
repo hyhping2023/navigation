@@ -1,0 +1,88 @@
+{
+  "status": "final",
+  "release_channel": "latest_lidar",
+  "selected_version": "v8final",
+  "selected_revision": "v8final",
+  "display_name": "唯一当前雷达版：v8final（三阶段 C1 SLAM＋RGB语义导航）",
+  "selected_by": "User explicitly requested: 确定这个版本为唯一版本更新为v8final版本，在相关文档都更新",
+  "selected_at_utc": "2026-10-29T02:36:41.362668+00:00",
+  "active_scheme": "v8final only",
+  "default_config": "config/method.json",
+  "canonical_config": "config/method_v8final.json",
+  "validated_config": "config/method_r16_startup_escape.json",
+  "default_config_sha256": "f7fa442e1bd26429902803c1b5dcf227a6736bc5ec073954546e30f20a9693a0",
+  "canonical_config_sha256": "f7fa442e1bd26429902803c1b5dcf227a6736bc5ec073954546e30f20a9693a0",
+  "algorithm_parameter_changes_from_validated_config": [],
+  "validated_evaluation": "outputs/startup_information_20261028_v5",
+  "report": "outputs/startup_information_20261028_v5/index.html",
+  "report_sha256": "3e11b56cc9bfbb3df7fcc41519cc63d3406032d09e54ef292b5a6d9b513fa80e",
+  "iteration_summary": "docs/V76_ITERATIONS.md",
+  "instructions": "../AGENTS.md",
+  "launcher": "scripts/run_v8final.py",
+  "validation": "docs/v8final_validation_20261029.json",
+  "selection_scope": "User-selected exclusive lidar release name for the validated v15 implementation. Only method_revision metadata changed; all algorithm parameters and all 126 frozen runtime sources match the v15 evidence. No v8final simulation or full-24 evaluation was run.",
+  "metrics": {
+    "cases": 4,
+    "stage_one_handovers": 3,
+    "strict_successes": 0,
+    "practical_successes": 2,
+    "collisions": 0,
+    "distinct_previously_inspected_initial_states": 4,
+    "fresh_holdout_result": false
+  },
+  "verification": {
+    "tests_passed": 476,
+    "nonzero_stage_one_commands_certified": 570,
+    "runtime_source_files": 126,
+    "embedded_videos": 8,
+    "offline_browser_passed": true,
+    "manifest": "outputs/startup_information_20261028_v5/manifest.json",
+    "completion_receipt": "outputs/startup_information_20261028_v5/completion_receipt.json",
+    "artifact_inventory": "outputs/startup_information_20261028_v5/final_artifact_inventory.json",
+    "source_snapshot": "outputs/startup_information_20261028_v5/source_snapshot",
+    "current_runtime_must_match_frozen_manifest": true,
+    "evidence_revision": "v7.6-r16-targeted-startup-observations-v15",
+    "evidence_reused_without_new_simulation": true
+  },
+  "known_limitations": [
+    "127: short-move budget exhausted; 5cm retreat lacks body evidence, feasible 1--3cm geometry does not restore spent move budget; targeted missing-polygon proof gain not observed",
+    "049: startup completed but later docking_route_blocked",
+    "009: 8.49cm terminal position exceeds strict 8cm threshold",
+    "112: practical success, but 12.59cm terminal position exceeds strict 8cm threshold",
+    "Four targeted observations did not obtain proof for the fixed missing polygons; no observed blocker-coverage improvement is claimed.",
+    "Previous comparison used 3 parallel workers and this run used 4; synchronous simulation pauses physics during inference, with no hard real-time guarantee."
+  ],
+  "historical_selection_record": "docs/r16_original_selection_20261024.json",
+  "historical_selection_sha256": "5b7a567cb4246c22bb42caaad7ad952315be39907beddb61c8536ab821cb7697",
+  "historical_baselines": [
+    {
+      "revision": "v7.6-three-stage-body-known-panorama-r16",
+      "evaluation": "outputs/test_v76_r16_three_stage_10_20261024",
+      "cases": 10,
+      "strict_successes": 1,
+      "practical_successes": 7,
+      "collisions": 0
+    },
+    {
+      "revision": "v7.6-three-stage-body-known-panorama-r16",
+      "evaluation": "outputs/test_v76_r16_full24_20261027_v2",
+      "cases": 24,
+      "strict_successes": 7,
+      "practical_successes": 15,
+      "collisions": 0
+    }
+  ],
+  "historical_evaluation_records_unchanged": true,
+  "exclusive_default": true,
+  "validated_config_sha256": "d3d694ed5b511d3e56c3712ce65816cddad07b9a63be0d62cbb3ef819af3cc96",
+  "validated_origin_revision": "v7.6-r16-targeted-startup-observations-v15",
+  "configuration_metadata_changes": {
+    "method_revision": {
+      "before": "v7.6-r16-targeted-startup-observations-v15",
+      "after": "v8final"
+    }
+  },
+  "previous_selection_record": "docs/v15_selection_20261028.json",
+  "previous_selection_sha256": "dc06f04a5f06ea8257c2a797027a3a04fff4570e176809495ce4189771a3ff7e",
+  "release_notes": "docs/V8FINAL.md"
+}

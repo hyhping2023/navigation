@@ -1,0 +1,20 @@
+{
+  "depth_method/v4_final_selection.json": "483e49faddd0785fdea28cfb83e6fbb110e4a2beb44d3dc0dc6857ec49d5400d",
+  "depth_method/scripts/run_v4final.py": "b0e9574e75e821794c92c9d82d761c1a50406a6fd7d2371a7d7daa245572b7bf",
+  "depth_method/scripts/run_v4final_sim62.py": "66a8be0a701f5a59e4cec961507537c2974c95cd3966180e7deab000254b4e12",
+  "depth_method/compat/isaaclab3_sim62/prepare.py": "1914b030903e8a7f62eca98393e3583b53bf20989376b388e306718eb421616f",
+  "depth_method/releases/rgbd-v4final/README.md": "32ece2784ad7ccdac279bf953fc2eebd3ded1ad1ab3029a67aa6d04b04be9ad9",
+  "depth_method/releases/rgbd-v4final/index.html": "f9f4b8f3cbaa82fd07ffa1f2e8d048f79a500c991bdf7ff7a87263d5f736c96c",
+  "depth_method/releases/rgbd-v4final/build_summary.py": "8459b450817f15ef287731322749a7379f10d5cc51a33242ea402bd7cdb24628",
+  "depth_method/releases/rgbd-v4final/verify_final_delivery.py": "a360ef8651971325aab48921f8424c552445fae7cc995e5b54f7514cb76af207",
+  "depth_method/releases/rgbd-v4final/release_selection.json": "189da3b8a3ebc88a8840322a4d58488ed69e54d86a951d8006298126df5d4fcd",
+  "depth_method/releases/rgbd-v4final/source_sha256.json": "b6e7b4bb25dd0867e99d73f1181b381ea025cac341239a0cfcfc9347dacc1d8a",
+  "depth_method/releases/rgbd-v4final/candidate_release.json": "a3a1a0fd97c48040884a6faf8f55ff8f8233bcc973e366d2fb72536b3e214881",
+  "depth_method/releases/rgbd-v4final/expected_test_cases.json": "766aea3e20cb882213b9c769040f29e10d7942419934c3652e276ce1a47f6d51",
+  "depth_method/releases/rgbd-v4final/entry_bindings.json": "2a737645936d666fb7333b8e27eb6c363e3ab19938a9d594771c13316ca93ed3",
+  "depth_method/releases/rgbd-v4final/final_entry_verify.json": "49270be7759288faba33c58db074ed0c1b5f076a7f8e91612afb51d1b61ebd28",
+  "depth_method/releases/rgbd-v4final/finalization_receipt.json": "8d4dc7e361d52a609f59c2655a8afe55f18143ac85d1e3132fba566707d81563",
+  "depth_method/releases/rgbd-v4final/work_state.json": "71a00007144311f9fe1d90f1915080f9656bb1ffca9038846fa44bd2c0daa012",
+  "depth_method/compat/isaaclab3_sim62/entry.py": "dfafb799d673ec4e54fe18e804b7cc1382eb15acbca93fc540b900979189d90c",
+  "depth_method/compat/isaaclab3_sim62/batch.py": "7e4ca9913b797f9a965724ea2d7a5827bdb6a95000238ee94843dbee2217340b"
+}

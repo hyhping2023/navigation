@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "scope": "USD setup geometry; not native motion or navigation acceptance",
+  "entire_start_region_clear": true,
+  "start_region_room_xy_m": [
+    [
+      7.9,
+      1.15
+    ],
+    [
+      8.75,
+      2.05
+    ]
+  ],
+  "tested_enclosing_region_room_bounds_m": [
+    [
+      7.390000000000001,
+      0.6399999999999999,
+      0.02
+    ],
+    [
+      9.26,
+      2.5599999999999996,
+      1.15
+    ]
+  ],
+  "tested_room_triangles": 93528,
+  "region_surface_intersections": [],
+  "furniture_enclosures_outside_region": true,
+  "support_rectangular_top_triangles": 2,
+  "support_rectangle_area_m2": 65.80361077450561,
+  "floor_mesh_holes_filled": false,
+  "collision_slab_top_identical_to_proven_source_floor": true,
+  "full_turn_enclosing_radius_with_65mm_padding_m": 0.4668846217214699,
+  "supported_cases": 20,
+  "native_per_case_recheck_required": true,
+  "navigation_runs": 0,
+  "semantic_model_calls": 0
+}

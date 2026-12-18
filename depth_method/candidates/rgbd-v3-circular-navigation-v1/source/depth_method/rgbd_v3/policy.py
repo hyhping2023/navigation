@@ -1,0 +1,357 @@
+"""V3 navigation state machine, reusing measured RGB-D localization and mapping.
+
+The inherited observation pipeline owns alignment, SLAM, ray integration and
+native lease certification. None of the old travel/docking recovery branches
+select v3 actions. Exit is a separate, explicitly authorized stage-three mode.
+"""
+import math
+import time
+import numpy as np
+from femto_dev.stage2_nav3d import Nav3DPolicy
+from femto_dev.navigation import FemtoPolicy
+from rgbdnav.planning import advance, wrap
+from .checker import RetraceChecker
+from rgbd_v2.semantic_async import AsyncSemantics, SemanticSource
+from .configuration import validate
+from .geometry import CircleMap, rotation_radius
+from .semantic_map import SemanticAtlas
+from .trajectory import DockPlan, PathFollower, entry_curve, path_clear, transit_command
+
+
+class CircularNavigationPolicy(Nav3DPolicy):
+    def __init__(self,config,category,detector=None,peek_side=0):
+        self.v3=validate(config)
+        super().__init__(config,category,None,peek_side)
+        self.checker=RetraceChecker(self.grid,self.settings['depth_v2'])
+        self.radius=rotation_radius(self.grid.settings['body_bounds_m'],config['robot']['obstacle_margin_m'])
+        self.atlas=SemanticAtlas(config['camera'])
+        self.semantic_worker=AsyncSemantics(detector) if detector is not None else None
+        self.semantic_last_submission=-math.inf;self.semantic_records=[]
+        self.semantic_coverage=np.zeros(24,bool)
+        self.phase='panorama';self.followup_goal_category=None
+        self.circle=None;self.circle_version=None;self.transit_path=None;self.transit_role=None
+        self.dock_plan=None;self.follower=None;self.pending_category=None
+        self.entry_replans=0;self.last_plan_attempt=-math.inf;self.last_failure=None
+        self.confirm_started=None;self.confirm_sequences=set();self.executed_entry=[]
+        self.staging_observe_since=None;self.scan_after_panorama=False
+        self.last_moved_pose=None;self.last_moved_s=None
+        self.recovery_exit=False;self.recovery_reason=None
+
+    def set_followup_goal(self,category):
+        if category is not None and category not in self.config['categories']:
+            raise ValueError('Unknown follow-up target')
+        self.followup_goal_category=category
+
+    def set_goal(self,category):
+        if not self.terminal or self.status!='arrived_rgbd_confirmed' or self.dock_plan is None:
+            raise ValueError('Exit requires a confirmed stopped arrival and retained entry path')
+        if category not in self.config['categories']:
+            raise ValueError('Unknown next target')
+        poses,staging=self.dock_plan.current(self.odometry)
+        distance=float(np.linalg.norm(np.diff(poses[:,:2],axis=0),axis=1).sum())
+        if distance>self.v3['maximum_exit_distance_m']:
+            raise ValueError('Committed exit exceeds registered reverse distance')
+        plan=self.dock_plan
+        super().set_goal(category)
+        self.dock_plan=plan
+        self.pending_category=category;self.phase='exit';self.stage=3;self.terminal=False
+        self.recovery_exit=False
+        self.follower=PathFollower(poses[::-1],reverse=True)
+        self.status='v3_exit_requested';self.zero_since=None;self.confirm_started=None
+        # The native owner installs a receiver for this new task epoch now.
+        # Movement toward the new target starts only after retracing the exit.
+
+    def _complete_exit(self):
+        self.stage=2;self.phase='transit';self.pending_category=None;self.dock_plan=None;self.follower=None
+        self.transit_path=None;self.transit_role=None;self.followup_goal_category=None
+        self.confirm_started=None;self.confirm_sequences=set()
+        if not self.recovery_exit:self.entry_replans=0
+        self.executed_entry=[];self.last_moved_pose=None;self.last_moved_s=None
+        self.status='v3_exit_complete_next_target';self.semantic_last_submission=-math.inf
+        self.recovery_exit=False
+
+    def _request_entry_recovery(self,reason):
+        if self.entry_replans>=self.v3['maximum_entry_replans']:
+            self.terminal=True;self.status='v3_entry_replan_budget_exhausted';return
+        self.recovery_reason=reason;self.phase='recovery_brake'
+        self.status='v3_brake_before_entry_recovery'
+
+    def _start_recovery_exit(self,pose,poses,staging):
+        nearest=int(np.argmin(np.linalg.norm(poses[:,:2]-pose[:2],axis=1)))
+        prefix=np.vstack((poses[:nearest+1],pose))
+        self.dock_plan=DockPlan.make(self.odometry.anchor_id,pose,staging,prefix,
+                                    self.dock_plan.target_sequence,self.dock_plan.target_time_s)
+        self.pending_category=self.category;self.recovery_exit=True;self.entry_replans+=1
+        self.follower=PathFollower(prefix[::-1],reverse=True)
+        self.phase='exit';self.zero_since=None
+
+    def update_semantics(self,frame,pose):
+        worker=self.semantic_worker
+        if worker is None:return
+        for result in worker.poll():
+            source=result['source'];age=frame.time_s-source.frame.time_s
+            accepted=(result.get('error') is None and 0<=age<=self.v3['semantic_max_source_age_s'])
+            record=dict(sequence=source.frame.sequence,source_time_s=source.frame.time_s,age_s=age,
+                        accepted=accepted,error=result.get('error'))
+            if accepted:
+                self.atlas.observe(source,result.get('relevance_scores',{}))
+                if source.task_epoch==self.epoch and source.category==self.category:
+                    corrected=self.odometry.source_pose(source.anchor,np.asarray(source.odom_pose))
+                    self.target.identity_landmarks=(source.frame.sequence,source.frame.time_s,result.get('identity_landmarks',[]))
+                    self.target.current_support.now=frame.time_s;self.target.current_support.budget=self.grid.pose_budget
+                    self.target_bearings.observe(source.frame,corrected,result['detections'])
+                    self.target.update_native(source.frame,corrected,result['detections'])
+                else:record['target_rejected_reason']='different_task_epoch_or_category'
+            self.semantic_records.append(record)
+        self.semantic_records=self.semantic_records[-24:]
+        self.semantic_coverage=self.atlas.coverage(self.odometry,self.category)
+        if frame.time_s-self.semantic_last_submission>=self.v3['semantic_period_s']-1e-8:
+            # Native capture already owns immutable frame arrays for this call.
+            # Store the exact original frame/pose, never substitute a later RGB.
+            worker.submit(SemanticSource(frame,self.odometry.anchor_id,tuple(pose),self.category,self.epoch))
+            self.semantic_last_submission=frame.time_s
+
+    def _startup(self,frame,pose,applied,stopped):
+        if self.start_prior_anchor is None:
+            self.start_prior_anchor=pose.copy();self.checker.anchor=pose.copy()
+        if not self.scan_after_panorama:
+            command=FemtoPolicy._startup(self,frame,pose,applied,stopped)
+            if self.stage==2:
+                if self.semantic_worker is not None and not self.semantic_coverage.all():
+                    self.stage=1;self.scan_after_panorama=True
+                else:self.phase='transit'
+            return command
+        if self.semantic_coverage.all():
+            if not stopped:return np.zeros(2)
+            self.stage=2;self.phase='transit';self.status='v3_panorama_semantics_complete'
+            return np.zeros(2)
+        # Additional measured angles are bounded by the existing 45 s startup
+        # budget; missing model results cannot be relabelled as full coverage.
+        self.status='v3_panorama_missing_semantic_sectors'
+        return np.array([0.,self.config['development']['startup']['angular_speed_rad_s']])
+
+    def _refresh_circle(self):
+        key=(self.grid.geometry_epoch,self.grid.revision,
+             None if self.checker.anchor is None else tuple(self.checker.anchor))
+        if key!=self.circle_version:
+            self.circle=CircleMap.from_checker(self.checker,self.radius);self.circle_version=key
+        return self.circle
+
+    def _target_available(self,stamp):
+        return bool(self.target.fix is not None and self.target.complete_anchor and
+                    0<=stamp-self.target.fix['time_s']<=self.settings['docking']['target_memory_s'])
+
+    def _select_dock(self,frame,pose):
+        circle=self._refresh_circle()
+        # The target tracker uses only RGB-D measured finite front geometry.
+        goal=self.target.candidate_pose(self.v3['entry_standoff_m'],0.)
+        normal=-np.array([math.cos(goal[2]),math.sin(goal[2])])
+        front=max(b['center'][0]+b['size'][0]/2 for b in self.config['robot']['collision_boxes_base'])
+        length=max(self.v3['minimum_entry_length_m'],self.radius+self.v3['staging_extra_m']-front-self.v3['entry_standoff_m'])
+        for extra in (0.,.05,.10,.20):
+            staging=goal.copy();staging[:2]+=normal*(length+extra)
+            if length+extra>self.v3['maximum_exit_distance_m'] or not circle.clear(staging):continue
+            path=circle.plan(pose,staging)
+            if path is None:continue
+            curve=entry_curve(staging,goal)
+            if curve is None or not path_clear(self.checker,curve,self.v3['entry_tracking_margin_m']):continue
+            fix=self.target.fix
+            self.dock_plan=DockPlan.make(self.odometry.anchor_id,pose,staging,curve,fix['sequence'],fix['time_s'])
+            self.transit_path=path;self.transit_role='target';self.last_failure=None
+            return True
+        self.last_failure='no_reachable_circular_staging_with_rectangular_entry'
+        return False
+
+    def _select_exploration(self,frame,pose):
+        circle=self._refresh_circle()
+        candidates=circle.observation_candidates(pose)
+        for _,point in self.atlas.rank(candidates,pose,self.category,self.odometry,frame.time_s,circle)[:16]:
+            path=circle.plan(pose,point)
+            if path is not None:
+                self.transit_path=path;self.transit_role='exploration';return True
+        self.last_failure='no_reachable_semantic_observation_position';return False
+
+    def _travel(self,frame,pose,stopped):
+        circle=self._refresh_circle()
+        if not circle.clear(pose):
+            self.status='v3_current_circle_needs_observation';return np.zeros(2)
+        target=self._target_available(frame.time_s)
+        if target and self.transit_role!='target':self.transit_path=None
+        if self.transit_role=='target' and not target:
+            self.transit_path=None;self.dock_plan=None;self.transit_role=None
+        if self.transit_path is None:
+            if frame.time_s-self.last_plan_attempt<.5:return np.zeros(2)
+            self.last_plan_attempt=frame.time_s
+            planned=self._select_dock(frame,pose) if target else self._select_exploration(frame,pose)
+            if not planned:
+                self.status='v3_no_circular_route'
+                # At a valid circle, obtain new views instead of invoking the
+                # former nested semantic/support/geometric recovery machines.
+                command=np.array([0.,.2])
+                return command if self._gate(pose,command) else np.zeros(2)
+        command,done=transit_command(pose,self.transit_path,
+            self.v3['transit_speed_m_s'] if self.transit_role=='target' else self.v3['exploration_speed_m_s'])
+        if done:
+            if not stopped:return np.zeros(2)
+            if self.transit_role=='target':
+                self.stage=3;self.phase='entry_turn';self.staging_observe_since=None
+                self.status='v3_circular_staging_reached'
+            else:
+                self.atlas.visited(pose);self.transit_path=None;self.status='v3_observation_position_reached'
+            return np.zeros(2)
+        if not self._gate(pose,command):
+            self.transit_path=None;self.status='v3_transit_map_or_sweep_changed';return np.zeros(2)
+        self.status='v3_fast_target_transit' if self.transit_role=='target' else 'v3_semantic_exploration_transit'
+        return command
+
+    def _align(self,frame,pose,stopped):
+        if self.dock_plan is None:
+            self.status='v3_missing_committed_entry';return np.zeros(2)
+        poses,staging=self.dock_plan.current(self.odometry)
+        if self.phase=='recovery_brake':
+            if stopped:self._start_recovery_exit(pose,poses,staging)
+            return np.zeros(2)
+        if self.phase=='exit':
+            self.follower.update_path(poses[::-1])
+            command,done=self.follower.command(pose,self.v3['exit_speed_m_s'])
+            if done:
+                if stopped and self._refresh_circle().clear(pose):self._complete_exit()
+                return np.zeros(2)
+            self.status='v3_retracing_entry_to_staging'
+            return command if self._gate(pose,command) else np.zeros(2)
+        if self.phase=='entry_turn':
+            if not self._refresh_circle().clear(pose):
+                self.status='v3_staging_circle_changed';return np.zeros(2)
+            error=wrap(poses[0,2]-pose[2])
+            if abs(error)>.02:
+                command=np.array([0.,np.clip(1.5*error,-.2,.2)])
+                self.status='v3_staging_heading'
+                return command if self._gate(pose,command) else np.zeros(2)
+            if not stopped:return np.zeros(2)
+            if self.staging_observe_since is None:self.staging_observe_since=frame.time_s
+            self.status='v3_staging_target_confirmation'
+            if frame.time_s-self.staging_observe_since<.3 or not self.target.confirmed(frame.time_s):return np.zeros(2)
+            current_goal=self.target.candidate_pose(self.v3['entry_standoff_m'],0.)
+            curve=entry_curve(np.array([*pose[:2],poses[0,2]]),current_goal)
+            if curve is None or not path_clear(self.checker,curve,self.v3['entry_tracking_margin_m']):
+                self.status='v3_complete_entry_not_clear';return np.zeros(2)
+            self.dock_plan=DockPlan.make(self.odometry.anchor_id,pose,np.array([*pose[:2],poses[0,2]]),curve,
+                                        self.target.fix['sequence'],self.target.fix['time_s'])
+            self.follower=PathFollower(curve);self.phase='entry';self.executed_entry=[pose.tolist()]
+            poses=curve
+        if self.phase=='entry':
+            self.follower.update_path(poses)
+            if self.target.confirmed(frame.time_s):
+                measured=self.target.candidate_pose(self.v3['entry_standoff_m'],0.)
+                if (np.linalg.norm(measured[:2]-poses[-1,:2])>self.v3['target_shift_replan_m'] or
+                    abs(wrap(measured[2]-poses[-1,2]))>self.v3['target_yaw_replan_rad']):
+                    self._request_entry_recovery('target_reference_changed');return np.zeros(2)
+            command,done=self.follower.command(pose,self.v3['precision_speed_m_s'])
+            self.executed_entry.append(pose.tolist())
+            self.status='v3_tracking_committed_entry'
+            if not done:
+                self.confirm_started=None;self.confirm_sequences.clear()
+                if not command.any() or not self._gate(pose,command):
+                    self._request_entry_recovery('entry_tracking_or_map_changed');return np.zeros(2)
+                return command
+            if not stopped or not self.target.confirmed(frame.time_s):
+                self.status='v3_stopped_target_reconfirmation';return np.zeros(2)
+            measured=self.target.candidate_pose(self.v3['entry_standoff_m'],0.)
+            delta=pose[:2]-measured[:2]
+            heading=np.array([math.cos(measured[2]),math.sin(measured[2])])
+            gap=self.v3['entry_standoff_m']-float(delta@heading)
+            lateral=abs(float(delta@np.array([-heading[1],heading[0]])))
+            if not (.075<=gap<=.18 and lateral<=.08 and abs(wrap(pose[2]-measured[2]))<=math.radians(3)):
+                self.status='v3_measured_strict_arrival_not_satisfied';return np.zeros(2)
+            if self.confirm_started is None:self.confirm_started=frame.time_s
+            self.confirm_sequences.add(self.target.fix['sequence'])
+            if (frame.time_s-self.confirm_started>=self.v3['stopped_confirmation_s'] and
+                len(self.confirm_sequences)>=self.v3['minimum_confirmation_frames']):
+                self.terminal=True;self.phase='docked';self.status='arrived_rgbd_confirmed'
+            return np.zeros(2)
+        return np.zeros(2)
+
+    def _reverse_command_allowed(self,command):
+        return bool(self.phase=='exit' and self.stage==3 and self.pending_category is not None
+                    and self.dock_plan is not None and self.follower is not None and
+                    -.03<=command[0]<0 and abs(command[1])<=.2)
+
+    def _gate(self,pose,command,duration=.4):
+        command=np.asarray(command,float)
+        if command.shape!=(2,) or not np.isfinite(command).all():return False
+        limit=.15 if self.stage==2 else .03
+        if abs(command[0])>limit or abs(command[1])>(.4 if self.stage==2 else .2):return False
+        if command[0]<0 and not self._reverse_command_allowed(command):return False
+        self.checker.exit_enabled=bool(self.phase=='exit' and self.pending_category is not None)
+        if self.stage==2 or self.phase=='entry_turn':
+            circle=self._refresh_circle()
+            samples=[advance(pose,command,t) for t in np.linspace(0.,duration,9)]
+            if not all(circle.clear(q,abs(command[0])*duration/16) for q in samples):return False
+        if not self.checker.motion(pose,command,duration):return False
+        return self._lease_safe(pose,self.current_applied,command)
+
+    def _lease_safe(self,pose,applied,command):
+        if command[0]<0 and not self._reverse_command_allowed(command):return False
+        self.checker.exit_enabled=bool(self.phase=='exit' and self.pending_category is not None)
+        self.checker.startup_rotation=self.stage==1
+        if not self.checker.certify_native_lease(pose,applied,command):return False
+        if self.stage==2 or self.phase=='entry_turn':
+            from .motion import circle_lease_safe
+            return circle_lease_safe(self.checker,self._refresh_circle(),pose,applied,command)
+        return True
+
+    def _guard_current_support_range(self,frame,pose,command):
+        # The selected finite facade and the committed target residual are
+        # checked above; all current depth endpoints remain collision vetoes.
+        return command
+
+    def _guard_current_frame_view(self,frame,pose,command):
+        # Actual RGB-D tracking gates every frame in the inherited pipeline.
+        # A predicted view score does not override circular geometric transit.
+        return command
+
+    def _packet_goal_assessment(self,tracked):
+        return dict(status=self.status,source_sequence=None if self.target.fix is None else self.target.fix['sequence'],
+                    selected_by='v3_circular_staging_and_committed_entry',
+                    trajectory_id=None if self.dock_plan is None else self.dock_plan.identifier)
+
+    def _update_zero_progress_timeout(self,frame,command,tracked):
+        super()._update_zero_progress_timeout(frame,command,tracked)
+        if not tracked:return
+        pose=self.grid.current_pose
+        if self.last_moved_pose is None:
+            self.last_moved_pose=pose.copy();self.last_moved_s=frame.time_s
+        if np.linalg.norm(pose[:2]-self.last_moved_pose[:2])>.03:
+            self.last_moved_pose=pose.copy();self.last_moved_s=frame.time_s
+        # Continuous exploratory turning cannot renew progress indefinitely.
+        if self.stage==2 and frame.time_s-self.last_moved_s>self.settings['no_translation_timeout_s']:
+            self.terminal=True;self.status='v3_no_translational_progress'
+
+    def step_native(self,frame,applied_vw=(0.,0.)):
+        epoch=self.grid.geometry_epoch
+        packet=super().step_native(frame,applied_vw)
+        if self.grid.geometry_epoch!=epoch:
+            self.transit_path=None;self.circle_version=None
+        poses,staging=(self.dock_plan.current(self.odometry) if self.dock_plan is not None else (None,None))
+        remaining=0. if poses is None else float(np.linalg.norm(np.diff(poses[:,:2],axis=0),axis=1).sum())
+        packet['goal_category']=self.category
+        packet['v3']=dict(phase=self.phase,circle_radius_m=self.radius,
+            semantic_panorama_bins=self.semantic_coverage.astype(int).tolist(),semantic_sources=self.semantic_records,
+            semantic_views=len(self.atlas.views),transit_role=self.transit_role,
+            transit_path=None if self.transit_path is None else self.transit_path.tolist(),
+            staging_pose=None if staging is None else staging.tolist(),
+            entry_path=None if poses is None else poses.tolist(),
+            trajectory_id=None if self.dock_plan is None else self.dock_plan.identifier,
+            exit_authorized=self.phase=='exit' and self.pending_category is not None,
+            exit_remaining_m=remaining,pending_category=self.pending_category,
+            last_planning_failure=self.last_failure,entry_replans=self.entry_replans,
+            recovery_exit=self.recovery_exit,recovery_reason=self.recovery_reason)
+        self.checker.sync()
+        packet['depth_v2']=self.checker.stats()
+        return packet
+
+    def shutdown(self):
+        if self.semantic_worker is None:return True
+        # Native motion has stopped before shutdown. Finish the one in-flight
+        # source request before freezing model-call counts and artifacts.
+        return self.semantic_worker.close(wait_s=float(getattr(self.semantic_worker.detector,'timeout_s',180.))+1.)

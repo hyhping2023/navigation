@@ -1,0 +1,86 @@
+"""Preregistered five-case run using the canonical frozen navigation entry.
+
+Two independent simulation/semantic GPU pairs; no retries, teleports between
+task legs, source patches, changed map conditions or engineering-gate waiver.
+"""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+
+def write(path,value):
+    tmp=path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n');tmp.replace(path)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--mode',choices=['prepare','native'],required=True)
+    args=parser.parse_args();out=args.output.resolve();root=Path(__file__).resolve().parents[3]
+    plan=json.loads((out/'experiment_plan.json').read_text())
+    python=root/'our_method/.venv/bin/python';entry=Path(__file__).resolve().with_name('run.py')
+    sys.path.insert(0,str(entry.parent))
+    import run as final
+    import current_scene_evaluation as current
+    env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',PYTHONDONTWRITEBYTECODE='1')
+    if args.mode=='prepare':
+        cases=[]
+        for name in plan['cases']:
+            folder=out/'runs'/name
+            result=final.prepare(folder,name);cases.append(result)
+            write(out/'preparation_progress.json',dict(prepared=cases,expected=5,navigation_runs=0))
+        write(out/'preparation_receipt.json',dict(passed=True,cases=cases,expected=5,
+            canonical_entry=str(entry),frozen_source_files_per_case=350,model_calls=0,navigation_runs=0))
+        return
+    gate=out/plan.get('engineering_gate_path','engineering/engineering_gate.json')
+    record=json.loads(gate.read_text())
+    if record.get('all_checks_passed') is not True or record.get('scope')!='all_checks':
+        write(out/'execution_status.json',dict(status='blocked_by_strict_engineering_gate',
+            cases=plan['cases'],navigation_runs=0,semantic_model_calls=0,
+            failed_checks=[f['name'] for f in record.get('blocking_failures',[])],waiver_applied=False))
+        raise RuntimeError('Strict engineering gate failed; no native execution or model started')
+    # Do not take a busy device or stop unrelated processes.
+    gpu_rows=subprocess.check_output(['ssh','-o','BatchMode=yes','fyp',
+        'nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader,nounits'],text=True)
+    usage={int(r.split(',')[0]):[int(v.strip()) for v in r.split(',')[1:]] for r in gpu_rows.splitlines()}
+    for gpu in [0,1,4,6]:
+        if usage[gpu][0]>1024 or usage[gpu][1]>5:
+            raise RuntimeError('Requested independent native/semantic GPU is busy: '+str(gpu))
+    write(out/'gpu_allocation.json',dict(pairs=[dict(native=4,semantic=6),dict(native=0,semantic=1)],
+        initial_usage=usage,unrelated_processes_stopped=False))
+    results=[]
+    def worker(names,native_gpu,semantic_gpu):
+        rows=[]
+        for name in names:
+            if (out/'STOP_QUEUE').exists():break
+            folder=out/'runs'/name
+            command=[str(python),str(entry),'--mode','native','--output',str(folder),
+                '--gate-receipt',str(gate),'--gpu',str(native_gpu),'--semantic-gpu',str(semantic_gpu)]
+            write(out/(name+'_launch.json'),dict(command=command,native_gpu=native_gpu,
+                semantic_gpu=semantic_gpu,attempt=1,automatic_retry=False))
+            with (out/(name+'_execution.log')).open('w') as log:
+                proc=subprocess.Popen(command,cwd=root,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+                write(out/(name+'_process.json'),dict(pid=proc.pid,command=command,started_wall_s=time.time()))
+                code=proc.wait()
+            result=folder/'native'/name/'result.json'
+            row=dict(case=name,returncode=code,result_available=result.exists(),automatic_retry=False)
+            rows.append(row);write(out/(name+'_execution_receipt.json'),row)
+            if code or not result.exists():
+                (out/'STOP_QUEUE').touch()
+                break
+        return rows
+    write(out/'execution_status.json',dict(status='running',cases=plan['cases'],automatic_retry=False))
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        futures=[pool.submit(worker,plan['cases'][::2],4,6),pool.submit(worker,plan['cases'][1::2],0,1)]
+        for future in futures:results+=future.result()
+    write(out/'execution_status.json',dict(status='finished',cases=results,
+        completed_results=sum(r['result_available'] for r in results),automatic_retry=False))
+
+
+if __name__=='__main__':main()

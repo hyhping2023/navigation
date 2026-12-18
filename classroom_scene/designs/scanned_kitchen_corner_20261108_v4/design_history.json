@@ -1,0 +1,18 @@
+[
+  {
+    "directory": "../scanned_kitchen_corner_20261108_v1",
+    "status": "Preparation rejected: rotated world AABB inflated room-local bounds; no native capture"
+  },
+  {
+    "directory": "../scanned_kitchen_corner_20261108_v2",
+    "status": "Rendered first proposal; subsequently rejected for original column overlap",
+    "native_views": 6,
+    "evidence": "../scanned_kitchen_corner_20261108_v2/room_overlap_diagnosis.json"
+  },
+  {
+    "directory": "../scanned_kitchen_corner_20261108_v3",
+    "status": "Preparation rejected: desk enclosure overlaps original chalk-tray/wrap geometry",
+    "native_views": 0,
+    "evidence": "../scanned_kitchen_corner_20261108_v3/room_overlap_failure.json"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "status": "isolated_candidate_only_not_active_or_native_tested",
+  "candidate_unit_tests": 8,
+  "full_suite_not_yet_run": true,
+  "native_executions": 0,
+  "active_runtime_unchanged": "recovery-r14-full-rate-measured-depth-evidence",
+  "source_and_test_sha256": {
+    "candidate_config.json": "f7ab1d250014c321b4655dac09709ba99e8a1a46f8fc2a8af2e1bab2e738823b",
+    "test_candidate.py": "e19b7e0693c687e1b8162a67a1e610a66b7c85a3a2debf513b579146c6f1c7ee",
+    "stage2_nav3d.py": "af34a35311b276f0499db6f7fec2e1ff9dacd1f93a99d0fa7f1e2bff87f463ce",
+    "stage2_views3d.py": "66550000fc9f665757db63be02abdcba48de3b45878a44843fa90a5ea8b8b916",
+    "candidate_tests.log": "ef06a7c5b9658aebebb1ecd9041ac0dee28dc67c55f9f3aef5b8df9a052d5719"
+  }
+}

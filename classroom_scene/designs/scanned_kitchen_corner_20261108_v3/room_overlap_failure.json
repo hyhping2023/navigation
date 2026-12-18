@@ -1,0 +1,629 @@
+{
+  "object": "TableA",
+  "hits": [
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Bubble_wrap___clear_polyethylene_backing/Bubble_wrap_backing___lower_horizontal_row_mesh_003",
+      "triangle_min_m": [
+        2.273146748542785,
+        0.31001678109169006,
+        0.8439742401242256
+      ],
+      "triangle_max_m": [
+        2.301524758338928,
+        0.31828609108924866,
+        0.8541849032044411
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Bubble_wrap___clear_polyethylene_backing/Bubble_wrap_backing___lower_horizontal_row_mesh_003",
+      "triangle_min_m": [
+        2.301502645015716,
+        0.31001678109169006,
+        0.8439742401242256
+      ],
+      "triangle_max_m": [
+        2.3298791050910945,
+        0.31741538643836975,
+        0.8541849032044411
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Bubble_wrap___clear_polyethylene_backing/Bubble_wrap_backing___lower_horizontal_row_mesh_003",
+      "triangle_min_m": [
+        2.301524758338928,
+        0.31092706322669983,
+        0.8414564356207848
+      ],
+      "triangle_max_m": [
+        2.3299030065536495,
+        0.31741538643836975,
+        0.8517139926552773
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Bubble_wrap___clear_polyethylene_backing/Bubble_wrap_backing___lower_horizontal_row_mesh_003",
+      "triangle_min_m": [
+        2.2731435298919673,
+        0.30995503067970276,
+        0.8439280837774277
+      ],
+      "triangle_max_m": [
+        2.301520466804504,
+        0.31822600960731506,
+        0.8541342169046402
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Bubble_wrap___clear_polyethylene_backing/Bubble_wrap_backing___lower_horizontal_row_mesh_003",
+      "triangle_min_m": [
+        2.301520466804504,
+        0.3108610212802887,
+        0.8414214998483658
+      ],
+      "triangle_max_m": [
+        2.3298990726470943,
+        0.317350298166275,
+        0.8516689091920853
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Bubble_wrap___clear_polyethylene_backing/Bubble_wrap_backing___lower_horizontal_row_mesh_003",
+      "triangle_min_m": [
+        2.3014993071556087,
+        0.30995503067970276,
+        0.8439280837774277
+      ],
+      "triangle_max_m": [
+        2.3298757076263423,
+        0.317350298166275,
+        0.8541342169046402
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Bubble_wrap___clear_polyethylene_backing/Bubble_wrap_backing___lower_horizontal_row_mesh_003",
+      "triangle_min_m": [
+        2.273146748542785,
+        0.317350298166275,
+        0.8439280837774277
+      ],
+      "triangle_max_m": [
+        2.301524758338928,
+        0.31828609108924866,
+        0.84652478992939
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Bubble_wrap___clear_polyethylene_backing/Bubble_wrap_backing___lower_horizontal_row_mesh_003",
+      "triangle_min_m": [
+        2.2731435298919673,
+        0.317350298166275,
+        0.8439280837774277
+      ],
+      "triangle_max_m": [
+        2.301520466804504,
+        0.31828609108924866,
+        0.84652478992939
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Bubble_wrap___clear_polyethylene_backing/Bubble_wrap_backing___lower_horizontal_row_mesh_003",
+      "triangle_min_m": [
+        2.301524758338928,
+        0.315883070230484,
+        0.8414214998483658
+      ],
+      "triangle_max_m": [
+        2.3299030065536495,
+        0.31741538643836975,
+        0.8439742401242256
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Bubble_wrap___clear_polyethylene_backing/Bubble_wrap_backing___lower_horizontal_row_mesh_003",
+      "triangle_min_m": [
+        2.301520466804504,
+        0.315883070230484,
+        0.8414214998483658
+      ],
+      "triangle_max_m": [
+        2.3298990726470943,
+        0.31741538643836975,
+        0.8439742401242256
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.940999865531921,
+        0.2749998867511749,
+        0.7905993312597275
+      ],
+      "triangle_max_m": [
+        1.9431132078170772,
+        0.278535395860672,
+        0.7934861034154892
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.940999865531921,
+        0.2749998867511749,
+        0.7899505943059921
+      ],
+      "triangle_max_m": [
+        1.9431132078170772,
+        0.27788665890693665,
+        0.7934861034154892
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.9431132078170772,
+        0.27788665890693665,
+        0.7899505943059921
+      ],
+      "triangle_max_m": [
+        1.945999979972839,
+        0.2800000011920929,
+        0.7934861034154892
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.9424644708633418,
+        0.27788665890693665,
+        0.7905993312597275
+      ],
+      "triangle_max_m": [
+        1.945999979972839,
+        0.2800000011920929,
+        0.7934861034154892
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.9424644708633418,
+        0.2749998867511749,
+        0.7884862273931503
+      ],
+      "triangle_max_m": [
+        1.945999979972839,
+        0.27788665890693665,
+        0.7905993312597275
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.9431132078170772,
+        0.2749998867511749,
+        0.7884862273931503
+      ],
+      "triangle_max_m": [
+        1.945999979972839,
+        0.278535395860672,
+        0.7905993312597275
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.940999865531921,
+        0.2749998867511749,
+        0.8184861987829208
+      ],
+      "triangle_max_m": [
+        1.9431132078170772,
+        0.27788665890693665,
+        0.8220217078924179
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.940999865531921,
+        0.2749998867511749,
+        0.8184861987829208
+      ],
+      "triangle_max_m": [
+        1.9431132078170772,
+        0.278535395860672,
+        0.8213729709386826
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.9431132078170772,
+        0.2749998867511749,
+        0.8213729709386826
+      ],
+      "triangle_max_m": [
+        1.945999979972839,
+        0.278535395860672,
+        0.8234860748052597
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.9424644708633418,
+        0.2749998867511749,
+        0.8213729709386826
+      ],
+      "triangle_max_m": [
+        1.945999979972839,
+        0.27788665890693665,
+        0.8234860748052597
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.9424644708633418,
+        0.27788665890693665,
+        0.8184861987829208
+      ],
+      "triangle_max_m": [
+        1.945999979972839,
+        0.2800000011920929,
+        0.8213729709386826
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.9431132078170772,
+        0.27788665890693665,
+        0.8184861987829208
+      ],
+      "triangle_max_m": [
+        1.945999979972839,
+        0.2800000011920929,
+        0.8220217078924179
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.940999865531921,
+        0.09500005841255188,
+        0.7899505943059921
+      ],
+      "triangle_max_m": [
+        1.9424644708633418,
+        0.2749998867511749,
+        0.7934861034154892
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.940999865531921,
+        0.09500005841255188,
+        0.7899505943059921
+      ],
+      "triangle_max_m": [
+        1.9424644708633418,
+        0.2749998867511749,
+        0.7934861034154892
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.9424644708633418,
+        0.09500005841255188,
+        0.7884862273931503
+      ],
+      "triangle_max_m": [
+        1.945999979972839,
+        0.2749998867511749,
+        0.7899505943059921
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.9424644708633418,
+        0.09500005841255188,
+        0.7884862273931503
+      ],
+      "triangle_max_m": [
+        1.945999979972839,
+        0.2749998867511749,
+        0.7899505943059921
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.945999979972839,
+        0.2749998867511749,
+        0.7884862273931503
+      ],
+      "triangle_max_m": [
+        7.945999979972839,
+        0.278535395860672,
+        0.7899505943059921
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.945999979972839,
+        0.2749998867511749,
+        0.7884862273931503
+      ],
+      "triangle_max_m": [
+        7.945999979972839,
+        0.278535395860672,
+        0.7899505943059921
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.945999979972839,
+        0.278535395860672,
+        0.7899505943059921
+      ],
+      "triangle_max_m": [
+        7.945999979972839,
+        0.2800000011920929,
+        0.7934861034154892
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.945999979972839,
+        0.278535395860672,
+        0.7899505943059921
+      ],
+      "triangle_max_m": [
+        7.945999979972839,
+        0.2800000011920929,
+        0.7934861034154892
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.9424644708633418,
+        0.09500005841255188,
+        0.8220217078924179
+      ],
+      "triangle_max_m": [
+        1.945999979972839,
+        0.2749998867511749,
+        0.8234860748052597
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.9424644708633418,
+        0.09500005841255188,
+        0.8220217078924179
+      ],
+      "triangle_max_m": [
+        1.945999979972839,
+        0.2749998867511749,
+        0.8234860748052597
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.940999865531921,
+        0.09500005841255188,
+        0.8184861987829208
+      ],
+      "triangle_max_m": [
+        1.9424644708633418,
+        0.2749998867511749,
+        0.8220217078924179
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.940999865531921,
+        0.09500005841255188,
+        0.8184861987829208
+      ],
+      "triangle_max_m": [
+        1.9424644708633418,
+        0.2749998867511749,
+        0.8220217078924179
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.945999979972839,
+        0.278535395860672,
+        0.8184861987829208
+      ],
+      "triangle_max_m": [
+        7.945999979972839,
+        0.2800000011920929,
+        0.8220217078924179
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.945999979972839,
+        0.278535395860672,
+        0.8184861987829208
+      ],
+      "triangle_max_m": [
+        7.945999979972839,
+        0.2800000011920929,
+        0.8220217078924179
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.945999979972839,
+        0.2749998867511749,
+        0.8220217078924179
+      ],
+      "triangle_max_m": [
+        7.945999979972839,
+        0.278535395860672,
+        0.8234860748052597
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.945999979972839,
+        0.2749998867511749,
+        0.8220217078924179
+      ],
+      "triangle_max_m": [
+        7.945999979972839,
+        0.278535395860672,
+        0.8234860748052597
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.940999865531921,
+        0.2749998867511749,
+        0.7934861034154892
+      ],
+      "triangle_max_m": [
+        1.9424644708633418,
+        0.278535395860672,
+        0.8184861987829208
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.940999865531921,
+        0.2749998867511749,
+        0.7934861034154892
+      ],
+      "triangle_max_m": [
+        1.9424644708633418,
+        0.278535395860672,
+        0.8184861987829208
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.9424644708633418,
+        0.278535395860672,
+        0.7934861034154892
+      ],
+      "triangle_max_m": [
+        1.945999979972839,
+        0.2800000011920929,
+        0.8184861987829208
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.9424644708633418,
+        0.278535395860672,
+        0.7934861034154892
+      ],
+      "triangle_max_m": [
+        1.945999979972839,
+        0.2800000011920929,
+        0.8184861987829208
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.945999979972839,
+        0.09500005841255188,
+        0.7884862273931503
+      ],
+      "triangle_max_m": [
+        7.945999979972839,
+        0.2749998867511749,
+        0.7884862273931503
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.940999865531921,
+        0.09500005841255188,
+        0.7934861034154892
+      ],
+      "triangle_max_m": [
+        1.940999865531921,
+        0.2749998867511749,
+        0.8184861987829208
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.940999865531921,
+        0.09500005841255188,
+        0.7934861034154892
+      ],
+      "triangle_max_m": [
+        1.940999865531921,
+        0.2749998867511749,
+        0.8184861987829208
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.945999979972839,
+        0.2800000011920929,
+        0.7934861034154892
+      ],
+      "triangle_max_m": [
+        7.945999979972839,
+        0.2800000011920929,
+        0.8184861987829208
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.945999979972839,
+        0.2800000011920929,
+        0.7934861034154892
+      ],
+      "triangle_max_m": [
+        7.945999979972839,
+        0.2800000011920929,
+        0.8184861987829208
+      ]
+    },
+    {
+      "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Frames___satin_anodised_aluminium/Diffuser_1_1___ring_0_x_1_geometry_002",
+      "triangle_min_m": [
+        1.945999979972839,
+        0.09500005841255188,
+        0.8234860748052597
+      ],
+      "triangle_max_m": [
+        7.945999979972839,
+        0.2749998867511749,
+        0.8234860748052597
+      ]
+    }
+  ]
+}

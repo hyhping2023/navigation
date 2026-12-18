@@ -1,0 +1,115 @@
+{
+  "development_revision": "rgbd-femto-dev-v1",
+  "base_config": "method_v1.json",
+  "release_status": "development_not_navigation_accepted",
+  "sensor_model": "nominal_rectified_femto_proxy_not_hardware_calibration",
+  "rgb": {
+    "width": 1280,
+    "height": 720,
+    "hfov_deg": 80,
+    "vfov_deg": 51,
+    "pitch_down_deg": 14
+  },
+  "depth": {
+    "width": 512,
+    "height": 512,
+    "hfov_deg": 120,
+    "vfov_deg": 120,
+    "pitch_down_deg": 20,
+    "min_m": 0.25,
+    "max_m": 2.88,
+    "circular_mask": true
+  },
+  "nominal_optical_center_base_m": [
+    0.13,
+    0,
+    0.98
+  ],
+  "depth_rgb_optical_translation_modeled": false,
+  "hardware_input_accepted": false,
+  "self_depth_template": "assets/femto_nominal_self_depth.npy",
+  "self_depth_match_tolerance_m": 0.02,
+  "startup": {
+    "mode": "declared_clear_stationary_panorama",
+    "initial_full_rotation_clearance_guaranteed_by_protocol": true,
+    "reservation_radius_m": 0.5,
+    "maximum_center_drift_m": 0.02,
+    "maximum_s": 30,
+    "segment_rad": 0.7853981633974483,
+    "angular_speed_rad_s": 0.6,
+    "endpoint_tolerance_rad": 0.025,
+    "settled_observation_s": 0.2,
+    "minimum_observed_azimuth_fraction": 0.85,
+    "linear_motion_allowed": false,
+    "constrain_pose_to_stationary_rgbd_yaw": true,
+    "stationary_geometry_residual_limit_m": 0.06,
+    "hardware_slip_detection_accepted": false,
+    "egress_search_enabled": false,
+    "write_reservation_into_free_map": false,
+    "physical_360_clearance_does_not_imply_full_valid_depth_360": true
+  },
+  "session": {
+    "retain_pose_and_map_across_goals": true,
+    "reset_per_leg_anchor_and_command_epoch": true,
+    "refresh_free_timestamps_on_goal_switch": false
+  },
+  "station_standoff_from_measured_surface_m": {
+    "fridge": 0.52,
+    "board": 0.45,
+    "sink": 0.5
+  },
+  "action_priority_design": "../designs/femto_three_stage_migration_v1.json",
+  "input_information_condition": "native_RGB_and_metric_depth_plus_user_authorized_fixed_0p50_m_cleared_departure_volume_and_static_classroom; no_GT_pose_or_environment_map",
+  "limits": {
+    "lidar": false,
+    "imu": false,
+    "wheel_localization": false,
+    "reverse_stages_2_3": false
+  },
+  "limitations": [
+    "Only nominal rectified simulation intrinsics and coincident optical centres are supported",
+    "Stage-2/3 full-height conservative map checks are retained; full navigation is not accepted",
+    "RGB resampling onto the native depth grid reduces visual feature resolution"
+  ],
+  "execution_angular_limit_rad_s": 0.6,
+  "travel_angular_speed_rad_s": 0.4,
+  "startup_speed_selection": {
+    "selected_rad_s": 0.6,
+    "previous_rad_s": 0.35,
+    "same_door_previous_s": 25.1,
+    "same_door_fast_s": 18.1,
+    "scope": "limited_native_simulation_development_only",
+    "evidence": "outputs/femto_fast_map_native_20261029_v2",
+    "hardware_speed_accepted": false,
+    "travel_primitives_remain_rad_s": 0.4,
+    "faster_candidate_rad_s": 0.8,
+    "faster_candidate_startup_handovers": "5/6",
+    "selection_reason": "same added start failed at .8; .6 completed; preserve .8 candidate and failure",
+    "same_added_start_results": {
+      "0.8": "reference_lost_at_5.8_s",
+      "0.6": "handover_at_18.0_s",
+      "0.35": "handover_at_25.0_s"
+    }
+  },
+  "experiment_revision": "three-stage-cleared-start-v1",
+  "three_stage": {
+    "static_classroom_protocol": true,
+    "cleared_start_translation_authorized": true,
+    "authorization": "user explicit approval in current session",
+    "cleared_start_radius_m": 0.5,
+    "write_start_prior_to_map": false,
+    "static_min_observations": 2,
+    "static_memory_max_s": 30.0,
+    "static_pose_budget_m": 0.025,
+    "self_exemption": "whole voxel contained in current registered collision proxy only",
+    "hardware_acceptance": false,
+    "vertical_support_min_inlier_ratio": 0.2,
+    "fine_boundary_proof": {
+      "xy_resolution_m": 0.0125,
+      "z_resolution_m": 0.025,
+      "minimum_source_frames": 2,
+      "only_current_local_sweep": true,
+      "fills_free_map": false
+    }
+  }
+}

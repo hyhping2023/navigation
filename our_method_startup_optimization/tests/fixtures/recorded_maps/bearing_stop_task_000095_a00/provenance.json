@@ -1,0 +1,167 @@
+{
+  "role": "Minimal recorded sensor/map regression inputs; no retained alternative policy or result",
+  "sources": [
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000505.npz",
+      "source_sha256": "52a69edc5bd8191388e2be7539533e4079cbee86c545c9d24eee246910a5806e",
+      "fixture": "frame_000505.npz",
+      "fixture_sha256": "e452a6a5cb87160df39e06a6bbbfb2181c634bee8fa75c6acb6359756923fa6e"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000507.npz",
+      "source_sha256": "addef18a4afd45f0a981f67c67651b00018644706ced117be2272be081d4f723",
+      "fixture": "frame_000507.npz",
+      "fixture_sha256": "2069229c8bd7712a476a926dc1c59abdca959694ce914b78ecf92744e9ed143f"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000508.npz",
+      "source_sha256": "bce3128d9b67f545ae8954d4ffee179ef44f50cfc32286087c1d54561faec1c7",
+      "fixture": "frame_000508.npz",
+      "fixture_sha256": "5fa4cba41e38163062b8f893cef5f19317f99a2bf1d95164114498d8a80195ee"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000509.npz",
+      "source_sha256": "61d0d9e3f707f27589f8743abb3cc738b0798c9e871d2c1fffc4e215cf54ca1b",
+      "fixture": "frame_000509.npz",
+      "fixture_sha256": "8dc7d0cbe15624807d247188f367fe67b045ec88aaf37ab92d6d9f7cacd1b762"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000510.npz",
+      "source_sha256": "ce9301293c9154c7ab6db280769f13b1c2d04e5cbe972735623352706c0e50c7",
+      "fixture": "frame_000510.npz",
+      "fixture_sha256": "1cc89ce5ec867538a84b86580c5327a1411d7d17ff5f7897310e515be79a1ee7"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000511.npz",
+      "source_sha256": "270b273f5e2ee538a3b421f039d600febdc72d8402c6dc19240106bc92a3be98",
+      "fixture": "frame_000511.npz",
+      "fixture_sha256": "828e0caabd42b5f220469a2f039d6799fb2db32794bc82c9f2874507a5f3a75d"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000512.npz",
+      "source_sha256": "de5cdf1807eff8cd202caa08787931eb66d2899c309b0ae5a590bcc6dbe2a9dc",
+      "fixture": "frame_000512.npz",
+      "fixture_sha256": "ded046e175d21e57319bddf96fc3dd482f01b78098833a345374464dbf088c44"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000513.npz",
+      "source_sha256": "7eb16f7cb8383385326766e53cb2f8a4c321127ec0cda900fc939cfbfa2884bf",
+      "fixture": "frame_000513.npz",
+      "fixture_sha256": "a101666c51c08b6961b65851e11e42131d4255c944e22f4ca058e433a27d2b94"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000514.npz",
+      "source_sha256": "1cebd2840ee1cce069a7d424bd64c00d15b94f8158531b39c6192344fe04be50",
+      "fixture": "frame_000514.npz",
+      "fixture_sha256": "71e5b71cbb8f1ef7999bc2cf1d51a5f55d43853cbf277abfb44b5c65533058af"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000515.npz",
+      "source_sha256": "60c53cda76c680400cb07fe2dbab32c115b9ca3561336b6f7b6a572ef1b94c97",
+      "fixture": "frame_000515.npz",
+      "fixture_sha256": "7416bfc0d6111bbc8c166eaf2b9fbf1a79bab429c049373dde660d5a0da75e26"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000516.npz",
+      "source_sha256": "a879eeb8ad2555a76e0442c19a32799b11424235b5c850042848997bfa239a4e",
+      "fixture": "frame_000516.npz",
+      "fixture_sha256": "22790eb306ffe7a6cff7876aa82a929bd3776725c4ab5b437512890628bc7f19"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000517.npz",
+      "source_sha256": "ed52dea90cbf3133ca2a46108ee44f56e199b815c51b6912754b0d37ca629044",
+      "fixture": "frame_000517.npz",
+      "fixture_sha256": "9c07c0850c0368a86dd76d66ba7fed15689d727ed7927190066f77f76e0f308a"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000518.npz",
+      "source_sha256": "383820613fa4ea6b0fb71e19a4d49398eca15eadf3409002cce9edfdbf123161",
+      "fixture": "frame_000518.npz",
+      "fixture_sha256": "4e18816b2e7ff84735d44a4b609e27c0a0cb06d47c648daf5e8df6bcb32d1caa"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000519.npz",
+      "source_sha256": "c2bb63a9c85db09ddbb6f4e38108ccdc99b21eb487f441b8e14a18b3a196f9be",
+      "fixture": "frame_000519.npz",
+      "fixture_sha256": "2924ceeeaeb0d7653764c99b1f838c4771cebbaf692f2f5c27aa6c329936e621"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000520.npz",
+      "source_sha256": "3db8674bb1a0a3d113d4897af4c341be34c45b7130b6b96c5a68772522f7ac6e",
+      "fixture": "frame_000520.npz",
+      "fixture_sha256": "6595e90c9dadbf5a11831a8a98e4835be5eee523a69bf662fc0acd0501c56faf"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000521.npz",
+      "source_sha256": "a5846df641ac022897627ccf0dd8255e6f3784f6682d8203559a9afe16ac3ef1",
+      "fixture": "frame_000521.npz",
+      "fixture_sha256": "ab15ede4e3e06c6a1122474b53f30994af126feaf1b57c25364e258623fa45c7"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000523.npz",
+      "source_sha256": "caa379acc0a0cec0d1cdde30513ea60a9ca90c69be4ef829261e59943949fd5c",
+      "fixture": "frame_000523.npz",
+      "fixture_sha256": "7f995397678c0d37c9bdb8bf61f0f81d1d3ad43c3fc4ff6c6fb1db7b0a083b48"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000530.npz",
+      "source_sha256": "fa14f5305d19201604f5b164e5043ea91d1fbcf3d4dc48810d887898bfc84637",
+      "fixture": "frame_000530.npz",
+      "fixture_sha256": "b16b6d65de853dd8de4264607adc93d93a1dda687d8cb428566ff0b5d93fc532"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000532.npz",
+      "source_sha256": "3c19ac953f0e0cd1e2396251c49ae4a46c12e214e5d2a8c03e4b9ca41a0a45b0",
+      "fixture": "frame_000532.npz",
+      "fixture_sha256": "dd6d17e648ebbd4a3fd99f735a7496e1dff3b77f141f0017062334510084cb5e"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000534.npz",
+      "source_sha256": "da7117cff67bd126d2c575a7db204d6ee06e072a83c1d17ba9bceed85d2e9996",
+      "fixture": "frame_000534.npz",
+      "fixture_sha256": "cbeea490454db338f6babdf3a298438d38454b3ddb547d88eb9fa927d32f4939"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000536.npz",
+      "source_sha256": "f9452acb4f85f188dab33f3666964f6ef65bc1290d9f98bbe6b2674da68c6667",
+      "fixture": "frame_000536.npz",
+      "fixture_sha256": "42639211e91e3d35dcc68a8a08b2293a25403e43c0160caf1b0250bf84b4667b"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000538.npz",
+      "source_sha256": "f67c90e3900db5962c53fa6ad4bde39a7cdae037192976039d178d5ecd623db1",
+      "fixture": "frame_000538.npz",
+      "fixture_sha256": "84c67c8e38b3aa5c1a4ea129a67ed793fac2ae1419681ba02b16676b6d048dfc"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000540.npz",
+      "source_sha256": "74aa48234ec714a4877682d345372f65cfa322ebcbfd18eb9e9c79d9edf83436",
+      "fixture": "frame_000540.npz",
+      "fixture_sha256": "39936e14649725995b8f112ba55c704e28254aa03f2c5c71e275b5a3ba6c647d"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000543.npz",
+      "source_sha256": "96bc9354e765614666c19851a5a43966d3766cc8e1c6c3dc1a69d0c8473a3fc2",
+      "fixture": "frame_000543.npz",
+      "fixture_sha256": "bffb99b9a0c25d8cfa1155cd286dd4531e6f1c04ed580848d4ef1c6fcc466163"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000549.npz",
+      "source_sha256": "bd8b9b9f168e20e39b278cef18b482e16f2552da5915719baf2b5a2780e173a7",
+      "fixture": "frame_000549.npz",
+      "fixture_sha256": "758d88f3091bbf9cf8c8b7b1f52d774ab387b29fd21a5245fa399114b5675fb8"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000551.npz",
+      "source_sha256": "566f3f0f52a5d7dca23fb17d37786ac996bbbcb5112e22bf2429626932231e8f",
+      "fixture": "frame_000551.npz",
+      "fixture_sha256": "9cac323922d51f5878c8e59fee4d99f70e72fe5086223265ac983cfbc0985f53"
+    },
+    {
+      "original": "outputs/development_v76_laser3_r3_20261023/policy_outputs/episode_002_toaster/frame_000553.npz",
+      "source_sha256": "ffe8e553b31fe490528cc05b5d2f67aed95d8ac273a8baface544d91359aa2d5",
+      "fixture": "frame_000553.npz",
+      "fixture_sha256": "89fb5145bff63ccac2824f44a08c31e331382884fe62fc69a48eb5f7178c9b68"
+    }
+  ]
+}

@@ -1,0 +1,2229 @@
+{
+  "scope": "Post-render geometric diagnosis; original overlap retained, not a navigation evaluation",
+  "objects": [
+    {
+      "object": "TableA",
+      "hits": []
+    },
+    {
+      "object": "TableB",
+      "hits": [
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            2.5835857689380646,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.430844783782959,
+            2.5849999487400055,
+            0.10915471613407135
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            2.5838452875614166,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.430844783782959,
+            2.5849999487400055,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.430844783782959,
+            2.5830000936985016,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.43199968338012695,
+            2.5838452875614166,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4305853843688965,
+            2.5830000936985016,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.43199968338012695,
+            2.5838452875614166,
+            0.10915471613407135
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4305853843688965,
+            2.5838452875614166,
+            0.10915471613407135
+          ],
+          "triangle_max_m": [
+            0.43199968338012695,
+            2.5849999487400055,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.430844783782959,
+            2.5835857689380646,
+            0.10915471613407135
+          ],
+          "triangle_max_m": [
+            0.43199968338012695,
+            2.5849999487400055,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.45200014114379883,
+            2.5830000936985016,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.4534144401550293,
+            2.5838452875614166,
+            0.10915471613407135
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.45200014114379883,
+            2.5830000936985016,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.4531550407409668,
+            2.5838452875614166,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4531550407409668,
+            2.5838452875614166,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.45399999618530273,
+            2.5849999487400055,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4531550407409668,
+            2.5835857689380646,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.45399999618530273,
+            2.5849999487400055,
+            0.10915471613407135
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.45200014114379883,
+            2.5835857689380646,
+            0.10915471613407135
+          ],
+          "triangle_max_m": [
+            0.4531550407409668,
+            2.5849999487400055,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.45200014114379883,
+            2.5838452875614166,
+            0.10915471613407135
+          ],
+          "triangle_max_m": [
+            0.4534144401550293,
+            2.5849999487400055,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4305853843688965,
+            2.5849999487400055,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.43199968338012695,
+            3.7010001242160797,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4305853843688965,
+            2.5849999487400055,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.43199968338012695,
+            3.7010001242160797,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            2.5849999487400055,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.4305853843688965,
+            3.7010001242160797,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            2.5849999487400055,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.4305853843688965,
+            3.7010001242160797,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.43199968338012695,
+            2.5830000936985016,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.45200014114379883,
+            2.5835857689380646,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.43199968338012695,
+            2.5830000936985016,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.45200014114379883,
+            2.5835857689380646,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.43199968338012695,
+            2.5835857689380646,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.45200014114379883,
+            2.5849999487400055,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.43199968338012695,
+            2.5835857689380646,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.45200014114379883,
+            2.5849999487400055,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4534144401550293,
+            2.5849999487400055,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.45399999618530273,
+            3.7010001242160797,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4534144401550293,
+            2.5849999487400055,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.45399999618530273,
+            3.7010001242160797,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.45200014114379883,
+            2.5849999487400055,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.4534144401550293,
+            3.7010001242160797,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.45200014114379883,
+            2.5849999487400055,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.4534144401550293,
+            3.7010001242160797,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4305853843688965,
+            2.5830000936985016,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.43199968338012695,
+            2.5835857689380646,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4305853843688965,
+            2.5830000936985016,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.43199968338012695,
+            2.5835857689380646,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            2.5835857689380646,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.4305853843688965,
+            2.5849999487400055,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            2.5835857689380646,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.4305853843688965,
+            2.5849999487400055,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4534144401550293,
+            2.5835857689380646,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.45399999618530273,
+            2.5849999487400055,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4534144401550293,
+            2.5835857689380646,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.45399999618530273,
+            2.5849999487400055,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.45200014114379883,
+            2.5830000936985016,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.4534144401550293,
+            2.5835857689380646,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.45200014114379883,
+            2.5830000936985016,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.4534144401550293,
+            2.5835857689380646,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.43199968338012695,
+            2.5830000936985016,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.45200014114379883,
+            2.5830000936985016,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.43199968338012695,
+            2.5830000936985016,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.45200014114379883,
+            2.5830000936985016,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            2.5849999487400055,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7010001242160797,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            2.5849999487400055,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7010001242160797,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.45399999618530273,
+            2.5849999487400055,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.45399999618530273,
+            3.7010001242160797,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.45399999618530273,
+            2.5849999487400055,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.45399999618530273,
+            3.7010001242160797,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.43199968338012695,
+            2.5849999487400055,
+            0.11000002920627594
+          ],
+          "triangle_max_m": [
+            0.45200014114379883,
+            3.7010001242160797,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.43199968338012695,
+            2.5849999487400055,
+            0.11000002920627594
+          ],
+          "triangle_max_m": [
+            0.45200014114379883,
+            3.7010001242160797,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            2.558999925851822,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.4294142723083496,
+            2.5598452389240265,
+            0.10915471613407135
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            2.558999925851822,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.4291539192199707,
+            2.5598452389240265,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4291539192199707,
+            2.5598452389240265,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            2.5609999001026154,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4291539192199707,
+            2.5595857203006744,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            2.5609999001026154,
+            0.10915471613407135
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            2.5595857203006744,
+            0.10915471613407135
+          ],
+          "triangle_max_m": [
+            0.4291539192199707,
+            2.5609999001026154,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            2.5598452389240265,
+            0.10915471613407135
+          ],
+          "triangle_max_m": [
+            0.4294142723083496,
+            2.5609999001026154,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4291539192199707,
+            2.580999881029129,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            2.58241406083107,
+            0.10915471613407135
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4291539192199707,
+            2.580999881029129,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            2.582154542207718,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            2.582154542207718,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.4291539192199707,
+            2.5829998552799225,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            2.582154542207718,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.4294142723083496,
+            2.5829998552799225,
+            0.10915471613407135
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            2.580999881029129,
+            0.10915471613407135
+          ],
+          "triangle_max_m": [
+            0.4294142723083496,
+            2.582154542207718,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            2.580999881029129,
+            0.10915471613407135
+          ],
+          "triangle_max_m": [
+            0.4291539192199707,
+            2.58241406083107,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            2.558999925851822,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            2.5595857203006744,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            2.558999925851822,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            2.5595857203006744,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            2.5595857203006744,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            2.5609999001026154,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            2.5595857203006744,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            2.5609999001026154,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4294142723083496,
+            2.5609999001026154,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            2.580999881029129,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4294142723083496,
+            2.5609999001026154,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            2.580999881029129,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            2.5609999001026154,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.4294142723083496,
+            2.580999881029129,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            2.5609999001026154,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.4294142723083496,
+            2.580999881029129,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            2.58241406083107,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            2.5829998552799225,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            2.58241406083107,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            2.5829998552799225,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            2.580999881029129,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            2.58241406083107,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            2.580999881029129,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            2.58241406083107,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4294142723083496,
+            2.5595857203006744,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            2.5609999001026154,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4294142723083496,
+            2.5595857203006744,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            2.5609999001026154,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            2.558999925851822,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.4294142723083496,
+            2.5595857203006744,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            2.558999925851822,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.4294142723083496,
+            2.5595857203006744,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            2.58241406083107,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.4294142723083496,
+            2.5829998552799225,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            2.58241406083107,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.4294142723083496,
+            2.5829998552799225,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4294142723083496,
+            2.580999881029129,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            2.58241406083107,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4294142723083496,
+            2.580999881029129,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            2.58241406083107,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            2.558999925851822,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            2.558999925851822,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            2.558999925851822,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            2.558999925851822,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            2.5609999001026154,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            2.580999881029129,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            2.5609999001026154,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            2.580999881029129,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            2.5829998552799225,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            2.5829998552799225,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            2.5829998552799225,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            2.5829998552799225,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            2.5609999001026154,
+            0.11000002920627594
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            2.580999881029129,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            2.5609999001026154,
+            0.11000002920627594
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            2.580999881029129,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Walls___neutral_white_paint/Door_1___deep_jamb__1_mesh_002",
+          "triangle_min_m": [
+            -4.76837158203125e-07,
+            2.5829998552799225,
+            -4.470348358154297e-08
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            2.5829998552799225,
+            3.223618820309639
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Walls___neutral_white_paint/Door_1___deep_jamb__1_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            2.5829998552799225,
+            -4.470348358154297e-08
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7029997408390045,
+            3.223618820309639
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Walls___neutral_white_paint/Door_1___deep_jamb__1_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            2.5829998552799225,
+            -4.470348358154297e-08
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7029997408390045,
+            3.223618820309639
+          ]
+        }
+      ]
+    },
+    {
+      "object": "MiniFridge",
+      "hits": []
+    },
+    {
+      "object": "CuttingBoard",
+      "hits": []
+    },
+    {
+      "object": "Sink",
+      "hits": [
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Walls___neutral_white_paint/Door_1___deep_jamb__1_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            2.5829998552799225,
+            -4.470348358154297e-08
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7029997408390045,
+            3.223618820309639
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Walls___neutral_white_paint/Door_1___deep_jamb__1_mesh_002",
+          "triangle_min_m": [
+            -4.76837158203125e-07,
+            3.7029997408390045,
+            -4.470348358154297e-08
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7029997408390045,
+            3.223618820309639
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Walls___neutral_white_paint/Door_1___deep_jamb__1_mesh_002",
+          "triangle_min_m": [
+            -4.76837158203125e-07,
+            3.7029997408390045,
+            -4.470348358154297e-08
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7029997408390045,
+            3.223618820309639
+          ]
+        }
+      ]
+    },
+    {
+      "object": "SinkFrame",
+      "hits": [
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4531550407409668,
+            3.7010001242160797,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.45399999618530273,
+            3.70241442322731,
+            0.10915471613407135
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4531550407409668,
+            3.7010001242160797,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.45399999618530273,
+            3.7021547853946686,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.45200014114379883,
+            3.7021547853946686,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.4531550407409668,
+            3.7029999792575836,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.45200014114379883,
+            3.7021547853946686,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.4534144401550293,
+            3.7029999792575836,
+            0.10915471613407135
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.45200014114379883,
+            3.7010001242160797,
+            0.10915471613407135
+          ],
+          "triangle_max_m": [
+            0.4534144401550293,
+            3.7021547853946686,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.45200014114379883,
+            3.7010001242160797,
+            0.10915471613407135
+          ],
+          "triangle_max_m": [
+            0.4531550407409668,
+            3.70241442322731,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            3.7010001242160797,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.430844783782959,
+            3.7021547853946686,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            3.7010001242160797,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.430844783782959,
+            3.70241442322731,
+            0.10915471613407135
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.430844783782959,
+            3.7010001242160797,
+            0.10915471613407135
+          ],
+          "triangle_max_m": [
+            0.43199968338012695,
+            3.70241442322731,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4305853843688965,
+            3.7010001242160797,
+            0.10915471613407135
+          ],
+          "triangle_max_m": [
+            0.43199968338012695,
+            3.7021547853946686,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4305853843688965,
+            3.7021547853946686,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.43199968338012695,
+            3.7029999792575836,
+            0.10915471613407135
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.430844783782959,
+            3.7021547853946686,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.43199968338012695,
+            3.7029999792575836,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4305853843688965,
+            2.5849999487400055,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.43199968338012695,
+            3.7010001242160797,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4305853843688965,
+            2.5849999487400055,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.43199968338012695,
+            3.7010001242160797,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            2.5849999487400055,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.4305853843688965,
+            3.7010001242160797,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            2.5849999487400055,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.4305853843688965,
+            3.7010001242160797,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4534144401550293,
+            2.5849999487400055,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.45399999618530273,
+            3.7010001242160797,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4534144401550293,
+            2.5849999487400055,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.45399999618530273,
+            3.7010001242160797,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.45200014114379883,
+            2.5849999487400055,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.4534144401550293,
+            3.7010001242160797,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.45200014114379883,
+            2.5849999487400055,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.4534144401550293,
+            3.7010001242160797,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.43199968338012695,
+            3.70241442322731,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.45200014114379883,
+            3.7029999792575836,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.43199968338012695,
+            3.70241442322731,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.45200014114379883,
+            3.7029999792575836,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.43199968338012695,
+            3.7010001242160797,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.45200014114379883,
+            3.70241442322731,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.43199968338012695,
+            3.7010001242160797,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.45200014114379883,
+            3.70241442322731,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.45200014114379883,
+            3.70241442322731,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.4534144401550293,
+            3.7029999792575836,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.45200014114379883,
+            3.70241442322731,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.4534144401550293,
+            3.7029999792575836,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4534144401550293,
+            3.7010001242160797,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.45399999618530273,
+            3.70241442322731,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4534144401550293,
+            3.7010001242160797,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.45399999618530273,
+            3.70241442322731,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            3.7010001242160797,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.4305853843688965,
+            3.70241442322731,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            3.7010001242160797,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.4305853843688965,
+            3.70241442322731,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4305853843688965,
+            3.70241442322731,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.43199968338012695,
+            3.7029999792575836,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4305853843688965,
+            3.70241442322731,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.43199968338012695,
+            3.7029999792575836,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            2.5849999487400055,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7010001242160797,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            2.5849999487400055,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7010001242160797,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.45399999618530273,
+            2.5849999487400055,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.45399999618530273,
+            3.7010001242160797,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.45399999618530273,
+            2.5849999487400055,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.45399999618530273,
+            3.7010001242160797,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.43199968338012695,
+            3.7029999792575836,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.45200014114379883,
+            3.7029999792575836,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.43199968338012695,
+            3.7029999792575836,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.45200014114379883,
+            3.7029999792575836,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.43199968338012695,
+            2.5849999487400055,
+            0.11000002920627594
+          ],
+          "triangle_max_m": [
+            0.45200014114379883,
+            3.7010001242160797,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.43199968338012695,
+            2.5849999487400055,
+            0.11000002920627594
+          ],
+          "triangle_max_m": [
+            0.45200014114379883,
+            3.7010001242160797,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            3.7029999792575836,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.4294142723083496,
+            3.7038454115390778,
+            0.10915471613407135
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            3.7029999792575836,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.4291539192199707,
+            3.7038454115390778,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4291539192199707,
+            3.7038454115390778,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7050000727176666,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4291539192199707,
+            3.703585773706436,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7050000727176666,
+            0.10915471613407135
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            3.703585773706436,
+            0.10915471613407135
+          ],
+          "triangle_max_m": [
+            0.4291539192199707,
+            3.7050000727176666,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            3.7038454115390778,
+            0.10915471613407135
+          ],
+          "triangle_max_m": [
+            0.4294142723083496,
+            3.7050000727176666,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4291539192199707,
+            3.7250000536441803,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7264143526554108,
+            0.10915471613407135
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4291539192199707,
+            3.7250000536441803,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.726154714822769,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            3.726154714822769,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.4291539192199707,
+            3.7270001471042633,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            3.726154714822769,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.4294142723083496,
+            3.7270001471042633,
+            0.10915471613407135
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            3.7250000536441803,
+            0.10915471613407135
+          ],
+          "triangle_max_m": [
+            0.4294142723083496,
+            3.726154714822769,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            3.7250000536441803,
+            0.10915471613407135
+          ],
+          "triangle_max_m": [
+            0.4291539192199707,
+            3.7264143526554108,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            3.7029999792575836,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            3.703585773706436,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            3.7029999792575836,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            3.703585773706436,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            3.703585773706436,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            3.7050000727176666,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            3.703585773706436,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            3.7050000727176666,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4294142723083496,
+            3.7050000727176666,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7250000536441803,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4294142723083496,
+            3.7050000727176666,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7250000536441803,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            3.7050000727176666,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.4294142723083496,
+            3.7250000536441803,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            3.7050000727176666,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.4294142723083496,
+            3.7250000536441803,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            3.7264143526554108,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            3.7270001471042633,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            3.7264143526554108,
+            0.10799999535083771
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            3.7270001471042633,
+            0.1094142347574234
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            3.7250000536441803,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            3.7264143526554108,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            3.7250000536441803,
+            0.1094142347574234
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            3.7264143526554108,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4294142723083496,
+            3.703585773706436,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7050000727176666,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4294142723083496,
+            3.703585773706436,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7050000727176666,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            3.7029999792575836,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.4294142723083496,
+            3.703585773706436,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            3.7029999792575836,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.4294142723083496,
+            3.703585773706436,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            3.7264143526554108,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.4294142723083496,
+            3.7270001471042633,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42799997329711914,
+            3.7264143526554108,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.4294142723083496,
+            3.7270001471042633,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4294142723083496,
+            3.7250000536441803,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7264143526554108,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.4294142723083496,
+            3.7250000536441803,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7264143526554108,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            3.7029999792575836,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            3.7029999792575836,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            3.7029999792575836,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            3.7029999792575836,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            3.7050000727176666,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7250000536441803,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            3.7050000727176666,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7250000536441803,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            3.7270001471042633,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            3.7270001471042633,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            3.7270001471042633,
+            0.0020000487565994263
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            3.7270001471042633,
+            0.10799999535083771
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            3.7050000727176666,
+            0.11000002920627594
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            3.7250000536441803,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Trim___white_powder_coat/Door_1___measured_recessed_leaf_mesh_002",
+          "triangle_min_m": [
+            0.001999378204345703,
+            3.7050000727176666,
+            0.11000002920627594
+          ],
+          "triangle_max_m": [
+            0.42799997329711914,
+            3.7250000536441803,
+            0.11000002920627594
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Walls___neutral_white_paint/Door_1___deep_jamb__1_mesh_002",
+          "triangle_min_m": [
+            0.42999982833862305,
+            2.5829998552799225,
+            -4.470348358154297e-08
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7029997408390045,
+            3.223618820309639
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Walls___neutral_white_paint/Door_1___deep_jamb__1_mesh_002",
+          "triangle_min_m": [
+            -4.76837158203125e-07,
+            3.7029997408390045,
+            -4.470348358154297e-08
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7029997408390045,
+            3.223618820309639
+          ]
+        },
+        {
+          "mesh": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Walls___neutral_white_paint/Door_1___deep_jamb__1_mesh_002",
+          "triangle_min_m": [
+            -4.76837158203125e-07,
+            3.7029997408390045,
+            -4.470348358154297e-08
+          ],
+          "triangle_max_m": [
+            0.42999982833862305,
+            3.7029997408390045,
+            3.223618820309639
+          ]
+        }
+      ]
+    }
+  ]
+}

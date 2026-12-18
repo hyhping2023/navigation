@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f6ee"><title>Kitchen Bench · 厨房长程任务评测报告</title>
+<style><!--{css}--></style>
+</head>
+<body>
+<a class="skip" href="#catalog">跳至任务目录</a>
+<header><div class="wrap head">
+<a class="brand" href="#top"><i class="brand-mark" aria-hidden="true"></i>Kitchen Bench</a>
+<nav aria-label="报告导航"><a href="#catalog">任务图谱</a><a href="#long">长程评分</a><a href="#recovery">纠错与恢复</a></nav>
+<button id="print" class="print" type="button">打印报告 <span aria-hidden="true">↗</span></button>
+</div></header>
+<main id="top">
+<div class="wrap">
+<div class="hero">
+<div class="hero-copy"><p class="overline"><i></i> L1 AIR <span>/</span> VLA 双臂机器人</p>
+<h1>厨房长程任务<br><em>能力评测报告</em></h1>
+<p class="lede">给机器人一句中文指令，让它在同一个厨房开局中完成取料、加工与交付。评测逐步记录它做对了什么，出错后能否把菜做好。</p>
+<div class="hero-links"><a class="primary" href="#catalog">浏览任务图谱 <span>↓</span></a><a class="text-link" href="#long">查看评分回放 <span>↘</span></a></div></div>
+<figure class="hero-scene"><div class="photo"><!--{scenes}--></div>
+<figcaption><span><i class="image-dot"></i> Isaac Sim <b id="scene-caption">双工位全景</b></span><span class="scene-pager"><button type="button" id="scene-prev" aria-label="上一张场景图">←</button><output id="scene-page">1 / <!--{scene_count}--></output><button type="button" id="scene-next" aria-label="下一张场景图">→</button></span></figcaption></figure>
+</div>
+<dl class="stats" aria-label="基准概况"><!--{stats}--></dl>
+<section id="catalog"><div class="section-heading"><div><div class="eyeline"></div><h2>任务图谱</h2></div><p>选择类别查看工单，展开任务可读到原始指令、考察能力与评分条件。</p></div>
+<div class="groups" role="group" aria-label="选择任务类别"><!--{groups}--></div>
+<div class="tools"><div><button id="all" type="button" aria-pressed="true">全部任务</button><span id="count" role="status"></span></div>
+<div class="query"><label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" aria-label="搜索任务或能力" placeholder="搜索编号、指令或能力"></label><select id="role" aria-label="筛选任务角色"><option value="">全部角色</option><option>诊断</option><option value="工单">组合工单</option></select></div></div>
+<div id="catalog-rows"><!--{tasks}--></div><p id="empty" hidden>没有匹配的任务。<button type="button" id="clear">清除筛选</button></p>
+<details class="setup"><summary>共同开局与评测输入</summary><p>每回合从冰箱前的同一停靠位开始，双手空载。A 桌冰箱里有两颗番茄，桌上有砧板、切块器和叠放餐具；B 桌放苹果、梨、冷炉空锅、独立的大水碗（装有 200 mL 清水）、盐罐和盖好的冰糖罐。模型接收指令、机载 RGB 和本体状态。种子控制策略抽样，每次都复位到同一布局。</p></details></section>
+<section id="long"><div class="section-heading"><div><div class="eyeline"></div><h2>长程任务如何拆分计分</h2></div><p>选择一次执行，逐帧查看实际入锅水量、食材受热和分段下料的得分。</p></div>
+<div class="rubric"><div><h3><i class="symbol event"></i>必要事件</h3><p>有效动作首次发生后保留得分。按真实先后关系取证。一次物理步内达到水量门槛后剩余的受热时间，也能计入 D1。</p></div><div><h3><i class="symbol terminal"></i>终态条件</h3><p>逐帧检查稳定放置、交付内容和开关状态。番茄滑出碗会失分，放稳后可以恢复。</p></div><div><h3><i class="symbol unknown">?</i>证据缺失</h3><p>缺失通道记为未知。有未知项时显示已证实项数，整单结论和完成率留空。</p></div></div>
+<div class="lab"><div class="lab-head"><div><div class="sample-label">构造轨迹 · 正式评分器回放</div><h3 id="lab-title">盐煨整番茄</h3></div><label>任务<select id="lab-task"><option value="D1">D1 · 盐煨整番茄</option><option value="D3">D3 · 冰糖番茄烩苹果</option><option value="E4">E4 · 冷果拼盘配热番茄</option></select></label></div>
+<div id="cases" class="case-row" role="group" aria-label="选择执行轨迹"></div>
+<div class="frame-info" aria-live="polite"><div><span class="frame-time" id="frame-time"></span><h4 id="frame-label"></h4><p id="frame-change"></p></div><div class="frame-score"><strong id="score"></strong><span id="outcome"></span></div></div>
+<div id="water-readout" class="water-readout" hidden><h4>本帧水量 <small>共 200 mL · 锅内达到 80 mL 后开始有效煨煮</small></h4><div class="water-bar" aria-hidden="true"></div><div class="water-values"></div></div>
+<div class="scrub"><button type="button" id="frame-prev" aria-label="上一帧">←</button><input id="scrubber" type="range" min="0" value="0" aria-label="选择评分证据帧"><button type="button" id="frame-next" aria-label="下一帧">→</button><button type="button" id="frame-end">终局</button></div>
+<div class="matrix-wrap" tabindex="0" role="region" aria-label="逐帧评分矩阵，可横向滚动"><table id="matrix"><caption>逐项评分 · 点击时间点查看该帧</caption></table></div>
+<div class="legend"><span>✓ 已达成</span><span>· 未达成</span><span>? 未知</span><span>横轴为示例时间（秒）</span></div></div>
+<p class="reading" id="reading"></p>
+<details class="setup"><summary>整单成绩如何汇总</summary><p>任务内条件等权。回合结束且所有条件可判时，全部达成为整单成功，同时报告终局达成数与完成率。正式宏平均只纳入有连续成功示范、针对性反例及可判回合的组合工单，并披露实际任务分母；8 项诊断任务单列。</p></details></section>
+<section id="recovery"><div class="section-heading"><div><div class="eyeline"></div><h2>出错后，能否完成交付？</h2></div><p>分别查看条件能否重新满足、失误是否恢复，以及恢复后整单是否成功。</p></div>
+<div class="recovery-grid"><div class="replay"><div class="replay-head"><div><div class="sample-label">纠错示例 · 条件完成数</div><h3 id="recovery-title"></h3></div><label>案例<select id="recovery-case"><option value="water-retry">D1 · 首次不足后补水</option><option value="recover">E1 · 番茄滑落</option><option value="rebalance">A3 · 两碗分错</option><option value="salt-retry">D1 · 盐罐侧倒</option></select></label></div>
+<div id="chart" class="chart" role="img"></div><div id="moments" class="moments"></div>
+</div><aside class="recovery-method"><h3>如何读恢复指标</h3><dl id="water-method"><dt>首次倒水达标率</dt><dd>首次倾倒就让锅中水量达到 80 mL 的回合数，除以首次倾倒结果可判的回合数。</dd><dt>补倒恢复率</dt><dd>首次不足、后续倾倒让锅中水量达标的回合数，除以首次不足的回合数。</dd><dt>补倒后整单成功</dt><dd>在已补到目标量的回合中，继续检查调味、熟度和收尾。报告给出最终完成整单的回合数。</dd></dl><dl id="drop-method" hidden><dt>发生失误的回合 E</dt><dd>一回合内同一物体或多个物体多次落地，按一个出错回合计。</dd><dt>至少恢复一次的回合 R</dt><dd>用物体和事件编号配对落地与重新放稳。R / E 表示出错回合中至少恢复一次的比例。</dd><dt>恢复且整单成功的回合 S</dt><dd>S / E 反映出错后还能完成整单的比例。两项比例都要同时报告分母。</dd></dl></aside></div>
+<div class="evidence-note"><h3>自动记录的边界</h3><p>D1、D3 会自动记录大水碗内、锅内和洒出的水量，未尝试、首次倾倒尚未结束及缺测分别列出。另行统计物体落地并稳定至少 0.2 秒，以及同一物体随后在允许的支撑面上重新放稳至少 0.2 秒。左侧示例中的错分、侧倒和滑出碗带有显式事件标注。普通中间放置或另一种合法操作顺序不会自动计错。</p><!--{water_fixture}--><!--{history}--></div>
+</section></div></main>
+<footer><div class="wrap foot"><strong>Kitchen Bench</strong><div><a href="../TASK_SCENARIOS.md">任务规范 ↗</a><a href="../kitchen_eval/scoring.py">评分器 ↗</a><a href="index.html">评测工作台 ↗</a></div></div></footer>
+<script type="application/json" id="report-data"><!--{data}--></script><script><!--{js}--></script>
+</body></html>

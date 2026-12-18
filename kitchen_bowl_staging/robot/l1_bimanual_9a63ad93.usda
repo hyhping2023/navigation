@@ -1,0 +1,315 @@
+#usda 1.0
+(
+    defaultPrim = "L1"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "L1" (
+    prepend references = @../../generated/l1_air/combined/l1_air_combined.usda@
+)
+{
+    over "SDKModel" (
+        variants = {
+            string Physics = "physx"
+        }
+    )
+    {
+        over "Geometry"
+        {
+            over "xarm_body_link0" (
+                prepend apiSchemas = ["PhysxArticulationAPI", "PhysicsFilteredPairsAPI"]
+            )
+            {
+                bool newton:selfCollisionEnabled = 1
+                prepend rel physics:filteredPairs = [
+                    </L1/AssemblyAdapter>,
+                    </L1/Chassis/CollisionEnvelope>,
+                    </L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1>,
+                    </L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1>,
+                ]
+                custom int physxArticulation:solverPositionIterationCount = 32
+                custom int physxArticulation:solverVelocityIterationCount = 4
+
+                over "xarm_left_link1" (
+                    prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+                )
+                {
+                    prepend rel physics:filteredPairs = </L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2>
+
+                    over "xarm_left_link2" (
+                        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+                    )
+                    {
+                        prepend rel physics:filteredPairs = </L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3>
+
+                        over "xarm_left_link3" (
+                            prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+                        )
+                        {
+                            prepend rel physics:filteredPairs = </L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link4>
+
+                            over "xarm_left_link4" (
+                                prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+                            )
+                            {
+                                prepend rel physics:filteredPairs = </L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link4/xarm_left_link5>
+
+                                over "xarm_left_link5" (
+                                    prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+                                )
+                                {
+                                    prepend rel physics:filteredPairs = </L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link4/xarm_left_link5/xarm_left_link6>
+
+                                    over "xarm_left_link6" (
+                                        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+                                    )
+                                    {
+                                        prepend rel physics:filteredPairs = </L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link4/xarm_left_link5/xarm_left_link6/xarm_left_link7>
+
+                                        over "xarm_left_link7" (
+                                            prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+                                        )
+                                        {
+                                            prepend rel physics:filteredPairs = [
+                                                </L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link4/xarm_left_link5/xarm_left_link6/xarm_left_link7/xarm_left_left_finger>,
+                                                </L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link4/xarm_left_link5>,
+                                                </L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link4/xarm_left_link5/xarm_left_link6/xarm_left_link7/xarm_left_right_finger>,
+                                            ]
+
+                                            def Xform "xarm_left_hand"
+                                            {
+                                                double3 xformOp:translate = (0, 0, 0.1001)
+                                                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                                                def Xform "xarm_left_hand_tcp"
+                                                {
+                                                    double3 xformOp:translate = (0, 0, 0.08)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                over "xarm_right_link1" (
+                    prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+                )
+                {
+                    prepend rel physics:filteredPairs = </L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2>
+
+                    over "xarm_right_link2" (
+                        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+                    )
+                    {
+                        prepend rel physics:filteredPairs = </L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3>
+
+                        over "xarm_right_link3" (
+                            prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+                        )
+                        {
+                            prepend rel physics:filteredPairs = </L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4>
+
+                            over "xarm_right_link4" (
+                                prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+                            )
+                            {
+                                prepend rel physics:filteredPairs = </L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4/xarm_right_link5>
+
+                                over "xarm_right_link5" (
+                                    prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+                                )
+                                {
+                                    prepend rel physics:filteredPairs = [
+                                        </L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4/xarm_right_link5/xarm_right_link6>,
+                                        </L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4/xarm_right_link5/xarm_right_link6/xarm_right_link7>,
+                                    ]
+
+                                    over "xarm_right_link6" (
+                                        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+                                    )
+                                    {
+                                        prepend rel physics:filteredPairs = </L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4/xarm_right_link5/xarm_right_link6/xarm_right_link7>
+
+                                        over "xarm_right_link7" (
+                                            prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+                                        )
+                                        {
+                                            prepend rel physics:filteredPairs = [
+                                                </L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4/xarm_right_link5/xarm_right_link6/xarm_right_link7/xarm_right_left_finger>,
+                                                </L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4/xarm_right_link5>,
+                                                </L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4/xarm_right_link5/xarm_right_link6/xarm_right_link7/xarm_right_right_finger>,
+                                            ]
+
+                                            def Xform "xarm_right_hand"
+                                            {
+                                                double3 xformOp:translate = (0, 0, 0.1001)
+                                                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                                                def Xform "xarm_right_hand_tcp"
+                                                {
+                                                    double3 xformOp:translate = (0, 0, 0.08)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        over "Physics"
+        {
+            def PhysicsFixedJoint "parked_base"
+            {
+                rel physics:body1 = </L1/SDKModel/Geometry/xarm_body_link0>
+                point3f physics:localPos0 = (0, 0, 0.25238758)
+            }
+
+            over "xarm_left_joint1"
+            {
+                float drive:angular:physics:damping = 0.61086524
+                float drive:angular:physics:stiffness = 22.68928
+                custom float newton:armature = 0.08
+                custom float physxJoint:armature = 0.08
+            }
+
+            over "xarm_left_joint2"
+            {
+                float drive:angular:physics:damping = 0.61086524
+                float drive:angular:physics:stiffness = 22.68928
+                custom float newton:armature = 0.08
+                custom float physxJoint:armature = 0.08
+            }
+
+            over "xarm_left_joint3"
+            {
+                float drive:angular:physics:damping = 0.41887903
+                float drive:angular:physics:stiffness = 15.707963
+                custom float newton:armature = 0.05
+                custom float physxJoint:armature = 0.05
+            }
+
+            over "xarm_left_joint4"
+            {
+                float drive:angular:physics:damping = 0.27925268
+                float drive:angular:physics:stiffness = 11.34464
+                custom float newton:armature = 0.035
+                custom float physxJoint:armature = 0.035
+            }
+
+            over "xarm_left_joint5"
+            {
+                float drive:angular:physics:damping = 0.10471976
+                float drive:angular:physics:stiffness = 3.8397243
+                custom float newton:armature = 0.025
+                custom float physxJoint:armature = 0.025
+            }
+
+            over "xarm_left_joint6"
+            {
+                float drive:angular:physics:damping = 0.06981317
+                float drive:angular:physics:stiffness = 2.6179938
+                custom float newton:armature = 0.02
+                custom float physxJoint:armature = 0.02
+            }
+
+            over "xarm_left_joint7"
+            {
+                float drive:angular:physics:damping = 0.06981317
+                float drive:angular:physics:stiffness = 2.6179938
+                custom float newton:armature = 0.02
+                custom float physxJoint:armature = 0.02
+            }
+
+            over "xarm_right_joint1"
+            {
+                float drive:angular:physics:damping = 0.61086524
+                float drive:angular:physics:stiffness = 22.68928
+                custom float newton:armature = 0.08
+                custom float physxJoint:armature = 0.08
+            }
+
+            over "xarm_right_joint2"
+            {
+                float drive:angular:physics:damping = 0.61086524
+                float drive:angular:physics:stiffness = 22.68928
+                custom float newton:armature = 0.08
+                custom float physxJoint:armature = 0.08
+            }
+
+            over "xarm_right_joint3"
+            {
+                float drive:angular:physics:damping = 0.41887903
+                float drive:angular:physics:stiffness = 15.707963
+                custom float newton:armature = 0.05
+                custom float physxJoint:armature = 0.05
+            }
+
+            over "xarm_right_joint4"
+            {
+                float drive:angular:physics:damping = 0.27925268
+                float drive:angular:physics:stiffness = 11.34464
+                custom float newton:armature = 0.035
+                custom float physxJoint:armature = 0.035
+            }
+
+            over "xarm_right_joint5"
+            {
+                float drive:angular:physics:damping = 0.10471976
+                float drive:angular:physics:stiffness = 3.8397243
+                custom float newton:armature = 0.025
+                custom float physxJoint:armature = 0.025
+            }
+
+            over "xarm_right_joint6"
+            {
+                float drive:angular:physics:damping = 0.06981317
+                float drive:angular:physics:stiffness = 2.6179938
+                custom float newton:armature = 0.02
+                custom float physxJoint:armature = 0.02
+            }
+
+            over "xarm_right_joint7"
+            {
+                float drive:angular:physics:damping = 0.06981317
+                float drive:angular:physics:stiffness = 2.6179938
+                custom float newton:armature = 0.02
+                custom float physxJoint:armature = 0.02
+            }
+
+            over "xarm_left_finger_joint1"
+            {
+                float drive:linear:physics:damping = 30
+                float drive:linear:physics:stiffness = 3000
+            }
+
+            over "xarm_left_finger_joint2"
+            {
+                float drive:linear:physics:damping = 0
+                float drive:linear:physics:stiffness = 0
+            }
+
+            over "xarm_right_finger_joint1"
+            {
+                float drive:linear:physics:damping = 30
+                float drive:linear:physics:stiffness = 3000
+            }
+
+            over "xarm_right_finger_joint2"
+            {
+                float drive:linear:physics:damping = 0
+                float drive:linear:physics:stiffness = 0
+            }
+        }
+    }
+}
+

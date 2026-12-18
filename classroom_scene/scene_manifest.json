@@ -1,0 +1,34 @@
+{
+  "scene_version": "scanned-kitchen-v1",
+  "scene_usd": "maps/scanned_kitchen_v1/navigation.usda",
+  "environment_usd": "maps/scanned_kitchen_v1/environment_isaac_sim.usda",
+  "layout_config": "tasks/scanned_kitchen_blackboard_v2/cases20.json",
+  "selection": "current_evaluation.json",
+  "source_design": "designs/scanned_kitchen_corner_20261108_v4",
+  "room_size_m": [
+    9.842000007629395,
+    6.685999870300293
+  ],
+  "objects": [
+    "TableA",
+    "TableB",
+    "MiniFridge",
+    "CuttingBoard",
+    "Sink",
+    "SinkFrame"
+  ],
+  "navigation_runs": 80,
+  "semantic_model_calls": 18701,
+  "old_scene_manifest": "history/retired_maps_20261108/scene_manifest.json",
+  "status": "corrected_scene_one_continuous_case_evaluated_20261116",
+  "latest_report": "evaluations/kitchen20_sim62_report_panels_20261116_v1/index.html",
+  "task_revision": "scanned-kitchen20-v2",
+  "geometry_preflight": "tasks/scanned_kitchen_blackboard_v2/geometry_preflight.json",
+  "previous_condition_navigation_runs": 14,
+  "latest_navigation_report": "evaluations/kitchen20_sim62_transfer12_20261116_v2/index.html",
+  "scene_revision": "sink-facing-arrival-20261116",
+  "corrected_scene_navigation_runs": 1,
+  "render_integration_revision": "complete-instanced-robot-hierarchy-v3",
+  "report_regenerated_with_right_side_diagnostics": true,
+  "latest_single_case_report": "evaluations/kitchen20_sim62_transfer12_20261116_v2/index.html"
+}

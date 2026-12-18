@@ -1,0 +1,3214 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary navigation = {
+            bool chassisProvided = 0
+            string mode = "static kitchen; SDK robot geometry at zero pose"
+            string source = "Lightwheel Kitchen + VLAIRobotics L1 Air SDK"
+        }
+    }
+    defaultPrim = "World"
+    endTimeCode = 3600
+    metersPerUnit = 1
+    startTimeCode = 0
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Xform "Kitchen" (
+        prepend references = @../generated/kitchen/KitchenRoom.usdc@
+    )
+    {
+        over "Kitchen_Wall001" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            uniform token physics:approximation = "none"
+            bool physics:collisionEnabled = 1
+        }
+
+        over "Kitchen_Floor"
+        {
+            uniform token physics:approximation = "none"
+            token visibility = "invisible"
+        }
+
+        over "Kitchen_Light"
+        {
+            uniform token physics:approximation = "none"
+        }
+
+        over "Kitchen_Ground"
+        {
+            uniform token physics:approximation = "none"
+        }
+
+        over "Kitchen_InsularShelf_01" (
+            delete apiSchemas = ["PhysicsArticulationRootAPI"]
+        )
+        {
+            over "Kitchen_InsularShelf"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Collisions"
+                {
+                    over "Kitchen_InsularShelf_C001"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_InsularShelf_C002"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_InsularShelf_C003"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_InsularShelf_C004"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_InsularShelf_C005"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_InsularShelf_C006"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_InsularShelf_C007"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_InsularShelf_C008"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_InsularShelf_C009"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_InsularShelf_C010"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+
+                over "FixedJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Kitchen_InsularShelf_Door001"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_InsularShelf_Door001"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_InsularShelf_Door001_C001"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_InsularShelf_Door001_C002"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_InsularShelf_Door002"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_InsularShelf_Door002"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_InsularShelf_Door002_C002"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_InsularShelf_Door002_C001"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_InsularShelf_Door003"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Collisions"
+                {
+                    over "Kitchen_InsularShelf_Door003_C002"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_InsularShelf_Door003_C001"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+        }
+
+        over "Kitchen_Cabinet001_01"
+        {
+            over "Kitchen_Cabinet001"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Collisions"
+                {
+                    over "Kitchen_Cabinet001_C001_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet001_C002_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet001_C003_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet001_C004_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet001_C005_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet001_C006_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet001_C007_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet001_C008_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet001_C009_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet001_C010_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet001_C011_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet001_C012_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet001_C013_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet001_C014_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet001_C015_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet001_C016_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet001_C017_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_Cabinet001_Door001"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_Cabinet001_Door001"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_Cabinet001_Door001_C001_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet001_Door001_C002_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_Cabinet001_Door002"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_Cabinet001_Door002"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_Cabinet001_Door002_C001_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet001_Door002_C002_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_Cabinet001_Door003"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_Cabinet001_Door003"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_Cabinet001_Door003_C001_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet001_Door003_C002_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_Cabinet001_Door004"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_Cabinet001_Door004"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_Cabinet001_Door004_C001_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet001_Door004_C002_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_Cabinet001_Door005"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_Cabinet001_Door005"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_Cabinet001_Door005_C001_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet001_Door005_C002_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+        }
+
+        over "WallStackOven004_01"
+        {
+            over "WallStackOven004_Door001"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "WallStackOven004_Shelf001"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "WallStackOven004_Shelf002"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "WallStackOven004_Door001_Clear"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "FixedJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "WallStackOven004_Body001"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        over "Kitchen_TopCabinet_01"
+        {
+            over "Kitchen_TopCabinet_Body_01"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Collisions"
+                {
+                    over "Kitchen_TopCabinet_Body_C001"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_TopCabinet_Body_C002"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_TopCabinet_Body_C003"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_TopCabinet_Body_C004"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_TopCabinet_Body_C005"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_TopCabinet_Body_C006"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_TopCabinet_Body_C007"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_TopCabinet_Body_C008"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_TopCabinet_Body_C009"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_TopCabinet_Body_C010"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_TopCabinet_Door001_01"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_TopCabinet_Door001"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_TopCabinet_Door001_C002"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_TopCabinet_Door001_C001"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_TopCabinet_Door001_02"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_TopCabinet_Door002"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_TopCabinet_Door002_C002"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_TopCabinet_Door002_C001"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_TopCabinet_Door001_03"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_TopCabinet_Door003"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_TopCabinet_Door003_C001"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_TopCabinet_Door003_C002"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_TopCabinet_Door001_04"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_TopCabinet_Door004"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_TopCabinet_Door004_C001"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_TopCabinet_Door004_C002"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_TopCabinet_Door001_05"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_TopCabinet_Door005"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_TopCabinet_Door005_C002"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_TopCabinet_Door005_C001"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_TopCabinet_Door001_06"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_TopCabinet_Door006"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_TopCabinet_Door006_C001"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_TopCabinet_Door006_C002"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_TopCabinet_Door001_07"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_TopCabinet_Door007"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_TopCabinet_Door007_C002"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_TopCabinet_Door007_C001"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+        }
+
+        over "Stovetop012_01"
+        {
+            over "Stovetop012_knob_center"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Stovetop012_knob_rear_right"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Stovetop012_knob_rear_left"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Stovetop012_knob_front_right"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Stovetop012_knob_front_left"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Stovetop012_Body001"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        over "CoffeeMachine006" (
+            delete apiSchemas = ["PhysicsArticulationRootAPI"]
+        )
+        {
+            over "CoffeeMachine006_Spout"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "CoffeeMachine006_Knob3"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "CoffeeMachine006_Knob2"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "CoffeeMachine006_Knob1"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "CoffeeMachine006_Handle"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "CoffeeMachine006_Button3"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "CoffeeMachine006_Button2"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "CoffeeMachine006_Button1"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "CoffeeMachine006_Body"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        over "Kitchen_Bottle"
+        {
+            over "Kitchen_Bottle"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Kitchen_Bottle_Clear"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "FixedJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+        }
+
+        over "Kitchen_Bottle_01"
+        {
+            over "Kitchen_Bottle"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Kitchen_Bottle_Clear"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "FixedJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+        }
+
+        over "SM_P_Choppingboard_01"
+        {
+            over "Xform"
+            {
+                over "SM_P_Choppingboard_01"
+                {
+                    over "SM_P_Choppingboard_01"
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:rigidBodyEnabled = 0
+                    }
+                }
+            }
+        }
+
+        over "SM_P_Flavour_02"
+        {
+            over "SM_P_Flavour_03"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "SM_P_Flavour_03"
+                {
+                    uniform token physics:approximation = "none"
+                }
+            }
+
+            over "SM_P_Jar_01"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "SM_P_Jar_01"
+                {
+                    uniform token physics:approximation = "none"
+                }
+            }
+
+            over "SM_P_Flavour_04"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "SM_P_Flavour_04"
+                {
+                    uniform token physics:approximation = "none"
+                }
+            }
+
+            over "SM_P_Flavour_02"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "SM_P_Flavour_02"
+                {
+                    uniform token physics:approximation = "none"
+                }
+            }
+
+            over "SM_P_Tray_01"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "SM_P_Tray_01"
+                {
+                    uniform token physics:approximation = "none"
+                }
+            }
+        }
+
+        over "Kitchen_bottle002"
+        {
+            over "Kitchen_bottle002_01"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_bottle002"
+                {
+                    uniform token physics:approximation = "none"
+                }
+
+                over "Collider"
+                {
+                    uniform token physics:approximation = "none"
+                }
+            }
+        }
+
+        over "Kitchen_bottle003"
+        {
+            over "Kitchen_bottle003_01"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_bottle003"
+                {
+                    uniform token physics:approximation = "none"
+                }
+
+                over "Collider"
+                {
+                    uniform token physics:approximation = "none"
+                }
+            }
+        }
+
+        over "Kitchen_bottle004"
+        {
+            over "Kitchen_bottle004_01"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_bottle004"
+                {
+                    uniform token physics:approximation = "none"
+                }
+
+                over "Collider"
+                {
+                    uniform token physics:approximation = "none"
+                }
+            }
+        }
+
+        over "Kitchen_Flowers002"
+        {
+            over "Kitchen_Flowers002_01"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_Flowers002"
+                {
+                    uniform token physics:approximation = "none"
+                }
+
+                over "Cylinder001"
+                {
+                    uniform token physics:approximation = "none"
+                }
+            }
+        }
+
+        over "Kitchen_Disk002"
+        {
+            over "Kitchen_Disk002"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        over "Kitchen_Orange001"
+        {
+            over "Kitchen_Orange001"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Collisions"
+                {
+                    over "Kitchen_Orange001_c"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+        }
+
+        over "Kitchen_Orange001_01"
+        {
+            over "Kitchen_Orange001"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Collisions"
+                {
+                    over "Kitchen_Orange001_c"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+        }
+
+        over "Kitchen_Orange001_02"
+        {
+            over "Kitchen_Orange001"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Collisions"
+                {
+                    over "Kitchen_Orange001_c"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+        }
+
+        over "Kitchen_Orange001_03"
+        {
+            over "Kitchen_Orange001"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Collisions"
+                {
+                    over "Kitchen_Orange001_c"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+        }
+
+        over "Kitchen_Orange002"
+        {
+            over "Kitchen_Orange002"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        over "Kitchen_Orange002_01"
+        {
+            over "Kitchen_Orange002"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        over "Plane"
+        {
+            uniform token physics:approximation = "none"
+        }
+
+        over "Kitchen_Bottle005"
+        {
+            over "Kitchen_Bottle005"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        over "Kitchen_Bottle006"
+        {
+            over "Kitchen_Bottle006"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        over "Kitchen_Bottle007"
+        {
+            over "Kitchen_Bottle007"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        over "Refrigerator001" (
+            delete apiSchemas = ["PhysicsArticulationRootAPI"]
+        )
+        {
+            over "Refrigerator001_Door4"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Refrigerator001_Container8"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Refrigerator001_Container7"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Refrigerator001_Switch"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Refrigerator001_Door3"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Refrigerator001_Door2"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Refrigerator001_Door1"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Refrigerator001_Container1"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Refrigerator001_Container2"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Refrigerator001_Container4"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Refrigerator001_Container3"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Refrigerator001_Container6"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Refrigerator001_Container5"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Refrigerator001_Body"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "FixedJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Lights"
+            {
+                over "RectLight"
+                {
+                    float inputs:intensity = 15000
+                }
+
+                over "RectLight_01"
+                {
+                    float inputs:intensity = 15000
+                }
+
+                over "RectLight_02"
+                {
+                    float inputs:intensity = 15000
+                }
+            }
+        }
+
+        over "Kitchen_Disk001"
+        {
+            over "Kitchen_Disk001_01"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        over "Kitchen_Disk001_01"
+        {
+            over "Kitchen_Disk001_01"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        over "Kitchen_Disk001_02"
+        {
+            over "Kitchen_Disk001_01"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        over "Pot057" (
+            delete apiSchemas = ["PhysicsArticulationRootAPI"]
+        )
+        {
+            over "Pot057_Lid"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Pot057_Body"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Collisions"
+                {
+                    over "Pot057_C23"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C22"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C21"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C20"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C19"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C18"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C17"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C16"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C15"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C14"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C13"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C12"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C11"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C10"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C09"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C08"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C07"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C06"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C05"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C04"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C03"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C02"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Pot057_C01"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+        }
+
+        over "Kitchen_Paper"
+        {
+            over "Kitchen_Paper"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        over "Kitchen_KnifeHolders001"
+        {
+            over "Kitchen_KnifeHolders001"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Collisions"
+                {
+                    over "c001"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c002"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c003"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c004"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c005"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c006"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c007"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c008"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c009"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c010"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c011"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c012"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c013"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c014"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c015"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c016"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c017"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c018"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c019"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c020"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c021"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c022"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c023"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "c024"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_Knife001_01"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Collisions"
+                {
+                    over "Kitchen_Knife001_C2"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Knife001_C1"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_Knife001_02"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Collisions"
+                {
+                    over "Kitchen_Knife002_C2"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Knife002_C1"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_Knife001_03"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Collisions"
+                {
+                    over "Kitchen_Knife003_C2"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Knife003_C1"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_Knife001_04"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Collisions"
+                {
+                    over "Kitchen_Knife004_C2"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Knife004_C1"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+        }
+
+        over "Kitchen_Box"
+        {
+            over "Kitchen_Box001"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Kitchen_Box002"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Kitchen_Box003"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Kitchen_Box004"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        over "Kitchen_Box07"
+        {
+            over "Kitchen_Box007"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        over "Kitchen_Box02"
+        {
+            over "Kitchen_Box008"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Kitchen_Box010"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Kitchen_Box009"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        over "Kitchen_Basket"
+        {
+            over "Kitchen_Basket004"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Kitchen_Basket001"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Kitchen_Basket002"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Kitchen_Basket003"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Kitchen_Basket006"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Kitchen_Basket005"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        over "Kitchen_Hookrack001"
+        {
+            over "Kitchen_Hookrack001"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Kitchen_Hookrack002"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Kitchen_Hookrack003"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Kitchen_Hookrack005"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Kitchen_Hookrack006"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Kitchen_Hookrack004"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Kitchen_Hookrack007"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        over "Kitchen_Shelf001"
+        {
+            over "Kitchen_Shelf004"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Kitchen_Shelf005"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Kitchen_Shelf001"
+            {
+                uniform token physics:approximation = "none"
+            }
+
+            over "Kitchen_Shelf003"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Kitchen_Shelf002"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        over "Kitchen_Cabinet002"
+        {
+            over "Kitchen_Cabinet002"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Collisions"
+                {
+                    over "Kitchen_Cabinet002_C001_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C002_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C003_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C004_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C005_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C006_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C007_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C008_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C009_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C010_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C011_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C012_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C013_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C014_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C015_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C016_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C017_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C018_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C019_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C020_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C021_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C022_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C023_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C024_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_C025_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_Cabinet002_Door001"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_Cabinet002_Door001"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_Cabinet002_Door001_C001_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_Door001_C002_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_Cabinet002_Door002"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_Cabinet002_Door002"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_Cabinet002_Door002_C001_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_Door002_C002_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_Cabinet002_Door003"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_Cabinet002_Door003"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_Cabinet002_Door003_C002_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_Door003_C001_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_Cabinet002_Door004"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_Cabinet002_Door004"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_Cabinet002_Door004_C001_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_Door004_C002_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_Cabinet002_Door005"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_Cabinet002_Door005"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_Cabinet002_Door005_C001_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_Door005_C002_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_Cabinet002_Door006"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_Cabinet002_Door006"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_Cabinet002_Door006_C001_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_Door006_C002_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_Cabinet002_Door007"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_Cabinet002_Door007"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_Cabinet002_Door007_C001_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_Door007_C002_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_Cabinet002_Door008"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_Cabinet002_Door008"
+                {
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_Cabinet002_Door008_C001_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_Door008_C002_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_Cabinet002_Drawer001"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_Cabinet002_Drawer001"
+                {
+                    over "PrismaticJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_Cabinet002_Drawer001_C001_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_Drawer001_C002_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_Drawer001_C003_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_Drawer001_C004_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_Drawer001_C005_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_Drawer001_C006_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+
+            over "Kitchen_Cabinet002_Drawer002"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Kitchen_Cabinet002_Drawer002"
+                {
+                    over "PrismaticJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collisions"
+                {
+                    over "Kitchen_Cabinet002_Drawer002_C001_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_Drawer002_C002_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_Drawer002_C003_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_Drawer002_C004_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_Drawer002_C005_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Cabinet002_Drawer002_C006_Shape"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+        }
+
+        over "RangeHood015"
+        {
+            over "RangeHood015_Button002"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "RangeHood015_Button001"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "RangeHood015_Button003"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "RangeHood015_Button004"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "RangeHood015_Body001_01"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        over "Toaster003"
+        {
+            over "Toaster003_Body001"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Collider"
+                {
+                    over "Toaster003_Body001_Collider9"
+                    {
+                        over "wBox_011"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+                    }
+
+                    over "Toaster003_Body001_Collider8"
+                    {
+                        over "wBox_013"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+                    }
+
+                    over "Toaster003_Body001_Collider7"
+                    {
+                        over "wBox_012"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+                    }
+
+                    over "Toaster003_Body001_Collider6"
+                    {
+                        over "wBox_008"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+                    }
+
+                    over "Toaster003_Body001_Collider5"
+                    {
+                        over "wBox_007"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+                    }
+
+                    over "Toaster003_Body001_Collider4"
+                    {
+                        over "wBox_006"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+                    }
+
+                    over "Toaster003_Body001_Collider3"
+                    {
+                        over "wBox_005"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+                    }
+
+                    over "Toaster003_Body001_Collider2"
+                    {
+                        over "wBox_001"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+                    }
+
+                    over "Toaster003_Body001_Collider1"
+                    {
+                        over "wBox"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+                    }
+                }
+            }
+
+            over "Toaster003_Knob001"
+            {
+                over "Toaster003_Knob001"
+                {
+                    uniform token physics:approximation = "none"
+                    bool physics:rigidBodyEnabled = 0
+
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+            }
+
+            over "Toaster003_Lever001"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Toaster003_Lever001"
+                {
+                    uniform token physics:approximation = "none"
+
+                    over "PrismaticJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+
+                over "Collider"
+                {
+                    over "Cube"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Cube_01"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+        }
+
+        over "WallCollider"
+        {
+            over "Cube"
+            {
+                uniform token physics:approximation = "none"
+            }
+
+            over "Cube_01"
+            {
+                uniform token physics:approximation = "none"
+            }
+
+            over "Plane_03"
+            {
+                uniform token physics:approximation = "none"
+            }
+
+            over "Plane_01"
+            {
+                uniform token physics:approximation = "none"
+            }
+
+            over "Plane_02"
+            {
+                uniform token physics:approximation = "none"
+            }
+        }
+
+        over "Microwave017"
+        {
+            over "Microwave017_Body"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Microwave017_Container"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Microwave017_Door"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Microwave017_Knob"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Microwave017_Button2"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Microwave017_Button3"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Microwave017_Button4"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Microwave017_Button1"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Microwave017_Button6"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Microwave017_Button5"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Microwave017_Button7"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Microwave017_Button8"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+        }
+
+        over "Kitchen_Flowers001"
+        {
+            over "Kitchen_Flowers001"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Collider"
+                {
+                    over "Kitchen_Flowers001_Collider1"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+
+                    over "Kitchen_Flowers001_Collider2"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+        }
+
+        over "Sink054"
+        {
+            over "Sink054_Body001"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+            }
+
+            over "Sink054_Funnel001"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Sink054_Shelf001"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Sink054_Shelf002"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Sink054_handle"
+            {
+                uniform token physics:approximation = "none"
+                bool physics:rigidBodyEnabled = 0
+
+                over "D6Joint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Sink054_spout"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Sink054_spout"
+                {
+                    uniform token physics:approximation = "none"
+                }
+
+                over "RevoluteJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+        }
+
+        over "Dishwasher054"
+        {
+            over "Dishwasher054_Body001"
+            {
+                over "Dishwasher054_Body001"
+                {
+                    uniform token physics:approximation = "none"
+                }
+            }
+
+            over "Dishwasher054_Container001"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Dishwasher054_Container001"
+                {
+                    uniform token physics:approximation = "none"
+                }
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Dishwasher054_Container002"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Dishwasher054_Container002"
+                {
+                    uniform token physics:approximation = "none"
+                }
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Dishwasher054_Button001"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Dishwasher054_Button001"
+                {
+                    uniform token physics:approximation = "none"
+                }
+
+                over "PrismaticJoint" (
+                    active = false
+                )
+                {
+                    bool physics:jointEnabled = 0
+                }
+            }
+
+            over "Dishwasher054_Door001"
+            {
+                bool physics:rigidBodyEnabled = 0
+
+                over "Dishwasher054_Door001"
+                {
+                    uniform token physics:approximation = "none"
+
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                        bool physics:jointEnabled = 0
+                    }
+                }
+            }
+        }
+
+        over "Kitchen_Wall002" (
+            active = true
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+            customData = {
+                dictionary navigation = {
+                    bool frontWallRestored = 1
+                }
+            }
+        )
+        {
+            uniform token physics:approximation = "none"
+            bool physics:collisionEnabled = 1
+        }
+    }
+
+    def Cube "FloorCollider" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        double size = 1
+        token visibility = "invisible"
+        float3 xformOp:scale = (5.27, 7.47, 0.08)
+        double3 xformOp:translate = (0, 0.05, -0.041)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def PhysicsScene "PhysicsScene" (
+        prepend apiSchemas = ["NewtonSceneAPI", "PhysxSceneAPI"]
+    )
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+    }
+
+    def Xform "L1Air" (
+        customData = {
+            dictionary navigation = {
+                bool chassisProvided = 0
+                string notes = "SDK body and dual arms only. Mobile chassis dimensions and wheel joints are not supplied; no chassis dimensions are assumed. Robot is held at its SDK zero pose in this navigation scene. The separate imported robot USD retains its PhysX articulation."
+            }
+        }
+    )
+    {
+        float xformOp:rotateZ = 90
+        double3 xformOp:translate = (-0.9, -0.95, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+        def Xform "SDKModel" (
+            prepend references = @../generated/l1_air/usd/l1_air/l1_air.usda@
+            variants = {
+                string Physics = "none"
+            }
+        )
+        {
+        }
+    }
+
+    def "Cameras"
+    {
+        def Camera "Interior" (
+            prepend apiSchemas = ["OmniRtxCameraAutoExposureAPI_1", "OmniRtxCameraExposureAPI_1"]
+        )
+        {
+            float2 clippingRange = (0.02, 100)
+            float exposure:fStop = 5
+            float exposure:iso = 200
+            float exposure:responsivity = 1.1026709
+            float exposure:time = 0.02
+            float focalLength = 18
+            matrix4d xformOp:transform = ( (0.7321867381630838, 0.6811039424772873, 2.775557561562892e-17, 0), (-0.20564716983857345, 0.2210707075764664, 0.9533294203941394, -0), (0.6493164267100354, -0.698015158713288, 0.3019321384201665, 0), (1.6500000000000001, -1.3, 1.6500000000000001, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "Overview" (
+            prepend apiSchemas = ["OmniRtxCameraAutoExposureAPI_1", "OmniRtxCameraExposureAPI_1"]
+        )
+        {
+            float2 clippingRange = (0.02, 100)
+            float exposure:fStop = 5
+            float exposure:iso = 200
+            float exposure:responsivity = 1.1026709
+            float exposure:time = 0.02
+            float focalLength = 20
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, -0, 1, 0), (0.2, 0.35, 7, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "Robot" (
+            prepend apiSchemas = ["OmniRtxCameraAutoExposureAPI_1", "OmniRtxCameraExposureAPI_1"]
+        )
+        {
+            float2 clippingRange = (0.02, 100)
+            float exposure:fStop = 5
+            float exposure:responsivity = 1.1026709
+            float exposure:time = 0.02
+            float focalLength = 18
+            matrix4d xformOp:transform = ( (0.23046638387921273, 0.9730802874900094, 0, 0), (-0.3689238207084796, 0.08737669437832411, 0.9253434647704464, -0), (0.9004334847258274, -0.21326056217190648, 0.37912988830561145, 0), (1.0000000000000002, -1.4000000000000001, 1.2, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "WallRepairInspection" (
+            prepend apiSchemas = ["OmniSensorAPI", "OmniRtxCameraAutoExposureAPI_1", "OmniRtxCameraExposureAPI_1"]
+        )
+        {
+            float2 clippingRange = (0.02, 100)
+            float exposure:fStop = 5
+            float exposure:responsivity = 1.1026709
+            float exposure:time = 0.02
+            float focalLength = 13
+            float horizontalAperture = 20.955
+            float omni:sensor:tickRate = 0
+            float verticalAperture = 11.787188
+            quatd xformOp:orient = (6.123234262925839e-17, 0, 0.6558647751808167, 0.7548784017562866)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0, 1.4500000476837158, 1.7000000476837158)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
+
+    def DomeLight "NavigationDome"
+    {
+        float inputs:intensity = 180
+    }
+
+    def DistantLight "NavigationKey"
+    {
+        float inputs:intensity = 500
+        float3 xformOp:rotateXYZ = (15, -25, 25)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+}
+
+def "Render" (
+    hide_in_stage_window = true
+    no_delete = true
+)
+{
+    def "OmniverseKit"
+    {
+        def "HydraTextures" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            def RenderProduct "omni_kit_widget_viewport_ViewportTexture_0" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxSettingsParticleFieldAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </World/Cameras/Overview>
+                token omni:rtx:ambientOcclusion:denoiserMode = "none"
+                token omni:rtx:background:source:texture:textureMode = "repeatMirrored"
+                token omni:rtx:background:source:type = "domeLight"
+                bool omni:rtx:debug:view:pixelDebug:enableFixedTextPos = 1
+                token omni:rtx:directLighting:sampledLighting:denoisingTechnique = "None"
+                bool omni:rtx:dlss:frameGeneration = 0
+                bool omni:rtx:indirectDiffuse:denoiser:enabled = 0
+                bool omni:rtx:material:db:syncLoads = 1
+                token omni:rtx:post:aa:op = "taa"
+                token omni:rtx:post:dlss:execMode = "quality"
+                bool omni:rtx:post:registeredCompositing:invertColorCorrection = 1
+                bool omni:rtx:post:registeredCompositing:invertToneMap = 1
+                token omni:rtx:post:tonemap:operator = "hejiHableAlu"
+                bool omni:rtx:pt:adaptiveSampling:filterError = 0
+                uint omni:rtx:pt:adaptiveSampling:fixedSppIterations = 2
+                uint omni:rtx:pt:maxSamplesPerLaunch = 2073600
+                uint omni:rtx:pt:mgpu:maxPixelsPerRegionExponent = 12
+                bool omni:rtx:reflections:denoiser:enabled = 0
+                token omni:rtx:rendermode = "RealTimePathTracing"
+                color3f omni:rtx:rt:ambientLight:color = (0.1, 0.1, 0.1)
+                bool omni:rtx:rt:demoire = 0
+                bool omni:rtx:rt:ecoMode:enabled
+                bool omni:rtx:rt:lightcache:spatialCache:dontResolveConflicts = 1
+                int omni:rtx:rt:sss:samples = 1
+                uint omni:rtx:rtpt:maxVolumeBounces = 15
+                float omni:rtx:rtpt:modulatingRoughnessThreshold = 0.08
+                int omni:rtx:rtpt:spp = 4
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                bool omni:rtx:scene:hydra:mdlMaterialWarmup = 1
+                rel orderedVars = </Render/Vars/LdrColor>
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 720)
+            }
+        }
+    }
+
+    def RenderSettings "OmniverseGlobalRenderSettings" (
+        prepend apiSchemas = ["OmniRtxSettingsGlobalRtAdvancedAPI_1", "OmniRtxSettingsGlobalPtAdvancedAPI_1"]
+        no_delete = true
+    )
+    {
+        rel products = </Render/OmniverseKit/HydraTextures/omni_kit_widget_viewport_ViewportTexture_0>
+    }
+
+    def "Vars" (
+        hide_in_stage_window = true
+        no_delete = true
+    )
+    {
+        def RenderVar "LdrColor" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            uniform string sourceName = "LdrColor"
+            uniform token sourceType = "raw"
+        }
+    }
+}
+

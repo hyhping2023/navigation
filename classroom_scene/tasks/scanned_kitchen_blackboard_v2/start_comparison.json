@@ -1,0 +1,373 @@
+{
+  "parent_suite": "scanned-kitchen20-v1",
+  "revision": "scanned-kitchen20-v2",
+  "old_region_room_xy_m": [
+    [
+      7.9,
+      1.15
+    ],
+    [
+      8.75,
+      2.05
+    ]
+  ],
+  "new_region_room_xy_m": [
+    [
+      4.520999830961228,
+      1.15
+    ],
+    [
+      5.370999830961227,
+      2.05
+    ]
+  ],
+  "translation_room_xy_m": [
+    -3.3790001690387728,
+    0
+  ],
+  "cases": [
+    {
+      "id": "kitchen20_01",
+      "before_room_xy_m": [
+        8.292458194028217,
+        1.7152663288385148
+      ],
+      "after_room_xy_m": [
+        4.913458024989445,
+        1.7152663288385148
+      ],
+      "yaw_unchanged": true,
+      "first_station": "fridge",
+      "old_straight_distance_m": 6.6760291716734805,
+      "new_straight_distance_m": 3.3006867334462946,
+      "straight_distance_reduction_m": 3.375342438227186,
+      "estimated_savings_at_0_12_m_s": 28.12785365189322
+    },
+    {
+      "id": "kitchen20_02",
+      "before_room_xy_m": [
+        8.434492046984696,
+        1.3959500843511234
+      ],
+      "after_room_xy_m": [
+        5.055491877945923,
+        1.3959500843511234
+      ],
+      "yaw_unchanged": true,
+      "first_station": "board",
+      "old_straight_distance_m": 6.859127572015721,
+      "new_straight_distance_m": 3.5202616844638364,
+      "straight_distance_reduction_m": 3.3388658875518846,
+      "estimated_savings_at_0_12_m_s": 27.823882396265706
+    },
+    {
+      "id": "kitchen20_03",
+      "before_room_xy_m": [
+        8.086560176797862,
+        1.16685099010564
+      ],
+      "after_room_xy_m": [
+        4.707560007759089,
+        1.16685099010564
+      ],
+      "yaw_unchanged": true,
+      "first_station": "sink",
+      "old_straight_distance_m": 6.917529684653533,
+      "new_straight_distance_m": 3.922116536969464,
+      "straight_distance_reduction_m": 2.995413147684069,
+      "estimated_savings_at_0_12_m_s": 24.961776230700575
+    },
+    {
+      "id": "kitchen20_04",
+      "before_room_xy_m": [
+        7.9304383810090595,
+        2.0415965808160346
+      ],
+      "after_room_xy_m": [
+        4.551438211970287,
+        2.0415965808160346
+      ],
+      "yaw_unchanged": true,
+      "first_station": "board",
+      "old_straight_distance_m": 6.314430711055695,
+      "new_straight_distance_m": 2.93650154566855,
+      "straight_distance_reduction_m": 3.377929165387145,
+      "estimated_savings_at_0_12_m_s": 28.149409711559542
+    },
+    {
+      "id": "kitchen20_05",
+      "before_room_xy_m": [
+        8.046667912967168,
+        1.675685684556413
+      ],
+      "after_room_xy_m": [
+        4.667667743928395,
+        1.675685684556413
+      ],
+      "yaw_unchanged": true,
+      "first_station": "sink",
+      "old_straight_distance_m": 6.720813771838279,
+      "new_straight_distance_m": 3.6013484807349774,
+      "straight_distance_reduction_m": 3.119465291103302,
+      "estimated_savings_at_0_12_m_s": 25.995544092527517
+    },
+    {
+      "id": "kitchen20_06",
+      "before_room_xy_m": [
+        8.413925013475573,
+        1.796777865513423
+      ],
+      "after_room_xy_m": [
+        5.034924844436801,
+        1.796777865513423
+      ],
+      "yaw_unchanged": true,
+      "first_station": "fridge",
+      "old_straight_distance_m": 6.80053827896891,
+      "new_straight_distance_m": 3.4280629352659284,
+      "straight_distance_reduction_m": 3.3724753437029813,
+      "estimated_savings_at_0_12_m_s": 28.103961197524846
+    },
+    {
+      "id": "kitchen20_07",
+      "before_room_xy_m": [
+        8.167082367859612,
+        2.04969594257276
+      ],
+      "after_room_xy_m": [
+        4.788082198820839,
+        2.04969594257276
+      ],
+      "yaw_unchanged": true,
+      "first_station": "board",
+      "old_straight_distance_m": 6.550912063813533,
+      "new_straight_distance_m": 3.1727298731010958,
+      "straight_distance_reduction_m": 3.3781821907124376,
+      "estimated_savings_at_0_12_m_s": 28.15151825593698
+    },
+    {
+      "id": "kitchen20_08",
+      "before_room_xy_m": [
+        8.557917433686288,
+        2.0370343301314855
+      ],
+      "after_room_xy_m": [
+        5.178917264647516,
+        2.0370343301314855
+      ],
+      "yaw_unchanged": true,
+      "first_station": "sink",
+      "old_straight_distance_m": 7.127840157422868,
+      "new_straight_distance_m": 3.892486865728554,
+      "straight_distance_reduction_m": 3.2353532916943135,
+      "estimated_savings_at_0_12_m_s": 26.961277430785948
+    },
+    {
+      "id": "kitchen20_09",
+      "before_room_xy_m": [
+        8.213030131234017,
+        1.590189137928089
+      ],
+      "after_room_xy_m": [
+        4.8340299621952445,
+        1.590189137928089
+      ],
+      "yaw_unchanged": true,
+      "first_station": "fridge",
+      "old_straight_distance_m": 6.593689561955956,
+      "new_straight_distance_m": 3.2153824540754163,
+      "straight_distance_reduction_m": 3.3783071078805396,
+      "estimated_savings_at_0_12_m_s": 28.15255923233783
+    },
+    {
+      "id": "kitchen20_10",
+      "before_room_xy_m": [
+        8.04466969005596,
+        1.4377701060295964
+      ],
+      "after_room_xy_m": [
+        4.665669521017187,
+        1.4377701060295964
+      ],
+      "yaw_unchanged": true,
+      "first_station": "fridge",
+      "old_straight_distance_m": 6.424942139474278,
+      "new_straight_distance_m": 3.046244195812548,
+      "straight_distance_reduction_m": 3.37869794366173,
+      "estimated_savings_at_0_12_m_s": 28.155816197181085
+    },
+    {
+      "id": "kitchen20_11",
+      "before_room_xy_m": [
+        8.02068264906309,
+        1.331368934591086
+      ],
+      "after_room_xy_m": [
+        4.6416824800243175,
+        1.331368934591086
+      ],
+      "yaw_unchanged": true,
+      "first_station": "board",
+      "old_straight_distance_m": 6.455857739212805,
+      "new_straight_distance_m": 3.133565776862778,
+      "straight_distance_reduction_m": 3.3222919623500267,
+      "estimated_savings_at_0_12_m_s": 27.68576635291689
+    },
+    {
+      "id": "kitchen20_12",
+      "before_room_xy_m": [
+        8.534903183518972,
+        1.492949374970408
+      ],
+      "after_room_xy_m": [
+        5.1559030144802,
+        1.492949374970408
+      ],
+      "yaw_unchanged": true,
+      "first_station": "board",
+      "old_straight_distance_m": 6.9490973762318715,
+      "new_straight_distance_m": 3.5994426134646416,
+      "straight_distance_reduction_m": 3.34965476276723,
+      "estimated_savings_at_0_12_m_s": 27.91378968972692
+    },
+    {
+      "id": "kitchen20_13",
+      "before_room_xy_m": [
+        8.016082090093457,
+        1.5019697234876974
+      ],
+      "after_room_xy_m": [
+        4.637081921054684,
+        1.5019697234876974
+      ],
+      "yaw_unchanged": true,
+      "first_station": "sink",
+      "old_straight_distance_m": 6.742168422312707,
+      "new_straight_distance_m": 3.6693197135317304,
+      "straight_distance_reduction_m": 3.0728487087809766,
+      "estimated_savings_at_0_12_m_s": 25.607072573174808
+    },
+    {
+      "id": "kitchen20_14",
+      "before_room_xy_m": [
+        8.268454808844263,
+        2.049642580617361
+      ],
+      "after_room_xy_m": [
+        4.88945463980549,
+        2.049642580617361
+      ],
+      "yaw_unchanged": true,
+      "first_station": "sink",
+      "old_straight_distance_m": 6.842473613744852,
+      "new_straight_distance_m": 3.6222896573075163,
+      "straight_distance_reduction_m": 3.220183956437336,
+      "estimated_savings_at_0_12_m_s": 26.834866303644468
+    },
+    {
+      "id": "kitchen20_15",
+      "before_room_xy_m": [
+        8.688784439228051,
+        1.6134292603524256
+      ],
+      "after_room_xy_m": [
+        5.309784270189279,
+        1.6134292603524256
+      ],
+      "yaw_unchanged": true,
+      "first_station": "fridge",
+      "old_straight_distance_m": 7.069744238920561,
+      "new_straight_distance_m": 3.6916226941568726,
+      "straight_distance_reduction_m": 3.378121544763688,
+      "estimated_savings_at_0_12_m_s": 28.151012873030734
+    },
+    {
+      "id": "kitchen20_16",
+      "before_room_xy_m": [
+        8.4868069709287,
+        1.3514268270698122
+      ],
+      "after_room_xy_m": [
+        5.107806801889928,
+        1.3514268270698122
+      ],
+      "yaw_unchanged": true,
+      "first_station": "fridge",
+      "old_straight_distance_m": 6.8683485315042825,
+      "new_straight_distance_m": 3.490840853079912,
+      "straight_distance_reduction_m": 3.3775076784243705,
+      "estimated_savings_at_0_12_m_s": 28.145897320203087
+    },
+    {
+      "id": "kitchen20_17",
+      "before_room_xy_m": [
+        7.959596725138129,
+        1.4296375847062583
+      ],
+      "after_room_xy_m": [
+        4.580596556099357,
+        1.4296375847062583
+      ],
+      "yaw_unchanged": true,
+      "first_station": "board",
+      "old_straight_distance_m": 6.383434697777266,
+      "new_straight_distance_m": 3.0499496002877087,
+      "straight_distance_reduction_m": 3.333485097489557,
+      "estimated_savings_at_0_12_m_s": 27.779042479079642
+    },
+    {
+      "id": "kitchen20_18",
+      "before_room_xy_m": [
+        8.563230640486712,
+        1.2353142238092234
+      ],
+      "after_room_xy_m": [
+        5.184230471447939,
+        1.2353142238092234
+      ],
+      "yaw_unchanged": true,
+      "first_station": "board",
+      "old_straight_distance_m": 7.006256350034474,
+      "new_straight_distance_m": 3.682692474522685,
+      "straight_distance_reduction_m": 3.323563875511789,
+      "estimated_savings_at_0_12_m_s": 27.696365629264907
+    },
+    {
+      "id": "kitchen20_19",
+      "before_room_xy_m": [
+        8.169923528647951,
+        1.6102916659727053
+      ],
+      "after_room_xy_m": [
+        4.790923359609178,
+        1.6102916659727053
+      ],
+      "yaw_unchanged": true,
+      "first_station": "sink",
+      "old_straight_distance_m": 6.857475399381656,
+      "new_straight_distance_m": 3.740639047628755,
+      "straight_distance_reduction_m": 3.1168363517529007,
+      "estimated_savings_at_0_12_m_s": 25.973636264607507
+    },
+    {
+      "id": "kitchen20_20",
+      "before_room_xy_m": [
+        7.9822766550408275,
+        1.6757511415210096
+      ],
+      "after_room_xy_m": [
+        4.603276486002055,
+        1.6757511415210096
+      ],
+      "yaw_unchanged": true,
+      "first_station": "sink",
+      "old_straight_distance_m": 6.658983003218937,
+      "new_straight_distance_m": 3.546488954438627,
+      "straight_distance_reduction_m": 3.1124940487803103,
+      "estimated_savings_at_0_12_m_s": 25.937450406502588
+    }
+  ],
+  "distances_are_straight_line_setup_estimates_not_planned_routes": true,
+  "navigation_runs": 0,
+  "measured_time_savings": null
+}

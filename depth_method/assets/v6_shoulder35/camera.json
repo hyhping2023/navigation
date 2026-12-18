@@ -1,0 +1,17 @@
+{
+  "mount_position_base_m": [
+    0.13,
+    0.0,
+    0.9594221711158752
+  ],
+  "depth_pitch_down_deg": 35.0,
+  "rgb_pitch_down_deg": 29.0,
+  "orientation": "landscape",
+  "scope": "nominal Isaac Sim calibration",
+  "lift_travel_m": 0.3,
+  "mounting_reference": "mean of left and right shoulder joint axis origins in the idle navigation pose",
+  "shoulder_z_base_m": {
+    "left": 0.9594220519065857,
+    "right": 0.9594222903251648
+  }
+}

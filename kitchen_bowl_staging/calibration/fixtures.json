@@ -1,0 +1,48 @@
+{
+  "schema": "kitchen-fixture-calibration-v1",
+  "asset_sha256": {
+    "scene/workstations.usda": "18d2507bdc678d61d7cd492b661ead81a074250db6664936d4eefe72e52e6a6a"
+  },
+  "values": {
+    "front_y": 0.9144498508572583,
+    "fridge_cavity": {
+      "center": [
+        1.6199999999999992,
+        0.7164498485997324
+      ],
+      "half": [
+        0.2200000002235174,
+        0.1980000022575259
+      ],
+      "yaw": 0.0,
+      "z": [
+        0.8709999997764826,
+        1.3410000001117588
+      ]
+    },
+    "handle_shape_verified": true,
+    "basin_bottom_verified": false,
+    "collider_ids": {
+      "/World/KitchenFrame/KitchenCorner/Workstations/MiniFridge/Asset/door/Colliders/Collider_91": "FridgeDoor.handle"
+    }
+  },
+  "source_dependencies_sha256": {
+    "classroom_scene/assets/derived/Sink054.usda": "c4bd6de49179b66d688b97884f8bb173725aeb832a58ba34a41b8cdaea5783ee",
+    "classroom_scene/assets/palatial/D00201/simready_usd/D00201.usd": "eece2456780ffad2077bddc7b7ff7f95f311a85000deb2f35f6efb69fad465b5",
+    "kitchen_design_v1/scene/workstations.usda": "18d2507bdc678d61d7cd492b661ead81a074250db6664936d4eefe72e52e6a6a"
+  },
+  "provenance": {
+    "reference_only": true,
+    "mesh_survey": "mesh_survey.json",
+    "reference_evidence": "fixture_evidence.json",
+    "shelf_top_z_m": 1.1274999866485595,
+    "passive_hinge_kitchen_xyz": [
+      1.402000005245208,
+      0.9119498506188397,
+      1.1109999904632568
+    ],
+    "handle": "Only the physically located grip bar can receive the handle label. The two mounting posts are excluded.",
+    "clear_angle": "No calibrated hand-plus-bottle passage. The open-angle key is withheld.",
+    "sink": "One drain insert supports the central cup. The second ordinary floor site and rim-side control fell through. Full basin scoring stays disabled."
+  }
+}

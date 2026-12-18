@@ -1,0 +1,47 @@
+{
+  "status": "completed",
+  "passed": true,
+  "completed_at_utc": "2026-10-24T11:52:52.029897+00:00",
+  "scope": "our_method consolidated to R16; sibling resources and external datasets preserved",
+  "regressions": {
+    "passed": true,
+    "count": 326,
+    "log": "outputs/r16_finalization_20261024/regressions_after_cleanup.log",
+    "test_files": 39,
+    "obsolete_tests_removed_with_alternative_schemes": true
+  },
+  "runtime_source_files": 103,
+  "runtime_sources_unchanged": true,
+  "algorithm_parameters_unchanged": true,
+  "default_matches_canonical": true,
+  "only_r16_configs_and_outputs_remain": true,
+  "primary_cleanup": {
+    "entries": 223,
+    "files": 85336,
+    "bytes": 21902359871,
+    "receipt": "docs/r16_cleanup_receipt.json"
+  },
+  "additional_cleanup": "docs/r16_additional_cleanup_receipt.json",
+  "final_report": {
+    "html_sha256": "b93e5d6cf9101fdd9ed36acae0ad47b64245e97a40577ec0bf985b1548c073f9",
+    "bytes": 130316247,
+    "unchanged": true,
+    "browser_passed": true,
+    "videos": 10,
+    "images": 10,
+    "protected_artifacts_unchanged": 16
+  },
+  "single_case_report_unchanged": true,
+  "shared_resources_present": true,
+  "model_production_sources_verified": true,
+  "documentation_links_valid": true,
+  "final_metrics": {
+    "cases": 10,
+    "practical_successes": 7,
+    "strict_successes": 1,
+    "collisions": 0
+  },
+  "new_simulation_run": false,
+  "prepare_only_after_cleanup_passed": true,
+  "same_ten_initializations_and_references": true
+}

@@ -1,0 +1,6 @@
+{
+  "depth_method/scripts/run_v4final.py": "b0e9574e75e821794c92c9d82d761c1a50406a6fd7d2371a7d7daa245572b7bf",
+  "depth_method/scripts/run_v4.py": "3c0c8390879deb1957c1ce47bcb9fbc39c6160caacc82515bf02770db9161ef2",
+  "depth_method/v4_final_selection.json": "483e49faddd0785fdea28cfb83e6fbb110e4a2beb44d3dc0dc6857ec49d5400d",
+  "depth_method/releases/rgbd-v4final/release_selection.json": "189da3b8a3ebc88a8840322a4d58488ed69e54d86a951d8006298126df5d4fcd"
+}

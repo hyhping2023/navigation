@@ -1,0 +1,146 @@
+{
+  "design_revision": "rgbd-v2-traversability-repair-plan-v1",
+  "date": "2026-11-01",
+  "status": "plan_only",
+  "runtime_enabled": false,
+  "new_native_runs": 0,
+  "navigation_accepted": false,
+  "based_on": {
+    "implementation_revision": "rgbd-v2-layered-dev-v1",
+    "independent_selection": "depth_method/depth_v2_development_selection.json",
+    "development_default": "r49",
+    "development_default_changed": false,
+    "released_radar": "v8final",
+    "released_depth": "rgbd-v1",
+    "release_selection_changed": false
+  },
+  "documents": {
+    "plan": "depth_method/docs/DEPTH_V2_TRAVERSABILITY_OPTIMIZATION_PLAN.md",
+    "existing_implementation": "depth_method/docs/DEPTH_V2_IMPLEMENTATION.md",
+    "original_plan": "depth_method/docs/DEPTH_V2_IMPLEMENTATION_PLAN.md"
+  },
+  "diagnostic_evidence": {
+    "source": "depth_method/outputs/depth_v2_implementation_20261101_v1/door05_full_v2_replay/causal_replay.json",
+    "scope": "old_door05_first_182_frames_causal_replay_not_new_navigation",
+    "occupied_query_labels": 87,
+    "occupied_query_label_center_z_m": 0.025,
+    "missing_required_samples": 166,
+    "displayed_missing_coordinates": 96,
+    "all_occupied_labels_proven_false": false,
+    "required_base_low_z_m": 0.02,
+    "old_map_and_unchanged_prior_low_z_m": 0.05,
+    "coarse_occupied_refinement_gap": "Inherited fine check requires not occupied.any(); coarse occupied cells currently bypass fine interpretation."
+  },
+  "unchanged_conditions": {
+    "sensor": "single_fixed_nominal_Femto_RGBD",
+    "lidar_imu_wheel_odometry_or_gt_policy_input": false,
+    "body_margin_xyz_m": [0.04, 0.04, 0.04],
+    "fixed_start_prior_radius_m": 0.5,
+    "fixed_start_prior_z_m": [0.05, 1.15],
+    "prior_moves_or_expands": false,
+    "prior_written_to_measured_free_map": false,
+    "measured_occupancy_veto": true,
+    "unknown_is_free": false,
+    "static_evidence_max_age_s": 120.0,
+    "static_evidence_min_distinct_frames": 2,
+    "nominal_pose_budget_m": 0.025,
+    "nominal_pose_budget_is_real_error_bound": false,
+    "occupied_clear_min_full_measured_proofs": 4,
+    "occupied_clear_min_interval_s": 0.2,
+    "occupied_cleared_by_ttl_or_ground_class": false,
+    "stage2_or_stage3_reverse": false,
+    "stage1_angular_speed_rad_s": 0.6,
+    "stage2_max_linear_speed_m_s": 0.12,
+    "stage2_max_angular_speed_rad_s": 0.4,
+    "stage3_max_linear_speed_m_s": 0.03,
+    "stage3_max_angular_speed_rad_s": 0.2,
+    "command_lease_s": 0.2,
+    "all_native_early_brakes_required": true,
+    "nominal_docking_gap_m": 0.12,
+    "original_strict_score_unchanged": true
+  },
+  "proposed_traversability": {
+    "pipeline": [
+      "retain_original_depth_sources_and_full_occupied_uncertainty_envelopes",
+      "classify_observed_ground_support_without_creating_free_columns",
+      "query_two_full_height_body_layers_in_coarse_index",
+      "refine_coarse_overlap_against_actual_required_volume",
+      "prove_complete_required_intersection_from_qualified_sources",
+      "certify_current_swept_prefix_and_all_native_early_brakes"
+    ],
+    "ground_fit_shrinks_uncertainty": false,
+    "ground_class_removes_occupied_returns": false,
+    "partial_proof_marks_whole_cell_free": false,
+    "all_unresolved_historical_occupied_contributions_checked": true,
+    "missing_fine_source_details": "retain_conservative_coarse_envelope",
+    "coarse_overlap_is_intermediate_state": true,
+    "query_states": [
+      "CERTIFIED_FREE",
+      "MEASURED_OCCUPANCY_CONFLICT",
+      "UNCERTAINTY_OVERLAP",
+      "UNOBSERVED",
+      "PENDING",
+      "BUDGET_EXHAUSTED",
+      "OUT_OF_MAP"
+    ],
+    "same_frame_evidence_revision_required": true,
+    "proof_dependencies": ["body_and_calibration", "geometry_epoch", "source_qualification", "source_time", "occupied_updates", "required_volume"]
+  },
+  "candidate_parameters_design_only": {
+    "coarse_resolution_m": 0.05,
+    "near_conflict_subcell_m": 0.01,
+    "comparison_subcell_m": 0.02,
+    "initial_search_extent_m": 1.5,
+    "later_search_extent_m": 3.0,
+    "desired_certified_runway_m": [0.12, 0.30],
+    "runway_is_minimum_start_requirement": false,
+    "new_index_and_cache_budget_MiB": 512,
+    "raw_depth_history_counted_separately": true,
+    "silent_qualified_source_eviction_allowed": false
+  },
+  "phases": [
+    {"id": "T0", "status": "planned", "depends_on": [], "deliverable": "source_backed_rejection_audit"},
+    {"id": "T1", "status": "planned", "depends_on": ["T0"], "deliverable": "conservative_occupied_refinement_and_observed_ground_support"},
+    {"id": "T2", "status": "planned", "depends_on": ["T1"], "deliverable": "required_volume_proofs_and_same_frame_versioned_cache"},
+    {"id": "T3", "status": "planned", "depends_on": ["T2"], "deliverable": "search_resume_certified_prefix_progress_and_targeted_observation"},
+    {"id": "T4", "status": "planned", "depends_on": ["T0"], "deliverable": "separate_ground_body_layers_current_heading_certification_and_first_blocker_display"},
+    {"id": "T5", "status": "planned", "depends_on": ["T2"], "deliverable": "independent_control_capture_clock_and_async_mapping_semantics"},
+    {"id": "T6", "status": "planned", "depends_on": ["T3", "T4", "T5"], "deliverable": "original_two_cases_then_six_frozen_repeats_then_original_36"}
+  ],
+  "performance_targets_not_measured": {
+    "current_prefix_and_brakes_p95_ms": 30,
+    "capture_to_nonzero_accept_p95_ms": 100,
+    "capture_to_nonzero_accept_p99_ms": 150,
+    "planning_p95_ms": 200,
+    "planning_p99_ms": 500,
+    "control_interval_p99_ms": 50,
+    "hard_realtime_claim": false,
+    "physics_continues_during_inference": true,
+    "delay_injection_s": [0.5, 1.0, 3.0]
+  },
+  "validation": {
+    "false_rejection_reduction_target_fraction": 0.5,
+    "false_rejection_denominator": "candidates independently clear in geometry and completely provable from original qualified depth sources",
+    "zero_denominator_result": "undefined",
+    "independent_geometry_and_source_false_accept_target": 0,
+    "finite_tests_prove_physical_zero_risk": false,
+    "native_gate_1": "original_door_cold_start_05_and_workarea_06_both_strict_pass_plus_source_all_brakes_and_video_audits",
+    "native_gate_2": "six_frozen_repeats_after_gate_1",
+    "native_gate_3": "original_36_tasks_after_repeat_acceptance",
+    "prior_failures_and_original_scores_preserved": true,
+    "shadow_replay_and_synthetic_results_separate": true
+  },
+  "fallback_if_required_low_volume_remains_unobserved": {
+    "first_action": "verify_physical_body_geometry_and_sensor_calibration",
+    "possible_separate_proposal": "independent_fixed_start_low_height_condition_or_sensor_installation_change",
+    "new_condition_authorized_by_this_plan": false,
+    "new_condition_enabled": false,
+    "counts_as_original_protocol_repair": false
+  },
+  "delivery_batches": [
+    ["T0", "T1", "T2", "T4_local_diagnostics"],
+    ["T3", "T5", "T4_complete"],
+    ["T6"]
+  ],
+  "deferred": ["height_specific_under_table_docking_requires_separate_task_and_score"]
+}

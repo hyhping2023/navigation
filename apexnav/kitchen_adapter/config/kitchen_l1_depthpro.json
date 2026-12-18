@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "action_contract": "differential_six_v1",
+  "action_names": [
+    "TURN_LEFT",
+    "TURN_RIGHT",
+    "FORWARD",
+    "BACKWARD",
+    "PAUSE",
+    "ARRIVE"
+  ],
+  "categories": {
+    "sink": {
+      "names": [
+        "sink",
+        "kitchen sink",
+        "washbasin"
+      ],
+      "similar": [
+        "bathtub",
+        "bowl"
+      ],
+      "confidence": 0.45
+    },
+    "stove": {
+      "names": [
+        "stove",
+        "stovetop",
+        "cooktop"
+      ],
+      "similar": [
+        "oven",
+        "microwave"
+      ],
+      "confidence": 0.45
+    },
+    "fridge": {
+      "names": [
+        "refrigerator",
+        "fridge"
+      ],
+      "similar": [
+        "cabinet",
+        "wardrobe"
+      ],
+      "confidence": 0.45
+    },
+    "toaster": {
+      "names": [
+        "toaster"
+      ],
+      "similar": [
+        "microwave",
+        "oven"
+      ],
+      "confidence": 0.4
+    },
+    "microwave": {
+      "names": [
+        "microwave",
+        "microwave oven"
+      ],
+      "similar": [
+        "oven",
+        "toaster"
+      ],
+      "confidence": 0.45
+    }
+  },
+  "camera": {
+    "width": 640,
+    "height": 480,
+    "hfov_deg": 87.0,
+    "height_m": 0.98,
+    "pitch_down_deg": 15.0,
+    "calibration_status": "simulation_estimate_requires_real_camera_calibration",
+    "K": [
+      [
+        337.2096498268361,
+        0,
+        320
+      ],
+      [
+        0,
+        337.20962656380266,
+        240
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "base_from_camera_usd_row_vector": [
+      [
+        -9.392558952825425e-09,
+        -1.0,
+        -7.20716453184167e-09,
+        0.0
+      ],
+      [
+        0.25881896867255905,
+        -9.392558952825425e-09,
+        0.9659258467684116,
+        0.0
+      ],
+      [
+        -0.9659258467684116,
+        7.20716453184167e-09,
+        0.25881896867255905,
+        0.0
+      ],
+      [
+        0.1299999475479119,
+        -1.573562599332945e-06,
+        0.9800000186978082,
+        1.0
+      ]
+    ]
+  },
+  "geometry": {
+    "backend": "rgb_metric_pnp",
+    "depth_model": "apple-aiml-research/ml-depth-pro",
+    "depth_revision": "3eb35ca68168ad3d14cb150f8947a4edf85589941661fdb2686259c80685c0ce",
+    "depth_input_size": 518,
+    "min_depth_m": 0.15,
+    "max_depth_m": 5.0,
+    "min_tracking_inliers": 20,
+    "max_reprojection_error_px": 3.0,
+    "max_translation_per_frame_m": 0.15,
+    "max_rotation_per_frame_rad": 0.2,
+    "max_lost_seconds": 2.0,
+    "depth_provider": "depth_pro"
+  },
+  "perception": {
+    "detector": "IDEA-Research/grounding-dino-tiny",
+    "detector_revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "itm": "Salesforce/blip2-itm-vit-g",
+    "itm_revision": "520bf73fd0ef6ccce791cd3f06908040aef2d8cc",
+    "detector_threshold": 0.25,
+    "text_threshold": 0.25,
+    "min_mask_pixels": 25,
+    "max_detections": 12,
+    "period_s": 0.5
+  },
+  "execution": {
+    "linear_speed_m_s": 0.18,
+    "angular_speed_rad_s": 0.4,
+    "minimum_action_seconds": 0.2,
+    "heading_deadband_rad": 0.055,
+    "transition_linear_speed_m_s": 0.005,
+    "transition_angular_speed_rad_s": 0.02,
+    "max_command_delta_per_control": [
+      0.02,
+      0.05
+    ],
+    "physics_hz": 120,
+    "control_hz": 30,
+    "observation_hz": 10,
+    "waypoint_tolerance_m": 0.045,
+    "lookahead_m": 0.2,
+    "arrival_position_tolerance_m": 0.08,
+    "arrival_heading_tolerance_rad": 0.12,
+    "arrival_confirmation_frames": 2,
+    "stop_settle_seconds": 0.6,
+    "progress_window_s": 2.0,
+    "minimum_progress_m": 0.03,
+    "scan_limit_rad": 6.283185307179586,
+    "max_episode_seconds": 120,
+    "allow_backward": true,
+    "arrival_min_mask_pixels_640": 100
+  },
+  "planner": {
+    "resolution_m": 0.05,
+    "map_size_m": 20.0,
+    "robot_circumscribed_radius_m": 0.3756144965253605,
+    "safety_margin_m": 0.05,
+    "filter_min_height_m": 0.08,
+    "filter_max_height_m": 1.1,
+    "period_s": 0.5,
+    "target_standoff_m": 0.8,
+    "target_standoff_status": "initial_generic_value_not_test_anchor_calibrated",
+    "robot_footprint_xy_m": [
+      -0.2985,
+      -0.2375,
+      0.2775,
+      0.2375
+    ]
+  },
+  "dataset": {
+    "batch": "/data2/share/huangyehua/Kitchen-FYP-Data/l1_navigation_rgbd_v1/batches/discrete6_random200_20261019_rgb_v1"
+  }
+}

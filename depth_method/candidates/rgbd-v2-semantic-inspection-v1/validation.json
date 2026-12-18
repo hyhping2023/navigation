@@ -1,0 +1,23 @@
+{
+  "candidate": "rgbd-v2-semantic-inspection-dev-v1",
+  "status": "offline_repair_complete_native_verification_blocked",
+  "report": "classroom_scene/evaluations/kitchen20_semantic_inspection_20261109_v1/index.html",
+  "frozen_source_files": 361,
+  "targeted_tests_passed": 19,
+  "archived_first_actions_passed": 6,
+  "complete_engineering_attempts": [
+    {
+      "passed": 1558,
+      "total": 1559
+    },
+    {
+      "passed": 1556,
+      "total": 1559
+    }
+  ],
+  "strict_engineering_passed": false,
+  "new_navigation_runs": 0,
+  "new_model_calls": 0,
+  "default_release_changed": false,
+  "real_time_accepted": false
+}

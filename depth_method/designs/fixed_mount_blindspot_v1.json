@@ -1,0 +1,55 @@
+{
+  "design_revision": "fixed-mount-blindspot-design-v1",
+  "status": "design_only_not_runtime_configuration",
+  "baseline_runtime": "rgbd-v1",
+  "runtime_activation": false,
+  "lidar_allowed": false,
+  "default_camera_count": 1,
+  "active_camera_pitch_or_yaw": false,
+  "hardware_model": "unspecified_requires_calibration",
+  "mount": {
+    "construction": "rigid_3d_printed_bracket_with_optional_manually_exchangeable_wedges",
+    "locked_during_operation": true,
+    "candidate_pitch_down_deg": [15, 20, 25],
+    "height_change_selected": false,
+    "extra_camera_installed": false
+  },
+  "algorithm": {
+    "planning": "3d_evidence_with_SE2_base_planning",
+    "stage1_proposed_handover": "tracked_pose_and_currently_certified_forward_motion_or_safe_observation_action",
+    "full_panorama_required_before_first_motion": false,
+    "unknown_authorizes_motion": false,
+    "initial_spawn_disk_is_free_evidence": false,
+    "whole_robot_bbox_is_free_evidence": false,
+    "self_exemption": "current_actual_robot_occupied_volume_only_no_newly_swept_unknown_volume",
+    "turn_strategy": "25_to_35_deg_stop_and_observe_only_with_certified_full_sweep_and_braking",
+    "reverse": "stage1_only_on_still_valid_measured_previous_corridor_with_all_original_budgets",
+    "historical_free_evidence": "camera_only_with_pose_quality_static_scene_assumption_and_current_collision_updates",
+    "stage2_max_speed_m_s": 0.15,
+    "stage3_candidate_speed_m_s": 0.05,
+    "blind_first_motion_fallback": "stop_and_report_unobservable_start"
+  },
+  "startup_limits_retained": {
+    "simulation_seconds": 30,
+    "radius_m": 0.45,
+    "total_translation_m": 0.6,
+    "reverse_distance_m": 0.2,
+    "moves": 4,
+    "reverse_moves": 2,
+    "peeks": 6,
+    "peek_rotation_rad": 1.6
+  },
+  "optional_hardware_extension": {
+    "selected": false,
+    "type": "second_fixed_downward_RGBD_camera_no_gimbal_no_lidar",
+    "candidate_height_m": [0.3, 0.45],
+    "candidate_pitch_down_deg": [35, 45],
+    "limitation": "Must check full robot sweep, range, lateral and rear gaps, occlusion and multi-camera interference; not full surround coverage"
+  },
+  "evaluation": {
+    "fov_study_is_collision_or_navigation_validation": false,
+    "original_frozen_camera_modified": false,
+    "new_closed_loop_runs": 0,
+    "preserve_all_preexisting_scores": true
+  }
+}

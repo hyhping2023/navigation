@@ -1,0 +1,17 @@
+#usda 1.0
+(
+    customLayerData = {
+        int camera_iso_for_preview = 200
+        double light_exposure_ev = 6
+        string scope = "Current evaluation environment; layout v4; no navigation results yet"
+        string source_workstations = "/data2/share/huangyehua/navigation/classroom_scene/scenes/classroom_v1.usda"
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @kitchen_layout.usda@,
+        @room_high_detail.usda@
+    ]
+    upAxis = "Z"
+)
+

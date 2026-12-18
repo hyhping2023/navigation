@@ -1,0 +1,468 @@
+"""One geometry owner, one recovery lifecycle and one native motion gate."""
+import math
+import numpy as np
+from rgbdnav.planning import wrap
+from rgbd_v3.trajectory import path_clear
+from rgbd_v3.transit_clearance import path_deviation,margin
+from .workarea_control import WorkareaControl
+from .policy import TargetCenteredPolicy
+from .operable_config import validate_operable
+from .fusion import FusedPivotSLAM
+from .dual_map import DualRayMap
+from .view_refresh_policy import ViewReverseChecker
+from .associated_surface import AssociatedSurfaceEdge
+from .faucet_track import FaucetRegionTrack
+from .surface_edge import StoppedEdge
+from .route_memory import RouteBudget,RoutePlanner
+from .route_tracking import RouteTracking
+from .staging_plan import release,resolve
+
+
+class FaucetEntryPolicy(WorkareaControl):
+    def __init__(self,config,category,detector=None,peek_side=0):
+        self.op=validate_operable(config)
+        config['sensors'].update(imu=True,wheel_odometry_for_localization=True)
+        config['development']['wheel_localization']=True
+        super().__init__(config,category,detector,peek_side)
+        self.odometry=FusedPivotSLAM(config,self.adapter)
+        self.grid=DualRayMap(config,self.odometry)
+        self.checker=ViewReverseChecker(self.grid,self.settings['depth_v2'])
+        self._initialize_goal()
+
+    def _initialize_goal(self):
+        self.target=FaucetRegionTrack(self.config,self.category,self.adapter,self.odometry)
+        self.recovery=RouteBudget(self.op)
+        self.route_tracking=None
+        self.edge=self._new_edge_reference()
+        self.local_edge=StoppedEdge(self.config,self.adapter,self.odometry,self._new_edge_reference)
+        self.edge_diagnostic={};self.rejection_events=[];self.last_edge_update=-math.inf
+        self.staging_heading=None;self.staging_region=None;self.staging_orientation=None
+        self.staging_gap_floor=self.op['staging_gap_floor_m']
+        self.committed_staging=None;self.observation_waypoint=None
+        self.staging_plan_events=[];self.staging_plan_generation=0
+        self.local_confirmation_since=None;self.local_confirmation_sources=set()
+        self._stationary_since=None;self._geometry_seen=0;self.geometry_version=0
+        self.geometry_events=[];self._signed_path=None;self._reverse_route=False
+        self._view_considered_sequence=-1;self.handover_scan=None
+        # The current contract has no unused centering-retry state.
+        self.__dict__.pop('center_recoveries',None)
+        self.__dict__.pop('observation_moves',None)
+
+    def reset_goal_observation(self,category):
+        super().reset_goal_observation(category)
+        self._initialize_goal()
+        if self.op.get('next_goal_local_scan'):
+            from .goal_scan import NextGoalScan
+            self.handover_scan=NextGoalScan(self.op['next_goal_scan_max_s'])
+
+    def _new_edge_reference(self):
+        return AssociatedSurfaceEdge(self.config,self.adapter,self.odometry,self.target)
+
+    def _invalidate_plans(self,reason,stamp):
+        release(self,reason,stamp)
+        self.transit_path=None;self.transit_role=None;self.transit_brake_pending=True
+        self._signed_path=None;self._reverse_route=False;self._lease_cache=None
+        self.route_tracking=None
+        self.staging_region=None;self.observation_waypoint=None
+        # A measured front update changes the plan, but it does not split one
+        # sink observation into a newly charged recovery operation.
+        active=self.recovery.active
+        preserve=bool(self.category=='sink' and self.target.faucet_calibration is not None and
+            active is not None and active['kind']=='view_turn')
+        if preserve:active['settle_for_current_geometry']=True
+        else:self.recovery.finish(reason,stamp)
+        self.recovery.pending=None
+        self.geometry_version+=1
+        self.geometry_events.append(dict(version=self.geometry_version,reason=reason,time_s=stamp,
+            target_revision=self.target.geometry_revision))
+        self.geometry_events=self.geometry_events[-32:]
+
+    def update_semantics(self,frame,pose):
+        stopped=bool(np.max(abs(self.current_applied))<=.005)
+        if not stopped:self._stationary_since=None
+        elif self._stationary_since is None:self._stationary_since=frame.time_s
+        state=self.staging_orientation
+        since=state.get('observe_since_s') if state is not None else None
+        if since is None:since=self._stationary_since
+        self.target.view_refresh_allowed_since_s=since if stopped and self.stage==2 else None
+        TargetCenteredPolicy.update_semantics(self,frame,pose)
+        if self.target.geometry_revision!=self._geometry_seen:
+            self._geometry_seen=self.target.geometry_revision
+            self._invalidate_plans('complete_target_geometry_changed',frame.time_s)
+            self.edge=self._new_edge_reference();self.local_edge.reset()
+            self.last_edge_update=-math.inf
+            self.staging_orientation=(dict(started_s=frame.time_s,observe_since_s=None)
+                if state is not None and self.stage==2 else None)
+        if self.target.fix is not None:
+            if self.stage==3 or self.staging_orientation is not None:
+                previous=self.local_edge.reference
+                self.local_edge.observe(frame,pose,self.target.latest_center(),stopped)
+                if self.local_edge.reference is not None and self.local_edge.reference is not previous:
+                    self._commit_surface_reference(self.local_edge.reference,frame)
+            if self.local_edge.reference is None and frame.time_s-self.last_edge_update>=.3-1e-8:
+                self.last_edge_update=frame.time_s
+                self.edge.update(frame,pose,self.target.center())
+        self.edge_diagnostic=self.edge.diagnostics(pose,frame.time_s)
+        self.edge_diagnostic['map_reference_valid']=self._mapped_edge_ready()
+        self.edge_diagnostic['geometry_version']=self.geometry_version
+
+    def _commit_surface_reference(self,reference,frame):
+        old=self.edge.current();new=reference.current()
+        changed=bool(old is None or abs(wrap(new['yaw']-old['yaw']))>self.op['edge_update_step_rad'] or
+            np.linalg.norm(new['point']-old['point'])>self.op['region_update_limit_m'])
+        self.edge=reference
+        if changed:
+            self._invalidate_plans('associated_front_geometry_changed',frame.time_s)
+            if self.phase=='entry' and self.dock_plan is not None:
+                self._request_entry_recovery('associated_front_geometry_changed')
+
+    def _mapped_edge_ready(self):
+        edge=self.edge.current()
+        return bool(edge is not None and edge['confirmations']>=self.op['edge_confirmation_frames'])
+
+    def _orient_staging(self,frame,pose,stopped):
+        observation=self.target.latest_observation
+        if observation is not None and not observation['complete_view']:
+            command=self._observe_current_view(frame,pose,stopped)
+            if command is not None:return command
+        if not self.local_edge.ready(frame.time_s):
+            plan=resolve(self)
+            if plan is not None and abs(wrap(plan['yaw']-pose[2]))>self.op['staging_yaw_rad']:
+                if not stopped:self.status='v25_brake_before_observation_heading';return np.zeros(2)
+                if self._select_view_turn(frame,pose,plan['yaw'],require_heading=True):
+                    self.status='v25_observation_heading_selected';return np.zeros(2)
+            return self._local_hold(frame,pose,'v25_wait_for_associated_front')
+        self.local_wait_since=None
+        state=self.staging_orientation;error=wrap(self.edge.current()['yaw']-pose[2])
+        state.update(target_yaw_rad=self.edge.current()['yaw'],time_s=frame.time_s)
+        if abs(error)>self.op['staging_yaw_rad']:
+            state['observe_since_s']=None
+            if abs(self.current_applied[0])>.005:return np.zeros(2)
+            command=np.array([0.,np.clip(1.5*error,-.2,.2)])
+            if self._waiting_for_pivot_reference(command):return np.zeros(2)
+            if self._gate(pose,command):self.status='v25_orient_to_current_front';return command
+            return self._local_hold(frame,pose,'v25_front_turn_blocked')
+        if not stopped:return np.zeros(2)
+        if state['observe_since_s'] is None:state['observe_since_s']=frame.time_s
+        live=self.target.live(pose,frame.time_s);self.live_target=live
+        if (live.get('valid') and self.target.identity_seen_s is not None and
+            self.target.identity_seen_s>=state['observe_since_s'] and self.target.fix['horizontal_complete'] and
+            self.target.fix['time_s']>=state['observe_since_s']):
+            self.target.begin_local_reference(frame.time_s)
+            self.staging_orientation=None;self.stage=3;self.phase='entry_turn'
+            self.center_started=frame.time_s;self.status='v25_current_geometry_handover';return np.zeros(2)
+        if frame.time_s-state['observe_since_s']>=self.op['staging_observe_s']:
+            self.staging_orientation=None;self.view_reposition_required=True
+            self.staging_gap_floor=min(.5,self.staging_gap_floor+.05)
+            return self._transit_stop_replan('v25_complete_view_unavailable')
+        self.status='v25_observe_at_current_front';return np.zeros(2)
+
+    def _align(self,frame,pose,stopped):
+        if self.phase not in ('exit','recovery_brake') and not self.local_edge.ready(frame.time_s):
+            self.local_confirmation_since=None;self.local_confirmation_sources.clear()
+            self.arrival_result=dict(eligible=False,edge_aligned=False,reason='associated_stopped_front_required')
+            return self._local_hold(frame,pose,'v25_wait_for_associated_front')
+        return super()._align(frame,pose,stopped)
+
+    def _local_hold(self,frame,pose,reason):
+        self.status=reason
+        if self.local_wait_since is None:self.local_wait_since=frame.time_s
+        if frame.time_s-self.local_wait_since<self.v4['local_wait_s']:return np.zeros(2)
+        self.local_wait_since=None
+        if self.phase=='entry' and self.dock_plan is not None:self._request_entry_recovery(reason)
+        else:
+            self.stage=2;self.phase='transit';self.staging_orientation=None
+            self.transit_path=None;self.transit_role=None;self.view_reposition_required=True
+            self.recovery.reject(reason,frame.time_s,pose,None,{})
+        return np.zeros(2)
+
+    def _planning_circle(self):
+        self._refresh_circle()
+        return RoutePlanner(self.reserved_routes,self.recovery,self.odometry,self.grid.time)
+
+    def _route_deviation_limit(self):
+        return self.v3['transit_replan_deviation_m']
+
+    def _transit_stop_replan(self,status):
+        circle=self._refresh_circle();pose=self.grid.current_pose
+        diagnostic=dict(previous_motion_certificate=self.transit_clearance_diagnostic.copy(),
+            current_map_revision=self.grid.revision,current_geometry_epoch=self.grid.geometry_epoch,
+            current_circle_clear=bool(circle.clear(pose)),current_circle_margin_m=margin(circle,pose))
+        self.recovery.remember(self.odometry,self.grid.current_pose,self.transit_path,self.grid.time,
+            status,diagnostic)
+        self.route_tracking=None
+        return super()._transit_stop_replan(status)
+
+    def _transit_command(self,pose,path,speed,**kwargs):
+        if self._signed_path is not path:
+            self._signed_path=path;self._reverse_route=False
+            points=np.asarray(path,float)
+            if len(points)>1:
+                direction=points[1]-np.asarray(pose)[:2]
+                self._reverse_route=bool(direction@np.array([math.cos(pose[2]),math.sin(pose[2])])<0 and
+                    np.linalg.norm(np.diff(points,axis=0),axis=1).sum()<=self.v4['maximum_local_entry_m'])
+        self._refresh_circle()
+        if self.route_tracking is None or self.route_tracking.path is not path:
+            self.route_tracking=RouteTracking(path,self.reserved_routes,self.v3['clearance_following'])
+        virtual=np.array(pose,float)
+        if self._reverse_route:
+            virtual[2]=wrap(virtual[2]+math.pi);speed=min(speed,self.v3['exploration_speed_m_s'])
+        command,done=self.route_tracking.command(virtual,speed,self.reserved_routes,
+            bool(np.max(abs(self.current_applied))<=.005),**kwargs)
+        if self._reverse_route:command[0]=-command[0]
+        return command,done
+
+    def _reverse_command_allowed(self,command):
+        if self.stage!=2:return super()._reverse_command_allowed(command)
+        path=self.transit_path
+        return bool(self._reverse_route and path is self._signed_path and path is not None and
+            0<np.linalg.norm(np.diff(path,axis=0),axis=1).sum()<=self.v4['maximum_local_entry_m'] and
+            -self.v3['exploration_speed_m_s']<=command[0]<0 and abs(command[1])<=.4)
+
+    def _lease_safe(self,pose,applied,command):
+        if np.any(command) and not self.grid.motion_ready():return False
+        if command[0]<0 and not self._reverse_command_allowed(command):return False
+        self.checker.exit_enabled=bool(self.phase=='exit' and self.pending_category is not None)
+        self.checker.startup_rotation=self.stage==1
+        self.checker.stage2_reverse_enabled=bool(self.stage==2 and self._reverse_command_allowed(command))
+        try:
+            anchor=None if self.checker.anchor is None else tuple(self.checker.anchor)
+            key=(self.grid.time,self.grid.geometry_epoch,self.grid.revision,self.stage,self.phase,
+                self.grid.applied_pose_recovery_revision,self.odometry.correction_revision,
+                self.checker.exit_enabled,self.checker.stage2_reverse_enabled,anchor,
+                tuple(pose),tuple(applied),tuple(command))
+            if self._lease_cache is not None and self._lease_cache[0]==key:
+                self.lease_cache_hits+=1;return self._lease_cache[1]
+            self.lease_evaluations+=1
+            # This is the original continuous padded-body and ALL early-brake
+            # certificate. A circle remains a planning preference/exit goal.
+            passed=bool(self.checker.certify_native_lease(pose,applied,command))
+            self.transit_clearance_diagnostic=dict(passed=passed,reason=self.checker.last_reason,
+                execution_geometry='actual_full_height_body_and_all_early_brakes',
+                circle_role='route_and_staging_selection',blocking_volume=self.checker.diagnostic())
+            self._lease_cache=(key,passed)
+            return passed
+        finally:self.checker.stage2_reverse_enabled=False
+
+    def _finish_action(self,frame,reason):
+        self.recovery.finish(reason,frame.time_s)
+        self.transit_path=None;self.transit_role=None;self._signed_path=None;self._reverse_route=False
+        self._lease_cache=None;self.transit_brake_pending=False;self.status='v25_'+reason
+        self.route_tracking=None
+
+    def _select_body_recovery(self,frame,pose):
+        if self.recovery.active is not None:return False
+        circle=self._refresh_circle();limit=min(self.op['clipped_view_lateral_limit_m'],self.v4['maximum_local_entry_m'])
+        step=self.op['target_endpoint_tolerance_m']
+        lengths=np.unique(np.r_[np.arange(step,limit,step),limit])
+        region=resolve(self)
+        for length in lengths:
+            for direction in (-1,1):
+                endpoint=np.asarray(pose,float).copy()
+                endpoint[:2]+=direction*length*np.array([math.cos(pose[2]),math.sin(pose[2])])
+                if not circle.clear(endpoint,step):continue
+                if not path_clear(self.checker,np.array([pose,endpoint])):continue
+                continuation=None if region is None else self._planning_circle().plan(endpoint,region['center'])
+                if region is not None and continuation is None:continue
+                if self._select_linear_action('body_recovery',frame,pose,endpoint,direction):
+                    self.recovery.active.update(continuation_required=region is not None,
+                        continuation_plan_id=None if region is None else region['plan_id'])
+                    self.recovery.continuation=dict(selected_s=frame.time_s,
+                        required=region is not None,proposed_endpoint=endpoint[:2].tolist(),
+                        proposed_route=None if continuation is None else continuation.tolist(),
+                        actual_continuation_confirmed=False)
+                    return True
+                return False
+        return False
+
+    def _body_continuation(self,frame,pose,action):
+        region=resolve(self)
+        required=action['continuation_required']
+        matching=region is not None and region['plan_id']==action['continuation_plan_id']
+        path=self._planning_circle().plan(pose,region['center']) if required and matching else None
+        ready=not required or path is not None
+        self.recovery.continuation=dict(self.recovery.continuation or {},checked_s=frame.time_s,
+            actual_circle_recovered=True,actual_continuation_confirmed=bool(required and ready),
+            formal_goal_matches=matching,continuation_route=None if path is None else path.tolist())
+        return ready,path,region
+
+    def _select_linear_action(self,kind,frame,pose,endpoint,direction):
+        path=np.array([pose[:2],endpoint[:2]],float)
+        selected=self.recovery.select(kind,frame,path=path,origin=np.asarray(pose,float).copy(),direction=direction,
+            geometry_epoch=self.grid.geometry_epoch,correction_revision=self.odometry.correction_revision)
+        if selected:
+            self.transit_path=path;self.transit_role=kind;self._signed_path=path;self._reverse_route=direction<0
+            self.staging_orientation=None;self._lease_cache=None
+        return selected
+
+    def _select_view_turn(self,frame,pose,yaw,require_heading=False):
+        # One bounded observation episode. Heading comes from an already
+        # committed route or current RGB bearing, not a new arrival certificate.
+        return self.recovery.select('view_turn',frame,
+            anchor=int(self.odometry.anchor_id),origin=np.asarray(pose,float).copy(),
+            relative_yaw=wrap(yaw-pose[2]),require_heading=require_heading)
+
+    def _start_view_action(self,frame,pose,observation):
+        if observation['sequence']<=self._view_considered_sequence:return False
+        if self.recovery.attempts>=self.op['maximum_recoveries']:return False
+        self._view_considered_sequence=observation['sequence']
+        plan=resolve(self) if self.staging_orientation is not None else None
+        yaw=plan['yaw'] if plan is not None else self.target.bearing_yaw()
+        if yaw is None:return False
+        both=observation['crop']['left'] and observation['crop']['right']
+        if not both and abs(wrap(yaw-pose[2]))>self.op['staging_yaw_rad']:
+            return self._select_view_turn(frame,pose,yaw,require_heading=plan is not None)
+        # The existing retreat remains available when turning cannot open view.
+        distance=self.op['clipped_view_lateral_limit_m'];endpoint=np.asarray(pose,float).copy()
+        endpoint[:2]-=distance*np.array([math.cos(pose[2]),math.sin(pose[2])])
+        if not self._planning_circle().clear(endpoint):return False
+        if not path_clear(self.checker,np.array([pose,endpoint])):return False
+        return self._select_linear_action('view_retreat',frame,pose,endpoint,-1)
+
+    def _observe_current_view(self,frame,pose,stopped):
+        observation=self.target.latest_observation
+        if observation is None or not 0<=frame.time_s-observation['time_s']<=self.v4['identity_source_age_s']:return None
+        if self.target.fix is None and not observation.get('metric_ready',False):return None
+        if observation['complete_view']:
+            if self.target.fix is not None:return None
+            if not stopped or (self._stationary_since is not None and frame.time_s-self._stationary_since<self.op['staging_observe_s']):
+                self.status='v25_wait_for_complete_measurement';return np.zeros(2)
+            return None
+        if not stopped:self.status='v25_brake_before_view_action';return np.zeros(2)
+        if self._start_view_action(frame,pose,observation):
+            self.status='v25_view_action_selected';return np.zeros(2)
+        return None
+
+    def _begin_reobserve(self,frame,pose):
+        pending=self.recovery.pending
+        if pending is None or frame.time_s-pending['time_s']<self.op['recovery_after_s']:return False
+        if self.recovery.attempts>=self.op['maximum_recoveries']:
+            self.terminal=True;self.status='v4_recovery_budget_exhausted';return False
+        live=self.target.live(pose,frame.time_s)
+        bearing=live.get('bearing_rad') if self.target.fix is not None else None
+        sign=1. if bearing is None or bearing>=0 else -1.
+        return self.recovery.select('reobserve',frame,yaw=wrap(pose[2]+sign*self.op['reobserve_yaw_rad']))
+
+    def _execute_action(self,frame,pose,stopped):
+        action=self.recovery.active;kind=action['kind']
+        if action['issued_s'] is None and not stopped:
+            self.status='v25_brake_before_recovery';return np.zeros(2)
+        timeout=self.op['reobserve_s'] if kind=='reobserve' else self.op['local_entry_reference_max_s']
+        if action['issued_s'] is not None and frame.time_s-action['issued_s']>=timeout:
+            self._finish_action(frame,'recovery_timed_out');return np.zeros(2)
+        if kind=='view_turn' and self.category=='sink' and self.target.faucet_calibration is not None:
+            observation=self.target.latest_observation
+            visible=bool(observation is not None and observation.get('completeness_basis')=='associated_faucet_anchor' and
+                observation['complete_view'] and observation.get('metric_ready') and
+                0<=frame.time_s-observation['time_s']<=self.v4['identity_source_age_s'])
+            if visible or action.get('settle_for_current_geometry'):
+                # Keep this operation and its charge while obtaining the two
+                # actual stopped anchor observations and associated front pair.
+                since=action.setdefault('settle_since_s',frame.time_s)
+                committed=bool(self.target.fix is not None and self.target.fix['time_s']>=since and
+                    self.target.confirmed_window_s is not None and self.target.confirmed_window_s>=since and
+                    self.target.association_diagnostics.get('reason') in
+                    ('stopped_faucet_pair_committed','stopped_window_geometry_already_committed'))
+                if stopped and visible and committed and self.local_edge.ready(frame.time_s):
+                    self._finish_action(frame,'observation_view_restored')
+                else:self.status='v25_settle_faucet_observation'
+                return np.zeros(2)
+        if kind=='view_turn':
+            observation=self.target.latest_observation
+            current=bool(observation is not None and
+                0<=frame.time_s-observation['time_s']<=self.v4['identity_source_age_s'])
+            source=self.odometry.source_pose(action['anchor'],action['origin'])
+            error=wrap(source[2]+action['relative_yaw']-pose[2])
+            restored=bool(current and observation['complete_view'] and observation.get('metric_ready') and
+                (not action['require_heading'] or abs(error)<=self.op['staging_yaw_rad']))
+            if restored:
+                if stopped:self._finish_action(frame,'observation_view_restored')
+                else:self.status='v25_brake_for_restored_view'
+                return np.zeros(2)
+            if abs(error)<=self.op['staging_yaw_rad']:
+                # Heading alone is not completion. Stop for an independent
+                # current observation; unresolved cropping finishes as failure.
+                if not stopped:return np.zeros(2)
+                since=action.setdefault('observe_since_s',frame.time_s)
+                if frame.time_s-since>=self.op['staging_observe_s']:
+                    self._finish_action(frame,'observation_view_unresolved')
+                else:self.status='v25_observe_after_heading'
+                return np.zeros(2)
+            command=np.array([0.,np.clip(1.5*error,-.2,.2)])
+        elif kind=='reobserve':
+            error=wrap(action['yaw']-pose[2])
+            if abs(error)<=.025:
+                if stopped:self._finish_action(frame,'recovery_completed')
+                return np.zeros(2)
+            command=np.array([0.,np.clip(1.5*error,-.2,.2)])
+        else:
+            self.travel_history.record(self.odometry,pose,frame.time_s,frame.sequence)
+            path=action['path'];origin=action['origin']
+            if (action['geometry_epoch']!=self.grid.geometry_epoch or action['correction_revision']!=self.odometry.correction_revision or
+                self.transit_path is not path or self._signed_path is not path or
+                path_deviation(pose,path)>self.v4['local_corridor_deviation_m'] or
+                abs(wrap(pose[2]-origin[2]))>self.op['entry_yaw_rad'] or
+                np.linalg.norm(np.asarray(pose)[:2]-origin[:2])>self.v4['maximum_local_entry_m']):
+                self._finish_action(frame,'recovery_reference_invalid');return np.zeros(2)
+            done=(self._refresh_circle().clear(pose,self.op['target_endpoint_tolerance_m']) if kind=='body_recovery' else
+                  np.linalg.norm(np.asarray(pose)[:2]-path[-1])<=self.op['target_endpoint_tolerance_m'])
+            continuation=None;region=None
+            if done and kind=='body_recovery':
+                done,continuation,region=self._body_continuation(frame,pose,action)
+            if done:
+                if stopped:
+                    self._finish_action(frame,'recovery_completed')
+                    if continuation is not None:
+                        self.transit_path=continuation;self.transit_role='target'
+                        self.staging_heading=region['yaw'];self.staging_region=region
+                        self.status='v25_recovery_route_ready'
+                return np.zeros(2)
+            if np.dot(path[-1]-np.asarray(pose)[:2],path[-1]-path[0])<=0:
+                self._finish_action(frame,'recovery_endpoint_reached');return np.zeros(2)
+            if self.odometry.stationary_rotation and not self.odometry.translation_handover_ready(frame):
+                self.status='v25_recovery_wait_for_translation_reference';return np.zeros(2)
+            command=np.array([action['direction']*self.v4['local_speed_m_s'],0.])
+        if self._waiting_for_pivot_reference(command):return np.zeros(2)
+        if not self._gate(pose,command):self.status='v25_recovery_motion_unavailable';return np.zeros(2)
+        self.recovery.issue(frame,command);self.status='v25_'+kind;return command
+
+    def _travel(self,frame,pose,stopped):
+        if self.recovery.active is not None:return self._execute_action(frame,pose,stopped)
+        if not self._refresh_circle().clear(pose):
+            if not stopped:self.status='v25_brake_before_body_recovery';return np.zeros(2)
+            if self._select_body_recovery(frame,pose):return self._execute_action(frame,pose,stopped)
+        if self.recovery.pending is not None:
+            if not stopped:self.status='v25_brake_before_reobserve';return np.zeros(2)
+            if self._begin_reobserve(frame,pose):return self._execute_action(frame,pose,stopped)
+            # A rejected observation is still pending during its cooldown.
+            # Do not fall through into a new millimetre-scale XY destination.
+            self.status=self.status if self.terminal else 'v25_wait_for_reobserve'
+            return np.zeros(2)
+        if self.target.fix is None:
+            command=self._observe_current_view(frame,pose,stopped)
+            if command is not None:return command
+        return super()._travel(frame,pose,stopped)
+
+    def step_native(self,frame,applied_vw=(0.,0.)):
+        self.recovery.observe_applied(frame,applied_vw)
+        if self.stage==2 and self.target.local_reference is not None:self.target.end_local_reference()
+        self.odometry.prepare_motion(frame)
+        packet=super().step_native(frame,applied_vw)
+        path=self.transit_path
+        active=bool(self.stage==2 and self._reverse_route and path is self._signed_path and path is not None)
+        packet['v4'].update(task_region=self.target.diagnostics(),workarea_edge=self.edge_diagnostic,
+            staging_region=self.staging_region,formal_staging_region=resolve(self),
+            staging_plan_events=self.staging_plan_events.copy(),stage2_orientation=self.staging_orientation,
+            recovery=self.recovery.diagnostics(),geometry_version=self.geometry_version,geometry_events=self.geometry_events.copy(),
+            local_surface_edge=dict(self.local_edge.last,ready=self.local_edge.ready(frame.time_s)),
+            stage2_reverse=dict(active=active,path_length_m=0. if not active else float(np.linalg.norm(np.diff(path,axis=0),axis=1).sum())),
+            transit_clearance=self.transit_clearance_diagnostic,rejection_events=self.rejection_events,
+            route_tracking=None if self.route_tracking is None else self.route_tracking.last.copy(),
+            failed_routes=self.recovery.current_failures(self.odometry),
+            map_layers=self.grid.map_layer_diagnostic,sensor_fusion=self.odometry.fusion_diagnostic,
+            seeded_depth=self.odometry.seeded_depth_diagnostic,translation_handover=self.odometry.translation_handover_diagnostic,
+            next_goal_scan=None if self.handover_scan is None else self.handover_scan.diagnostics(),
+            arm_workspace_verified=False)
+        packet['v3']['transit_clearance']=self.transit_clearance_diagnostic
+        packet['heading_tolerance_rad']=self.op['arrival_yaw_rad']
+        return packet

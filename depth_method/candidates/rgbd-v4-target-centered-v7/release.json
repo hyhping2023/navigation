@@ -1,0 +1,44 @@
+{
+  "selected_version": "rgbd-v4-target-centered-dev-v7",
+  "policy_revision": "rgbd-v4-target-centered-dev-v7",
+  "release_kind": "next_generation_development_candidate",
+  "source_manifest_sha256": "c68842afa3d67194f22aa2a2027b6eb8d79952f50d4e779d5f4a6893ebcd3219",
+  "entry_sha256": "1ed0a70db750663140de5a038b29f62f03517401352e3af32af65fc8a2c83af5",
+  "baseline_source_manifest_sha256": "4b90eefa9c8ea4586ead2d8c6310231b40040a87f5c2c4a912ad4629c1a33b9c",
+  "parent_source_manifest_sha256": "076032aa3badb4ad2fa4a0066748e54d117c3ad0754e56f7436781587d488f66",
+  "expected_test_cases_sha256": "56cc1369125d4bf049b6c1551ae96ec63e06895c181075c610c67b8190fbc374",
+  "frozen_source_files": 458,
+  "modified_parent_source_files": 2,
+  "added_parent_source_files": 2,
+  "modified_parent_paths": [
+    "depth_method/rgbd_v4/operable.py",
+    "depth_method/rgbd_v4/operable_config.py"
+  ],
+  "added_parent_paths": [
+    "depth_method/config/femto_depth_v4_target_centered_v7.json",
+    "depth_method/rgbd_v4/staging_config.py"
+  ],
+  "algorithm_changed": true,
+  "map_generation_changed": false,
+  "localization_thresholds_changed": false,
+  "default_release_changed": false,
+  "reverse_scope": "stage3_retrace_exit_only",
+  "validation_scope": "synchronous_single_control_loop",
+  "real_time_accepted": false,
+  "hardware_accepted": false,
+  "pre_native_revision": "persistent_regions_front_edge_dual_map_sensor_fusion_bounded_recovery",
+  "localization_acceptance_relaxed": false,
+  "map_geometric_rule_changed": false,
+  "multi_goal_budget_user_authorized": true,
+  "controller_arrival_profile_changed": true,
+  "navigation_budget_contract": {
+    "single_goal_seconds": 120.0,
+    "multi_goal_seconds": 240.0,
+    "startup_seconds": 45.0
+  },
+  "generation": "rgbd-v4",
+  "new_arrival_protocol": "workarea_front_aligned_v1",
+  "original_scores_preserved": true,
+  "map_temporal_policy_changed": true,
+  "sensor_contract_changed": true
+}

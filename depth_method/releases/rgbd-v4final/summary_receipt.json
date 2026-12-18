@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "report_sha256": "f9f4b8f3cbaa82fd07ffa1f2e8d048f79a500c991bdf7ff7a87263d5f736c96c",
+  "final_version": "rgbd-v4final",
+  "policy": "rgbd-v4-target-centered-dev-v17",
+  "navigation_runs_added": 0,
+  "cleanup_status": "complete",
+  "historical_scores_rewritten": false
+}

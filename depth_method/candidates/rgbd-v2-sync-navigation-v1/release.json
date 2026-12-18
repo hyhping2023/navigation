@@ -1,0 +1,35 @@
+{
+  "selected_version": "rgbd-v2-sync-navigation-dev-v1",
+  "policy_revision": "rgbd-v2-sync-navigation-dev-v1",
+  "release_kind": "independent_synchronous_control_candidate",
+  "source_manifest_sha256": "1f0207dd30aee1053ffec600c18eb8084290af550715ca14fbd7fc12695977ad",
+  "entry_sha256": "c5917ea1fc1026c2a98b13b50787a7d270447047fa6e97ff888e6e4eb1073ac0",
+  "baseline_source_manifest_sha256": "4b90eefa9c8ea4586ead2d8c6310231b40040a87f5c2c4a912ad4629c1a33b9c",
+  "parent_source_manifest_sha256": "9d80f41248df3dce06aa79ff361fcff8e7e9456a4686dd1a9f2ce5be29a6821d",
+  "expected_test_cases_sha256": "5dec15cb4f10f0699dc4598c92b866636a9164fe8210e29d7954fcda6b23574c",
+  "frozen_source_files": 365,
+  "modified_parent_source_files": 2,
+  "added_parent_source_files": 4,
+  "modified_parent_paths": [
+    "depth_method/scripts/launch_femto_nav3d.py",
+    "depth_method/scripts/run_femto_nav3d_native.py"
+  ],
+  "added_parent_paths": [
+    "depth_method/config/femto_depth_v2_sync_navigation_v1.json",
+    "depth_method/femto_dev/synchronous_execution.py",
+    "depth_method/scripts/synchronous_navigation_gate.py",
+    "depth_method/scripts/synchronous_scene_evaluation.py"
+  ],
+  "algorithm_changed": false,
+  "execution_architecture_changed": true,
+  "independent_control_process": false,
+  "validation_scope": "synchronous_single_control_loop",
+  "user_requested_removal": "能不能去掉这个独立的控制进程",
+  "speed_parameters_changed": false,
+  "localization_or_collision_thresholds_changed": false,
+  "original_observation_and_case_budgets_changed": false,
+  "default_release_changed": false,
+  "real_time_accepted": false,
+  "hardware_accepted": false,
+  "created_utc": "2026-11-09T11:43:33.836432+00:00"
+}

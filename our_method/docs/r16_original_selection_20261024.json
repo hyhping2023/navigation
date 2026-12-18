@@ -1,0 +1,53 @@
+{
+  "status": "final",
+  "selected_version": "v7.6",
+  "selected_revision": "v7.6-three-stage-body-known-panorama-r16",
+  "selected_by": "User explicitly selected R16 as the only final SLAM navigation scheme",
+  "selected_at_utc": "2026-10-24T10:28:54.222483+00:00",
+  "default_config": "config/method.json",
+  "canonical_config": "config/method_r16_final.json",
+  "validated_config": "config/method_v76_three_stage_r16.json",
+  "validated_evaluation": "outputs/test_v76_r16_three_stage_10_20261024",
+  "algorithm_parameter_changes_from_validated_config": [],
+  "metadata_changes": {
+    "lidar.rtx_probe": {
+      "from": "outputs/c1_native_probe_20261021",
+      "to": "assets/v76/c1_probe"
+    }
+  },
+  "default_config_sha256": "128a4fa52f10ad3701980737532eb98a1d208acff7e3ebe99431df716e14f16b",
+  "iteration_summary": "docs/V76_ITERATIONS.md",
+  "metrics": {
+    "cases": 10,
+    "practical_successes": 7,
+    "strict_successes": 1,
+    "collisions": 0
+  },
+  "promotion_checks_before_cleanup": {
+    "regressions_passed": 797,
+    "log": "outputs/r16_finalization_20261024/previous_promotion_checks/regressions_before_cleanup.log"
+  },
+  "cleanup_scope": "our_method: all non-R16 outputs/configs/experiments/snapshots and obsolete entrypoints/tests",
+  "historical_evaluation_records_unchanged": true,
+  "cleanup_completed": true,
+  "cleanup_receipt": "docs/r16_cleanup_receipt.json",
+  "validation": "docs/r16_finalization_validation.json",
+  "promotion_checks_after_cleanup": {
+    "regressions_passed": 797,
+    "log": "outputs/r16_finalization_20261024/previous_promotion_checks/regressions_after_cleanup.log",
+    "final_report_unchanged": true,
+    "browser_validation_passed": true
+  },
+  "launcher": "scripts/run_r16_test10.py",
+  "report_tools": "r16_tools",
+  "consolidation_validation": "docs/r16_finalization_validation.json",
+  "active_scheme": "R16 only",
+  "consolidation_checks": {
+    "regressions_passed": 326,
+    "runtime_source_files": 103,
+    "runtime_sources_unchanged": true,
+    "html_unchanged": true,
+    "prepare_only_passed": true
+  },
+  "cleanup_deleted_bytes": 21906617936
+}

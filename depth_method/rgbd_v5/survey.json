@@ -1,0 +1,16 @@
+{
+  "period_s": 3.0,
+  "prompts": {
+    "board": "cutting board",
+    "sink": "black container",
+    "fridge": "white mini fridge",
+    "faucet": "faucet",
+    "table": "table",
+    "chair": "chair",
+    "cabinet": "cabinet",
+    "stove": "stovetop",
+    "counter": "kitchen counter",
+    "bin": "trash can",
+    "object": "object"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "design_revision": "femto-three-stage-task-priority-design-v1",
+  "date": "2026-10-29",
+  "status": "proposed_migration_not_runtime_implementation_or_release",
+  "runtime_activation": false,
+  "baseline_radar_release": "v8final",
+  "existing_depth_release": "rgbd-v1",
+  "new_release_created": false,
+  "mount_reference": "femto_bolt_mount_selected_v1.json",
+  "sensor_scope": {"rgb":true,"measured_depth":true,"lidar":false,"imu":false,"wheel_odometry_for_localization":false,"ground_truth_or_reference_goal_input":false},
+  "map_and_planning": {"map":"3d_height_visibility_with_provenance","base_planning":"SE2","unknown_traversable":false},
+  "stages": [
+    {"id":1,"name":"startup_observation_and_safe_handover","full_panorama_mandatory_in_proposed_design":false,"handover_requires":["valid_synchronized_dual_stream_calibration","reliable_causal_rgbd_tracking","settled_robot","measured_route_prefix_and_all_braking_sweeps_certified","evidence_remains_valid_for_next_control_lease"],"cold_mode":"observe_certified_forward_corridor_then_expand","continuous_task_mode":"revalidate_current_pose_map_and_required_turn_without_resetting_session"},
+    {"id":2,"name":"visibility_aware_exploration_and_station_approach","target_memory":"only_own_observations_in_same_valid_map_frame","warm_known_target_route_preferred":true,"reverse_allowed":false},
+    {"id":3,"name":"station_geometry_alignment_and_stopped_confirmation","cropped_rgb_target_requires":"persistent_instance_association_plus_current_measured_geometry","reverse_allowed":false}
+  ],
+  "session_design": {
+    "retain_across_goal_switch":["rgbd_pose_estimator","map_frame_epoch","height_visibility_map_with_original_timestamps","validated_semantic_instances","observed_station_connections"],
+    "reset_per_navigation_leg":["goal_category_and_instance_request","stage_and_arrival_flags","startup_time_and_motion_counters","startup_anchor_from_current_estimated_pose","control_command_epoch"],
+    "startup_radius_relative_to":"current_leg_estimated_start_anchor_not_global_map_origin",
+    "refresh_free_space_timestamps_on_goal_switch":false,
+    "teleport_between_warm_legs":false,
+    "invalid_tracking_or_relocalization_requires_stop":true
+  },
+  "runtime_timing_design": {
+    "fast_path":["synchronized_depth_and_tracking","local_obstacle_guard","independent_expiring_command_receiver"],
+    "asynchronous_semantics_requires":["source_frame_sequence","source_timestamp","estimated_pose_at_source_frame","current_geometry_revalidation"],
+    "renew_command_lease_at_receipt_instead_of_sensor_source_time":false,
+    "real_time_latency_accepted":false
+  },
+  "inherited_candidate_limits": {
+    "startup_seconds":30,"startup_radius_m":0.45,"startup_total_translation_m":0.6,
+    "startup_reverse_distance_m":0.2,"startup_max_moves":4,"startup_max_reverse_moves":2,
+    "startup_max_peeks":6,"startup_max_peek_rotation_rad":1.6,
+    "reverse_allowed_stages":[1],"nominal_linear_speed_m_s":0.15,
+    "command_lease_s":0.2,"safety_gate_precedes_any_utility_score":true
+  },
+  "priority_design": {
+    "status":"initial_manually_selected_weights_not_tuned_or_validated",
+    "runtime_context_uses":["actual_map_and_tracking_state","own_previous_task_completion","current_goal_observations"],
+    "evaluation_group_or_simulator_spawn_label_is_runtime_input":false,
+    "benefit_features":{
+      "progress":"clipped_signed_reduction_of_observed_reachable_goal_route_cost; zero_if_no_metric_target_or_route",
+      "corridor_observation":"predicted_information_gain_over_next_robot_sweep_and_stopping_region; measured_evidence_only_updates_map",
+      "target_visibility":"expected_current_target_RGB_and_depth_overlap_and_instance_reobservation",
+      "localization":"expected_visual_geometric_tracking_conditioning; hard_tracking_rejection_still_applies",
+      "general_information":"other_expected_unobserved_volume_gain_not_already_counted_as_corridor_gain"
+    },
+    "benefit_ranges":{"progress":[-1,1],"corridor_observation":[0,1],"target_visibility":[0,1],"localization":[0,1],"general_information":[0,1]},
+    "missing_benefit_feature_value":0,
+    "renormalize_weights_when_a_feature_is_missing":false,
+    "profiles":{
+      "cold_forward_entry":{"progress":0.20,"corridor_observation":0.30,"target_visibility":0.15,"localization":0.20,"general_information":0.15},
+      "continuous_station_transfer":{"progress":0.35,"corridor_observation":0.15,"target_visibility":0.25,"localization":0.20,"general_information":0.05},
+      "cold_constrained_unknown_heading":{"progress":0.15,"corridor_observation":0.30,"target_visibility":0.15,"localization":0.25,"general_information":0.15}
+    },
+    "common_normalized_penalties":{"time":0.10,"turn":0.08,"repeat_visit":0.12},
+    "unobserved_or_stale_swept_space":"reject_candidate_not_soft_penalty",
+    "predicted_visibility_may_authorize_free_map":false
+  },
+  "proposed_evaluation": {
+    "status":"protocol_only_not_executed",
+    "group_weights":{"door_cold_start":0.40,"station_transfer_continuous_session":0.40,"desk_random_cold_start":0.10,"workarea_random_cold_start":0.10},
+    "task_units":{"door_cold_start":12,"station_transfer_continuous_session":12,"desk_random_cold_start":6,"workarea_random_cold_start":6},
+    "door_all_three_goals_repetitions":4,
+    "ordered_station_pairs":[["fridge","board"],["fridge","sink"],["board","fridge"],["board","sink"],["sink","fridge"],["sink","board"]],
+    "ordered_station_pair_repetitions":2,
+    "warm_transfer_requires_autonomous_source_arrival":true,
+    "warmup_failure_in_primary_transfer_denominator":true,
+    "conditional_transfer_rate_reported_with_eligibility_count":true,
+    "raw_strict_and_practical_scores_reported_separately":true,
+    "collision_and_command_expiry_failures_can_be_compensated_by_weighted_success":false,
+    "same_room_new_jitter_is_independent_heldout_geometry":false,
+    "required_ablations":["forward_handover_and_session_retention_with_uniform_action_weights","same_implementation_with_task_specific_action_weights"],
+    "native_navigation_runs":0,
+    "task_units_total":36
+  },
+  "implementation_order":[
+    "native_femto_RGB_depth_stream_contract_calibrated_projection_and_synchronization",
+    "rgbd_tracking_degeneracy_detection_and_true_self_geometry_height_sweeps",
+    "forward_evidence_handover_and_separate_session_task_state",
+    "persistent_target_association_and_cropped_target_alignment",
+    "safe_candidate_utility_profiles_and_new_native_closed_loop_protocol"
+  ]
+}

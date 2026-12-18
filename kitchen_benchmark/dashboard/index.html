@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>厨房任务评测台 · Kitchen Bench</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a href="#home" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Kitchen Bench</a>
+      <nav aria-label="页内导航"><a href="#tasks">任务目录</a><a href="#scoring">评分推演</a><a href="#structure">代码结构</a></nav>
+      <a class="spec-link" href="report.html">任务报告 ↗</a>
+    </div>
+  </header>
+  <main class="wrap" id="home">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span>L1 AIR / 双臂操作</div>
+        <h1>厨房任务评测台</h1>
+        <p>在同一间厨房里，从压切一个苹果，到煨一锅番茄，再到同时交付冷盘和热菜。</p>
+        <dl class="metrics"><div><dt>任务类别</dt><dd id="category-count">—</dd></div><div><dt>诊断任务</dt><dd id="diagnostic-count">—</dd></div><div><dt>组合工单</dt><dd id="order-count">—</dd></div></dl>
+      </div>
+      <figure class="scene">
+        <img id="scene-image" src="../review/overview.png" alt="固定厨房，双臂机器人位于两张工作桌前">
+        <figcaption><div><span class="image-tag">仿真场景</span><strong id="scene-caption">双工位全景</strong></div>
+          <div class="scene-controls"><button type="button" id="scene-back" aria-label="上一张场景图">‹</button><span id="scene-index">1 / 6</span><button type="button" id="scene-next" aria-label="下一张场景图">›</button></div>
+        </figcaption>
+      </figure>
+    </div>
+    <details class="reset"><summary>统一开局与验证范围</summary><p id="reset-copy"></p><p>冰箱拉门和固定备菜位抓取已有仿真记录。20 项共用移动底盘、可压切的果蔬、被动炉钮与逐件熟度。完整成功示范按任务单列验证。<a href="../README.md">场景和实测记录 ↗</a></p></details>
+
+    <section id="tasks">
+      <div class="section-head"><div><p class="kicker">TASK CATALOG</p><h2>任务目录</h2></div><span id="task-count" class="counter" aria-live="polite"></span></div>
+      <div class="filters">
+        <div id="groups" class="chip-row" role="group" aria-label="任务类别"></div>
+        <div class="search-row"><input id="search" type="search" placeholder="搜索编号、物件或指令" aria-label="搜索编号、物件或指令"><select id="process" aria-label="加工能力"><option value="">全部能力</option><option>切块</option><option>烹饪</option><option>加水</option><option>撒盐</option><option>取冰糖</option></select><select id="role" aria-label="任务角色"><option>全部角色</option><option>诊断</option><option>工单</option></select></div>
+      </div>
+      <div class="explorer">
+        <div id="task-list" class="task-list" role="group" aria-label="任务列表"></div>
+        <article id="task-detail" class="detail" aria-label="所选任务详情"></article>
+      </div>
+    </section>
+
+    <section id="scoring">
+      <div class="section-head"><div><p class="kicker">SCORING LAB</p><h2>评分推演</h2></div><span class="flag">示例轨迹</span></div>
+      <p class="section-note">下列轨迹为构造示例，可以逐帧查看定量加水、补倒、撒盐、取糖、熟度、分份和下料顺序的得分。加入调料前的真实回合见<a href="../runs/kitchen_suite_20261206/index.html">12 月 6 日全套报告 ↗</a>。早期驻车模型结果见<a href="../runs/fixed_pilot_20261205/index.html">四项基线试跑 ↗</a>。</p>
+      <div class="lab">
+        <div class="lab-control"><label>示例任务<select id="demo-task"></select></label><label>执行情形<select id="demo-choice"></select></label><button id="last-step" type="button" class="outline">查看终局 ↓</button></div>
+        <div class="lab-body">
+          <div class="playback"><h3 id="demo-title"></h3><p id="demo-desc"></p>
+            <div class="step-title"><span id="step-number"></span><strong id="step-label"></strong></div>
+            <div id="ticks" class="ticks" aria-label="选择证据帧"></div>
+            <div class="step-controls"><button id="prev-step" class="outline" type="button">← 上一步</button><button id="next-step" class="solid" type="button">下一步 →</button></div>
+          </div>
+          <div class="readout" aria-live="polite"><div class="score-top"><div><span class="muted">达成条件</span><strong id="fraction"></strong></div><b id="outcome"></b></div><div class="bar"><span id="bar-fill"></span></div><ul id="trace-rules"></ul><div class="incident" id="incident"></div></div>
+        </div>
+      </div>
+      <div class="scoring-notes">
+        <div><h3>必要事件</h3><p>已观测的有效事件记一次。有依赖的事件须在前置事件之后发生。</p></div>
+        <div><h3>终态与部分分</h3><p>以结束时的稳定状态判定。条件等权，逐项显示达成数；全部满足才算整单成功。</p></div>
+        <div><h3>纠错与汇总</h3><p>单列错误与恢复次数。正式报告注明可执行性覆盖，对已验证工单的逐任务成功率取宏平均，诊断题单列。</p></div>
+      </div>
+    </section>
+
+    <section id="structure">
+      <div class="section-head"><div><p class="kicker">CODE STRUCTURE</p><h2>代码结构</h2></div><a class="text-link" href="../kitchen_eval/README.md">接口与运行命令 ↗</a></div>
+      <div class="architecture">
+        <div><span class="path">TASK_SCENARIOS.md</span><h3>任务定义</h3><p>保留原始中文指令、统一开局与验收条件。</p></div>
+        <div><span class="path">kitchen_eval/</span><h3>证据评分</h3><p>规则目录、时序评分器、示例轨迹和命令行共用一份任务目录。</p></div>
+        <div><span class="path">dashboard/</span><h3>可视化</h3><p>离线加载目录与预计算的证据帧，逐项解释推演结果。</p></div>
+      </div>
+      <p class="foot-note">D1、D3 从锅中达到 80 mL 清水起累计有效受热。调味任务还记录盐罐朝向与入锅盐量、罐盖位置、糖块身份及其支撑关系。</p>
+    </section>
+  </main>
+  <footer class="wrap"><span>Kitchen Bench · L1 Air</span><a href="#home">返回顶部 ↑</a></footer>
+  <noscript>请启用 JavaScript 查看交互任务和评分时间线。完整说明见 <a href="../TASK_SCENARIOS.md">任务规范</a>。</noscript>
+</body>
+</html>

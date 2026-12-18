@@ -1,0 +1,767 @@
+{
+  "schema_version": 1,
+  "action_contract": "continuous_curvature_v1",
+  "action_names": [
+    "TURN_LEFT",
+    "TURN_RIGHT",
+    "FORWARD",
+    "BACKWARD",
+    "PAUSE",
+    "ARRIVE"
+  ],
+  "categories": {
+    "sink": {
+      "names": [
+        "sink",
+        "kitchen sink",
+        "washbasin"
+      ],
+      "similar": [
+        "bathtub",
+        "bowl"
+      ],
+      "confidence": 0.45,
+      "semantic_prompt": "a sink with a faucet and washing area"
+    },
+    "stove": {
+      "names": [
+        "stove",
+        "stovetop",
+        "cooktop"
+      ],
+      "similar": [
+        "oven",
+        "microwave"
+      ],
+      "confidence": 0.45,
+      "semantic_prompt": "a stove or cooktop"
+    },
+    "fridge": {
+      "names": [
+        "refrigerator",
+        "fridge"
+      ],
+      "similar": [
+        "cabinet",
+        "wardrobe"
+      ],
+      "confidence": 0.45,
+      "semantic_prompt": "a refrigerator"
+    },
+    "toaster": {
+      "names": [
+        "toaster"
+      ],
+      "similar": [
+        "microwave",
+        "oven"
+      ],
+      "confidence": 0.4,
+      "semantic_prompt": "a toaster"
+    },
+    "microwave": {
+      "names": [
+        "microwave",
+        "microwave oven"
+      ],
+      "similar": [
+        "oven",
+        "toaster"
+      ],
+      "confidence": 0.45,
+      "semantic_prompt": "a microwave oven"
+    }
+  },
+  "camera": {
+    "width": 640,
+    "height": 480,
+    "hfov_deg": 87.0,
+    "height_m": 0.98,
+    "pitch_down_deg": 15.0,
+    "calibration_status": "simulation_estimate_requires_real_camera_calibration",
+    "K": [
+      [
+        337.2096498268361,
+        0,
+        320
+      ],
+      [
+        0,
+        337.20962656380266,
+        240
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "base_from_camera_usd_row_vector": [
+      [
+        -9.392558952825425e-09,
+        -1.0,
+        -7.20716453184167e-09,
+        0.0
+      ],
+      [
+        0.25881896867255905,
+        -9.392558952825425e-09,
+        0.9659258467684116,
+        0.0
+      ],
+      [
+        -0.9659258467684116,
+        7.20716453184167e-09,
+        0.25881896867255905,
+        0.0
+      ],
+      [
+        0.1299999475479119,
+        -1.573562599332945e-06,
+        0.9800000186978082,
+        1.0
+      ]
+    ]
+  },
+  "geometry": {
+    "backend": "laser_icp",
+    "depth_model": "Ruicheng/moge-2-vitb-normal",
+    "depth_revision": "ca5f0e07ff01d3e5a364c1d954ed12ee1814b368",
+    "min_depth_m": 0.15,
+    "max_depth_m": 5.0,
+    "min_tracking_inliers": 20,
+    "max_reprojection_error_px": 3.0,
+    "max_translation_per_frame_m": 0.15,
+    "max_rotation_per_frame_rad": 0.2,
+    "max_lost_seconds": 2.0,
+    "depth_provider": "disabled",
+    "min_tracking_depth_m": 0.55,
+    "depth_num_tokens": 1200,
+    "depth_precision": "fp16_autocast",
+    "depth_weights": "rgbnav/weights/moge2_b/model.pt",
+    "depth_weights_sha256": "16b8110e86d5dc5a849db120ca96ef3a223fd30b0c9146d1d81db504073da5f6",
+    "depth_asset_receipt": "rgbnav/weights/moge2_b/receipt.json"
+  },
+  "perception": {
+    "model": "facebook/sam3.1",
+    "revision": "616acbee0b9ed4177f1f389e3c13594a0a1f6398",
+    "threshold": 0.45,
+    "period_s": 0.5,
+    "min_mask_pixels": 80,
+    "confirmation_observations": 3,
+    "confirmation_span_s": 0.8,
+    "max_age_s": 2.0,
+    "association_distance_m": 0.45,
+    "async_search": true,
+    "sweep_yaw_rad": 0.04,
+    "minimum_period_s": 0.1
+  },
+  "execution": {
+    "linear_speed_m_s": 0.35,
+    "angular_speed_rad_s": 1.0,
+    "minimum_action_seconds": 0.2,
+    "heading_deadband_rad": 0.055,
+    "transition_linear_speed_m_s": 0.005,
+    "transition_angular_speed_rad_s": 0.02,
+    "max_command_delta_per_control": [
+      0.02,
+      0.05
+    ],
+    "physics_hz": 120,
+    "control_hz": 30,
+    "observation_hz": 10,
+    "waypoint_tolerance_m": 0.045,
+    "lookahead_m": 0.2,
+    "arrival_position_tolerance_m": 0.08,
+    "arrival_heading_tolerance_rad": 0.12,
+    "arrival_confirmation_frames": 2,
+    "stop_settle_seconds": 0.6,
+    "progress_window_s": 2.0,
+    "minimum_progress_m": 0.03,
+    "scan_limit_rad": 6.283185307179586,
+    "max_episode_seconds": 120,
+    "allow_backward": false,
+    "arrival_min_mask_pixels_640": 100,
+    "linear_acceleration_m_s2": 0.6,
+    "angular_acceleration_rad_s2": 1.5,
+    "command_lease_s": 0.2
+  },
+  "planner": {
+    "geometric_only": false
+  },
+  "dataset": {
+    "batch": "/data2/share/huangyehua/Kitchen-FYP-Data/l1_navigation_rgbd_v1/batches/discrete6_random200_20261019_rgb_v1"
+  },
+  "implementation": "our_method_rgb_v6",
+  "robot": {
+    "footprint_xy_m": [
+      -0.2985,
+      -0.2375,
+      0.2775,
+      0.2375
+    ],
+    "obstacle_margin_m": 0.04,
+    "planning_radius_m": 0.26
+  },
+  "mapping": {
+    "resolution_m": 0.05,
+    "initial_extent_m": 12.0,
+    "max_grid_cells": 2048,
+    "pixel_stride": 6,
+    "max_depth_m": 5.0,
+    "floor_tolerance_m": 0.1,
+    "obstacle_min_height_m": 0.12,
+    "obstacle_max_height_m": 1.12,
+    "free_update": 0.35,
+    "hit_update": 1.2,
+    "occupied_threshold": 0.65,
+    "scan_unknown_fraction": 0.25,
+    "translation_unknown_fraction": 0.04
+  },
+  "navigation": {
+    "initial_scan_timeout_s": 18.0,
+    "replan_period_s": 1.0,
+    "semantic_weight": 1.2,
+    "information_weight": 1.5,
+    "min_frontier_distance_m": 0.45,
+    "frontier_observation_offset_m": 0.25,
+    "target_standoff_candidates_m": [
+      0.65,
+      0.8,
+      1.0
+    ],
+    "preferred_standoff_m": 0.8,
+    "waypoint_tolerance_m": 0.09,
+    "lookahead_m": 0.3,
+    "arrival_position_m": 0.07,
+    "arrival_heading_rad": 0.1,
+    "alignment_timeout_s": 10.0,
+    "blocked_timeout_s": 8.0,
+    "lost_timeout_s": 5.0
+  },
+  "landmarks": {
+    "freshness_s": 0.6,
+    "association_gate_m": 0.65
+  },
+  "robust_mapping": {
+    "initial_uncertainty_m": 0.02,
+    "translation_drift_fraction": 0.15,
+    "translation_accumulation_step_m": 0.03,
+    "rotation_drift_m_per_rad": 0.002,
+    "max_uncertainty_m": 0.16
+  },
+  "lattice": {
+    "max_expansions": 12000,
+    "search_wall_budget_s": 5.0,
+    "rotation_cost_m_per_rad": 0.25,
+    "primitive_switch_cost_m": 0.015,
+    "reverse_cost_multiplier": 1.6,
+    "clearance_cost": 1.5,
+    "heuristic_weight": 1.1,
+    "no_translation_timeout_s": 16.0
+  },
+  "semantics": {
+    "model": "Salesforce/blip2-itm-vit-g",
+    "revision": "520bf73fd0ef6ccce791cd3f06908040aef2d8cc",
+    "period_s": 1.0
+  },
+  "curvature": {
+    "local_geometry_margin_m": 0.025,
+    "local_evidence_age_s": 0.7,
+    "planner_max_expansions": 2500,
+    "planner_budget_s": 8.0,
+    "controller_samples": 48,
+    "controller_steps": 12,
+    "controller_dt_s": 0.15,
+    "controller_iterations": 1,
+    "controller_temperature": 0.12,
+    "lookahead_m": 0.45,
+    "dock_distance_m": 0.6,
+    "dock_position_tolerance_m": 0.06,
+    "async_target_updates": true,
+    "maximum_perception_age_s": 0.7
+  },
+  "method_revision": "v7.6-r16-map-selected-startup-observation-v2",
+  "waypoints": {
+    "enabled": true,
+    "leg_length_m": 0.7,
+    "arrival_tolerance_m": 0.04,
+    "stopping_reserve_m": 0.05,
+    "settle_s": 0.5,
+    "rotation_mode": "target_sweep",
+    "recheck_heading_reserve_rad": 0.08
+  },
+  "front_alignment": {
+    "enabled": true,
+    "preferred_standoff_m": 0.8,
+    "standoff_candidates_m": [
+      0.7,
+      0.8,
+      0.9,
+      1.1,
+      1.35
+    ],
+    "lateral_tolerance_m": 0.04,
+    "distance_tolerance_m": 0.055,
+    "heading_tolerance_rad": 0.09,
+    "plane_inlier_m": 0.055,
+    "max_plane_rmse_m": 0.04,
+    "min_plane_points": 40,
+    "min_plane_width_m": 0.18,
+    "min_plane_height_m": 0.12,
+    "max_target_facade_gap_m": 0.55,
+    "min_front_view_cosine": 0.3,
+    "min_view_baseline_m": 0.06,
+    "confirmation_span_s": 0.3,
+    "max_normal_spread_rad": 0.12,
+    "max_center_spread_m": 0.1,
+    "association_angle_rad": 0.35,
+    "association_center_m": 0.18,
+    "memory_s": 20.0,
+    "pose_freshness_s": 1.2,
+    "station_observation_timeout_s": 6.0,
+    "surface_prompts": {},
+    "allow_partial_reconfirmation": true,
+    "verified_memory_s": 60.0,
+    "partial_plane_tolerance_m": 0.08
+  },
+  "hierarchical": {
+    "enabled": true,
+    "fine_planning_distance_m": 1.05,
+    "cruise_planner_budget_s": 0.55,
+    "fine_planner_budget_s": 1.5,
+    "transit_horizon_m": 1.7,
+    "rolling_replan_distance_m": 0.35,
+    "parking_tolerance_m": 0.025,
+    "parking_reserve_m": 0.03,
+    "parking_settle_s": 0.3,
+    "parking_standoffs_m": [
+      0.75,
+      0.8,
+      0.85,
+      1.05,
+      1.2
+    ],
+    "idle_timeout_s": 3.0,
+    "max_failed_station_checks": 6
+  },
+  "online_mapping": {
+    "near_untrusted_m": 0.45,
+    "trusted_depth_start_m": 0.8,
+    "far_depth_m": 3.5,
+    "depth_edge_relative_jump": 0.35,
+    "edge_reliability_multiplier": 0.2,
+    "free_min_reliability": 0.65,
+    "hit_min_reliability": 0.45,
+    "target_min_reliability": 0.55,
+    "near_guard_depth_m": 0.8,
+    "near_guard_age_s": 1.0,
+    "clear_observations": 2,
+    "clear_view_translation_m": 0.035,
+    "clear_view_rotation_rad": 0.06,
+    "semantic_half_life_s": 15.0,
+    "semantic_history_weight_cap": 1.5,
+    "effective_command_m_s": 0.003,
+    "effective_translation_m": 0.004,
+    "dynamic_pedestrians_enabled": false
+  },
+  "visualization": {
+    "synchronized_dashboard": true,
+    "depth_range_m": [
+      0.15,
+      5.0
+    ],
+    "semantic_range": [
+      0.1,
+      0.4
+    ],
+    "maps_panel_pixels": [
+      384,
+      288
+    ],
+    "include_physical_reference": true,
+    "embedded_media": true
+  },
+  "rendering": {
+    "width": 1280,
+    "height": 960,
+    "rt_subframes": 2
+  },
+  "navigation_safety": {
+    "enabled": true,
+    "require_full_startup_panorama": true,
+    "depth_lower_scale": 0.8,
+    "live_guard_range_m": 2.5,
+    "live_guard_age_s": 0.35,
+    "uncertainty_margin_fraction": 0.25,
+    "max_extra_margin_m": 0.04,
+    "clearance_cost_weight": 3.0,
+    "prediction_horizon_s": 0.25,
+    "cruise_clearance_m": 0.2,
+    "minimum_speed_m_s": 0.04,
+    "escape_speed_m_s": 0.06,
+    "escape_hard_margin_m": 0.03,
+    "startup_escape_budget_s": 8.0
+  },
+  "active_exploration": {
+    "enabled": true,
+    "minimum_goal_distance_m": 0.55,
+    "maximum_goal_distance_m": 3.0,
+    "waypoint_horizon_m": 1.5,
+    "semantic_weight": 4.0,
+    "information_weight": 1.5,
+    "visit_weight": 1.2,
+    "progress_timeout_s": 45.0,
+    "progress_distance_m": 0.15,
+    "new_area_m2": 0.35,
+    "scan_yaw_amplitude_rad": 0.24,
+    "scan_period_s": 5.0,
+    "recovery_scan_s": 5.0,
+    "recovery_translation_m": 0.18,
+    "frontier_candidate_count": 10,
+    "distance_cost_weight": 0.05,
+    "reserve_observation_turn": true,
+    "minimum_observation_travel_m": 0.5,
+    "exact_observation_clearance": true,
+    "score_actual_waypoint": true
+  },
+  "lidar": {
+    "enabled": true,
+    "model": "SLAMTEC RPLIDAR C1-like native PhysX raycast profile",
+    "native_vendor_certified": false,
+    "scan_hz": 10,
+    "samples_per_scan": 500,
+    "sample_hz": 5000,
+    "min_range_m": 0.05,
+    "max_range_m": 12.0,
+    "mapping_range_m": 5.0,
+    "measurement_bound_m": 0.03,
+    "range_quantization_m": 0.015,
+    "nominal_elevation_deg": 0.0,
+    "base_from_lidar_translation_m": [
+      0.2,
+      0.0,
+      0.31
+    ],
+    "instantaneous_scan": true,
+    "noise_model": "bounded uniform plus 15mm quantization; approximation, not calibrated C1 statistics",
+    "seed": 20261021,
+    "backend": "physx_raycast_with_static_cad_self_occlusion",
+    "self_occlusion_file": "config/c1_self_occlusion.json",
+    "rtx_probe": "assets/v76/c1_probe"
+  },
+  "forward_navigation": {
+    "enabled": true,
+    "lookahead_m": 0.45,
+    "drive_heading_gate_rad": 0.65,
+    "moving_angular_limit_rad_s": 0.75,
+    "turn_speed_rad_s": 1.0,
+    "turn_tolerance_rad": 0.04,
+    "rolling_replan_distance_m": 0.35,
+    "parking_position_tolerance_m": 0.015,
+    "parking_settle_s": 0.3,
+    "parking_reanchor_distance_m": 0.12,
+    "terminal_timeout_s": 10.0,
+    "recovery_reverse_budget_m": 0.12,
+    "turn_forward_clearance_recovery": true
+  },
+  "axis_docking": {
+    "enabled": true,
+    "standoffs_m": [
+      0.5,
+      0.525,
+      0.55,
+      0.575,
+      0.6,
+      0.625,
+      0.65,
+      0.675,
+      0.7,
+      0.725,
+      0.75,
+      0.775,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "axis_reanchor_distance_m": 0.05,
+    "axis_reanchor_angle_rad": 0.15,
+    "station_invalid_hold_s": 0.4,
+    "blocked_route_timeout_s": 6.0,
+    "handoff_distance_error_m": 0.2,
+    "precision_clearance_m": 0.025,
+    "precision_min_inliers": 200,
+    "precision_max_icp_rmse_m": 0.02,
+    "precision_max_condition": 8.0,
+    "tracking_seed_memory_s": 60.0,
+    "tracking_min_score": 0.7
+  },
+  "target_pursuit": {
+    "enabled": true,
+    "memory_s": 45.0,
+    "association_distance_m": 0.8
+  },
+  "boundary_docking": {
+    "enabled": true,
+    "support_search_radius_m": 1.6
+  },
+  "continuous_docking": {
+    "enabled": true,
+    "approach_timeout_s": 14.0,
+    "progress_distance_m": 0.08,
+    "view_retry_cooldown_s": 12.0,
+    "staging_lateral_offsets_m": [
+      -0.3,
+      -0.2,
+      -0.1,
+      0.0,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "endpoint_braking": true,
+    "progress_aware_blocked_budget": true,
+    "adaptive_capture_standoff": true,
+    "checked_inspection_turn": true,
+    "centered_staging_cost": 3.0,
+    "progress_target_range": true,
+    "station_region": false,
+    "geometry_before_station": false,
+    "visual_source_ledger": true
+  },
+  "rgb_height_guard": {
+    "enabled": false,
+    "update_period_s": 0.2,
+    "height_coverage": "low vertical obstacles below C1 only; not full-height clearance",
+    "translation_confirmation": true
+  },
+  "ray_refinement": {
+    "enabled": true,
+    "scope": "Current and independent raw C1 sector queries; map cells and footprint margins unchanged"
+  },
+  "metric_front": {
+    "enabled": false,
+    "cache_s": 1.2,
+    "source_translation_m": 0.1,
+    "seed_interval_s": 0.7,
+    "max_features": 1200,
+    "max_keyframes": 4,
+    "min_baseline_m": 0.1,
+    "max_baseline_m": 0.4,
+    "fit_period_s": 0.3,
+    "height_max_m": 0.8,
+    "min_plane_points": 30,
+    "min_plane_width_m": 0.3,
+    "min_plane_height_m": 0.12,
+    "max_plane_rmse_m": 0.02,
+    "max_reprojection_px": 0.6,
+    "independent_sources": 3,
+    "max_consensus_sources": 5,
+    "consensus_angle_rad": 0.08,
+    "consensus_range_m": 0.045,
+    "center_min_incidence": 0.9,
+    "center_consistency_m": 0.06,
+    "memory_s": 60.0,
+    "center_estimator": "projected_world_extent"
+  },
+  "docking_transitions": {
+    "enabled": true,
+    "frontal_confirmation_seconds": 2.5,
+    "frontal_confirmation_turn_rad": 0.08,
+    "emergency_brake_timeout_s": 1.5,
+    "source_relative_frustum_views": true,
+    "frustum_brake_seconds": 1.5,
+    "frustum_observation_seconds": 4.0,
+    "frustum_margin_px": 8.0,
+    "frustum_separation_rad": 0.075,
+    "frustum_heading_tolerance_rad": 0.004,
+    "frustum_view_wait_seconds": 0.8,
+    "frustum_turn_speed_rad_s": 0.45,
+    "adaptive_entry_distances_m": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.5,
+      0.7
+    ],
+    "metric_station_geometry_checks": true,
+    "recovery_corridor_max_distance_m": 0.9,
+    "recovery_plan_from_braked_pose": true,
+    "finish_paired_route_before_capture": true
+  },
+  "visual_tracking_extent": {
+    "enabled": true,
+    "scope": "A complete current SAM mask may contain the classified projected seed: >=95% seed coverage, >=0.70 IoU, <=1.4 area ratio, score>=0.7. Actual overlap remains recorded. No semantic reseeding or 3D landmark updates."
+  },
+  "inspection_observation": {
+    "enabled": false,
+    "angular_settle_timeout_s": 2.5,
+    "fresh_observation_timeout_s": 0.8,
+    "check_period_s": 0.3,
+    "endpoint_radius_m": 0.035,
+    "immobility_cost_m": 0.75,
+    "finish_route_before_feedback": true
+  },
+  "task_recovery": {
+    "enabled": false,
+    "recovery_renewal_enabled": true,
+    "weak_cue_search_enabled": true,
+    "renewal_distance_m": 0.6,
+    "renewal_forward_seconds": 2.0,
+    "renewal_target_progress_m": 0.3,
+    "renewal_new_area_m2": 0.35
+  },
+  "late_station_approach": {
+    "enabled": false,
+    "scope": "A completed parking route and an actual stop with a current geometry-qualified image may propose at most one closer configured standoff. Ordinary known-space checks remain mandatory; movement clears old final confirmation. C1 and RGB metric arrival views each require their own current geometry."
+  },
+  "station_perception": {
+    "reserved_parking_tracking": true,
+    "scope": "Text-first SAM with a causal classified seed only after completed reserved parking, actual stop and current C1 pose; arrival geometry unchanged"
+  },
+  "practical_motion": {
+    "enabled": true,
+    "cruise_speed_m_s": 0.3,
+    "turn_speed_rad_s": 0.8,
+    "position_tolerance_m": 0.1,
+    "lateral_tolerance_m": 0.12,
+    "heading_tolerance_rad": 0.16,
+    "visual_bearing_tolerance_rad": 0.3,
+    "planner_budget_s": 0.65,
+    "minimum_replan_interval_s": 0.75,
+    "blocked_timeout_s": 8.0,
+    "alignment_timeout_s": 5.0,
+    "verification_timeout_s": 5.0,
+    "evaluation_only_position_tolerance_m": 0.2,
+    "evaluation_only_heading_tolerance_rad": 0.3,
+    "task_contract": "Approach the estimated selected goal, face target, current target visible, no collision; avoid repeated tiny corrections; benchmark reference is not a policy input",
+    "execution_contract": "Receiver-owned0.20s simulation-time expiry, independent30Hz control, full discrete acceleration and braking check at ordinary margin",
+    "bounded_blocked_recovery": true,
+    "single_visual_heading_correction": true,
+    "stopped_station_images": true,
+    "view_and_heading_deadband": true,
+    "waypoint_camera_survey": true,
+    "planning_extra_margin_m": 0.04,
+    "current_scan_stop_recovery": true,
+    "scan_stop_margin_m": 0.05,
+    "cached_parking_geometry": true,
+    "parking_geometry_memory_s": 30.0,
+    "visual_heading_for_depth_target": true
+  },
+  "sensor_contract": "C1-only local scan matching and occupancy; RGB semantic identity, bearing and current visibility; SAM-positive target-only RGB depth; no sensor depth, oracle pose or reference endpoint in policy",
+  "laser_targeting": {
+    "bearing_waypoints": true,
+    "geometric_identity": true,
+    "allow_verified_support_goal": true,
+    "require_verified_approach": true,
+    "project_verified_object_center": true,
+    "replace_provisional_axis": true
+  },
+  "target_depth": {
+    "enabled": true,
+    "provider": "moge2",
+    "use_for_occupancy": false,
+    "erosion_pixels": 1,
+    "minimum_pixels": 60,
+    "minimum_valid_fraction": 0.6,
+    "minimum_depth_m": 0.45,
+    "maximum_depth_m": 8.0,
+    "maximum_mad_m": 0.25,
+    "maximum_relative_mad": 0.15,
+    "minimum_uncertainty_m": 0.1,
+    "relative_uncertainty": 0.08,
+    "confirmation_observations": 2,
+    "confirmation_span_s": 0.3,
+    "confirmation_memory_s": 5.0,
+    "confirmation_spread_m": 0.4,
+    "guard_background_support": true,
+    "background_plane_tolerance_m": 0.05,
+    "orientation_memory_s": 3.0,
+    "refine_target_tangent": true,
+    "bearing_tangent_max_condition": 50.0
+  },
+  "edge_alignment": {
+    "enabled": true,
+    "minimum_points": 12,
+    "minimum_span_m": 0.15,
+    "maximum_rmse_m": 0.025,
+    "confirmation_scans": 3,
+    "confirmation_span_s": 0.2,
+    "confirmation_memory_s": 1.5,
+    "maximum_normal_spread_rad": 0.08726646259971647,
+    "maximum_center_spread_m": 0.12,
+    "selected_memory_s": 30.0,
+    "revision_hold_s": 0.5,
+    "revision_angle_rad": 0.17453292519943295,
+    "revision_lateral_m": 0.15,
+    "maximum_geometry_revisions": 1,
+    "route_lateral_tolerance_m": 0.04,
+    "capture_lateral_tolerance_m": 0.035,
+    "heading_tolerance_rad": 0.08726646259971647,
+    "visual_bearing_tolerance_rad": 0.13962634015954636,
+    "maximum_visual_trim_rad": 0.03490658503988659,
+    "maximum_position_corrections": 1,
+    "minimum_position_correction_m": 0.06,
+    "maximum_position_correction_m": 0.25,
+    "scope": "Lock a target-associated C1 edge and checked centerline parking pose; source timestamps preserved, current C1 braking and stopped target images required, at most one material geometry revision and one checked forward-only lateral correction. Benchmark references are evaluation-only.",
+    "current_pose_capture": true,
+    "candidate_memory_s": 8.0,
+    "capture_standoff_slack_m": 0.08,
+    "current_pose_lateral_tolerance_m": 0.12,
+    "visual_trim_fine_control": true,
+    "current_pose_after_failed_routes": 2
+  },
+  "adaptive_startup": {
+    "enabled": true,
+    "coverage_stall_s": 2.5,
+    "maximum_startup_s": 30.0,
+    "allow_verified_target_exit": false,
+    "target_evidence_age_s": 2.0,
+    "route_probe_interval_s": 1.0,
+    "route_probe_budget_s": 0.65,
+    "maximum_relocations": 2,
+    "relocation_distances_m": [
+      0.2,
+      0.35
+    ],
+    "relocation_speed_m_s": 0.12,
+    "relocation_timeout_s": 9.0,
+    "blocked_wait_s": 2.0,
+    "current_scan_stop_recovery": true
+  },
+  "startup_egress": {
+    "enabled": true,
+    "maximum_radius_m": 0.45,
+    "maximum_speed_m_s": 0.12,
+    "maximum_unknown_padding_fraction": 0.12,
+    "maximum_total_distance_m": 0.6,
+    "maximum_probe_steps": 3,
+    "rotation_unknown_padding": true
+  },
+  "startup_active_observation": {
+    "enabled": true,
+    "peek_angle_rad": 0.18,
+    "maximum_peek_actions": 6,
+    "maximum_peek_travel_rad": 1.6,
+    "forward_distances_m": [
+      0.05,
+      0.1,
+      0.15
+    ],
+    "reverse_distances_m": [
+      0.06,
+      0.1
+    ],
+    "forward_speed_m_s": 0.08,
+    "reverse_speed_m_s": 0.06,
+    "maximum_translation_actions": 4,
+    "maximum_reverse_actions": 2,
+    "maximum_reverse_m": 0.2,
+    "action_timeout_s": 4.0,
+    "settle_s": 0.3,
+    "observe_s": 0.3,
+    "allow_checked_incremental_panorama": true
+  }
+}

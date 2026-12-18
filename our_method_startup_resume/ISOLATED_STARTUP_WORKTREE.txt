@@ -1,0 +1,1 @@
+Source clone of the main v11 runtime for bounded interrupted-move completion experiments. Main v11 remains frozen. Large model assets are symlinks. Outputs are shared; exact source snapshots remain per evaluation.

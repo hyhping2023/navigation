@@ -1,0 +1,69 @@
+[
+  {
+    "version_run": "test_v6_10_render1280_sub2_20261021",
+    "source_sha256": "51e01370f5b21b180884f295010fbacdac20e7485aa3e433376c3bc40c33188f",
+    "cases": 10,
+    "strict_successes": 0,
+    "outcomes": {
+      "navigation_stalled": 7,
+      "stopped_off_goal": 2,
+      "collision": 1
+    },
+    "collision_rate": 0.1
+  },
+  {
+    "version_run": "test_v62_moge2_10_20261021",
+    "source_sha256": "c6cb328e286f5f1ddf037114ad157683ec8b9a1d30d31f77a5785f217398658e",
+    "cases": 10,
+    "strict_successes": 0,
+    "outcomes": {
+      "initial_scan_blocked": 5,
+      "exploration_stalled": 3,
+      "timeout": 1,
+      "collision": 1
+    },
+    "collision_rate": 0.1
+  },
+  {
+    "version_run": "test_v7_c1_10_20261022",
+    "source_sha256": "fc49b06ac40e6833dd3dfddba52a3c88d62b08fa8d1c9e6008dc2e36ce9c7d30",
+    "cases": 10,
+    "strict_successes": 1,
+    "outcomes": {
+      "timeout": 3,
+      "exploration_stalled": 3,
+      "success": 1,
+      "stopped_off_goal": 3
+    },
+    "collision_rate": 0.0
+  },
+  {
+    "version_run": "test_v72_axis_10_20261022",
+    "source_sha256": "d45945cc521ee06b46c52b8b89cc553946f00c570eacbb58d2c4c58972d5e621",
+    "cases": 10,
+    "strict_successes": 1,
+    "outcomes": {
+      "success": 1,
+      "timeout": 1,
+      "docking_route_blocked": 6,
+      "navigation_stalled": 1,
+      "stopped_off_goal": 1
+    },
+    "collision_rate": 0.0
+  },
+  {
+    "version_run": "test_v73_boundary_10_20261022",
+    "source_sha256": "8ca7a293abb3c6bd1c4c2bad74dfcdd9cee07300a8093bfd156482c9ded8f6a6",
+    "cases": 10,
+    "strict_successes": 3,
+    "outcomes": {
+      "success": 3,
+      "stopped_off_goal": 3,
+      "timeout": 1,
+      "navigation_stalled": 1,
+      "collision": 1,
+      "rotation_braking_blocked": 1
+    },
+    "collision_rate": 0.1
+  }
+]

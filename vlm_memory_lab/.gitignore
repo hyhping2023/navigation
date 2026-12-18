@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+envs/
+weights/
+runs/
+datasets/

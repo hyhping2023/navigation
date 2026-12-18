@@ -1,0 +1,7 @@
+{
+  "initial_browser_check_issues": [
+    "Clicking the center of the table in a top view hit the fridge drawn on top; final checker uses exposed labels, rows and keyboard selection.",
+    "SVG group isVisible returned true despite computed display:none; final checker verifies actual computed display for overlay toggles."
+  ],
+  "navigation_scoring_changed": false
+}

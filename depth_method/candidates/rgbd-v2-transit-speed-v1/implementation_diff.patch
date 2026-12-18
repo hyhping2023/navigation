@@ -1,0 +1,235 @@
+--- parent/depth_method/adapters/async_control.py
++++ candidate/depth_method/adapters/async_control.py
+@@ -7,6 +7,7 @@
+ import threading
+ import time
+ from femto_dev.stage2_execution import ControlMailbox
++from femto_dev.stage2_motion_limits import stage2_linear_limit
+ 
+ 
+ class AsyncControlBridge:
+@@ -15,7 +16,8 @@
+             raise ValueError('The bridge owns wall-clock admission; use a receiver without its inline wall guard')
+         self.receiver=receiver;self.clock=clock;self.lock=threading.RLock()
+         self.mailbox=ControlMailbox(epoch,receiver.config['execution']['command_lease_s'],clock=clock,
+-            startup_angular_limit=receiver.config['development']['startup']['angular_speed_rad_s'])
++            startup_angular_limit=receiver.config['development']['startup']['angular_speed_rad_s'],
++            stage2_linear_limit=stage2_linear_limit(receiver.config['development'].get('stage2_navigation',{})))
+         self.delivered_sequence=-1
+ 
+     def update_world_version(self,geometry_epoch,map_revision):
+--- parent/depth_method/femto_dev/stage2_execution.py
++++ candidate/depth_method/femto_dev/stage2_execution.py
+@@ -9,10 +9,13 @@
+ 
+ 
+ class ControlMailbox:
+-    def __init__(self,epoch,lease_s,clock_id='local_monotonic',clock=time.monotonic,startup_angular_limit=.6):
++    def __init__(self,epoch,lease_s,clock_id='local_monotonic',clock=time.monotonic,startup_angular_limit=.6,stage2_linear_limit=.12):
+         self.epoch=epoch;self.lease_s=lease_s;self.clock_id=clock_id;self.clock=clock
+         self.version=None;self.packet=None;self.last_sequence=-1;self.last_reason='no_command'
+         self.startup_angular_limit=startup_angular_limit
++        if not math.isfinite(stage2_linear_limit) or not 0 < stage2_linear_limit <= .15:
++            raise ValueError('Stage-two mailbox speed exceeds the actuator contract')
++        self.stage2_linear_limit=stage2_linear_limit
+ 
+     def update_world_version(self,geometry_epoch,map_revision):
+         self.version=(int(geometry_epoch),int(map_revision))
+@@ -25,7 +28,7 @@
+             version=(int(packet['geometry_epoch']),int(packet['map_revision']))
+             command=np.asarray(packet['command_vw'],float)
+             stage=int(packet.get('stage',2))
+-            linear_limit=.0 if stage==1 else .03 if stage==3 else .12
++            linear_limit=.0 if stage==1 else .03 if stage==3 else self.stage2_linear_limit
+             angular_limit=self.startup_angular_limit if stage==1 else .2 if stage==3 else .4
+             valid=(packet['epoch']==self.epoch and packet['clock_id']==self.clock_id and
+                 self.version is not None and version==self.version and sequence>self.last_sequence and
+--- parent/depth_method/femto_dev/stage2_nav3d.py
++++ candidate/depth_method/femto_dev/stage2_nav3d.py
+@@ -23,6 +23,7 @@
+ from .stage2_docking3d import AnchoredSurfaceTracker, DockingCandidates
+ from rgbdnav.planning import advance, wrap
+ from rgbnav.motion_lease import leased_motion_safe
++from .stage2_motion_limits import stage2_linear_limit
+ 
+ 
+ def load_nav3d(path=None):
+@@ -46,8 +47,11 @@
+            ['prediction_writes_free_space','prediction_changes_localization_acceptance']):
+         raise ValueError('View predictions cannot authorize free space or localization')
+     search = settings['search']
++    speed_limit = stage2_linear_limit(settings, config['execution'])
++    if speed_limit > .12 and settings.get('depth_v2',{}).get('backend_mode') != 'full_height_single_map':
++        raise ValueError('The faster candidate is restricted to the full-height map motion checker')
+     if (not search['linear_speeds_m_s'] or
+-            any(not 0 < v <= .12 for v in search['linear_speeds_m_s']) or
++            any(not 0 < v <= speed_limit for v in search['linear_speeds_m_s']) or
+             any(not abs(w) <= .4 for w in search['angular_rates_rad_s']) or
+             not 0 < search['turn_rate_rad_s'] <= .4):
+         raise ValueError('Search primitives exceed the forward stage-2 motion contract')
+@@ -132,7 +136,8 @@
+         if config['development']['stage2_navigation'].get('wall_clock_receiver_guard',False):
+             from .stage2_execution import ControlMailbox
+             self.wall_mailbox=ControlMailbox(epoch,config['execution']['command_lease_s'],
+-                startup_angular_limit=config['development']['startup']['angular_speed_rad_s'])
++                startup_angular_limit=config['development']['startup']['angular_speed_rad_s'],
++                stage2_linear_limit=stage2_linear_limit(config['development']['stage2_navigation']))
+ 
+     def update_world_version(self,geometry_epoch,map_revision):
+         if self.wall_mailbox is not None:self.wall_mailbox.update_world_version(geometry_epoch,map_revision)
+@@ -143,9 +148,13 @@
+             return False
+         try:
+             command = np.asarray(packet['command_vw'],float)
++            settings = self.config['development']['stage2_navigation']
++            limit = stage2_linear_limit(settings) if packet['stage'] == 2 else .12
++            if packet['stage'] == 3 and 'stage2_linear_speed_limit_m_s' in settings:
++                limit = .03
+             if (command.shape != (2,) or not np.isfinite(command).all() or
+                     packet['stage'] in (2,3) and
+-                    not (0 <= command[0] <= .12 and abs(command[1]) <= .4)):
++                    not (0 <= command[0] <= limit and abs(command[1]) <= .4)):
+                 return False
+         except (KeyError,TypeError,ValueError):
+             return False
+@@ -265,8 +274,9 @@
+ 
+     def _gate(self, pose, command, duration=.4):
+         command = np.asarray(command,float)
++        limit = stage2_linear_limit(self.settings) if self.stage == 2 else .12
+         if (command.shape != (2,) or not np.isfinite(command).all() or command[0] < 0 or
+-                command[0] > .120001 or abs(command[1]) > .400001 or not command.any()):
++                command[0] > limit+1e-6 or abs(command[1]) > .400001 or not command.any()):
+             return False
+         valid,report = self.checker.motion(pose,command,duration,details=True)
+         if not valid:
+--- parent/depth_method/rgbd_v2/configuration.py
++++ candidate/depth_method/rgbd_v2/configuration.py
+@@ -10,6 +10,11 @@
+     from .staged_approach import configure as configure_staging
+     configure_staging(config)
+     settings=config['development']['stage2_navigation'];v2=settings['depth_v2']
++    from femto_dev.stage2_motion_limits import stage2_linear_limit
++    speed_limit = stage2_linear_limit(settings, config['execution'])
++    transit = v2.get('continuous_transit', {})
++    if transit.get('enabled') and transit.get('cruise_speed_m_s', .12) > speed_limit:
++        raise ValueError('Continuous transit exceeds the shared stage-two speed limit')
+     if v2.get('backend_mode')=='full_height_single_map':
+         from .full_height_map import apply_contract
+         from .target_acquisition import configure
+--- parent/depth_method/rgbd_v2/continuous_transit.py
++++ candidate/depth_method/rgbd_v2/continuous_transit.py
+@@ -13,7 +13,10 @@
+ class ContinuousTransit:
+     def __init__(self, settings):
+         self.settings = dict(settings)
++        cruise = settings.get('cruise_speed_m_s', .12)
+         if (settings.get('revision') != 'rgbd-v2-continuous-transit-v1' or
++                not isinstance(cruise, (int, float)) or isinstance(cruise, bool) or
++                not math.isfinite(cruise) or not 0 < cruise <= .15 or
+                 not 0.15 <= settings['maximum_distance_m'] <= 0.9 or
+                 not 0.1 <= settings['lookahead_m'] <= 0.4 or
+                 not 0.015 <= settings['arrival_distance_m'] <= 0.05 or
+@@ -146,7 +149,7 @@
+         forward = (abs(error) <= p['blend_turn_rad'] if a['phase'] == 'turn' else abs(error) <= 0.45)
+         if forward:
+             # Decelerate only at this checkpoint, not each planner sample.
+-            cruise = min(0.12, max(0.015, 1.2*(remaining-p['arrival_distance_m']/2)))
++            cruise = min(p.get('cruise_speed_m_s', .12), max(0.015, 1.2*(remaining-p['arrival_distance_m']/2)))
+             curvature = 2*math.sin(error)/max(float(np.linalg.norm(aim)), 0.08)
+             for speed in sorted(set([cruise, min(cruise, .08), min(cruise, .04)]), reverse=True):
+                 command = np.array([speed, float(np.clip(speed*curvature, -.4, .4))])
+@@ -154,6 +157,7 @@
+                     a['phase'] = 'drive'
+                     self._diagnostic('continuous_forward', remaining_m=remaining,
+                         cross_track_m=cross, heading_error_rad=error,
++                        cruise_speed_limit_m_s=p.get('cruise_speed_m_s', .12),
+                         current_command_certified=True)
+                     return command
+         # A large initial rotation is intentional. Once driving, an unsafe
+--- parent/depth_method/rgbd_v2/plane_navigation.py
++++ candidate/depth_method/rgbd_v2/plane_navigation.py
+@@ -406,16 +406,18 @@
+ 
+     def certify_native_lease(self, pose, previous, requested):
+         from .lease_verification import certify_native_lease
++        from femto_dev.stage2_motion_limits import stage2_linear_limit
++        limit = stage2_linear_limit(self.grid.config['development']['stage2_navigation'])
+         requested, previous = np.asarray(requested, float), np.asarray(previous, float)
+         if (requested.shape != (2,) or previous.shape != (2,) or
+                 not np.isfinite([requested, previous]).all() or
+-                not 0 <= requested[0] <= .12 or abs(previous[0]) > .12 or
++                not 0 <= requested[0] <= limit or abs(previous[0]) > limit or
+                 abs(requested[1]) > .6 or abs(previous[1]) > .6): return False
+         if self.startup_rotation:
+             drift = self.grid.config['development']['startup']['maximum_center_drift_m']
+             if (requested[0] != 0 or abs(previous[0]) > .005 or self.anchor is None or
+                     np.linalg.norm(np.asarray(pose)[:2]-self.anchor[:2]) > drift): return False
+-        extra = (.12+self.body.radius*.6)/(2*self.grid.config['execution']['control_hz'])
++        extra = (limit+self.body.radius*.6)/(2*self.grid.config['execution']['control_hz'])
+         active = self._with_extra(extra)
+         valid = certify_native_lease(active, pose, previous, requested)
+         self.last_report = active.last_report
+--- parent/depth_method/rgbd_v2/planner.py
++++ candidate/depth_method/rgbd_v2/planner.py
+@@ -11,12 +11,13 @@
+                  yaw_step=.12,max_expansions=700,wall_budget_s=1.,
+                  linear_speeds=(.12,.06),angular_rates=(0.,.3,-.3),turn_rate=.3,
+                  position_tolerance=.05,yaw_tolerance=.08,minimum_work_units=0,progressive_root_search=False,
+-                 direct_goal_connection=False):
++                 direct_goal_connection=False,linear_speed_limit=.12):
+         if (not np.isfinite([horizon_m,primitive_s,xy_step,yaw_step,wall_budget_s,
+                              turn_rate,position_tolerance,yaw_tolerance]).all() or
+                 min(horizon_m,primitive_s,xy_step,yaw_step,wall_budget_s,turn_rate,
+                     position_tolerance,yaw_tolerance)<=0 or max_expansions<=0 or
+-                not linear_speeds or any(not 0<v<=.12 for v in linear_speeds) or
++                not math.isfinite(linear_speed_limit) or not 0<linear_speed_limit<=.15 or
++                not linear_speeds or any(not 0<v<=linear_speed_limit for v in linear_speeds) or
+                 any(not np.isfinite(w) or abs(w)>.4 for w in angular_rates) or turn_rate>.4):
+             raise ValueError('Invalid forward search settings')
+         self.checker=checker;self.horizon=horizon_m;self.duration=primitive_s
+--- parent/depth_method/rgbd_v2/planner_adapter.py
++++ candidate/depth_method/rgbd_v2/planner_adapter.py
+@@ -34,6 +34,8 @@
+ 
+ class RoutePlannerAdapter:
+     def __init__(self,config):
++        from femto_dev.stage2_motion_limits import stage2_linear_limit
++        self.speed_limit=stage2_linear_limit(config['development']['stage2_navigation'],config['execution'])
+         self.settings=config['development']['stage2_navigation']['search']
+         self.session=None;self.start_motion_predicate=None
+         self.sessions=OrderedDict();self.proposals=OrderedDict()
+@@ -69,7 +71,8 @@
+                 position_tolerance=p['goal_position_tolerance_m'],yaw_tolerance=p['goal_yaw_tolerance_rad'],
+                 minimum_work_units=checker.v2.get('minimum_search_work_units',0),
+                 progressive_root_search=checker.v2.get('progressive_root_search',False),
+-                direct_goal_connection=bool(projected_map and p.get('direct_task_pose_connection',False)))
++                direct_goal_connection=bool(projected_map and p.get('direct_task_pose_connection',False)),
++                linear_speed_limit=self.speed_limit)
+             self.sessions[key]=planner
+             while len(self.sessions)>8:self.sessions.popitem(last=False)
+         planner.checker=native;self.sessions.move_to_end(key);self.session=planner
+--- parent/depth_method/rgbd_v2/policy.py
++++ candidate/depth_method/rgbd_v2/policy.py
+@@ -406,7 +406,8 @@
+         if not isinstance(self.checker,(DepthV2Checker,TwoPlaneChecker)) or self.checker.mode in ('off','shadow'):
+             return super()._lease_safe(pose,applied,command)
+         command=np.asarray(command,float)
+-        linear_limit=0. if self.stage==1 else .03 if self.stage==3 else .12
++        from femto_dev.stage2_motion_limits import stage2_linear_limit
++        linear_limit=0. if self.stage==1 else .03 if self.stage==3 else stage2_linear_limit(getattr(self,'settings',{}))
+         angular_limit=.6 if self.stage==1 else .2 if self.stage==3 else .4
+         if command.shape!=(2,) or not 0<=command[0]<=linear_limit or abs(command[1])>angular_limit:return False
+         if isinstance(self.checker,TwoPlaneChecker):
+@@ -428,8 +429,10 @@
+         if not isinstance(self.checker,(DepthV2Checker,TwoPlaneChecker)) or self.checker.mode in ('off','shadow'):
+             return super()._gate(pose,command,duration)
+         command=np.asarray(command,float)
++        from femto_dev.stage2_motion_limits import stage2_linear_limit
++        limit=stage2_linear_limit(getattr(self,'settings',{})) if self.stage==2 else .12
+         if (command.shape!=(2,) or not np.isfinite(command).all() or not command.any() or
+-                command[0]<0 or command[0]>.12 or abs(command[1])>.4):return False
++                command[0]<0 or command[0]>limit or abs(command[1])>.4):return False
+         if isinstance(self.checker,TwoPlaneChecker):
+             self.checker.startup_rotation=self.stage==1
+         if (not self.checker.motion(pose,command,duration) or

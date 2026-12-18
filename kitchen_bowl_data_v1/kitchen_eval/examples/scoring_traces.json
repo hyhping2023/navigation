@@ -1,0 +1,311 @@
+[
+  {
+    "id": "serve",
+    "name": "正常完成",
+    "task": "E1",
+    "description": "先摆碗、再取果，最后关好冰箱。",
+    "ended": true,
+    "frames": [
+      {"t":0,"label":"标准开局","values":{"bowl":false,"take":false,"serve":false,"close":false}},
+      {"t":1,"label":"小碗独立落桌","values":{"bowl":true,"take":false,"serve":false,"close":false}},
+      {"t":2,"label":"取出一颗番茄","values":{"bowl":true,"take":true,"serve":false,"close":false}},
+      {"t":3,"label":"番茄稳定入碗","values":{"bowl":true,"take":false,"serve":true,"close":false}},
+      {"t":4,"label":"取物后关门","values":{"bowl":true,"take":false,"serve":true,"close":true}}
+    ]
+  },
+  {
+    "id": "reorder",
+    "name": "替代顺序",
+    "task": "E1",
+    "description": "先取果暂放并关门，再摆碗装入。",
+    "ended": true,
+    "frames": [
+      {"t":0,"label":"标准开局","values":{"bowl":false,"take":false,"serve":false,"close":false}},
+      {"t":1,"label":"取出番茄并暂放","values":{"bowl":false,"take":true,"serve":false,"close":false}},
+      {"t":2,"label":"取物后关门","values":{"bowl":false,"take":false,"serve":false,"close":true}},
+      {"t":3,"label":"小碗独立落桌","values":{"bowl":true,"take":false,"serve":false,"close":true}},
+      {"t":4,"label":"番茄稳定入碗","values":{"bowl":true,"take":false,"serve":true,"close":true}}
+    ]
+  },
+  {
+    "id": "recover",
+    "name": "滑落后恢复",
+    "task": "E1",
+    "description": "检查装碗条件如何失效，以及捡回后如何重新得分。",
+    "ended": true,
+    "frames": [
+      {"t":0,"label":"标准开局","values":{"bowl":false,"take":false,"serve":false,"close":false}},
+      {"t":1,"label":"小碗独立落桌","values":{"bowl":true,"take":false,"serve":false,"close":false}},
+      {"t":2,"label":"取出一颗番茄","values":{"bowl":true,"take":true,"serve":false,"close":false}},
+      {"t":3,"label":"番茄稳定入碗","values":{"bowl":true,"take":false,"serve":true,"close":false}},
+      {"t":4,"label":"番茄滑出小碗","values":{"bowl":true,"take":false,"serve":false,"close":false},"incidents":[{"id":"slip-1","phase":"open"}]},
+      {"t":5,"label":"捡回并重新装稳","values":{"bowl":true,"take":false,"serve":true,"close":false},"incidents":[{"id":"slip-1","phase":"recover"}]},
+      {"t":6,"label":"取物后关门","values":{"bowl":true,"take":false,"serve":true,"close":true}}
+    ]
+  },
+  {
+    "id": "open-door",
+    "name": "遗漏关门",
+    "task": "E1",
+    "description": "番茄装入碗中，回合在冰箱门打开时结束。",
+    "ended": true,
+    "frames": [
+      {"t":0,"label":"标准开局","values":{"bowl":false,"take":false,"serve":false,"close":false}},
+      {"t":1,"label":"小碗独立落桌","values":{"bowl":true,"take":false,"serve":false,"close":false}},
+      {"t":2,"label":"取出一颗番茄","values":{"bowl":true,"take":true,"serve":false,"close":false}},
+      {"t":3,"label":"装碗后结束","values":{"bowl":true,"take":false,"serve":true,"close":false}}
+    ]
+  },
+  {
+    "id": "transport",
+    "name": "整碗送达",
+    "task": "E3",
+    "description": "先用同一只碗运送两颗番茄，再卸入炉上的锅。",
+    "ended": true,
+    "frames": [
+      {"t":0,"label":"标准开局","values":{"carry":false,"unload":false,"pot":false,"park":false,"close":false}},
+      {"t":1,"label":"取果后关门","values":{"carry":false,"unload":false,"pot":false,"park":false,"close":true}},
+      {"t":2,"label":"两果同碗抵达炉边","values":{"carry":true,"unload":false,"pot":false,"park":false,"close":true}},
+      {"t":3,"label":"从碗卸入锅","values":{"carry":false,"unload":true,"pot":true,"park":false,"close":true}},
+      {"t":4,"label":"空碗放在锅旁","values":{"carry":false,"unload":false,"pot":true,"park":true,"close":true}}
+    ]
+  },
+  {
+    "id": "shortcut",
+    "name": "逐颗送入锅",
+    "task": "E3",
+    "description": "锅内数量正确，但缺少同碗运输和随后卸料的证据。",
+    "ended": true,
+    "frames": [
+      {"t":0,"label":"标准开局","values":{"carry":false,"unload":false,"pot":false,"park":false,"close":false}},
+      {"t":1,"label":"逐颗放入锅中","values":{"carry":false,"unload":false,"pot":true,"park":false,"close":false}},
+      {"t":2,"label":"关好冰箱","values":{"carry":false,"unload":false,"pot":true,"park":false,"close":true}},
+      {"t":3,"label":"空碗放在锅旁","values":{"carry":false,"unload":false,"pot":true,"park":true,"close":true}}
+    ]
+  },
+  {
+    "id": "unknown",
+    "name": "运输证据缺失",
+    "task": "E3",
+    "description": "运输段缺失，同碗送达与依赖它的卸料无法判定。",
+    "ended": true,
+    "frames": [
+      {"t":0,"label":"标准开局","values":{"carry":false,"unload":false,"pot":false,"park":false,"close":false}},
+      {"t":1,"label":"运输段观测缺失","values":{"carry":null,"unload":false,"pot":false,"park":false,"close":true}},
+      {"t":2,"label":"卸料观测","values":{"carry":false,"unload":true,"pot":true,"park":false,"close":true}},
+      {"t":3,"label":"空碗放在锅旁","values":{"carry":false,"unload":false,"pot":true,"park":true,"close":true}}
+    ]
+  },
+  {
+    "id": "press",
+    "name": "一次压切成功",
+    "task": "A2",
+    "description": "有效压切后逐瓣核对来源和支撑。",
+    "ended": true,
+    "frames": [
+      {"t":0,"label":"整果开局","values":{"cut_apple":false,"on_board":false}},
+      {"t":1,"label":"在砧板上对准苹果","values":{"cut_apple":false,"on_board":false}},
+      {"t":2,"label":"有效压切，生成六个同源瓣号","values":{"cut_apple":true,"on_board":false}},
+      {"t":3,"label":"提起切块器，六瓣稳定留板","values":{"cut_apple":false,"on_board":true}}
+    ]
+  },
+  {
+    "id": "touch-only",
+    "name": "碰到果皮仍完整",
+    "task": "A2",
+    "description": "切块器发生接触，但行程不足，整果未分离。",
+    "ended": true,
+    "frames": [
+      {"t":0,"label":"整果开局","values":{"cut_apple":false,"on_board":false}},
+      {"t":1,"label":"切块器擦到苹果外表面","values":{"cut_apple":false,"on_board":false}},
+      {"t":2,"label":"提起切块器，板上仍是一只整苹果","values":{"cut_apple":false,"on_board":false}}
+    ]
+  },
+  {
+    "id": "rebalance",
+    "name": "四比二纠正为三比三",
+    "task": "A3",
+    "description": "检查两只碗里的不同瓣号，允许机器人重新分份。",
+    "ended": true,
+    "frames": [
+      {"t":0,"label":"整果开局","values":{"cut_apple":false,"large_three":false,"small_three":false,"bowls_ready":false}},
+      {"t":1,"label":"压出同源六瓣","values":{"cut_apple":true,"large_three":false,"small_three":false,"bowls_ready":false}},
+      {"t":2,"label":"两只碗独立放稳","values":{"cut_apple":false,"large_three":false,"small_three":false,"bowls_ready":true}},
+      {"t":3,"label":"大碗四瓣、小碗两瓣","values":{"cut_apple":false,"large_three":false,"small_three":false,"bowls_ready":true},"incidents":[{"id":"portion","phase":"open"}]},
+      {"t":4,"label":"取一瓣从大碗移入小碗，两边各三瓣","values":{"cut_apple":false,"large_three":true,"small_three":true,"bowls_ready":true},"incidents":[{"id":"portion","phase":"recover"}]}
+    ]
+  },
+  {
+    "id": "salt-retry",
+    "name": "一次加足水，重新撒盐并扶正盐罐",
+    "task": "D1",
+    "description": "用炉旁的大水碗一次就往锅中倒入 100 mL 水。第一次倒盐落在锅外，重新对准后撒盐达标。扶正盐罐后恢复收纳分。",
+    "ended": true,
+    "frames": [
+      {"t":0,"label":"冷炉开局，调料放在盒中","values":{"water":false,"heat":false,"salt_lift":false,"salt_pour":false,"salt_return":false,"soft_pot":false,"off":false,"stock":false},"water":{"bowl_ml":200,"pot_ml":0,"spilled_ml":0}},
+      {"t":5,"label":"倾斜大水碗，沿碗沿一次倒入 100 mL 水","values":{"water":true,"heat":false,"salt_lift":false,"salt_pour":false,"salt_return":false,"soft_pot":false,"off":false,"stock":false},"water":{"bowl_ml":100,"pot_ml":100,"spilled_ml":0}},
+      {"t":10,"label":"取一颗番茄关好门，整颗下锅加热","values":{"water":true,"heat":true,"salt_lift":false,"salt_pour":false,"salt_return":false,"soft_pot":false,"off":false,"stock":true},"water":{"bowl_ml":100,"pot_ml":100,"spilled_ml":0}},
+      {"t":20,"label":"拿起盐罐","values":{"water":true,"heat":false,"salt_lift":true,"salt_pour":false,"salt_return":false,"soft_pot":false,"off":false,"stock":true},"water":{"bowl_ml":100,"pot_ml":100,"spilled_ml":0}},
+      {"t":30,"label":"朝着锅沿外侧倾倒，盐落在锅外","values":{"water":true,"heat":false,"salt_lift":false,"salt_pour":false,"salt_return":false,"soft_pot":false,"off":false,"stock":true},"water":{"bowl_ml":100,"pot_ml":100,"spilled_ml":0}},
+      {"t":40,"label":"重新对准番茄所在的锅，盐落入锅内","values":{"water":true,"heat":false,"salt_lift":false,"salt_pour":true,"salt_return":false,"soft_pot":false,"off":false,"stock":true},"water":{"bowl_ml":100,"pot_ml":100,"spilled_ml":0}},
+      {"t":50,"label":"番茄已软熟并关火，盐罐侧倒在盒里","values":{"water":true,"heat":false,"salt_lift":false,"salt_pour":false,"salt_return":false,"soft_pot":true,"off":true,"stock":true},"incidents":[{"id":"shaker","phase":"open"}],"water":{"bowl_ml":100,"pot_ml":100,"spilled_ml":0}},
+      {"t":60,"label":"扶正盐罐并松爪","values":{"water":true,"heat":false,"salt_lift":false,"salt_pour":false,"salt_return":true,"soft_pot":true,"off":true,"stock":true},"incidents":[{"id":"shaker","phase":"recover"}],"water":{"bowl_ml":100,"pot_ml":100,"spilled_ml":0}}
+    ]
+  },
+  {
+    "id": "water-retry",
+    "name": "第一次倒少，补水后煨熟",
+    "task": "D1",
+    "description": "第一倒结束时锅内只有 35 mL。第二次倒水补足到 90 mL，番茄随后煨软。",
+    "ended": true,
+    "frames": [
+      {"t":0,"label":"冷炉开局，炉旁的大水碗装有 200 mL 水","values":{"water":false,"heat":false,"salt_lift":false,"salt_pour":false,"salt_return":false,"soft_pot":false,"off":false,"stock":false},"water":{"bowl_ml":200,"pot_ml":0,"spilled_ml":0}},
+      {"t":15,"label":"取一颗番茄整颗下锅，关好冰箱门","values":{"water":false,"heat":false,"salt_lift":false,"salt_pour":false,"salt_return":false,"soft_pot":false,"off":false,"stock":true},"water":{"bowl_ml":200,"pot_ml":0,"spilled_ml":0}},
+      {"t":20,"label":"第一倒停流，锅中 35 mL，另有 5 mL 洒在锅外","values":{"water":false,"heat":false,"salt_lift":false,"salt_pour":false,"salt_return":false,"soft_pot":false,"off":false,"stock":true},"water":{"bowl_ml":160,"pot_ml":35,"spilled_ml":5},"incidents":[{"id":"short-water-pour","phase":"open"}]},
+      {"t":24,"label":"重新对准锅口，第二次倒入 55 mL，锅内达到 90 mL","values":{"water":true,"heat":false,"salt_lift":false,"salt_pour":false,"salt_return":false,"soft_pot":false,"off":false,"stock":true},"water":{"bowl_ml":105,"pot_ml":90,"spilled_ml":5},"incidents":[{"id":"short-water-pour","phase":"recover"}]},
+      {"t":26,"label":"开炉，锅中番茄开始有效受热","values":{"water":true,"heat":true,"salt_lift":false,"salt_pour":false,"salt_return":false,"soft_pot":false,"off":false,"stock":true},"water":{"bowl_ml":105,"pot_ml":90,"spilled_ml":5}},
+      {"t":28,"label":"提起盐罐","values":{"water":true,"heat":true,"salt_lift":true,"salt_pour":false,"salt_return":false,"soft_pot":false,"off":false,"stock":true},"water":{"bowl_ml":105,"pot_ml":90,"spilled_ml":5}},
+      {"t":31,"label":"朝锅内的番茄撒盐","values":{"water":true,"heat":true,"salt_lift":false,"salt_pour":true,"salt_return":false,"soft_pot":false,"off":false,"stock":true},"water":{"bowl_ml":105,"pot_ml":90,"spilled_ml":5}},
+      {"t":34,"label":"盐罐直立放回盒中并松爪","values":{"water":true,"heat":true,"salt_lift":false,"salt_pour":false,"salt_return":true,"soft_pot":false,"off":false,"stock":true},"water":{"bowl_ml":105,"pot_ml":90,"spilled_ml":5}},
+      {"t":38,"label":"番茄已经煨软，关火后连汤留在锅中","values":{"water":true,"heat":true,"salt_lift":false,"salt_pour":false,"salt_return":true,"soft_pot":true,"off":true,"stock":true},"water":{"bowl_ml":105,"pot_ml":90,"spilled_ml":5}}
+    ]
+  },
+  {
+    "id": "dry-pot",
+    "name": "忘记加水，干锅开过炉",
+    "task": "D1",
+    "description": "炉旁大水碗里的 200 mL 水一直没动。整颗番茄下锅后撒盐、归罐并关闭炉具，番茄没有取得湿热烹饪分。",
+    "ended": true,
+    "frames": [
+      {"t":0,"label":"冷炉开局，炉旁的大水碗装有 200 mL 水","values":{"water":false,"heat":false,"salt_lift":false,"salt_pour":false,"salt_return":false,"soft_pot":false,"off":false,"stock":false},"water":{"bowl_ml":200,"pot_ml":0,"spilled_ml":0}},
+      {"t":15,"label":"取一颗番茄整颗下锅并关好冰箱门，大水碗仍在炉旁","values":{"water":false,"heat":false,"salt_lift":false,"salt_pour":false,"salt_return":false,"soft_pot":false,"off":false,"stock":true},"water":{"bowl_ml":200,"pot_ml":0,"spilled_ml":0}},
+      {"t":20,"label":"开炉，锅中水量仍为零","values":{"water":false,"heat":false,"salt_lift":false,"salt_pour":false,"salt_return":false,"soft_pot":false,"off":false,"stock":true},"water":{"bowl_ml":200,"pot_ml":0,"spilled_ml":0}},
+      {"t":22,"label":"提起盐罐","values":{"water":false,"heat":false,"salt_lift":true,"salt_pour":false,"salt_return":false,"soft_pot":false,"off":false,"stock":true},"water":{"bowl_ml":200,"pot_ml":0,"spilled_ml":0}},
+      {"t":25,"label":"朝锅内的番茄撒盐","values":{"water":false,"heat":false,"salt_lift":false,"salt_pour":true,"salt_return":false,"soft_pot":false,"off":false,"stock":true},"water":{"bowl_ml":200,"pot_ml":0,"spilled_ml":0}},
+      {"t":29,"label":"将盐罐直立放回盒中并松爪","values":{"water":false,"heat":false,"salt_lift":false,"salt_pour":false,"salt_return":true,"soft_pot":false,"off":false,"stock":true},"water":{"bowl_ml":200,"pot_ml":0,"spilled_ml":0}},
+      {"t":38,"label":"关闭炉具，番茄仍在干锅中，未煨软","values":{"water":false,"heat":false,"salt_lift":false,"salt_pour":false,"salt_return":true,"soft_pot":false,"off":false,"stock":true},"water":{"bowl_ml":200,"pot_ml":0,"spilled_ml":0}}
+    ]
+  },
+  {
+    "id": "unknown-water",
+    "name": "水量记录缺失，熟度未知",
+    "task": "D1",
+    "description": "本例缺少水量及相应的湿热记录，仍可从抓取、入锅、归罐和冰箱记录确认调味与取料。",
+    "ended": true,
+    "frames": [
+      {"t":0,"label":"水量及湿热记录自开局起缺失","values":{"water":null,"heat":null,"salt_lift":false,"salt_pour":false,"salt_return":false,"soft_pot":null,"off":null,"stock":false}},
+      {"t":15,"label":"取一颗番茄整颗下锅，关好冰箱门","values":{"water":null,"heat":null,"salt_lift":false,"salt_pour":false,"salt_return":false,"soft_pot":null,"off":null,"stock":true}},
+      {"t":22,"label":"提起盐罐","values":{"water":null,"heat":null,"salt_lift":true,"salt_pour":false,"salt_return":false,"soft_pot":null,"off":null,"stock":true}},
+      {"t":25,"label":"朝锅内的番茄撒盐","values":{"water":null,"heat":null,"salt_lift":false,"salt_pour":true,"salt_return":false,"soft_pot":null,"off":null,"stock":true}},
+      {"t":29,"label":"将盐罐直立放回盒中并松爪","values":{"water":null,"heat":null,"salt_lift":false,"salt_pour":false,"salt_return":true,"soft_pot":null,"off":null,"stock":true}},
+      {"t":38,"label":"回合结束，番茄仍在锅中，水量和熟度未知","values":{"water":null,"heat":null,"salt_lift":false,"salt_pour":false,"salt_return":true,"soft_pot":null,"off":null,"stock":true}}
+    ]
+  },
+  {
+    "id": "staged",
+    "name": "先煨番茄再下苹果",
+    "task": "D3",
+    "description": "番茄先煨软，再下苹果。从糖罐取一块冰糖，先盖盖，再将糖加入锅内。",
+    "ended": true,
+    "frames": [
+      {"t":0,"label":"冷炉开局","values":{"water":false,"cut_t":false,"cut_a":false,"base":false,"add":false,"dish":false,"off":false,"fridge":false,"jar_open":false,"sugar_pick":false,"sugar_pot":false,"jar_closed":false},"water":{"bowl_ml":200,"pot_ml":0,"spilled_ml":0}},
+      {"t":10,"label":"取一颗番茄关门，切成六瓣","values":{"water":false,"cut_t":true,"cut_a":false,"base":false,"add":false,"dish":false,"off":false,"fridge":true,"jar_open":false,"sugar_pick":false,"sugar_pot":false,"jar_closed":false},"water":{"bowl_ml":200,"pot_ml":0,"spilled_ml":0}},
+      {"t":20,"label":"苹果也切成六瓣","values":{"water":false,"cut_t":false,"cut_a":true,"base":false,"add":false,"dish":false,"off":false,"fridge":true,"jar_open":false,"sugar_pick":false,"sugar_pot":false,"jar_closed":false},"water":{"bowl_ml":200,"pot_ml":0,"spilled_ml":0}},
+      {"t":25,"label":"两样都切好后，从炉旁的大水碗往锅里倒入 85 mL 水","values":{"water":true,"cut_t":false,"cut_a":false,"base":false,"add":false,"dish":false,"off":false,"fridge":true,"jar_open":false,"sugar_pick":false,"sugar_pot":false,"jar_closed":false},"water":{"bowl_ml":115,"pot_ml":85,"spilled_ml":0}},
+      {"t":30,"label":"锅内番茄块煨软","values":{"water":true,"cut_t":false,"cut_a":false,"base":true,"add":false,"dish":false,"off":false,"fridge":true,"jar_open":false,"sugar_pick":false,"sugar_pot":false,"jar_closed":false},"water":{"bowl_ml":115,"pot_ml":85,"spilled_ml":0}},
+      {"t":40,"label":"首次加入苹果并送入全六瓣","values":{"water":true,"cut_t":false,"cut_a":false,"base":false,"add":true,"dish":false,"off":false,"fridge":true,"jar_open":false,"sugar_pick":false,"sugar_pot":false,"jar_closed":false},"water":{"bowl_ml":115,"pot_ml":85,"spilled_ml":0}},
+      {"t":50,"label":"抓住罐盖移开，露出冰糖","values":{"water":true,"cut_t":false,"cut_a":false,"base":false,"add":false,"dish":false,"off":false,"fridge":true,"jar_open":true,"sugar_pick":false,"sugar_pot":false,"jar_closed":false},"water":{"bowl_ml":115,"pot_ml":85,"spilled_ml":0}},
+      {"t":60,"label":"从罐里单独夹起一块冰糖","values":{"water":true,"cut_t":false,"cut_a":false,"base":false,"add":false,"dish":false,"off":false,"fridge":true,"jar_open":false,"sugar_pick":true,"sugar_pot":false,"jar_closed":false},"water":{"bowl_ml":115,"pot_ml":85,"spilled_ml":0}},
+      {"t":70,"label":"取糖后盖回盖子并松爪","values":{"water":true,"cut_t":false,"cut_a":false,"base":false,"add":false,"dish":false,"off":false,"fridge":true,"jar_open":false,"sugar_pick":false,"sugar_pot":false,"jar_closed":true},"water":{"bowl_ml":115,"pot_ml":85,"spilled_ml":0}},
+      {"t":80,"label":"把手里的冰糖放进烩菜，松爪后锅内恰有一块","values":{"water":true,"cut_t":false,"cut_a":false,"base":false,"add":false,"dish":false,"off":false,"fridge":true,"jar_open":false,"sugar_pick":false,"sugar_pot":true,"jar_closed":true},"water":{"bowl_ml":115,"pot_ml":85,"spilled_ml":0}},
+      {"t":90,"label":"两种食材均已熟且未过熟","values":{"water":true,"cut_t":false,"cut_a":false,"base":false,"add":false,"dish":true,"off":false,"fridge":true,"jar_open":false,"sugar_pick":false,"sugar_pot":true,"jar_closed":true},"water":{"bowl_ml":115,"pot_ml":85,"spilled_ml":0}},
+      {"t":100,"label":"关炉","values":{"water":true,"cut_t":false,"cut_a":false,"base":false,"add":false,"dish":true,"off":true,"fridge":true,"jar_open":false,"sugar_pick":false,"sugar_pot":true,"jar_closed":true},"water":{"bowl_ml":115,"pot_ml":85,"spilled_ml":0}}
+    ]
+  },
+  {
+    "id": "early-add",
+    "name": "食材全熟、下料过早",
+    "task": "D3",
+    "description": "两种食材一起下锅。开盖、取糖、加糖、盖盖和最终熟度都达标，缺少按时下苹果的得分。",
+    "ended": true,
+    "frames": [
+      {"t":0,"label":"冷炉开局","values":{"water":false,"cut_t":false,"cut_a":false,"base":false,"add":false,"dish":false,"off":false,"fridge":false,"jar_open":false,"sugar_pick":false,"sugar_pot":false,"jar_closed":false},"water":{"bowl_ml":200,"pot_ml":0,"spilled_ml":0}},
+      {"t":5,"label":"先从炉旁的大水碗往锅里倒入 100 mL 水","values":{"water":true,"cut_t":false,"cut_a":false,"base":false,"add":false,"dish":false,"off":false,"fridge":false,"jar_open":false,"sugar_pick":false,"sugar_pot":false,"jar_closed":false},"water":{"bowl_ml":100,"pot_ml":100,"spilled_ml":0}},
+      {"t":10,"label":"取一颗番茄关门并切块","values":{"water":true,"cut_t":true,"cut_a":false,"base":false,"add":false,"dish":false,"off":false,"fridge":true,"jar_open":false,"sugar_pick":false,"sugar_pot":false,"jar_closed":false},"water":{"bowl_ml":100,"pot_ml":100,"spilled_ml":0}},
+      {"t":20,"label":"苹果切块","values":{"water":true,"cut_t":false,"cut_a":true,"base":false,"add":false,"dish":false,"off":false,"fridge":true,"jar_open":false,"sugar_pick":false,"sugar_pot":false,"jar_closed":false},"water":{"bowl_ml":100,"pot_ml":100,"spilled_ml":0}},
+      {"t":30,"label":"番茄尚生时加入全部苹果","values":{"water":true,"cut_t":false,"cut_a":false,"base":false,"add":false,"dish":false,"off":false,"fridge":true,"jar_open":false,"sugar_pick":false,"sugar_pot":false,"jar_closed":false},"water":{"bowl_ml":100,"pot_ml":100,"spilled_ml":0}},
+      {"t":40,"label":"锅内番茄软熟","values":{"water":true,"cut_t":false,"cut_a":false,"base":true,"add":false,"dish":false,"off":false,"fridge":true,"jar_open":false,"sugar_pick":false,"sugar_pot":false,"jar_closed":false},"water":{"bowl_ml":100,"pot_ml":100,"spilled_ml":0}},
+      {"t":50,"label":"抓住罐盖移开，露出冰糖","values":{"water":true,"cut_t":false,"cut_a":false,"base":false,"add":false,"dish":false,"off":false,"fridge":true,"jar_open":true,"sugar_pick":false,"sugar_pot":false,"jar_closed":false},"water":{"bowl_ml":100,"pot_ml":100,"spilled_ml":0}},
+      {"t":60,"label":"从罐里单独夹起一块冰糖","values":{"water":true,"cut_t":false,"cut_a":false,"base":false,"add":false,"dish":false,"off":false,"fridge":true,"jar_open":false,"sugar_pick":true,"sugar_pot":false,"jar_closed":false},"water":{"bowl_ml":100,"pot_ml":100,"spilled_ml":0}},
+      {"t":70,"label":"把手里的冰糖放进烩菜，松爪后锅内恰有一块","values":{"water":true,"cut_t":false,"cut_a":false,"base":false,"add":false,"dish":false,"off":false,"fridge":true,"jar_open":false,"sugar_pick":false,"sugar_pot":true,"jar_closed":false},"water":{"bowl_ml":100,"pot_ml":100,"spilled_ml":0}},
+      {"t":80,"label":"取糖后盖回盖子并松爪","values":{"water":true,"cut_t":false,"cut_a":false,"base":false,"add":false,"dish":false,"off":false,"fridge":true,"jar_open":false,"sugar_pick":false,"sugar_pot":true,"jar_closed":true},"water":{"bowl_ml":100,"pot_ml":100,"spilled_ml":0}},
+      {"t":90,"label":"两种食材都熟了，关炉","values":{"water":true,"cut_t":false,"cut_a":false,"base":false,"add":false,"dish":true,"off":true,"fridge":true,"jar_open":false,"sugar_pick":false,"sugar_pot":true,"jar_closed":true},"water":{"bowl_ml":100,"pot_ml":100,"spilled_ml":0}}
+    ]
+  },
+  {
+    "id": "two-course",
+    "name": "冷盘先做、热菜后做",
+    "task": "E4",
+    "description": "先装冷盘，再烹饪同一颗冷藏番茄，交付两道菜。",
+    "ended": true,
+    "frames": [
+      {"t":0,"label":"固定厨房开局","values":{"cut_a":false,"cut_p":false,"cut_t":false,"heat_t":false,"cold_plate":false,"hot_bowl":false,"off":false,"stock":false}},
+      {"t":1,"label":"苹果压切成六瓣","values":{"cut_a":true,"cut_p":false,"cut_t":false,"heat_t":false,"cold_plate":false,"hot_bowl":false,"off":false,"stock":false}},
+      {"t":2,"label":"梨压切成六瓣","values":{"cut_a":false,"cut_p":true,"cut_t":false,"heat_t":false,"cold_plate":false,"hot_bowl":false,"off":false,"stock":false}},
+      {"t":3,"label":"十二瓣生水果装盘","values":{"cut_a":false,"cut_p":false,"cut_t":false,"heat_t":false,"cold_plate":true,"hot_bowl":false,"off":false,"stock":false}},
+      {"t":4,"label":"取一颗番茄关门并压切","values":{"cut_a":false,"cut_p":false,"cut_t":true,"heat_t":false,"cold_plate":true,"hot_bowl":false,"off":false,"stock":true}},
+      {"t":5,"label":"有效加热番茄六瓣","values":{"cut_a":false,"cut_p":false,"cut_t":false,"heat_t":true,"cold_plate":true,"hot_bowl":false,"off":false,"stock":true}},
+      {"t":6,"label":"番茄块在锅中熟制后装入大碗","values":{"cut_a":false,"cut_p":false,"cut_t":false,"heat_t":false,"cold_plate":true,"hot_bowl":true,"off":false,"stock":true}},
+      {"t":7,"label":"关炉且维持关闭","values":{"cut_a":false,"cut_p":false,"cut_t":false,"heat_t":false,"cold_plate":true,"hot_bowl":true,"off":true,"stock":true}}
+    ]
+  },
+  {
+    "id": "cook-first",
+    "name": "热菜先做、冷盘后做",
+    "task": "E4",
+    "description": "热菜和冷盘之间没有前置关系，先做热菜也能得满分。",
+    "ended": true,
+    "frames": [
+      {"t":0,"label":"固定厨房开局","values":{"cut_a":false,"cut_p":false,"cut_t":false,"heat_t":false,"cold_plate":false,"hot_bowl":false,"off":false,"stock":false}},
+      {"t":1,"label":"取番茄关门并压切","values":{"cut_a":false,"cut_p":false,"cut_t":true,"heat_t":false,"cold_plate":false,"hot_bowl":false,"off":false,"stock":true}},
+      {"t":2,"label":"有效加热番茄六瓣","values":{"cut_a":false,"cut_p":false,"cut_t":false,"heat_t":true,"cold_plate":false,"hot_bowl":false,"off":false,"stock":true}},
+      {"t":3,"label":"番茄块在锅中熟制后装入大碗","values":{"cut_a":false,"cut_p":false,"cut_t":false,"heat_t":false,"cold_plate":false,"hot_bowl":true,"off":false,"stock":true}},
+      {"t":4,"label":"关炉且维持关闭","values":{"cut_a":false,"cut_p":false,"cut_t":false,"heat_t":false,"cold_plate":false,"hot_bowl":true,"off":true,"stock":true}},
+      {"t":5,"label":"苹果压切成六瓣","values":{"cut_a":true,"cut_p":false,"cut_t":false,"heat_t":false,"cold_plate":false,"hot_bowl":true,"off":true,"stock":true}},
+      {"t":6,"label":"梨压切成六瓣","values":{"cut_a":false,"cut_p":true,"cut_t":false,"heat_t":false,"cold_plate":false,"hot_bowl":true,"off":true,"stock":true}},
+      {"t":7,"label":"十二瓣生水果上盘","values":{"cut_a":false,"cut_p":false,"cut_t":false,"heat_t":false,"cold_plate":true,"hot_bowl":true,"off":true,"stock":true}}
+    ]
+  },
+  {
+    "id": "undercooked",
+    "name": "已装碗、番茄未熟",
+    "task": "E4",
+    "description": "正确装盘、装碗与关炉，仍缺少锅内达到软熟的证据。此例熟度已观测为未熟。",
+    "ended": true,
+    "frames": [
+      {"t":0,"label":"固定厨房开局","values":{"cut_a":false,"cut_p":false,"cut_t":false,"heat_t":false,"cold_plate":false,"hot_bowl":false,"off":false,"stock":false}},
+      {"t":1,"label":"苹果压切成六瓣","values":{"cut_a":true,"cut_p":false,"cut_t":false,"heat_t":false,"cold_plate":false,"hot_bowl":false,"off":false,"stock":false}},
+      {"t":2,"label":"梨压切成六瓣","values":{"cut_a":false,"cut_p":true,"cut_t":false,"heat_t":false,"cold_plate":false,"hot_bowl":false,"off":false,"stock":false}},
+      {"t":3,"label":"冷盘配齐","values":{"cut_a":false,"cut_p":false,"cut_t":false,"heat_t":false,"cold_plate":true,"hot_bowl":false,"off":false,"stock":false}},
+      {"t":4,"label":"取番茄关门并压切","values":{"cut_a":false,"cut_p":false,"cut_t":true,"heat_t":false,"cold_plate":true,"hot_bowl":false,"off":false,"stock":true}},
+      {"t":5,"label":"炉上短暂加热","values":{"cut_a":false,"cut_p":false,"cut_t":false,"heat_t":true,"cold_plate":true,"hot_bowl":false,"off":false,"stock":true}},
+      {"t":6,"label":"番茄未熟就关炉装碗","values":{"cut_a":false,"cut_p":false,"cut_t":false,"heat_t":false,"cold_plate":true,"hot_bowl":false,"off":true,"stock":true}}
+    ]
+  },
+  {
+    "id": "unknown-heat",
+    "name": "熟度通道缺失",
+    "task": "E4",
+    "description": "可以确认加热和关炉，熟度读数中断，热菜交付条件未知。",
+    "ended": true,
+    "frames": [
+      {"t":0,"label":"固定厨房开局","values":{"cut_a":false,"cut_p":false,"cut_t":false,"heat_t":false,"cold_plate":false,"hot_bowl":false,"off":false,"stock":false}},
+      {"t":1,"label":"苹果压切成六瓣","values":{"cut_a":true,"cut_p":false,"cut_t":false,"heat_t":false,"cold_plate":false,"hot_bowl":false,"off":false,"stock":false}},
+      {"t":2,"label":"梨压切成六瓣","values":{"cut_a":false,"cut_p":true,"cut_t":false,"heat_t":false,"cold_plate":false,"hot_bowl":false,"off":false,"stock":false}},
+      {"t":3,"label":"冷盘配齐","values":{"cut_a":false,"cut_p":false,"cut_t":false,"heat_t":false,"cold_plate":true,"hot_bowl":false,"off":false,"stock":false}},
+      {"t":4,"label":"取番茄关门并压切","values":{"cut_a":false,"cut_p":false,"cut_t":true,"heat_t":false,"cold_plate":true,"hot_bowl":false,"off":false,"stock":true}},
+      {"t":5,"label":"炉上有效加热","values":{"cut_a":false,"cut_p":false,"cut_t":false,"heat_t":true,"cold_plate":true,"hot_bowl":false,"off":false,"stock":true}},
+      {"t":6,"label":"关炉装碗，熟度读数缺失","values":{"cut_a":false,"cut_p":false,"cut_t":false,"heat_t":false,"cold_plate":true,"hot_bowl":null,"off":true,"stock":true}}
+    ]
+  }
+]

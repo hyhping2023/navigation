@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "scope": "Entire start region USD mesh clearance and original continuous support; not navigation acceptance",
+  "revision": "scanned-kitchen20-v2",
+  "cases_sha256": "83f8fb2794a945c82637ab71a53136e9a3533c1cabe821c206612f63a12c817d",
+  "scene_sha256": "0898424247329c0176daadb68f784b694184e55dce88b930b3bd0d3d440b1775",
+  "entire_start_region_clear": true,
+  "start_region_room_xy_m": [
+    [
+      4.520999830961228,
+      1.15
+    ],
+    [
+      5.370999830961227,
+      2.05
+    ]
+  ],
+  "tested_enclosing_region_room_bounds_m": [
+    [
+      4.010999830961228,
+      0.6399999999999999,
+      0.02
+    ],
+    [
+      5.880999830961227,
+      2.5599999999999996,
+      1.15
+    ]
+  ],
+  "tested_room_triangles": 93528,
+  "region_surface_intersections": [],
+  "furniture_enclosures_outside_region": true,
+  "support_rectangular_top_triangles": 2,
+  "support_rectangle_area_m2": 65.80361077450561,
+  "floor_mesh_holes_filled": false,
+  "full_turn_enclosing_radius_with_65mm_padding_m": 0.4668846217214699,
+  "supported_cases": 20,
+  "native_per_case_recheck_required": true,
+  "navigation_runs": 0,
+  "semantic_model_calls": 0
+}

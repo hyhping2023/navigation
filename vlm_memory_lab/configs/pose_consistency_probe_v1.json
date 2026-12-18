@@ -1,0 +1,15 @@
+{
+  "id": "classroom_pose_consistency_probe_v1",
+  "scope": "offline observed-consistency monitor; not calibrated confidence bounds or motor authorization",
+  "allocated_position_m": 0.01,
+  "allocated_yaw_rad": 0.01,
+  "position_reserve_m": 0.002,
+  "yaw_reserve_rad": 0.002,
+  "maximum_observation_gap_s": 0.15,
+  "expected_observation_period_s": 0.1,
+  "monotone_disagreement_lower_bound": true,
+  "automatic_recovery": false,
+  "geometry_margin_reduction_allowed": false,
+  "future_error_bound_validated": false,
+  "motor_authority": false
+}

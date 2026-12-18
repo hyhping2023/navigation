@@ -1,0 +1,127 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @classroom_v1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Students"
+    {
+        over Xform "Desk01"
+        {
+            double3 xformOp:translate = (-0.4500000000000002, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        over Xform "Desk02"
+        {
+            double3 xformOp:translate = (-0.5, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        over Xform "Desk03"
+        {
+            double3 xformOp:translate = (-0.4500000000000002, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        over Xform "Desk04"
+        {
+            double3 xformOp:translate = (-0.5, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        over Xform "Desk05"
+        {
+            double3 xformOp:translate = (-0.4500000000000002, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        over Xform "Desk06"
+        {
+            double3 xformOp:translate = (-0.5, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    over "Workstations"
+    {
+        over "Sink"
+        {
+            float xformOp:rotateZ = -90
+        }
+    }
+
+    def Xform "L1Air"
+    {
+        float xformOp:rotateZ = 90
+        double3 xformOp:translate = (1, 1, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+        def "DemoPhysics" (
+            prepend references = @../../legacy_navigation/scenes/kitchen_l1_recording_demo.usda@</World/L1Air/DemoPhysics>
+        )
+        {
+            over "Base"
+            {
+                over "FrontSupport" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </World/DemoMaterials/Support> (
+                        bindMaterialAs = "weakerThanDescendants"
+                    )
+                }
+
+                over "RearSupport" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </World/DemoMaterials/Support> (
+                        bindMaterialAs = "weakerThanDescendants"
+                    )
+                }
+
+                def Camera "NavigationRGBD"
+                {
+                    float2 clippingRange = (0.02, 20)
+                    float focalLength = 18.968042
+                    float horizontalAperture = 36
+                    float verticalAperture = 27
+                    matrix4d xformOp:transform = ( (0, -1.0000000000000002, 0, 0), (0.25881904510252074, 0, 0.9659258262890684, 0), (-0.9659258262890683, 0, 0.2588190451025207, 0), (0.12999999999999998, -0, 0.98, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "LeftWheel" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </World/DemoMaterials/Tire> (
+                    bindMaterialAs = "weakerThanDescendants"
+                )
+            }
+
+            over "RightWheel" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </World/DemoMaterials/Tire> (
+                    bindMaterialAs = "weakerThanDescendants"
+                )
+            }
+        }
+    }
+
+    def "DemoMaterials" (
+        prepend references = @../../legacy_navigation/scenes/kitchen_l1_recording_demo.usda@</World/DemoMaterials>
+    )
+    {
+    }
+}
+

@@ -1,0 +1,178 @@
+{
+  "passed": true,
+  "views": [
+    {
+      "id": "room",
+      "label": "全教室／门侧与黑板",
+      "eye": [
+        3.2,
+        5.9,
+        2.25
+      ],
+      "target": [
+        4.6,
+        0.9,
+        1.0
+      ],
+      "focal": 13,
+      "world_eye_m": [
+        1.8996608426753263,
+        2.710575513556363,
+        2.25
+      ],
+      "world_target_m": [
+        2.792499792012055,
+        -2.4043867160742023,
+        1.0
+      ],
+      "rgb_mean_255": 102.42245912905092,
+      "valid_depth_fraction": 1.0
+    },
+    {
+      "id": "entry",
+      "label": "从门侧看工作区",
+      "eye": [
+        9.1,
+        4.8,
+        1.55
+      ],
+      "target": [
+        1.1,
+        2.0,
+        0.8
+      ],
+      "focal": 20,
+      "world_eye_m": [
+        7.6600394733631605,
+        1.0259277666623858,
+        1.55
+      ],
+      "world_target_m": [
+        -0.5799157220089313,
+        -0.9598059461653123,
+        0.8
+      ],
+      "rgb_mean_255": 107.07852394386575,
+      "valid_depth_fraction": 1.0
+    },
+    {
+      "id": "corner",
+      "label": "L 形工作区总览",
+      "eye": [
+        3.6,
+        4.5,
+        2.0
+      ],
+      "target": [
+        0.95,
+        1.95,
+        0.78
+      ],
+      "focal": 19,
+      "world_eye_m": [
+        2.1576156255451666,
+        1.2775858660031876,
+        2.0
+      ],
+      "world_target_m": [
+        -0.7341648121544654,
+        -0.9945509917009703,
+        0.78
+      ],
+      "rgb_mean_255": 106.36439127604167,
+      "valid_depth_fraction": 1.0
+    },
+    {
+      "id": "fridge",
+      "label": "原小冰箱与工作台 A",
+      "eye": [
+        2.65,
+        2.25,
+        1.5
+      ],
+      "target": [
+        1.5,
+        0.6,
+        1.02
+      ],
+      "focal": 26,
+      "world_eye_m": [
+        0.9873174342743539,
+        -0.8661030441487179,
+        1.5
+      ],
+      "world_target_m": [
+        -0.321960939139091,
+        -2.3927955937184873,
+        1.02
+      ],
+      "rgb_mean_255": 86.29551540798612,
+      "valid_depth_fraction": 1.0
+    },
+    {
+      "id": "board",
+      "label": "原案板与工作台 B",
+      "eye": [
+        1.95,
+        2.5,
+        1.62
+      ],
+      "target": [
+        0.47,
+        2.0,
+        0.81
+      ],
+      "focal": 28,
+      "world_eye_m": [
+        0.31583516868246986,
+        -0.5473373512086037,
+        1.62
+      ],
+      "world_target_m": [
+        -1.2067560401339787,
+        -0.8967883647067267,
+        0.81
+      ],
+      "rgb_mean_255": 85.34718424479166,
+      "valid_depth_fraction": 1.0
+    },
+    {
+      "id": "sink",
+      "label": "原独立洗手架",
+      "eye": [
+        2.0,
+        4.85,
+        1.65
+      ],
+      "target": [
+        0.47,
+        3.4,
+        0.82
+      ],
+      "focal": 25,
+      "world_eye_m": [
+        0.600649981910927,
+        1.7858751385071612,
+        1.65
+      ],
+      "world_target_m": [
+        -1.0667169702260113,
+        0.4961901200156005,
+        0.82
+      ],
+      "rgb_mean_255": 107.30685763888889,
+      "valid_depth_fraction": 1.0
+    }
+  ],
+  "light_count": 17,
+  "light_exposure_ev": 6,
+  "camera_iso": 200,
+  "f_number": 5.0,
+  "exposure_time_s": 0.02,
+  "auto_exposure": false,
+  "renderer": "RealTimePathTracing",
+  "aa": 3,
+  "navigation_runs": 0,
+  "semantic_model_calls": 0,
+  "scope": "Static design review only; no robot motion or fridge-door actuation"
+}

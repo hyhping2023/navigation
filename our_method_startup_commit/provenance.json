@@ -1,0 +1,108 @@
+{
+  "reuse": {
+    "contracts.py": {
+      "source": "apexnav/kitchen_adapter/contracts.py",
+      "source_sha256": "25fa6337ace0787a6c84498e95d4ec2098297f4408ea74b98cd716d1605a184f"
+    },
+    "protocol.py": {
+      "source": "apexnav/kitchen_adapter/protocol.py",
+      "source_sha256": "0aafffd6ecc24481464bfce953994a8d4bab43ed32701611dc5c61f3dadcdc8b"
+    },
+    "geometry.py": {
+      "source": "apexnav/kitchen_adapter/geometry.py",
+      "source_sha256": "67b44a37f18dd748fb5b724e14bdbc970338b0cb5761f71ae32e8dccc1a3b011"
+    },
+    "droid_geometry.py": {
+      "source": "apexnav/kitchen_adapter/droid_geometry.py",
+      "source_sha256": "5aa2ec53507a11af2b6feef3d86750da738e4f4fae27b5dc144dd64847e9f470"
+    },
+    "assets.py": {
+      "source": "apexnav/kitchen_adapter/assets.py",
+      "source_sha256": "ccf2278927266d132d1750df7d0b15d8b10ed30d9a1590d7e9708497cca256eb"
+    },
+    "dataset.py": {
+      "source": "apexnav/kitchen_adapter/dataset.py",
+      "source_sha256": "bb73166c46f4aa3422b1af2aa291d0e6199c35a68fe5cca31ca36a84dc56c991"
+    },
+    "isaac_runtime.py": {
+      "source": "apexnav/kitchen_adapter/isaac_runtime.py",
+      "source_sha256": "884267694ee610ee606294c785bbc7591344e6f22ebfe76ab08730031ddbd4be"
+    },
+    "evaluation.py": {
+      "source": "apexnav/kitchen_adapter/evaluation.py",
+      "source_sha256": "e67ea816b3230b031bfd12132c5093af70f80d02db732b96ef1df5e98626d28b"
+    },
+    "launch_isaac.py": {
+      "source": "apexnav/kitchen_adapter/launch_isaac.py",
+      "source_sha256": "cc90f5a5ef5cf6c81676e2aaeb6ff48a38b3df4f6af8339000a9649b3c20c1d9"
+    },
+    "report.py": {
+      "source": "apexnav/kitchen_adapter/report.py",
+      "source_sha256": "b8a8ac922c8c59313b570921c37e41bb69895e1440fe62c2be234448d62a8d38"
+    },
+    "actions.py": {
+      "source": "apexnav/kitchen_adapter/actions.py",
+      "reuse": "ExclusiveExecutor and six-token command only",
+      "source_sha256": "1d6442d13d91ca95e6f333a48cd71097a120a8d873e5e6da60b53cd8290e801a"
+    }
+  },
+  "note": "Only calibrated geometry, physical execution and evaluation substrate reused; mapping, target fusion and planning are independent.",
+  "sam31": {
+    "repository": "https://github.com/facebookresearch/sam3",
+    "commit": "7f473cfd983d5eb43040ff608f66bff0d7bdcb53",
+    "model_provider": "ModelScope",
+    "model_id": "facebook/sam3.1",
+    "revision": "616acbee0b9ed4177f1f389e3c13594a0a1f6398",
+    "weights_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+    "use": "strictly loaded 3.1 tri-head detector; own causal 3D instance association, no video tracker"
+  },
+  "shared_weights": {
+    "depth_pro.pt": {
+      "link": "rgbnav/weights/depth_pro.pt",
+      "resolved_read_only_reuse": "/data2/share/huangyehua/navigation/apexnav/kitchen_adapter/weights/depth_pro.pt",
+      "url": "https://ml-site.cdn-apple.com/models/depth-pro/depth_pro.pt",
+      "sha256": "3eb35ca68168ad3d14cb150f8947a4edf85589941661fdb2686259c80685c0ce",
+      "verified": true,
+      "used_in_default_policy": false
+    },
+    "droid.pth": {
+      "link": "rgbnav/weights/droid.pth",
+      "resolved_read_only_reuse": "/data2/share/huangyehua/navigation/apexnav/kitchen_adapter/weights/droid.pth",
+      "url": "https://drive.usercontent.google.com/download?id=1PpqVt1H4maBa_GbPJp4NwxRsd9jk-elh&export=download&confirm=t",
+      "sha256": "46476ef64cde45a97504910d6f3de2eef7b398ec1c6e4e668815c29076024526",
+      "verified": true,
+      "used_in_default_policy": false
+    },
+    "blip2_itm": {
+      "model": "Salesforce/blip2-itm-vit-g",
+      "revision": "520bf73fd0ef6ccce791cd3f06908040aef2d8cc",
+      "resolved_read_only_reuse": "/data2/share/huangyehua/navigation/apexnav/kitchen_adapter/weights/Salesforce--blip2-itm-vit-g--520bf73fd0ef/model.safetensors",
+      "sha256": "31b816e89e6d0a398ffcc2403f923a07e3b7e3f684e7b5199a986a8f355bed12",
+      "role": "online image-text cosine relevance; no target probabilities",
+      "dtype": "FP32 weights / BF16 inference"
+    },
+    "moge2_b": {
+      "model": "Ruicheng/moge-2-vitb-normal",
+      "revision": "ca5f0e07ff01d3e5a364c1d954ed12ee1814b368",
+      "path": "rgbnav/weights/moge2_b/model.pt",
+      "sha256": "16b8110e86d5dc5a849db120ca96ef3a223fd30b0c9146d1d81db504073da5f6",
+      "verified": true,
+      "used_in_default_policy": true,
+      "num_tokens": 1200,
+      "camera_intrinsics": "fixed calibrated pinhole, hfov derived from K",
+      "production_code_receipt": "rgbnav/weights/moge2_b/receipt.json"
+    }
+  },
+  "method_revision": "v7.6-three-stage-body-known-panorama-r16",
+  "current_implementation": "our_method_rgb_v6",
+  "default_geometry": "laser_icp",
+  "final_selection": "final_selection.json",
+  "final_config": "config/method_r16_final.json",
+  "evaluation": "outputs/test_v76_r16_three_stage_10_20261024",
+  "iteration_summary": "docs/V76_ITERATIONS.md",
+  "runtime_sources": {
+    "count": 103,
+    "unchanged_from_final_evaluation": true
+  },
+  "shared_resource_policy": "Sibling projects are resource dependencies; only R16 is exposed by this project configuration and launcher."
+}

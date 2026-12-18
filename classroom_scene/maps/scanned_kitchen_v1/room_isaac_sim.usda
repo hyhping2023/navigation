@@ -1,0 +1,281 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Xform "ClassroomAxis"
+    {
+        float xformOp:rotateX = 0
+        double3 xformOp:translate = (0, 0, 0.7359862178564072)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+
+        def Xform "Classroom" (
+            prepend references = @/data2/share/huangyehua/navigation/exports/isaac_sim/stage_robot/classroom.usdc@</Classroom>
+        )
+        {
+            over "Classroom_scan_aligned"
+            {
+                over "Blackboard___dark_green_black"
+                {
+                    over "Blackboard___left_geometry_002" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+                    }
+                }
+
+                over "Trim___white_powder_coat"
+                {
+                    over "Door_1___measured_recessed_leaf_mesh_002" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+                    }
+                }
+
+                over "Vent___graphite_recess"
+                {
+                    over "Diffuser_1_1___dark_recess_geometry_002" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+                    }
+                }
+
+                over "Display___unpowered_dark_glass"
+                {
+                    over "Display___dark_screen_under_foam_geometry_002" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+                    }
+                }
+
+                over "Door_glass___soft_daylight"
+                {
+                    over "Door_1___tall_glass__1_mesh_002" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+                    }
+                }
+
+                over "Equipment___charcoal_housing"
+                {
+                    over "Display___central_housing_geometry_002" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+                    }
+                }
+
+                over "Walls___neutral_white_paint"
+                {
+                    over "Door_1___deep_jamb__1_mesh_002" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+                    }
+                }
+
+                over "Ceiling___pale_gray_panels"
+                {
+                    over "Ceiling_panel___01_01_geometry_002" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+                    }
+                }
+
+                over "Floor___solid_gray_blue"
+                {
+                    over "Floor___flat_solid_gray_blue_geometry_002" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+                    }
+                }
+
+                over "Frames___satin_anodised_aluminium"
+                {
+                    over "Diffuser_1_1___ring_0_x_1_geometry_002" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "none"
+                        bool physics:collisionEnabled = 1
+                    }
+                }
+
+                over "Lighting_row_1___emitter_1_001"
+                {
+                    over "Lighting_row_1___emitter_1_001"
+                    {
+                        float inputs:exposure = 4
+                    }
+                }
+
+                over "Lighting_row_2___emitter_5_001"
+                {
+                    over "Lighting_row_2___emitter_5_001"
+                    {
+                        float inputs:exposure = 4
+                    }
+                }
+
+                over "Lighting_row_3___emitter_1_001"
+                {
+                    over "Lighting_row_3___emitter_1_001"
+                    {
+                        float inputs:exposure = 4
+                    }
+                }
+
+                over "Lighting_row_3___emitter_2_001"
+                {
+                    over "Lighting_row_3___emitter_2_001"
+                    {
+                        float inputs:exposure = 4
+                    }
+                }
+
+                over "Lighting_row_2___emitter_1_001"
+                {
+                    over "Lighting_row_2___emitter_1_001"
+                    {
+                        float inputs:exposure = 4
+                    }
+                }
+
+                over "Lighting_row_1___emitter_5_001"
+                {
+                    over "Lighting_row_1___emitter_5_001"
+                    {
+                        float inputs:exposure = 4
+                    }
+                }
+
+                over "Lighting_row_2___emitter_4_001"
+                {
+                    over "Lighting_row_2___emitter_4_001"
+                    {
+                        float inputs:exposure = 4
+                    }
+                }
+
+                over "Lighting_row_2___emitter_3_001"
+                {
+                    over "Lighting_row_2___emitter_3_001"
+                    {
+                        float inputs:exposure = 4
+                    }
+                }
+
+                over "Lighting_row_3___emitter_3_001"
+                {
+                    over "Lighting_row_3___emitter_3_001"
+                    {
+                        float inputs:exposure = 4
+                    }
+                }
+
+                over "Lighting_row_2___emitter_7_001"
+                {
+                    over "Lighting_row_2___emitter_7_001"
+                    {
+                        float inputs:exposure = 4
+                    }
+                }
+
+                over "Lighting_row_1___emitter_2_001"
+                {
+                    over "Lighting_row_1___emitter_2_001"
+                    {
+                        float inputs:exposure = 4
+                    }
+                }
+
+                over "Lighting_row_1___emitter_4_001"
+                {
+                    over "Lighting_row_1___emitter_4_001"
+                    {
+                        float inputs:exposure = 4
+                    }
+                }
+
+                over "Lighting_row_2___emitter_2_001"
+                {
+                    over "Lighting_row_2___emitter_2_001"
+                    {
+                        float inputs:exposure = 4
+                    }
+                }
+
+                over "Lighting_row_1___emitter_3_001"
+                {
+                    over "Lighting_row_1___emitter_3_001"
+                    {
+                        float inputs:exposure = 4
+                    }
+                }
+
+                over "Lighting_row_1___emitter_6_001"
+                {
+                    over "Lighting_row_1___emitter_6_001"
+                    {
+                        float inputs:exposure = 4
+                    }
+                }
+
+                over "Lighting_row_1___emitter_7_001"
+                {
+                    over "Lighting_row_1___emitter_7_001"
+                    {
+                        float inputs:exposure = 4
+                    }
+                }
+
+                over "Lighting_row_2___emitter_6_001"
+                {
+                    over "Lighting_row_2___emitter_6_001"
+                    {
+                        float inputs:exposure = 4
+                    }
+                }
+            }
+        }
+    }
+
+    def PhysicsScene "PhysicsScene" (
+        prepend apiSchemas = ["PhysxSceneAPI"]
+    )
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+        bool physxScene:enableGPUDynamics = 0
+        uint physxScene:timeStepsPerSecond = 120
+    }
+}
+

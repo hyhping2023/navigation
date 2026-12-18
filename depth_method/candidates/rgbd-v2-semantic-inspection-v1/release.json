@@ -1,0 +1,26 @@
+{
+  "selected_version": "rgbd-v2-semantic-inspection-dev-v1",
+  "policy_revision": "rgbd-v2-semantic-inspection-dev-v1",
+  "release_kind": "independent_development_candidate",
+  "source_manifest_sha256": "9d80f41248df3dce06aa79ff361fcff8e7e9456a4686dd1a9f2ce5be29a6821d",
+  "entry_sha256": "df2c327de970750f87fe885fc50b6fa4e4d9638f092fb5c08a6c0033e532dded",
+  "baseline_source_manifest_sha256": "4b90eefa9c8ea4586ead2d8c6310231b40040a87f5c2c4a912ad4629c1a33b9c",
+  "parent_source_manifest_sha256": "a1b00cb93e811067e95caca4ffaac858aed798f7afdbcf9e84b246cc96fded14",
+  "frozen_source_files": 361,
+  "modified_parent_source_files": 1,
+  "added_parent_source_files": 1,
+  "modified_parent_paths": [
+    "depth_method/femto_dev/stage2_nav3d.py"
+  ],
+  "added_parent_paths": [
+    "depth_method/config/femto_depth_v2_semantic_inspection_v1.json"
+  ],
+  "algorithm_changed": true,
+  "speed_parameters_changed": false,
+  "localization_or_collision_thresholds_changed": false,
+  "original_observation_and_case_budgets_changed": false,
+  "default_release_changed": false,
+  "real_time_accepted": false,
+  "hardware_accepted": false,
+  "created_utc": "2026-11-09T06:55:30.855094+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "selected_version": "rgbd-v4final",
+  "policy_revision": "rgbd-v4-target-centered-dev-v38",
+  "policy_variant": "guarded_fridge_offset",
+  "entry": "depth_method/scripts/run_v4final.py",
+  "entry_sha256": "6a62a6fa4576922b078e001d5d5a56f87180ec0e51d030e1cb08b432bd404395",
+  "release": "depth_method/releases/rgbd-v4final/release_selection.json",
+  "release_sha256": "ac21caf4758971306b3ad05d1609f265d165fded698ec29ad3e5b45ab58af085",
+  "source_manifest_sha256": "2ec005d89231f64ac15a55cd04a2d30aee4878a4737802c37651f54bdc729485",
+  "navigation_executed": true,
+  "navigation_validated": false,
+  "user_requested_final": true
+}

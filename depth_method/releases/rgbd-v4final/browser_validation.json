@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "missingLinks": [],
+  "viewports": [
+    {
+      "width": 1280,
+      "overflow": false,
+      "title": "rgbd-v4final 最终冻结版"
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "title": "rgbd-v4final 最终冻结版"
+    }
+  ],
+  "scope": "final_selection_and_cleanup_report_not_navigation_acceptance",
+  "navigationRunsAdded": 0
+}

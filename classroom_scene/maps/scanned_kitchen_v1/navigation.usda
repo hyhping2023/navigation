@@ -1,0 +1,62 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    startTimeCode = 0
+    endTimeCode = 21600
+    metersPerUnit = 1
+    subLayers = [
+        @l1air_femto_frozen.usdc@,
+        @previous_workstations_static.usda@
+    ]
+    timeCodesPerSecond = 120
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Xform "Room"
+    {
+        def Xform "ScanAlign"
+        {
+            matrix4d xformOp:transform = ( (-0.9949846319445196, -0.1000279070771196, 0, 0), (0.1000279070771196, -0.9949846319445196, 0, 0), (0, 0, 1, 0), (1.5890001487731937, 3.2370000779628754, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+
+            def "Source" (
+                prepend references = @environment_isaac_sim.usda@</World/ClassroomAxis>
+            )
+            {
+                over "Classroom"
+                {
+                    over "Classroom_scan_aligned"
+                    {
+                        over "Floor___solid_gray_blue"
+                        {
+                            over "Floor___flat_solid_gray_blue_geometry_002"
+                            {
+                                bool physics:collisionEnabled = 0
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        def Cube "Floor" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 1
+            token visibility = "invisible"
+            float3 xformOp:scale = (9.842, 6.686, 0.1)
+            double3 xformOp:translate = (-1.7510000038146973, 2.9070000648498535, -0.05)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def PhysicsScene "PhysicsScene"
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+    }
+}
+

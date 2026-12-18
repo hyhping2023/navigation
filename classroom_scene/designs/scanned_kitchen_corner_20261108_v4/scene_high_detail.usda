@@ -1,0 +1,17 @@
+#usda 1.0
+(
+    customLayerData = {
+        int camera_iso_for_preview = 200
+        double light_exposure_ev = 6
+        string scope = "Independent kitchen-corner design proposal; no navigation acceptance"
+        string source_workstations = "/data2/share/huangyehua/navigation/classroom_scene/scenes/classroom_v1.usda"
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @kitchen_layout.usda@,
+        @/data2/share/huangyehua/navigation/reports/classroom_export_comparison_20261108_v5/high_detail_lit.usda@
+    ]
+    upAxis = "Z"
+)
+

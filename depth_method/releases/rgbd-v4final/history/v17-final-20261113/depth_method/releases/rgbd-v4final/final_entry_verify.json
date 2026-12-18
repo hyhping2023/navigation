@@ -1,0 +1,13 @@
+{
+  "selected_version": "rgbd-v4final",
+  "policy_revision": "rgbd-v4-target-centered-dev-v17",
+  "frozen_source_files": 485,
+  "engineering_passed": 2284,
+  "engineering_total": 2284,
+  "navigation_completed_results": 0,
+  "source_verified": true,
+  "native_actuation_started": false,
+  "model_calls": 0,
+  "real_time_accepted": false,
+  "hardware_accepted": false
+}

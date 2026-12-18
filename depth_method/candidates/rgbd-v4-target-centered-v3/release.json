@@ -1,0 +1,46 @@
+{
+  "selected_version": "rgbd-v4-target-centered-dev-v3",
+  "policy_revision": "rgbd-v4-target-centered-dev-v3",
+  "release_kind": "next_generation_development_candidate",
+  "source_manifest_sha256": "f17b8366ffcb788a1072c6457e50f30be8e98780c40175c4aa432300c7401c42",
+  "entry_sha256": "dc47c6fe0ef8c90220accc734a55bb1ad6baea5ef7dd8bcf5c94ed00082eff5a",
+  "baseline_source_manifest_sha256": "4b90eefa9c8ea4586ead2d8c6310231b40040a87f5c2c4a912ad4629c1a33b9c",
+  "parent_source_manifest_sha256": "87243d3c16b04d72a460096e87e093c8dcc8fe4044360a90647ef392b60b6942",
+  "expected_test_cases_sha256": "d4603e0c8335610428b54700c71c8fd0e9b0a50976ad468d4681cbe2bc5cd054",
+  "frozen_source_files": 440,
+  "modified_parent_source_files": 5,
+  "added_parent_source_files": 3,
+  "modified_parent_paths": [
+    "depth_method/evaluation/target_centered.py",
+    "depth_method/rgbd_v4/__init__.py",
+    "depth_method/rgbd_v4/configuration.py",
+    "depth_method/rgbd_v4/policy.py",
+    "depth_method/scripts/run_femto_nav3d_native.py"
+  ],
+  "added_parent_paths": [
+    "depth_method/config/femto_depth_v4_target_centered_v3.json",
+    "depth_method/evaluation/visible_target.py",
+    "depth_method/rgbd_v4/visual_control.py"
+  ],
+  "algorithm_changed": true,
+  "map_generation_changed": false,
+  "localization_thresholds_changed": false,
+  "default_release_changed": false,
+  "reverse_scope": "stage3_retrace_exit_only",
+  "validation_scope": "synchronous_single_control_loop",
+  "real_time_accepted": false,
+  "hardware_accepted": false,
+  "pre_native_revision": "image_based_local_steering_and_observed_exit_trace",
+  "localization_acceptance_relaxed": false,
+  "map_geometric_rule_changed": false,
+  "multi_goal_budget_user_authorized": true,
+  "controller_arrival_profile_changed": true,
+  "navigation_budget_contract": {
+    "single_goal_seconds": 120.0,
+    "multi_goal_seconds": 240.0,
+    "startup_seconds": 45.0
+  },
+  "generation": "rgbd-v4",
+  "new_arrival_protocol": "visible_target_center_and_gap_v1",
+  "original_scores_preserved": true
+}

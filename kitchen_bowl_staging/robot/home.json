@@ -1,0 +1,16 @@
+{
+  "xarm_left_joint1": -0.6501045823097229,
+  "xarm_right_joint1": 0.6501046419143677,
+  "xarm_left_joint2": -0.9285141229629517,
+  "xarm_right_joint2": 0.9285141229629517,
+  "xarm_left_joint3": 0.9610564708709717,
+  "xarm_right_joint3": -0.9610564708709717,
+  "xarm_left_joint4": 1.1673752069473267,
+  "xarm_right_joint4": 1.167375087738037,
+  "xarm_left_joint5": -1.2171531915664673,
+  "xarm_right_joint5": 1.2171533107757568,
+  "xarm_left_joint6": 0.13775239884853363,
+  "xarm_right_joint6": -0.13775232434272766,
+  "xarm_left_joint7": 1.2107352018356323,
+  "xarm_right_joint7": -1.2107352018356323
+}

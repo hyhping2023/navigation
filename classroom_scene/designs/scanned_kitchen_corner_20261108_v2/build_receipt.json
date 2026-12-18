@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "scene_composition_errors": [],
+  "static_layout_checks": true,
+  "source_files_unchanged": 3,
+  "blackboard_horizontal_gap_m": 0.05352569699287457,
+  "objects_with_colliders": {
+    "TableA": 1,
+    "TableB": 1,
+    "MiniFridge": 198,
+    "CuttingBoard": 1,
+    "Sink": 6,
+    "SinkFrame": 14
+  },
+  "source_snapshot_sha256": "85864f3eb0b9d329f0be5f67fd2630531e81894efd48e181aaec85158d1a5ea4"
+}

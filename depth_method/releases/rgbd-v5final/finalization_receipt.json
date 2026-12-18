@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "release": "depth_method/releases/rgbd-v5final/release_selection.json",
+  "release_sha256": "5ee09e225572d433a415135c634f6edcd48c6443a9523cf1ba79c30b535b71ab",
+  "entry": "depth_method/scripts/run_v5final.py",
+  "entry_sha256": "845900cb8ed35353d230a27f012bcc8b36f6104b4ccdc950978ef18356c4f408",
+  "accepted_case": "kitchen20_12",
+  "prepared_goals": [
+    "board",
+    "sink",
+    "board"
+  ],
+  "v5_source_files": 7,
+  "frozen_parent_source_files": 566,
+  "v5_regressions_passed": 17,
+  "final_prepare_passed": true,
+  "usd_scene": {
+    "passed": true,
+    "prims": 923,
+    "layers": 26,
+    "missing": 0,
+    "errors": []
+  },
+  "final_native_static_check": true,
+  "final_preflight_static_check": true,
+  "internally_consistent_nonrelease_sources_rejected": true,
+  "original_evidence_references_verified": 9,
+  "additional_simulation_runs": 0,
+  "additional_model_calls": 0
+}

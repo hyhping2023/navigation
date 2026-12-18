@@ -1,0 +1,7 @@
+{
+  "mount_position_base_m": [0.13, 0.0, 0.98],
+  "depth_pitch_down_deg": 35.0,
+  "rgb_pitch_down_deg": 29.0,
+  "orientation": "landscape",
+  "scope": "nominal Isaac Sim calibration"
+}

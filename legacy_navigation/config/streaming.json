@@ -1,0 +1,11 @@
+{
+  "public_ip": "10.123.4.21",
+  "signal_port": 49100,
+  "media_port": 47998,
+  "scene": "scenes/kitchen_l1_rgbd.usda",
+  "camera": "/World/Cameras/NavigationPreview",
+  "fps": 60,
+  "renderer": "RealTimePathTracing",
+  "dlss_mode": 2,
+  "max_bounces": 3
+}

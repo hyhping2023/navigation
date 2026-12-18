@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "status": "Reviewable static kitchen-corner design; not navigation or manipulation acceptance",
+  "source_workstations": "Original classroom_v1 tables, D00201 fridge, Lightwheel cutting board, Sink054 and original stand",
+  "native_views": 6,
+  "rendered_variant": "isaac_sim",
+  "composed_variants": [
+    "isaac_sim",
+    "high_detail"
+  ],
+  "lights": 17,
+  "light_exposure_ev": 6,
+  "camera_iso": 200,
+  "objects": 6,
+  "room_geometry_overlap_counts": {
+    "TableA": 0,
+    "TableB": 0,
+    "MiniFridge": 0,
+    "CuttingBoard": 0,
+    "Sink": 0,
+    "SinkFrame": 0
+  },
+  "input_export_files_unchanged": 16,
+  "original_scene_inputs_unchanged": 3,
+  "navigation_default_changed": false,
+  "navigation_runs": 0,
+  "semantic_model_calls": 0,
+  "prior_drafts_retained": [
+    {
+      "directory": "../scanned_kitchen_corner_20261108_v1",
+      "status": "Preparation rejected: rotated world AABB inflated room-local bounds; no native capture"
+    },
+    {
+      "directory": "../scanned_kitchen_corner_20261108_v2",
+      "status": "Rendered first proposal; subsequently rejected for original column overlap",
+      "native_views": 6,
+      "evidence": "../scanned_kitchen_corner_20261108_v2/room_overlap_diagnosis.json"
+    },
+    {
+      "directory": "../scanned_kitchen_corner_20261108_v3",
+      "status": "Preparation rejected: desk enclosure overlaps original chalk-tray/wrap geometry",
+      "native_views": 0,
+      "evidence": "../scanned_kitchen_corner_20261108_v3/room_overlap_failure.json"
+    }
+  ],
+  "artifact_sha256": {
+    "previous_workstations_static.usda": "64ce5a77cb7698235aaac65b5b0dd0769e6ced0cf366d9ec0fe1e551eabd38e7",
+    "scene_high_detail.usda": "3b2fa1ec49b64a784f7350471aca821de2b3f8c82dfac4b7448b27179d72280c",
+    "kitchen_layout.usda": "793c7c4dd334cbb8e5a73b7a069dd729384bdfe9f02436d4fd7257d7d0215e96",
+    "scene_isaac_sim.usda": "b36596e7defd6951607b78f8e2fdec3ee38306691d51a72658ef46f5a5e653f5",
+    "layout.json": "31e7d8ef4a898395f1703571bbc72cdff16e077611840ac3d506b436481fccc3",
+    "build_receipt.json": "3ac66a63e93a970e958d58fad244e7ca4d01cf64bfc55b2d03ae0c46beaa77cd",
+    "index.html": "51ec250b1898cb77cc0ecb1504b5bb5d2bec7de2f206efbac6ab003daaf7882b",
+    "capture_result.json": "866b2f99930d7b00170936c4afce25f8b2b40a6e94cc70e491140931802ad8da",
+    "browser_validation.json": "f724d4c241c82e87ab768cd81374bcf74e7b482073dda50681a163595c59f9b3",
+    "source/build_scanned_kitchen_design_report.py": "ce8a7f7919712c8736e35aedcfb3a547ffdc6a15a83a122bd7e43440bc34300c",
+    "source/capture_scanned_kitchen_design.py": "a487746ad7f789c6b21f534de9a8f2a7d3f18cd5751891ee379d312116544521",
+    "source/check_scanned_kitchen_design.cjs": "7d4e95ec76032fa2ac560ee5950d758396952880eca9d5b6db40a55f1970f6ea",
+    "source/design_scanned_kitchen_corner.py": "638666353350eed3de106c647eeee1b851a50171bbdaa410b48bd5e5daa9929b"
+  },
+  "completed_utc": "2026-11-08T07:37:59.098670+00:00"
+}

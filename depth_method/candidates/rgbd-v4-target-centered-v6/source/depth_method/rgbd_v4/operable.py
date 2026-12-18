@@ -1,0 +1,261 @@
+"""Stable task regions, front-edge staging, live maps and bounded recovery."""
+import math
+import numpy as np
+from rgbdnav.planning import wrap
+from rgbd_v3.checker import RetraceChecker
+from rgbd_v3.geometry import CircleMap
+from rgbd_v3.motion import circle_lease_safe
+from rgbd_v3.trajectory import DockPlan,transit_command,path_clear
+from rgbd_v3.transit_clearance import margin,path_deviation
+from rgbd_v3.transit_following import speed_cap
+from rgbd_v3.return_trace import TravelHistory
+from .policy import TargetCenteredPolicy
+from .operable_config import REVISION,validate_operable
+from .task_region import RegionTrack
+from .edge_reference import EdgeReference
+from .dual_map import DualRayMap
+from .fusion import FusedPivotSLAM
+from .recovery import Recovery
+from .approach import measured_gap,straight_entry
+from .visual_control import ObservedTracePlan
+
+class OperablePolicy(TargetCenteredPolicy):
+    def __init__(self,config,category,detector=None,peek_side=0):
+        self.op=validate_operable(config)
+        config['sensors'].update(imu=True,wheel_odometry_for_localization=True)
+        config['development']['wheel_localization']=True
+        super().__init__(config,category,detector,peek_side)
+        self.odometry=FusedPivotSLAM(config,self.adapter)
+        self.grid=DualRayMap(config,self.odometry);self.checker=RetraceChecker(self.grid,self.settings['depth_v2'])
+        self.target=RegionTrack(config,category,self.adapter,self.odometry)
+        self.edge=EdgeReference(config,self.adapter,self.odometry)
+        self.recovery=Recovery(self.op);self.reobserve=None;self.staging_heading=None
+        self.edge_diagnostic={};self.rejection_events=[];self.staging_region=None
+        self.last_edge_update=-math.inf;self.local_confirmation_since=None;self.local_confirmation_sources=set()
+
+    def reset_goal_observation(self,category):
+        super().reset_goal_observation(category)
+        self.target=RegionTrack(self.config,category,self.adapter,self.odometry)
+        self.edge=EdgeReference(self.config,self.adapter,self.odometry)
+        self.recovery.reset();self.reobserve=None;self.staging_heading=None;self.staging_region=None
+        self.local_confirmation_since=None;self.local_confirmation_sources=set();self.last_edge_update=-math.inf
+
+    def update_semantics(self,frame,pose):
+        super().update_semantics(frame,pose)
+        if self.target.fix is not None and frame.time_s-self.last_edge_update>=.3-1e-8:
+            self.last_edge_update=frame.time_s
+            self.edge.update(frame,pose,self.target.center())
+        self.edge_diagnostic=self.edge.diagnostics(pose,frame.time_s)
+
+    def _planning_circle(self):
+        # Actual body margin and inter-sample coverage stay in circle_lease_safe.
+        # The extra 15 mm tracking preference no longer forms a second hard gate.
+        return self._refresh_circle()
+
+    def _reserved_lease(self,pose,applied,command):
+        circle=self._refresh_circle()
+        passed=bool(circle_lease_safe(self.checker,circle,pose,applied,command))
+        self.transit_clearance_diagnostic=dict(passed=passed,reason='physical_circle_lease_and_all_brakes' if passed else 'physical_circle_lease_rejected',
+            additional_tracking_reserve_is_preference=True,margin_m=margin(circle,pose),
+            native_body_reason=self.checker.last_reason,blocking_volume=self.checker.diagnostic())
+        return passed
+
+    def _transit_stop_replan(self,status):
+        destination=None if self.transit_path is None else self.transit_path[-1]
+        self.recovery.reject(status,self.grid.time,self.grid.current_pose,destination,self.transit_clearance_diagnostic.copy())
+        self.rejection_events.append(dict(self.recovery.last));self.rejection_events=self.rejection_events[-16:]
+        return super()._transit_stop_replan(status)
+
+    def _select_dock(self,frame,pose):
+        center=self.target.center();edge=self.edge.current();circle=self._planning_circle()
+        options=[]
+        if edge is not None:
+            n=edge['normal'];t=edge['tangent'];front=max(b['center'][0]+b['size'][0]/2 for b in self.config['robot']['collision_boxes_base'])
+            projected=center[:2]+((edge['point']-center[:2])@n)*n
+            for gap in (.24,.30,.40,.50):
+                for lateral in self.op['staging_tangent_offsets_m']:
+                    point=projected+n*(front+gap)+t*lateral
+                    options.append((float(np.linalg.norm(point-pose[:2]))+.8*gap+2*abs(lateral),point,edge['yaw']))
+        else:
+            angle=math.atan2(pose[1]-center[1],pose[0]-center[0])
+            for radius in (.75,.9,1.1):
+                for offset in (0.,-.35,.35,-.7,.7):
+                    point=center[:2]+radius*np.array([math.cos(angle+offset),math.sin(angle+offset)])
+                    options.append((float(np.linalg.norm(point-pose[:2]))+.5*radius,point,math.atan2(center[1]-point[1],center[0]-point[0])))
+        self.staging_candidates_diagnostic=[]
+        ranked=[]
+        for cost,point,yaw in options:
+            predicted=self.target.live(np.r_[point,yaw],frame.time_s)
+            cost+=4*min(1.,abs(predicted.get('center_error',1.)))
+            ranked.append((cost,point,yaw))
+        for cost,point,yaw in sorted(ranked,key=lambda o:o[0]):
+            if self.recovery.blocked(point,frame.time_s) or not circle.clear(point):continue
+            if self.view_reposition_required and np.linalg.norm(point-pose[:2])<.12:continue
+            path=circle.plan(pose,point)
+            self.staging_candidates_diagnostic.append(dict(point=point.tolist(),yaw=float(yaw),clear_path=path is not None))
+            if path is not None:
+                self.transit_path=path;self.transit_role='target';self.staging_heading=float(yaw)
+                self.staging_region=dict(center=point.tolist(),yaw=float(yaw),edge_referenced=edge is not None)
+                return True
+        return False
+
+    def _reobserve(self,frame,pose,stopped):
+        if self.reobserve is None:
+            live=self.target.live(pose,frame.time_s)
+            bearing=live.get('bearing_rad') if self.target.fix is not None else None
+            goal=self.recovery.begin(pose,frame.time_s,bearing)
+            if goal is None:return None
+            if goal=='exhausted':self.terminal=True;self.status='v4_recovery_budget_exhausted';return np.zeros(2)
+            self.reobserve=dict(yaw=goal,started_s=frame.time_s)
+        if not stopped and self.current_applied[0]!=0:self.status='v4_recovery_brake';return np.zeros(2)
+        error=wrap(self.reobserve['yaw']-pose[2])
+        if abs(error)<.025 or frame.time_s-self.reobserve['started_s']>=self.op['reobserve_s']:
+            self.reobserve=None;self.transit_path=None;self.transit_role=None;self.transit_brake_pending=False
+            self.status='v4_reobservation_complete';return np.zeros(2)
+        command=np.array([0.,np.clip(1.5*error,-.2,.2)])
+        if self._waiting_for_pivot_reference(command):return np.zeros(2)
+        self.status='v4_bounded_reobserve'
+        return command if self._gate(pose,command) else np.zeros(2)
+
+    def _travel(self,frame,pose,stopped):
+        self.travel_history.record(self.odometry,pose,frame.time_s,frame.sequence)
+        recovery=self._reobserve(frame,pose,stopped) if self.reobserve is not None or self.recovery.pending is not None else None
+        if recovery is not None:return recovery
+        circle=self._refresh_circle()
+        if not circle.clear(pose):return self._transit_stop_replan('v4_current_circle_observation_required')
+        if self.transit_brake_pending:
+            if not stopped:self.status='v4_brake_before_replan';return np.zeros(2)
+            self.transit_brake_pending=False
+        available=self._target_available(frame.time_s)
+        if available:
+            target=self.target.center();self.grid.request_focus([pose[:2],target[:2]])
+            live=self.target.live(pose,frame.time_s);self.live_target=live
+            edge=self.edge.current();ed=self.edge_diagnostic
+            delta=np.linalg.norm(target[:2]-pose[:2])
+            near=delta<.95 and live.get('valid')
+            facing=bool(ed.get('valid') and ed.get('confirmations',0)>=self.op['edge_confirmation_frames'] and abs(ed['yaw_error_rad'])<=self.op['staging_yaw_rad'])
+            if near and facing and not self.view_reposition_required:
+                if not stopped:self.status='v4_stop_at_facing_staging';return np.zeros(2)
+                self.stage=3;self.phase='entry_turn';self.transit_path=None;self.transit_role=None
+                self.center_started=frame.time_s;self.status='v4_front_edge_handover';return np.zeros(2)
+            if self.transit_role!='target':self.transit_path=None
+            if near and ed.get('valid') and self.transit_path is None and not self.view_reposition_required:
+                command=np.array([0.,np.clip(1.5*ed['yaw_error_rad'],-.2,.2)])
+                if not stopped and abs(self.current_applied[0])>.005:return np.zeros(2)
+                if self._waiting_for_pivot_reference(command):return np.zeros(2)
+                if self._gate(pose,command):self.status='v4_stage2_face_workarea_edge';return command
+        elif self.transit_role=='target':self.transit_path=None;self.transit_role=None
+        if self.transit_path is None:
+            if frame.time_s-self.last_plan_attempt<.4:return np.zeros(2)
+            self.last_plan_attempt=frame.time_s
+            planned=self._select_dock(frame,pose) if available else (self._select_bearing_observation(frame,pose) or self._select_exploration(frame,pose))
+            if not planned:
+                return self._transit_stop_replan('v4_no_reachable_facing_region')
+        maximum=self.v3['transit_speed_m_s'] if available else self.v3['exploration_speed_m_s']
+        extra=margin(circle,pose)
+        command,done=transit_command(pose,self.transit_path,speed_cap(extra,maximum,self.v3['clearance_following']),endpoint_tolerance=.04,lookahead=.2)
+        if done:
+            if not stopped:return np.zeros(2)
+            role=self.transit_role;self.transit_path=None;self.transit_role=None
+            self.view_reposition_required=False;self.atlas.visited(pose)
+            if role=='target' and self.edge_diagnostic.get('valid') and abs(self.edge_diagnostic['yaw_error_rad'])<=self.op['staging_yaw_rad']:
+                self.stage=3;self.phase='entry_turn';self.center_started=frame.time_s
+            self.status='v4_facing_region_reached';return np.zeros(2)
+        # Observe before a remembered target remains behind the camera while
+        # following another long segment. The region itself is retained.
+        if available and frame.time_s-self.target.fix['time_s']>3. and abs(self.live_target.get('bearing_rad',0))>.65:
+            return self._transit_stop_replan('v4_restore_target_view_before_advance')
+        if path_deviation(pose,self.transit_path)>.04:
+            return self._transit_stop_replan('v4_outside_current_route_corridor')
+        if self._waiting_for_pivot_reference(command):return np.zeros(2)
+        if not self._gate(pose,command):return self._transit_stop_replan('v4_current_motion_rejected')
+        self.status='v4_facing_target_transit' if available else 'v4_semantic_exploration_transit'
+        return command
+
+    def _align(self,frame,pose,stopped):
+        if self.phase in ('exit','recovery_brake'):return super()._align(frame,pose,stopped)
+        if self.phase=='entry':self.entry_history.record(self.odometry,pose,frame.time_s,frame.sequence)
+        live=self.target.live(pose,frame.time_s);self.live_target=live
+        edge=self.edge_diagnostic;gap=measured_gap(frame,self.adapter,self.config,live);self.range_result=gap
+        identity=bool(self.target.region is not None and live.get('valid'))
+        fresh=bool(edge.get('valid') and gap.get('valid') and gap.get('associated_with_target'))
+        yaw=abs(edge.get('yaw_error_rad',math.inf))
+        centered=bool(identity and abs(live.get('center_error',math.inf))<=self.v4['horizontal_center_tolerance'])
+        near=fresh and self.v4['minimum_gap_m']<=gap['front_gap_m']<=self.v4['maximum_gap_m']
+        aligned=fresh and yaw<=self.op['arrival_yaw_rad']
+        self.arrival_result=dict(eligible=bool(identity and centered and near and aligned),identity_current=identity,
+            centered=centered,near=near,surface_normal_checked=True,edge_aligned=aligned,
+            yaw_error_rad=None if not math.isfinite(yaw) else yaw,exact_lateral_pose_checked=False,
+            arm_workspace_verified=False)
+        close_enough=gap.get('front_gap_m',math.inf)<=self.v4['desired_gap_m']+.025 or self.accept_closest_clear
+        if stopped and self.arrival_result['eligible'] and close_enough:
+            if self.local_confirmation_since is None:self.local_confirmation_since=frame.time_s
+            self.local_confirmation_sources.add(frame.sequence)
+            if frame.time_s-self.local_confirmation_since>=self.v4['confirmation_s']-1e-8 and len(self.local_confirmation_sources)>=2:
+                if not self.entry_history.records:self.entry_history.record(self.odometry,pose,frame.time_s,frame.sequence,True)
+                self.dock_plan=ObservedTracePlan.make(self.entry_history.records,self.target.fix['sequence'],self.target.fix['time_s'])
+                self.terminal=True;self.phase='docked';self.status='arrived_rgbd_confirmed'
+                self.confirmation.since=self.local_confirmation_since;self.confirmation.sources=self.local_confirmation_sources.copy()
+            else:self.status='v4_front_aligned_stopped_confirmation'
+            return np.zeros(2)
+        self.local_confirmation_since=None;self.local_confirmation_sources.clear()
+        if not identity or not fresh:
+            return self._local_hold(frame,pose,'v4_wait_local_edge_and_range')
+        if self.phase=='entry_turn':
+            self.travel_history.record(self.odometry,pose,frame.time_s,frame.sequence)
+            if yaw>self.op['entry_yaw_rad']:
+                command=np.array([0.,np.clip(1.5*edge['yaw_error_rad'],-.15,.15)])
+                if self._waiting_for_pivot_reference(command):return np.zeros(2)
+                self.status='v4_small_front_edge_alignment'
+                return command if self._gate(pose,command) else self._local_hold(frame,pose,'v4_edge_turn_rejected')
+            if not centered:
+                self.view_reposition_required=True;self.stage=2;self.phase='transit';self.transit_path=None;self.transit_role=None
+                self.status='v4_reselect_lateral_staging_without_relocking';return np.zeros(2)
+            if not stopped:return np.zeros(2)
+            length=max(0.,gap['front_gap_m']-self.v4['desired_gap_m'])
+            if length>self.v4['maximum_local_entry_m']:
+                self.view_reposition_required=True;self.stage=2;self.phase='transit';self.transit_path=None;self.transit_role=None
+                self.status='v4_continue_facing_transit';return np.zeros(2)
+            path=straight_entry(self.checker,pose,length,self.v4['maximum_local_entry_m'],self.v3['entry_tracking_margin_m'])
+            if path is None:
+                self.accept_closest_clear=True
+                return self._local_hold(frame,pose,'v4_local_entry_not_clear')
+            self.travel_history.freeze(self.odometry,pose,frame.time_s,frame.sequence)
+            self.dock_plan=DockPlan.make(self.odometry.anchor_id,pose,pose,path,self.target.fix['sequence'],self.target.fix['time_s'])
+            self.entry_reference_plan=self.dock_plan;self.entry_history.clear();self.entry_history.record(self.odometry,pose,frame.time_s,frame.sequence,True)
+            self.entry_committed=True;self.phase='entry';self.local_wait_since=None
+            self.status='v4_front_aligned_entry_committed';return np.zeros(2)
+        if self.phase=='entry':
+            if yaw>self.op['arrival_yaw_rad']:
+                return self._local_hold(frame,pose,'v4_front_heading_outside_entry_window')
+            distance=gap['front_gap_m'];v=min(.03,max(0.,.6*(distance-self.v4['desired_gap_m'])))
+            w=0. if yaw<math.radians(1) else np.clip(1.5*edge['yaw_error_rad'],-.08,.08)
+            command=np.array([v,w]);self.visual_control_diagnostic=dict(angular_source='associated_front_edge',normal_used=True)
+            if abs(live.get('center_error',0))>.08:return self._local_hold(frame,pose,'v4_target_left_operation_window')
+            travelled=sum(np.linalg.norm(np.asarray(b['pose'])[:2]-a['pose'][:2]) for a,b in zip(self.entry_history.records,self.entry_history.records[1:]))
+            if travelled>=self.v4['maximum_local_entry_m']:
+                self.accept_closest_clear=True;return self._local_hold(frame,pose,'v4_actual_entry_length_limit')
+            if command.any() and self._gate(pose,command):
+                self.local_wait_since=None;self.status='v4_front_edge_approach';return command
+            self.accept_closest_clear=True;return self._local_hold(frame,pose,'v4_front_edge_motion_rejected')
+        return np.zeros(2)
+
+    def _update_zero_progress_timeout(self,frame,command,tracked):
+        # A recovery has one explicit bounded budget; status changes cannot
+        # indefinitely reset translation progress or the original zero timer.
+        if self.reobserve is not None and frame.time_s-self.reobserve['started_s']<=self.op['reobserve_s']:
+            self.zero_since=None
+        return super()._update_zero_progress_timeout(frame,command,tracked)
+
+    def step_native(self,frame,applied_vw=(0.,0.)):
+        self.odometry.prepare_motion(frame)
+        packet=super().step_native(frame,applied_vw)
+        packet['v4'].update(revision=self.v4['revision'],arrival_protocol=self.v4['arrival_protocol'],
+            task_region=self.target.diagnostics(),workarea_edge=self.edge_diagnostic,
+            staging_region=self.staging_region,recovery=self.recovery.diagnostics(),
+            transit_clearance=self.transit_clearance_diagnostic,rejection_events=self.rejection_events,
+            map_layers=self.grid.map_layer_diagnostic,sensor_fusion=self.odometry.fusion_diagnostic,
+            arm_workspace_verified=False)
+        packet['v3']['transit_clearance']=self.transit_clearance_diagnostic
+        packet['heading_tolerance_rad']=self.op['arrival_yaw_rad']
+        return packet

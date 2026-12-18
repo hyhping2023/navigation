@@ -1,0 +1,12 @@
+{
+  "source_evaluation": "/data2/share/huangyehua/navigation/our_method/outputs/startup_escape_20261028_v11",
+  "case_id": "task_000127_a00",
+  "map_time_s": 9.8,
+  "action_start_time_s": 8.9,
+  "source_raw_npz": "/data2/share/huangyehua/navigation/our_method/outputs/startup_escape_20261028_v11/workers/worker_01/policy_outputs/episode_001_sink/frame_000098.npz",
+  "source_raw_npz_sha256": "c8538d97577756ec3be3e3fc8fc098c6bae0ce82bed63592ff9074831e903e21",
+  "source_manifest_sha256": "5ac00d4396d65084395a8a88cb9bba9367ec849a69843f82e64d2ebc5c9904da",
+  "fixture_sha256": "435033544da02e61e5c52d398ce52cff7d30a3d19135b7c379c6f21498220b9c",
+  "purpose": "Recorded C1 map proves original 11mm unfinished retreat is safe while a new 20mm retreat is not; all original/current and independent historical ray timestamps retained",
+  "no_world_pose_or_reference_for_control": true
+}

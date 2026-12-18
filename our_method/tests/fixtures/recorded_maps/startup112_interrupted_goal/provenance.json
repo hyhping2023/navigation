@@ -1,0 +1,12 @@
+{
+  "source_evaluation": "/data2/share/huangyehua/navigation/our_method_startup_commit/outputs/startup_information_20261028_v2",
+  "case_id": "task_000112_a00",
+  "time_s": 12.9,
+  "source_raw_npz": "/data2/share/huangyehua/navigation/our_method_startup_commit/outputs/startup_information_20261028_v2/workers/worker_00/policy_outputs/episode_001_sink/frame_000129.npz",
+  "source_raw_sha256": "8cc16ecd5cd34f2b8032dded5b96e8fab7ba7d0d25e324e871d45520287a3c1e",
+  "source_manifest_sha256": "c174eebf2989f708a9f25e4947d1ce75cf80cc0f5c8847af9cf7a7bc872d17e3",
+  "fixture_sha256": "f9be401acaf5907e5855eb922dddddc5796c16f5818171badc6cfdded9851cc5",
+  "scope": "Interrupted fine route: unconditional current-circle admission bypassed selected goal; original C1 only",
+  "prior_route_frame": "outputs/startup_information_20261028_v2/workers/worker_00/policy_outputs/episode_001_sink/frame_000091.npz",
+  "prior_route_sha256": "b873668eebc41271f54cddd8f1f188006bad2d74ac9af167660078084abe1430"
+}

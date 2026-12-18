@@ -1,0 +1,38 @@
+{
+  "case": "U3-dev-01",
+  "physical_id": "887438e11228b4f75b2426d89242b4012c79cff017e77e5198d5b20e9a49c2a2",
+  "score": {
+    "task": "U3",
+    "valid": true,
+    "success": false,
+    "stages": {
+      "pushed_closed": null,
+      "closed_after_release": null
+    },
+    "first_failure": "pushed_closed",
+    "failure_tick": null
+  },
+  "policy": "python3 runtime/hold_policy.py",
+  "steps_completed": 90,
+  "settled_door_deg": 56.45251752796338,
+  "evidence_capabilities": {
+    "contact_shapes": true,
+    "support_contacts": true,
+    "rigid_geometry": true,
+    "rigid_twist": true,
+    "hand_relative_speed": true,
+    "safety_monitor": true,
+    "pad_patches": true,
+    "blade_reference": true,
+    "passive_door": true
+  },
+  "formal_evaluation": false,
+  "frames": 91,
+  "first_door_rad": 0.985282301902771,
+  "last_door_rad": 0.985282301902771,
+  "violation_ticks": 0,
+  "receipt_sha256": "7d349db1f85b88d72bea931584440ec75055677a08a5d228a6bfd4d4d31f32fb",
+  "trace_sha256": "99b4f7cffcda6e4000da5f46137d4b8cdab5741ecde3ea90d1d0804063cf20a4",
+  "run_path": "runs/u3_close_cal_hold_v1",
+  "calibration_fragment_sha256": "ec79927f4ce26d269eb251f252d633017b48d7cc36f84dd45a26839548618002"
+}

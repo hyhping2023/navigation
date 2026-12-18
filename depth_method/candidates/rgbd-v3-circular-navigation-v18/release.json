@@ -1,0 +1,42 @@
+{
+  "selected_version": "rgbd-v3-circular-navigation-dev-v18",
+  "policy_revision": "rgbd-v3-circular-navigation-dev-v18",
+  "release_kind": "next_generation_development_candidate",
+  "source_manifest_sha256": "c72a344618d0588ccff2a990bae60ebdab82973ae98b3898ed204c9aef4c79f0",
+  "entry_sha256": "6562ec68d26f34a946ca888b9d0e2d552b2ec312d3f79951c63fd49774378a76",
+  "baseline_source_manifest_sha256": "4b90eefa9c8ea4586ead2d8c6310231b40040a87f5c2c4a912ad4629c1a33b9c",
+  "parent_source_manifest_sha256": "31b3a420a7dc3812a4b4f200f8bbff2e3417a23a77eae11dff8cc3ef45cc60af",
+  "expected_test_cases_sha256": "3e078d088a9b0d9d22e6fc3896689f643d370c72897f96d8fe10e28fc671cd29",
+  "frozen_source_files": 405,
+  "modified_parent_source_files": 10,
+  "added_parent_source_files": 3,
+  "modified_parent_paths": [
+    "depth_method/femto_dev/stage2_nav3d_recording.py",
+    "depth_method/rgbd_v3/__init__.py",
+    "depth_method/rgbd_v3/configuration.py",
+    "depth_method/rgbd_v3/observation.py",
+    "depth_method/rgbd_v3/policy.py",
+    "depth_method/scripts/replay_nav3d_leases.py",
+    "depth_method/scripts/run_femto_nav3d_native.py",
+    "depth_method/scripts/run_nav3d_development.py",
+    "depth_method/scripts/synchronous_scene_evaluation.py",
+    "depth_method/rgbd_v3/return_trace.py"
+  ],
+  "added_parent_paths": [
+    "depth_method/config/femto_depth_v3_circular_navigation_v18.json",
+    "depth_method/rgbd_v3/incremental_map.py",
+    "depth_method/rgbd_v3/target_handoff.py"
+  ],
+  "algorithm_changed": true,
+  "map_generation_changed": true,
+  "localization_thresholds_changed": false,
+  "default_release_changed": false,
+  "reverse_scope": "stage3_retrace_exit_only",
+  "validation_scope": "synchronous_single_control_loop",
+  "real_time_accepted": false,
+  "hardware_accepted": false,
+  "pre_native_revision": "incremental_ray_tiles_bounded_target_handoff_fixed_return_and_authorized_multi_goal_budget",
+  "localization_acceptance_relaxed": false,
+  "map_geometric_rule_changed": false,
+  "multi_goal_budget_user_authorized": true
+}

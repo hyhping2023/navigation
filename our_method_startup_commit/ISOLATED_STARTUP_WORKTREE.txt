@@ -1,0 +1,1 @@
+Goal-commit startup fix; main v2 runtime remains frozen until audited. Shared large assets are symlinks.

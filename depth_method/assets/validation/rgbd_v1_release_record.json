@@ -1,0 +1,63 @@
+{
+  "revision": "rgbd-v1",
+  "baseline": "v8final",
+  "registered_at_utc": "2026-10-29T03:37:37.040860+00:00",
+  "status": "engineering_prototype_not_navigation_accepted",
+  "checks_passed": true,
+  "tests": {
+    "passed": 38,
+    "failed": 0,
+    "skipped": 0
+  },
+  "baseline_source_files_verified": 126,
+  "changed_radar_sources": [],
+  "changed_protected_history": [],
+  "lidar_used": false,
+  "ground_truth_input_to_policy": false,
+  "scene_check": "outputs/scene_check_20261029.json",
+  "standalone_report_browser_verified": true,
+  "document_links_checked": 189,
+  "entry_prepare_passed": true,
+  "entry_replay_frames": 6,
+  "offline_initial_frames": 18,
+  "initialized": 16,
+  "zero_command_initial_frames": 18,
+  "native_v1_navigation_runs": 0,
+  "navigation_success_rate": null,
+  "semantic_model_executed": false,
+  "source_sha256": {
+    "rgbdnav/visibility_map.py": "052ed4af5b7569d12fa8f361bba7c67efea00414792a489ee588d904f02fe40f",
+    "rgbdnav/receiver.py": "ab2a763a601f9f0a46fa4bb5782b4c88f3b3e8edcd9b3438bb31b054fcfb305e",
+    "rgbdnav/contracts.py": "fa9b1841a669b62e0b2818007a708302e7f8ef6786112293192570c88d3b4c0b",
+    "rgbdnav/targets.py": "7436fd341b8a137f2dadd221eb420883c65fedb44973ab450f3dacbdc5bd3ce5",
+    "rgbdnav/odometry.py": "ed5eca20c2b516fe321c9e7a63c11d69fe6e037cbae80ffd91f7b1a5cdcc8a90",
+    "rgbdnav/__init__.py": "4135738afe85070e53405932767f279e9f9df91ac90939ce3f6e91337fe770eb",
+    "rgbdnav/planning.py": "a984ccac270975d842004dff1aad04101ebf9085fccba771f21b348d61f9f18b",
+    "rgbdnav/policy.py": "8acede2f5df7dc2f2363aac7cf5824a418f0756aca5edf35d08e6b24bc16682b",
+    "scripts/build_report.py": "5c4694b8a7836aee4f7164111b2e3ecce3a61f218a0b379ca51e4e5fd5f72372",
+    "scripts/audit_recordings.py": "577b45f7cf8b9dbe74c487c2477f9efd992af16a8ac444f25ff01863754f0745",
+    "scripts/validate_release.py": "b8ce0306b2452c14d179abc4e1721f63136b8e2a62c31a3375c4b7eff4e46b41",
+    "scripts/check_scene.py": "e158eb1c193defa542d09dab4a51a224095cdbed8d23210a085b322a0df3b8c2",
+    "scripts/run_v1.py": "710ced75618e4358ffb2593667de402d7e9d57043210613c6ec3015df5641a6f",
+    "tests/conftest.py": "61d917466d000f076e8c5ed631cbc461fbb128df7dc8b8dfc89aed11143b7a1e",
+    "tests/test_camera_v1.py": "d20b89941d12f23b1a5f6c0e32a473d65a63ae68a1dd006009706180558474a1",
+    "config/method_v1.json": "b96d4333213d292f9559b97fa7d503048a52c279de704ea0c0045e4023c9e6ae",
+    "scenes/classroom_depth_v1.usda": "393c944141fd5531ff83a901c44402b21db06789ccea3ad7db435df5b36cdfb8",
+    "final_selection.json": "6a073af47213aa46a6483ced12de7066a686ae1c82270804d3fff9be49739bca"
+  },
+  "documentation_sha256": {
+    "depth_method/README.md": "7bd64fb3559080ce9963839dea75cba584a450dc906f54f74abbbaac083ce18b",
+    "depth_method/docs/V1_DESIGN.md": "6275e47f72c781a5808a52f810936f342fc90220f0393e42bbca1f9a2d4533d2",
+    "README.md": "85e9ceec60cd96bfa5c5f4fba4a201a4a76f62cb1ad61298c9bbcf707f458885",
+    "AGENTS.md": "e2bfa9d7a053338542cb9c9bd81cc8de98bcff25a6517432b1494b1f33d40a2c",
+    "our_method/README.md": "87d89ddcec309fa03ad5a06a69a14ba617cd51eaaaf9063b154595f9623194e8",
+    "our_method/docs/V76_ITERATIONS.md": "d5c219f4bf34dccbe689111dfc5667b515a6135a0355954a4407b08188eebc14",
+    "classroom_scene/NAVIGATION_CASES.md": "3b91b40589f4e99bcd5515596b45b460aa299ef23d428769bcf8c983641b9c30"
+  },
+  "limitations": [
+    "Current fixed front camera and conservative full-height envelope cannot certify startup on the examined initial frames",
+    "RGB-D PnP fails on the examined low-texture desk segment; no loop closure or relocalization",
+    "Semantic adapter, independent actuator integration, complete navigation and real-time execution not accepted",
+    "Classroom reference recording arrivals and v8final radar results are not rgbd-v1 results"
+  ]
+}

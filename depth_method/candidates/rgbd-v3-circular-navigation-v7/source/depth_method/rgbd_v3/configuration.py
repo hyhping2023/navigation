@@ -1,0 +1,42 @@
+"""Explicit v3 contract; map and physical execution limits remain inherited."""
+import math
+from . import REVISION
+
+
+DEFAULTS = dict(revision=REVISION,enabled=True,
+    transit_speed_m_s=.15,exploration_speed_m_s=.12,precision_speed_m_s=.03,exit_speed_m_s=.03,
+    circular_transit=True,entry_standoff_m=.12,staging_extra_m=.02,minimum_entry_length_m=.08,
+    entry_tracking_margin_m=.015,entry_position_tolerance_m=.012,entry_yaw_tolerance_rad=.025,
+    target_shift_replan_m=.04,target_yaw_replan_rad=.08,
+    semantic_period_s=.5,semantic_max_source_age_s=3.,semantic_startup_drain_wall_s=3.,
+    stopped_confirmation_s=.5,minimum_confirmation_frames=3,
+    reverse_scope='stage3_retrace_exit_only',maximum_exit_distance_m=.8,
+    hardware_connected=False,semantic_relevance_backend='existing_blip2_itm',
+    minimum_semantic_panorama_fraction=1.,maximum_entry_replans=2,
+    bearing_memory_s=30.,bearing_prefix_m=.6,bearing_cone_rad=.35,bearing_minimum_observations=2,
+    pivot_requires_settled_reference=True,observation_loop='v3_only',
+    pivot_settle_speed='continuous_receiver_and_request_feedback',
+    depth_motion_sampling_strides=[6,4,3],depth_motion_bidirectional=True,
+    native_lease_cache_scope='identical_observation_geometry_and_command',
+    entry_certification_stage='stopped_staging_after_fresh_observation',
+    entry_standoff_candidates_m=[.12,.14,.16],
+    staging_reselection='fresh_target_complete_entry_and_circular_reposition',
+    reposition_position_tolerance_m=.012,
+    staging_arrival_screen='eight_position_directions_three_heading_errors_actual_pose_recertified')
+
+
+def validate(config):
+    nav=config['development']['stage2_navigation']; p=nav.get('v3')
+    if nav.get('revision')!=REVISION or p != DEFAULTS:
+        raise ValueError('Explicit versioned v3 configuration required')
+    if nav['depth_v2']['backend_mode']!='full_height_single_map' or nav['depth_v2']['full_height_map']['free_rule']!='measured_ray_crosses_column_endpoint_outside_column':
+        raise ValueError('V3 retains the original full-height ray-column map')
+    if config['robot']['obstacle_margin_m']!=.04 or config['execution']['control_hz']!=30:
+        raise ValueError('V3 retains body margin and original control frequency')
+    if any(not math.isfinite(p[k]) or not 0<p[k]<=.15 for k in ('transit_speed_m_s','exploration_speed_m_s','precision_speed_m_s','exit_speed_m_s')):
+        raise ValueError('Invalid v3 speed')
+    if nav.get('reverse_allowed') is not False:
+        raise ValueError('Global reverse permission must stay disabled')
+    from femto_dev.synchronous_execution import validate as validate_control
+    validate_control(config)
+    return p

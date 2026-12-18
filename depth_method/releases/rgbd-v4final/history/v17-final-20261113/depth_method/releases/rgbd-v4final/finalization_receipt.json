@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "selected_version": "rgbd-v4final",
+  "policy_revision": "rgbd-v4-target-centered-dev-v17",
+  "frozen_sources": 485,
+  "engineering_passed": 2284,
+  "engineering_total": 2284,
+  "current_version_navigation_results": 0,
+  "reference_version": "v16",
+  "reference_trials": 3,
+  "retained_reference_evidence": [
+    {
+      "path": "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v16",
+      "delivery_artifacts_unchanged": true,
+      "raw_navigation_retained": true
+    },
+    {
+      "path": "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v16_repeat_01",
+      "delivery_artifacts_unchanged": true,
+      "raw_navigation_retained": true
+    },
+    {
+      "path": "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v16_repeat_02",
+      "delivery_artifacts_unchanged": true,
+      "raw_navigation_retained": true
+    }
+  ],
+  "retained_combined_report_sha256": "62c9d4392195394bdd291a38e1ff9fcdf4afd92f9b9850540b045957827af65f",
+  "map_and_suite_files_unchanged": 32,
+  "evaluation_counters_unchanged": true,
+  "cleanup_completed": true,
+  "cleaned_experiments": 78,
+  "deleted_files": 427598,
+  "deleted_logical_bytes": 186333083040,
+  "counters_are_lower_bounds": true,
+  "source_code_and_shared_assets_retained": true,
+  "navigation_runs_added": 0,
+  "model_calls_added": 0,
+  "final_report_sha256": "f9f4b8f3cbaa82fd07ffa1f2e8d048f79a500c991bdf7ff7a87263d5f736c96c",
+  "browser_passed": true,
+  "real_time_accepted": false,
+  "hardware_accepted": false
+}

@@ -1,0 +1,4601 @@
+{
+  "schema_version": 1,
+  "selected_scene": "scanned_kitchen_v1",
+  "selected_suite": "scanned-kitchen20-v2",
+  "registered_date": "2026-11-09",
+  "user_authorized_new_map_default": true,
+  "map_directory": "classroom_scene/maps/scanned_kitchen_v1",
+  "scene_usd": "classroom_scene/maps/scanned_kitchen_v1/navigation.usda",
+  "environment_usd": "classroom_scene/maps/scanned_kitchen_v1/environment_isaac_sim.usda",
+  "cases": "classroom_scene/tasks/scanned_kitchen_blackboard_v2/cases20.json",
+  "report": "depth_method/releases/rgbd-v4final/index.html",
+  "launcher": "depth_method/scripts/run_v2final.py",
+  "groups": {
+    "blackboard_center_random_cold_start": 8,
+    "station_transfer_continuous_session": 12
+  },
+  "policy_release": "rgbd-v2final",
+  "policy_sources_modified": 0,
+  "policy_parameters_changed": false,
+  "navigation_runs": 109,
+  "semantic_model_calls": 26165,
+  "navigation_accepted": false,
+  "real_time_accepted": false,
+  "hardware_accepted": false,
+  "primary_export": "isaac_sim",
+  "high_detail_role": "same_room_reference_not_a_separate_task_map",
+  "mobile_used": false,
+  "lighting": {
+    "exposure_ev": 6,
+    "iso": 200,
+    "f_number": 5,
+    "exposure_time_s": 0.02,
+    "auto_exposure": false
+  },
+  "old_map_default_disabled": true,
+  "map_and_suite_sha256": {
+    "classroom_scene/assets/derived/Sink054.usda": "c4bd6de49179b66d688b97884f8bb173725aeb832a58ba34a41b8cdaea5783ee",
+    "classroom_scene/assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/MuJoCo/disabled.usda": "ed331a1f052c385b0bb9adea9c0ce85a1af59ebeb581a0e2c2d636ebcaa2065c",
+    "classroom_scene/assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/Newton/disabled.usda": "ed331a1f052c385b0bb9adea9c0ce85a1af59ebeb581a0e2c2d636ebcaa2065c",
+    "classroom_scene/assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/PhysX/enabled.usda": "16a9d0afb3326f9217cc397fb349c181d4eda517bd446882342508561acdad56",
+    "classroom_scene/assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/Physics/physics.usda": "7bb709135ba3356b01830eea34663261e8021433355a8be08d3814f4c04652e5",
+    "classroom_scene/assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/base.usda": "807c7dd1c15d1a98b4212a63dfa478878c8d132cb1b88feaface59657ba33966",
+    "classroom_scene/assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/geometries.usd": "eb58d3074dd4f1978e47f6d822f68a1e8b94327f59bbb6ea82decc61c4135315",
+    "classroom_scene/assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/instances.usda": "ffc2aaa16edddc0695596b7a6299a3e36f17d7aac01b6b4d7997519f7a7e6782",
+    "classroom_scene/assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/instances_physx.usda": "f1e79def56bf92170a46d0b2581aa618dc2799c7b0f83dabd18dd181565357cc",
+    "classroom_scene/assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/materials.usda": "f65f7d2abbf105dda3249578b3c3d3f4538b3e666e113806152d7a37a74aabd3",
+    "classroom_scene/assets/nvidia/table_metal_stainless_a03/simready_usd/sm_table_metal_stainless_a03_01.usd": "2b58aced1da3c86a9da79ecdc06bcc0ae49884d9e597a93f8c8afa3599759562",
+    "classroom_scene/assets/palatial/D00201/simready_usd/D00201.usd": "eece2456780ffad2077bddc7b7ff7f95f311a85000deb2f35f6efb69fad465b5",
+    "classroom_scene/maps/scanned_kitchen_v1/build_receipt.json": "3f01c091ea4062e3994be637a3764d27a4c728603b7fa37c05ce163a82104440",
+    "classroom_scene/maps/scanned_kitchen_v1/cases20.json": "81d4eaf2d2b31cfadc4abcf14ab6d315e0f6f3e18546a9b18fa857ead09ac057",
+    "classroom_scene/maps/scanned_kitchen_v1/environment_high_detail.usda": "627d6a29ba54d645e2ab95ed0c25149671d3aca906a1a61a7c9bf8526f02b84e",
+    "classroom_scene/maps/scanned_kitchen_v1/environment_isaac_sim.usda": "2ba1b48ed9c85037d1f01e2cd3329b375049fb3a5e4a4c6d4b9dd9e4b984aada",
+    "classroom_scene/maps/scanned_kitchen_v1/geometry_preflight.json": "e1ba62dbac8bfd108e9a79afab8ee6ead566a5724e8b26aa0a6b4b43b99dd6c1",
+    "classroom_scene/maps/scanned_kitchen_v1/kitchen_layout.usda": "793c7c4dd334cbb8e5a73b7a069dd729384bdfe9f02436d4fd7257d7d0215e96",
+    "classroom_scene/maps/scanned_kitchen_v1/l1air_femto_frozen.usdc": "2e99d4d20686505eb61259a1f533ebcc127a6ba2f2c3e54589d2e2ef4125ab2b",
+    "classroom_scene/maps/scanned_kitchen_v1/layout.json": "e167ee01efbc61076c7649922196e9888682caea0b8c96d122415e049c1d8983",
+    "classroom_scene/maps/scanned_kitchen_v1/navigation.usda": "0898424247329c0176daadb68f784b694184e55dce88b930b3bd0d3d440b1775",
+    "classroom_scene/maps/scanned_kitchen_v1/previous_workstations_static.usda": "22cb30dfe0026538b0f610056e042d76bb50ebd422085b54172a91bf04e14a25",
+    "classroom_scene/maps/scanned_kitchen_v1/room_high_detail.usda": "3073ae45265eb4e3a619ef91bab0eb37dae5af2af83f8fb6d61213503440bf58",
+    "classroom_scene/maps/scanned_kitchen_v1/room_isaac_sim.usda": "73dd7ae8427c74441d90b8da972756468e4d73c61e62a0a18ff5fee6acd825b5",
+    "depth_method/scripts/current_scene_evaluation.py": "8096b5ff5cd143b1f56c9d415501a0659beff7d8532e0c71ece1102c837ee21c",
+    "exports/isaac_sim/stage_robot/classroom.usdc": "260e172164998c4a8059eaa6816e20fb47b21345943fe7da906f316228e7993f",
+    "legacy_navigation/assets/lightwheel/Collected_KichenRoom/InteractiveAsset/SM_P_Choppingboard_01/Collected_SM_P_Choppingboard_01/Props/SM_P_Choppingboard_01.usd": "ad4875bdf3b91571be2d210782e72cddee3ca832c678f92678f032fa9c9fe3b5",
+    "legacy_navigation/assets/lightwheel/Collected_KichenRoom/InteractiveAsset/SM_P_Choppingboard_01/Collected_SM_P_Choppingboard_01/SM_P_Choppingboard_01.usd": "15ae2570b5e947a71b7001dd064d9cd88927c1104023afdd8c4bd550d6e50325",
+    "classroom_scene/tasks/scanned_kitchen_blackboard_v2/cases20.json": "83f8fb2794a945c82637ab71a53136e9a3533c1cabe821c206612f63a12c817d",
+    "classroom_scene/tasks/scanned_kitchen_blackboard_v2/geometry_preflight.json": "1cfe6343544b61b6ad03742b5a0ff9f8f909f19b2bc11df4332c029b6d255b56",
+    "classroom_scene/evaluations/kitchen20_blackboard_start_20261109_v1/setup_check/native_preflight.json": "a2e4ef03c4bb9f66aa6eeed5c9d980208b19fae397131eba5d77d6c89b33c029",
+    "classroom_scene/evaluations/kitchen20_blackboard_start_20261109_v1/condition_validation.json": "7e89f163c839cdb1692c43dfeb876cb522019b3abfec2735088e42c00e1f0b60",
+    "classroom_scene/evaluations/kitchen20_sim62_visual_fix_20261116_v1/geometry_validation.json": "073cb19cfc743cc50690aac9e82d54c3df2969ceb5cbaf66b7f27bf70f8da5d6"
+  },
+  "scene_input_adapter": "absolute_sublayer_wrapper",
+  "scene_input_adapter_repair": "Initial aliased USD symlink anchored relative paths incorrectly; original failed initialization retained; frozen348 sources unchanged",
+  "setup_report": "classroom_scene/evaluations/kitchen20_blackboard_start_20261109_v1/index.html",
+  "latest_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v37_20261118_v1",
+    "report": "depth_method/outputs/v4_continuous_20261118_v37/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v37",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab 3.0 / Isaac Sim 6.2 PhysX",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "outcome": "arrived_rgbd_confirmed",
+    "sim_seconds": 129.9,
+    "frames": 1300,
+    "semantic_calls": 261,
+    "collisions": 0,
+    "source_completed": true,
+    "second_leg_started": true,
+    "original_task_scoring_preserved": {
+      "scoring_protocol": "full36_close_v3_surface_gap_and_3deg",
+      "category": "sink",
+      "GT_position_error_m": 0.10944017096554505,
+      "GT_yaw_error_rad": 0.024353557055289334,
+      "GT_end_xy": [
+        1.4732332229614258,
+        2.733250379562378
+      ],
+      "reference_xy": [
+        1.5775000119209288,
+        2.7
+      ],
+      "reference_yaw": -0.0,
+      "GT_nearest_body_front_gap_m": 0.21879701477320124,
+      "GT_lateral_error_m": 0.03325037956237775,
+      "strict_success": false,
+      "practical_success": true,
+      "only_used_after_policy_execution": true,
+      "final_leg_strict_success": false,
+      "final_leg_practical_success": true,
+      "source_completed": true
+    },
+    "max_posthoc_position_error_m": 0.14245645027464135,
+    "engineering_full_total": 2665,
+    "engineering_full_passed": 2665,
+    "engineering_all_checks_passed": true,
+    "policy_source_files": 564,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "acceptance_basis": "practical_success",
+    "task_passed": true
+  },
+  "unique_navigation_initial_cases": 12,
+  "navigation_runs_scope": "selected_scanned_kitchen20_v2_blackboard_start_condition_only",
+  "policy_parameters_changed_scope": "frozen_released_baseline_only",
+  "development_candidate": "rgbd-v4-target-centered-dev-v16",
+  "development_reports": [
+    "classroom_scene/evaluations/kitchen20_yaw_recovery_20261108_v2",
+    "classroom_scene/evaluations/kitchen20_yaw_recovery_20261108_v3",
+    "classroom_scene/evaluations/kitchen20_yaw_recovery_20261108_v4",
+    "classroom_scene/evaluations/kitchen20_transit_speed_20261109_v4",
+    "classroom_scene/evaluations/kitchen20_transit_speed_20261109_v5"
+  ],
+  "user_authorized_new_start_default": true,
+  "geometry_preflight": "classroom_scene/tasks/scanned_kitchen_blackboard_v2/geometry_preflight.json",
+  "setup_preflight": "classroom_scene/evaluations/kitchen20_blackboard_start_20261109_v1/setup_check/native_preflight.json",
+  "start_region_room_xy_m": [
+    [
+      4.520999830961228,
+      1.15
+    ],
+    [
+      5.370999830961227,
+      2.05
+    ]
+  ],
+  "start_condition_change_only": true,
+  "scene_geometry_changed": false,
+  "previous_condition": {
+    "suite": "scanned-kitchen20-v1",
+    "cases": "classroom_scene/maps/scanned_kitchen_v1/cases20.json",
+    "selection_snapshot": "classroom_scene/evaluations/kitchen20_blackboard_start_20261109_v1/registration_before/classroom_scene/current_evaluation.json",
+    "navigation_runs": 14,
+    "semantic_model_calls": 857,
+    "unique_initial_cases": 5,
+    "latest_report": "classroom_scene/evaluations/kitchen20_transit_speed_20261109_v5/index.html"
+  },
+  "latest_navigation_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v37_20261118_v1",
+    "report": "depth_method/outputs/v4_continuous_20261118_v37/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v37",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab 3.0 / Isaac Sim 6.2 PhysX",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "outcome": "arrived_rgbd_confirmed",
+    "sim_seconds": 129.9,
+    "frames": 1300,
+    "semantic_calls": 261,
+    "collisions": 0,
+    "source_completed": true,
+    "second_leg_started": true,
+    "original_task_scoring_preserved": {
+      "scoring_protocol": "full36_close_v3_surface_gap_and_3deg",
+      "category": "sink",
+      "GT_position_error_m": 0.10944017096554505,
+      "GT_yaw_error_rad": 0.024353557055289334,
+      "GT_end_xy": [
+        1.4732332229614258,
+        2.733250379562378
+      ],
+      "reference_xy": [
+        1.5775000119209288,
+        2.7
+      ],
+      "reference_yaw": -0.0,
+      "GT_nearest_body_front_gap_m": 0.21879701477320124,
+      "GT_lateral_error_m": 0.03325037956237775,
+      "strict_success": false,
+      "practical_success": true,
+      "only_used_after_policy_execution": true,
+      "final_leg_strict_success": false,
+      "final_leg_practical_success": true,
+      "source_completed": true
+    },
+    "max_posthoc_position_error_m": 0.14245645027464135,
+    "engineering_full_total": 2665,
+    "engineering_full_passed": 2665,
+    "engineering_all_checks_passed": true,
+    "policy_source_files": 564,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "acceptance_basis": "practical_success",
+    "task_passed": true
+  },
+  "historical_baseline_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_nav5_20261108_v2",
+    "cases": [
+      "kitchen20_01",
+      "kitchen20_02",
+      "kitchen20_03",
+      "kitchen20_09",
+      "kitchen20_12"
+    ],
+    "completed_results": 5,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 777,
+    "stage2_cases": 0,
+    "stage3_cases": 0,
+    "all_causal_safety_replays_passed": true,
+    "engineering_tests_passed": 1470,
+    "initialization_failure_evidence": "classroom_scene/evaluations/kitchen20_nav5_20261108_v1",
+    "root_failure": "stationary_rotation_registration_and_initial_reference_acquisition",
+    "algorithm_parameters_changed": false
+  },
+  "historical_previous_development_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_yaw_recovery_20261108_v4",
+    "policy": "rgbd-v2-yaw-recovery-dev-v3",
+    "candidate_not_default": true,
+    "cases": [
+      "kitchen20_12"
+    ],
+    "completed_results": 1,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1201,
+    "stage2_cases": 1,
+    "stage3_cases": 1,
+    "all_causal_safety_replays_passed": true,
+    "engineering_tests_passed": 1514,
+    "algorithm_changed": true,
+    "original_thresholds_changed": false,
+    "default_release_changed": false
+  },
+  "development_reports_scope": "Historical door-start v1 condition; not results of selected v2 starts",
+  "previous_setup_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_blackboard_start_20261109_v1",
+    "evaluation_suite": "scanned-kitchen20-v2",
+    "kind": "setup_preflight_not_navigation",
+    "native_setup_cases": 20,
+    "completed_results": 0,
+    "navigation_runs": 0,
+    "semantic_model_calls": 0,
+    "wheel_driven_scan_runs": 0,
+    "engineering_gate_replaced": false
+  },
+  "current_condition_development_reports": [
+    "classroom_scene/evaluations/kitchen20_blackboard_nav_20261109_v1",
+    "classroom_scene/evaluations/kitchen20_sync_navigation_20261109_v1",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261110_v1",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261110_v2",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261110_v3",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261110_v4",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261110_v5",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261110_v6",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261110_v7",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261110_v8",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261110_v9",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261110_v10",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261110_v11",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261110_v12",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261110_v13",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261111_v14",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261111_v15",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261111_v16",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261111_v17",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261111_v18",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261111_v19",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261111_v20",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261111_v21",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261111_v22_fridge",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261111_v22",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261111_v23_fridge",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261111_v26",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261111_v27",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261112_v28",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261112_v29_native_v1",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261112_v30",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261112_v32",
+    "classroom_scene/evaluations/kitchen20_v3_rewrite_20261112_v33",
+    "classroom_scene/evaluations/kitchen20_v4_centered_20261112_v1",
+    "classroom_scene/evaluations/kitchen20_v4_centered_20261112_v2",
+    "classroom_scene/evaluations/kitchen20_v4_centered_20261112_v3",
+    "classroom_scene/evaluations/kitchen20_v4_operable_20261112_v6",
+    "classroom_scene/evaluations/kitchen20_v4_operable_20261112_v7",
+    "classroom_scene/evaluations/kitchen20_v4_operable_20261112_v8",
+    "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v9",
+    "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v10",
+    "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v10_repeat_01",
+    "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v10_repeat_02",
+    "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v11",
+    "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v12",
+    "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v13",
+    "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v13_repeat_02",
+    "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v13_repeat_01",
+    "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v14",
+    "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v15",
+    "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v15_repeat_01",
+    "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v15_repeat_02",
+    "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v16",
+    "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v16_repeat_01",
+    "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v16_repeat_02"
+  ],
+  "previous_development_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v16_repeat_01",
+    "policy": "rgbd-v4-target-centered-dev-v16",
+    "generation": "rgbd-v4",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "completed_results": 1,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 1,
+    "strict": 0,
+    "practical": 1,
+    "collisions": 0,
+    "semantic_calls": 345,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "arrived_rgbd_confirmed",
+        "sim_seconds": 172.9,
+        "strict": false,
+        "practical": true,
+        "second_leg_started": true
+      }
+    ],
+    "engineering_checks": 2268,
+    "engineering_checks_passed": 2268,
+    "engineering_reexecuted": false,
+    "frozen_repetition": true,
+    "repetition_index": 1,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "old_scores_rewritten": false
+  },
+  "single_control_loop_execution": {
+    "candidate": "rgbd-v2-sync-navigation-dev-v1",
+    "entry": "depth_method/candidates/rgbd-v2-sync-navigation-v1/run.py",
+    "scope": "synchronous_single_control_loop",
+    "independent_control_process": false,
+    "SAM_service_retained": true,
+    "user_requested_removal": "能不能去掉这个独立的控制进程",
+    "default_release_changed": false,
+    "requires_complete_registered_tests": true,
+    "separate_independent_control_tests": 4,
+    "real_time_accepted": false
+  },
+  "latest_semantic_prompt_experiment": {
+    "path": "classroom_scene/evaluations/kitchen20_sink_names_20261110_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sink_names_20261110_v1/index.html",
+    "scope": "offline_saved_RGB_D_prompt_comparison",
+    "navigation_runs": 0,
+    "RGB_images": 57,
+    "text_prompt_calls": 1140,
+    "threshold": 0.45,
+    "recommended_prompts": [
+      "hand washing station",
+      "freestanding sink"
+    ],
+    "first_metric_fix_s_saved_trajectory": 107.6,
+    "first_complete_anchor_s_saved_trajectory": 108.6,
+    "default_release_changed": false,
+    "native_prompt_change_validated": false
+  },
+  "supplemental_v22_fridge_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_v3_rewrite_20261111_v22_fridge",
+    "policy": "rgbd-v3-circular-navigation-dev-v22",
+    "cases": [
+      "kitchen20_01"
+    ],
+    "completed_results": 1,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "outcome": "v3_no_translational_progress",
+    "sim_seconds": 68.3,
+    "semantic_calls": 136,
+    "single_goal_budget_s": 120,
+    "engineering_reexecuted": false,
+    "engineering_reused_checks": 1902,
+    "frontal_branches_exercised": {
+      "local_stage2": false,
+      "fresh_geometry_reference": false,
+      "straight_commit": false,
+      "stage3_forward": false,
+      "sink_frontal": false
+    },
+    "source_and_all_brakes_passed": true,
+    "browser_passed": true,
+    "real_time_accepted": false,
+    "hardware_accepted": false
+  },
+  "v23_fridge_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_v3_rewrite_20261111_v23_fridge",
+    "policy": "rgbd-v3-circular-navigation-dev-v23",
+    "cases": [
+      "kitchen20_01"
+    ],
+    "completed_results": 1,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "outcome": "v3_no_translational_progress",
+    "sim_seconds": 68.3,
+    "semantic_calls": 136,
+    "single_goal_budget_s": 120,
+    "engineering_reexecuted": true,
+    "engineering_checks": 1904,
+    "frontal_branches_exercised": {
+      "local_stage2": false,
+      "fresh_geometry_reference": false,
+      "straight_commit": false,
+      "stage3_forward": false,
+      "sink_frontal": false
+    },
+    "source_and_all_brakes_passed": true,
+    "browser_passed": true,
+    "real_time_accepted": false,
+    "hardware_accepted": false
+  },
+  "combined_development_review": {
+    "path": "classroom_scene/evaluations/kitchen20_frontal_optimization_20261111",
+    "versions": [
+      "v21",
+      "v22",
+      "v23"
+    ],
+    "native_runs": 4,
+    "unique_initial_cases": 2,
+    "strict": 0,
+    "semantic_calls": 1155,
+    "original_reports_preserved": true,
+    "review_starts_no_navigation": true
+  },
+  "v24_interrupted_startup_attempt": {
+    "reason": "fresh_complete_fix_may_select_retained_support_with_older_source_time_in_candidate_pose",
+    "saved_decision_frames_at_request": 8,
+    "geometry_or_scoring_modified": false,
+    "owned_cancellation_marker": "classroom_scene/evaluations/kitchen20_v3_rewrite_20261111_v24/runs/kitchen20_12/native/kitchen20_12/CANCEL_LAUNCH",
+    "automatic_navigation_retry": false,
+    "requires_new_revision_and_full_checks": true,
+    "wall_s": 1794408476.7742672,
+    "final_archived_frames": 24,
+    "last_sim_time_s": 2.3,
+    "stages": [
+      1
+    ],
+    "nonzero_commands": 16,
+    "archived_semantic_receipts": 4,
+    "complete_result": false,
+    "formal_whole_task_score_available": false,
+    "scope": "interrupted_stage1_development_attempt_not_completed_navigation",
+    "owned_native_quiescent": true
+  },
+  "v25_engineering_only_attempt": "classroom_scene/evaluations/kitchen20_v3_rewrite_20261111_v25/engineering/engineering_gate.json",
+  "additional_interrupted_native_attempts": 1,
+  "additional_interrupted_semantic_calls": 4,
+  "v26_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_v3_rewrite_20261111_v26",
+    "policy": "rgbd-v3-circular-navigation-dev-v26",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "completed_results": 1,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "outcome": "nav3d_no_certified_progress",
+    "sim_seconds": 99.7,
+    "semantic_calls": 200,
+    "source_strict": true,
+    "second_leg_started": true,
+    "locked_references": 1,
+    "engineering_reexecuted": true,
+    "engineering_checks": 1930,
+    "budget_seconds": 240,
+    "actual_brake_replay_passed": true,
+    "real_time_accepted": false,
+    "hardware_accepted": false
+  },
+  "v27_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_v3_rewrite_20261111_v27",
+    "policy": "rgbd-v3-circular-navigation-dev-v27",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "completed_results": 1,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "outcome": "v3_entry_replan_budget_exhausted",
+    "sim_seconds": 105.1,
+    "semantic_calls": 210,
+    "source_strict": false,
+    "second_leg_started": false,
+    "locked_references": 1,
+    "engineering_reexecuted": true,
+    "engineering_checks": 1937,
+    "budget_seconds": 240,
+    "actual_brake_replay_passed": true,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "target_reference_retention_verified": true,
+    "actual_same_goal_recovery_events": 2,
+    "tracking_heading_guard_events": 3,
+    "geometry_source_original_time_s": 69.0,
+    "maximum_visible_tangent_update_m": 0.09988658574726213,
+    "final_source_geometry_diagnostic": "classroom_scene/evaluations/kitchen20_v3_rewrite_20261111_v27/tracking_failure_diagnosis.json",
+    "new_navigation_added_by_annotation": 0
+  },
+  "v28_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_v3_rewrite_20261112_v28",
+    "policy": "rgbd-v3-circular-navigation-dev-v28",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "completed_results": 1,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "outcome": "nav3d_no_certified_progress",
+    "sim_seconds": 105.6,
+    "semantic_calls": 210,
+    "source_strict": false,
+    "second_leg_started": false,
+    "locked_references": 1,
+    "practical_arrivals": 0,
+    "operational_geometry_pass": false,
+    "engineering_reexecuted": true,
+    "engineering_checks": 1963,
+    "budget_seconds": 240,
+    "actual_brake_replay_passed": true,
+    "practical_stop_replay_passed": true,
+    "controller_arrival_profile_changed": true,
+    "original_scores_unchanged": true,
+    "real_time_accepted": false,
+    "hardware_accepted": false
+  },
+  "latest_engineering_correction": {
+    "path": "classroom_scene/evaluations/kitchen20_v3_rewrite_20261112_v29",
+    "policy": "rgbd-v3-circular-navigation-dev-v29",
+    "source_files": 420,
+    "engineering_passed": 1970,
+    "engineering_total": 1970,
+    "native_runs": 0,
+    "model_calls": 0,
+    "actual_navigation_remains": "classroom_scene/evaluations/kitchen20_v3_rewrite_20261112_v28",
+    "original_results_unchanged": true
+  },
+  "v29_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_v3_rewrite_20261112_v29_native_v1",
+    "policy": "rgbd-v3-circular-navigation-dev-v29",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "completed_results": 1,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "outcome": "nav3d_no_certified_progress",
+    "sim_seconds": 93.8,
+    "semantic_calls": 186,
+    "source_strict": false,
+    "second_leg_started": true,
+    "locked_references": 1,
+    "locked_references_by_category": {
+      "board": 1,
+      "sink": 0
+    },
+    "practical_arrivals": 1,
+    "operational_geometry_pass": false,
+    "engineering_reexecuted": false,
+    "engineering_checks": 1970,
+    "budget_seconds": 240,
+    "actual_brake_replay_passed": true,
+    "practical_stop_replay_passed": true,
+    "controller_arrival_profile_changed": false,
+    "original_scores_unchanged": true,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "source_practical_success": true,
+    "source_arrival_s": 70.1,
+    "return_completed_s": 76.7,
+    "corrected_gate_admitted_frames": 26,
+    "corrected_gate_actual_nonzero_commands": 12,
+    "transfer_completed": false,
+    "remaining_blocker": "localization_pose_update_reduces_existing_map_clearance_and_repeated_reserved_connector_rejection"
+  },
+  "v30_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_v3_rewrite_20261112_v30",
+    "policy": "rgbd-v3-circular-navigation-dev-v30",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "completed_results": 1,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "outcome": "experiment_timeout",
+    "sim_seconds": 120.0,
+    "semantic_calls": 236,
+    "source_strict": false,
+    "source_practical": true,
+    "second_leg_started": true,
+    "locked_references": 1,
+    "locked_references_by_category": {
+      "board": 1,
+      "sink": 0
+    },
+    "practical_arrivals": 1,
+    "engineering_reexecuted": true,
+    "engineering_checks": 1993,
+    "budget_seconds": 120,
+    "planned_budget_seconds": 240,
+    "budget_condition_matched": false,
+    "motion_status_counts": {
+      "ordinary_measured_motion": 688
+    },
+    "stopped_recoveries": 0,
+    "route_recoveries": 0,
+    "actual_returns": [
+      {
+        "time_s": 87.2,
+        "pose": [
+          2.3493280012862114,
+          2.381396171131708,
+          0.7587044984707408
+        ],
+        "trajectory_id": "855800551de1e2e74b6d947b108931a52348fc7d897c307b39f66e61084349a6",
+        "selection": {
+          "result": "earlier_executed_transit_return_selected",
+          "candidate_checks": 1,
+          "desired_circle_extra_m": 0.08,
+          "entry_length_m": 0.04565328730410907,
+          "wider_return_selected": true,
+          "original_staging": [
+            2.382264405391664,
+            2.416842323529104,
+            0.9811663667428675
+          ],
+          "return_pose": [
+            2.339706907870635,
+            2.3750884166009034,
+            0.7823237793785442
+          ],
+          "return_source_sequence": 715,
+          "return_source_time_s": 71.5,
+          "lookback_length_m": 0.05980886175364852,
+          "total_exit_length_m": 0.1054621490577576,
+          "selected_circle_extra_m": 0.08161372999875433,
+          "executed_tail_points": 21,
+          "rectangle_path_certified": true,
+          "departure_prefix": {
+            "start": [
+              2.339706907870635,
+              2.3750884166009034
+            ],
+            "end": [
+              2.5510205770098042,
+              2.2414974991141903
+            ],
+            "length_m": 0.25,
+            "heading_rad": -0.5637547414098075,
+            "next_goal_direction_used": true,
+            "execution_authorized": false
+          }
+        },
+        "reanchor_diagnostic": {
+          "source_sequence": 715,
+          "source_anchor": 57,
+          "trajectory_id": "855800551de1e2e74b6d947b108931a52348fc7d897c307b39f66e61084349a6",
+          "current_pose": [
+            2.339706907870635,
+            2.3750884166009034,
+            0.7823237793785442
+          ],
+          "last_step_m": 0.0,
+          "last_step_rad": 0.0,
+          "maximum_step_m": 0.0,
+          "maximum_step_rad": 0.0,
+          "selected_again": false
+        },
+        "actual_circle_extra_m": 0.0719889132476807,
+        "actual_departure_prefix": {
+          "start": [
+            2.3493280012862114,
+            2.381396171131708
+          ],
+          "end": [
+            2.11835811815839,
+            2.4770670292229804
+          ],
+          "length_m": 0.25,
+          "heading_rad": 2.748893571891069,
+          "next_goal_direction_used": false,
+          "execution_authorized": false
+        }
+      }
+    ],
+    "actual_brake_replay_passed": true,
+    "practical_stop_replay_passed": true,
+    "original_scores_unchanged": true,
+    "real_time_accepted": false,
+    "hardware_accepted": false
+  },
+  "v32_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_v3_rewrite_20261112_v32",
+    "policy": "rgbd-v3-circular-navigation-dev-v32",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "completed_results": 1,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "outcome": "nav3d_no_certified_progress",
+    "sim_seconds": 150.0,
+    "semantic_calls": 296,
+    "source_strict": false,
+    "source_practical": true,
+    "second_leg_started": true,
+    "locked_references": 1,
+    "locked_references_by_category": {
+      "board": 1,
+      "sink": 0
+    },
+    "practical_arrivals": 1,
+    "engineering_reexecuted": true,
+    "engineering_checks": 2015,
+    "budget_seconds": 240,
+    "planned_budget_seconds": 240,
+    "budget_condition_matched": true,
+    "motion_status_counts": {
+      "ordinary_measured_motion": 624,
+      "motion_corroborated_by_depth": 6
+    },
+    "stopped_recoveries": 0,
+    "route_recoveries": 0,
+    "actual_returns": [
+      {
+        "time_s": 96.2,
+        "pose": [
+          2.327097515069802,
+          2.3847497144188963,
+          0.8795745256816042
+        ],
+        "trajectory_id": "d7c2a7e6644fdee6547df0af4e03268e014f37cf15298f059cb7dea5768df492",
+        "selection": {
+          "result": "earlier_executed_transit_return_selected",
+          "candidate_checks": 1,
+          "desired_circle_extra_m": 0.08,
+          "entry_length_m": 0.08737341083570732,
+          "wider_return_selected": true,
+          "original_staging": [
+            2.361707907150402,
+            2.4163047928018417,
+            0.9695501184768284
+          ],
+          "return_pose": [
+            2.3228403361499743,
+            2.374026537774487,
+            0.8553685257786756
+          ],
+          "return_source_sequence": 772,
+          "return_source_time_s": 77.2,
+          "lookback_length_m": 0.05756296687157958,
+          "total_exit_length_m": 0.1449363777072869,
+          "selected_circle_extra_m": 0.11301416092709565,
+          "executed_tail_points": 16,
+          "rectangle_path_certified": true,
+          "departure_prefix": {
+            "start": [
+              2.3228403361499743,
+              2.374026537774487
+            ],
+            "end": [
+              2.5417481645515765,
+              2.2532815061396625
+            ],
+            "length_m": 0.25,
+            "heading_rad": -0.5040549337582251,
+            "next_goal_direction_used": true,
+            "execution_authorized": false
+          }
+        },
+        "reanchor_diagnostic": {
+          "source_sequence": 772,
+          "source_anchor": 68,
+          "trajectory_id": "d7c2a7e6644fdee6547df0af4e03268e014f37cf15298f059cb7dea5768df492",
+          "current_pose": [
+            2.3228403361499743,
+            2.374026537774487,
+            0.8553685257786756
+          ],
+          "last_step_m": 0.0,
+          "last_step_rad": 0.0,
+          "maximum_step_m": 0.0,
+          "maximum_step_rad": 0.0,
+          "selected_again": false
+        },
+        "actual_circle_extra_m": 0.10160804411815433,
+        "actual_departure_prefix": {
+          "start": [
+            2.327097515069802,
+            2.3847497144188963
+          ],
+          "end": [
+            2.150320819773165,
+            2.5615264097155332
+          ],
+          "length_m": 0.25,
+          "heading_rad": 2.356194490192345,
+          "next_goal_direction_used": false,
+          "execution_authorized": false
+        }
+      }
+    ],
+    "actual_brake_replay_passed": true,
+    "practical_stop_replay_passed": true,
+    "original_scores_unchanged": true,
+    "real_time_accepted": false,
+    "hardware_accepted": false
+  },
+  "v33_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_v3_rewrite_20261112_v33",
+    "policy": "rgbd-v3-circular-navigation-dev-v33",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "completed_results": 1,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "outcome": "nav3d_relocalization_failed",
+    "sim_seconds": 150.8,
+    "semantic_calls": 282,
+    "source_strict": false,
+    "source_practical": false,
+    "second_leg_started": true,
+    "budget_seconds": 240,
+    "planned_budget_seconds": 240,
+    "budget_condition_matched": true,
+    "early_reference_by_category": {
+      "board": {
+        "locks": 1,
+        "first_lock_s": 86.6,
+        "first_metric_goal_s": 51.1,
+        "first_stage3_s": 101.8,
+        "arrival_s": 104.6,
+        "maximum_view_attempts": 1
+      },
+      "sink": {
+        "locks": 0,
+        "first_lock_s": null,
+        "first_metric_goal_s": 109.6,
+        "first_stage3_s": null,
+        "arrival_s": null,
+        "maximum_view_attempts": 2
+      }
+    },
+    "accepted_partial_range_frames": 0,
+    "engineering_reexecuted": true,
+    "engineering_checks": 2036,
+    "stopped_recoveries": 0,
+    "route_recoveries": 0,
+    "actual_returns": [
+      {
+        "time_s": 111.6,
+        "pose": [
+          2.3455043801520907,
+          2.404826947088958,
+          0.489571090849251
+        ],
+        "trajectory_id": "f24c2b0abd2a7ef04c891952c57d873f351404e61ceea37e937ac4dc7261ca39",
+        "selection": {
+          "result": "earlier_executed_transit_return_selected",
+          "candidate_checks": 1,
+          "desired_circle_extra_m": 0.08,
+          "entry_length_m": 0.03624117770942607,
+          "wider_return_selected": true,
+          "original_staging": [
+            2.393072045567613,
+            2.4427718327844485,
+            0.9546868402948264
+          ],
+          "return_pose": [
+            2.3341806503283276,
+            2.4016694432963432,
+            0.5139146179364023
+          ],
+          "return_source_sequence": 918,
+          "return_source_time_s": 91.8,
+          "lookback_length_m": 0.07480244031130119,
+          "total_exit_length_m": 0.11104361802072726,
+          "selected_circle_extra_m": 0.08343577554117304,
+          "executed_tail_points": 62,
+          "rectangle_path_certified": true,
+          "departure_prefix": {
+            "start": [
+              2.3341806503283276,
+              2.4016694432963432
+            ],
+            "end": [
+              2.5605535030993423,
+              2.2955782960298894
+            ],
+            "length_m": 0.25,
+            "heading_rad": -0.4382600396320081,
+            "next_goal_direction_used": true,
+            "execution_authorized": false
+          }
+        },
+        "reanchor_diagnostic": {
+          "source_sequence": 918,
+          "source_anchor": 81,
+          "trajectory_id": "f24c2b0abd2a7ef04c891952c57d873f351404e61ceea37e937ac4dc7261ca39",
+          "current_pose": [
+            2.3341806503283276,
+            2.4016694432963432,
+            0.5139146179364023
+          ],
+          "last_step_m": 0.0,
+          "last_step_rad": 0.0,
+          "maximum_step_m": 0.0,
+          "maximum_step_rad": 0.0,
+          "selected_again": false
+        },
+        "actual_circle_extra_m": 0.07500908513180388,
+        "actual_departure_prefix": {
+          "start": [
+            2.3455043801520907,
+            2.404826947088958
+          ],
+          "end": [
+            2.1687276848554538,
+            2.581603642385595
+          ],
+          "length_m": 0.25,
+          "heading_rad": 2.356194490192345,
+          "next_goal_direction_used": false,
+          "execution_authorized": false
+        }
+      }
+    ],
+    "runtime_validation_passed": true,
+    "original_scores_unchanged": true,
+    "real_time_accepted": false,
+    "hardware_accepted": false
+  },
+  "v4_v1_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_v4_centered_20261112_v1",
+    "policy": "rgbd-v4-target-centered-dev-v1",
+    "generation": "rgbd-v4",
+    "cases": [
+      "kitchen20_02",
+      "kitchen20_03",
+      "kitchen20_12"
+    ],
+    "completed_results": 3,
+    "new_arrival_protocol": "image_centered_near_target_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "semantic_calls": 660,
+    "cases_results": [
+      {
+        "case": "kitchen20_02",
+        "outcome": "experiment_timeout",
+        "sim_seconds": 120.0,
+        "strict": false,
+        "practical": false,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_03",
+        "outcome": "experiment_timeout",
+        "sim_seconds": 120.0,
+        "strict": false,
+        "practical": false,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_target_view_unavailable",
+        "sim_seconds": 94.5,
+        "strict": false,
+        "practical": false,
+        "second_leg_started": true
+      }
+    ],
+    "engineering_checks": 2079,
+    "engineering_checks_passed": 2079,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "old_scores_rewritten": false
+  },
+  "v4_v2_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_v4_centered_20261112_v2",
+    "policy": "rgbd-v4-target-centered-dev-v2",
+    "generation": "rgbd-v4",
+    "cases": [
+      "kitchen20_03",
+      "kitchen20_02",
+      "kitchen20_12"
+    ],
+    "completed_results": 3,
+    "new_arrival_protocol": "image_centered_near_target_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "semantic_calls": 578,
+    "cases_results": [
+      {
+        "case": "kitchen20_03",
+        "outcome": "v3_entry_replan_budget_exhausted",
+        "sim_seconds": 83.8,
+        "strict": false,
+        "practical": false,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_02",
+        "outcome": "arrived_rgbd_confirmed",
+        "sim_seconds": 112.8,
+        "strict": false,
+        "practical": false,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_12",
+        "outcome": "v3_entry_replan_budget_exhausted",
+        "sim_seconds": 96.3,
+        "strict": false,
+        "practical": false,
+        "second_leg_started": false
+      }
+    ],
+    "engineering_checks": 2084,
+    "engineering_checks_passed": 2083,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "old_scores_rewritten": false
+  },
+  "v4_v3_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_v4_centered_20261112_v3",
+    "policy": "rgbd-v4-target-centered-dev-v3",
+    "generation": "rgbd-v4",
+    "cases": [
+      "kitchen20_03",
+      "kitchen20_12"
+    ],
+    "completed_results": 2,
+    "new_arrival_protocol": "visible_target_center_and_gap_v1",
+    "v4_successes": 1,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "semantic_calls": 364,
+    "cases_results": [
+      {
+        "case": "kitchen20_03",
+        "outcome": "arrived_rgbd_confirmed",
+        "sim_seconds": 57.2,
+        "strict": false,
+        "practical": false,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_12",
+        "outcome": "nav3d_no_certified_progress",
+        "sim_seconds": 127.4,
+        "strict": false,
+        "practical": false,
+        "second_leg_started": true
+      }
+    ],
+    "engineering_checks": 2097,
+    "engineering_checks_passed": 2097,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "old_scores_rewritten": false
+  },
+  "v4_operable_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v16_repeat_02",
+    "policy": "rgbd-v4-target-centered-dev-v16",
+    "generation": "rgbd-v4",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "completed_results": 1,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 1,
+    "strict": 0,
+    "practical": 1,
+    "collisions": 0,
+    "semantic_calls": 351,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "arrived_rgbd_confirmed",
+        "sim_seconds": 175.9,
+        "strict": false,
+        "practical": true,
+        "second_leg_started": true
+      }
+    ],
+    "engineering_checks": 2268,
+    "engineering_checks_passed": 2268,
+    "engineering_reexecuted": false,
+    "frozen_repetition": true,
+    "repetition_index": 2,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "old_scores_rewritten": false
+  },
+  "v4_incomplete_wiring_attempts": {
+    "paths": [
+      "classroom_scene/evaluations/kitchen20_v4_operable_20261112_v4",
+      "classroom_scene/evaluations/kitchen20_v4_operable_20261112_v5"
+    ],
+    "started": 4,
+    "complete_navigation_results": 0,
+    "nonzero_commands": 0,
+    "not_added_to_navigation_run_count": true
+  },
+  "v4_frozen_repetition_stability": {
+    "path": "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v16_stability",
+    "passed": true,
+    "protocol": "workarea_front_aligned_v1",
+    "revision": "rgbd-v4-target-centered-dev-v16",
+    "runs": [
+      {
+        "label": "主轮",
+        "case": "kitchen20_12",
+        "source_report": "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v16",
+        "task_success": true,
+        "strict": 0,
+        "practical": 1,
+        "collisions": 0,
+        "sim_seconds": 204.6,
+        "semantic_calls": 409,
+        "engineering_reexecuted": true,
+        "reviewed_arrivals": [
+          {
+            "category": "board",
+            "time_s": 60.5,
+            "observation_sequence": 605,
+            "stopped": true,
+            "held_half_second": true,
+            "source_fresh": true,
+            "independent_sources": [
+              600,
+              601,
+              602,
+              603,
+              604,
+              605
+            ],
+            "measured_gap_m": 0.22392169229672376,
+            "center_error": 0.011246704261507201,
+            "independent_review": {
+              "valid_review": true,
+              "scoring_protocol": "workarea_front_aligned_v1",
+              "visible_center_interval_normalized": [
+                0.517578125,
+                0.533203125
+              ],
+              "centered": true,
+              "target_identity_confirmed": true,
+              "physical_body_to_workarea_gap_m": 0.22256122423729696,
+              "near": true,
+              "controller_arrived": true,
+              "success": true,
+              "review_scope": "post_run_independent_raw_RGB_review",
+              "GT_policy_input": false,
+              "front_aligned": true,
+              "independent_front_yaw_error_rad": 0.04340131698971501
+            },
+            "geometry_audit": {
+              "sim_s": 60.5,
+              "scoring_protocol": "workarea_front_geometry_audit_v1",
+              "audit_only": true,
+              "category": "board",
+              "success": false,
+              "independent_target_center_x_normalized": 0.4279892187463175,
+              "independent_center_error_normalized": -0.07201078125368249,
+              "target_visible": true,
+              "centered": false,
+              "physical_body_to_workarea_gap_m": 0.22256122423729696,
+              "near": true,
+              "surface_normal_tolerance_applied": true,
+              "lateral_tolerance_applied": false,
+              "GT_policy_input": false,
+              "evaluation_only": true,
+              "geometry_gap_scope": "physical_robot_rectangles_to_target_workarea_XY_bounds",
+              "independent_front_yaw_error_rad": 0.04340131698971501,
+              "front_aligned": true,
+              "geometry_success": true,
+              "visible_working_region_review_required": true
+            },
+            "review_annotation": {
+              "case": "kitchen20_12",
+              "observation_sequence": 605,
+              "left_edge_interval_px": [
+                435,
+                455
+              ],
+              "right_edge_interval_px": [
+                890,
+                910
+              ],
+              "target_identity_confirmed": true,
+              "horizontal_extent_complete": true,
+              "region": "visible_board_working_face_excluding_handle_and_hanging_loop",
+              "note": "Complete wooden working face in original RGB; handle and hanging loop excluded. Conservative boundary intervals.",
+              "reviewer": "assistant_visual_review_of_original_RGB",
+              "rgb_sha256": "4bcd7a4da4b89a93cf326a9f7ef2180b231d4ba243d0327f30bf301e17278562"
+            }
+          },
+          {
+            "category": "sink",
+            "time_s": 204.6,
+            "observation_sequence": 2046,
+            "stopped": true,
+            "held_half_second": true,
+            "source_fresh": true,
+            "independent_sources": [
+              2041,
+              2042,
+              2043,
+              2044,
+              2045,
+              2046
+            ],
+            "measured_gap_m": 0.22457094121266397,
+            "center_error": -0.024912565363553962,
+            "independent_review": {
+              "valid_review": true,
+              "scoring_protocol": "workarea_front_aligned_v1",
+              "visible_center_interval_normalized": [
+                0.45703125,
+                0.51953125
+              ],
+              "centered": true,
+              "target_identity_confirmed": true,
+              "physical_body_to_workarea_gap_m": 0.21970610696135018,
+              "near": true,
+              "controller_arrived": true,
+              "success": true,
+              "review_scope": "post_run_independent_raw_RGB_review",
+              "GT_policy_input": false,
+              "front_aligned": true,
+              "independent_front_yaw_error_rad": 0.050934702102747226
+            },
+            "geometry_audit": {
+              "scoring_protocol": "workarea_front_geometry_audit_v1",
+              "audit_only": true,
+              "category": "sink",
+              "success": false,
+              "independent_target_center_x_normalized": 0.47178697603732306,
+              "independent_center_error_normalized": -0.028213023962676942,
+              "target_visible": true,
+              "centered": true,
+              "physical_body_to_workarea_gap_m": 0.21970610696135018,
+              "near": true,
+              "surface_normal_tolerance_applied": true,
+              "lateral_tolerance_applied": false,
+              "GT_policy_input": false,
+              "evaluation_only": true,
+              "geometry_gap_scope": "physical_robot_rectangles_to_target_workarea_XY_bounds",
+              "independent_front_yaw_error_rad": 0.050934702102747226,
+              "front_aligned": true,
+              "geometry_success": true,
+              "visible_working_region_review_required": true
+            },
+            "review_annotation": {
+              "case": "kitchen20_12",
+              "observation_sequence": 2046,
+              "left_edge_interval_px": [
+                140,
+                220
+              ],
+              "right_edge_interval_px": [
+                1030,
+                1110
+              ],
+              "target_identity_confirmed": true,
+              "horizontal_extent_complete": true,
+              "region": "visible_basin_excluding_faucet_and_stand",
+              "note": "Basin boundaries visible in original final RGB. Conservative dark-rim and bowl boundary intervals; faucet and support stand excluded.",
+              "reviewer": "assistant_visual_review_of_original_RGB",
+              "rgb_sha256": "53c05d51c65e049d3af6e71453e3cf6ede12c1ce60aa090349e159ef1ad37932"
+            }
+          }
+        ],
+        "source_receipt_sha256": "81c15b7f181fd994a972c660769be10ddacd3d67bd0784a7ba13e2b10d165453",
+        "computation": {
+          "current_support_geometry_s": {
+            "mean_s": 4.076162779919392e-07,
+            "p50_s": 3.91155481338501e-07,
+            "p95_s": 5.085021257400513e-07,
+            "maximum_s": 1.6838312149047852e-06
+          },
+          "final_lease_check_s": {
+            "mean_s": 0.003462339303277444,
+            "p50_s": 3.37846577167511e-05,
+            "p95_s": 0.039566978998482216,
+            "maximum_s": 0.07552501745522022
+          },
+          "localization_s": {
+            "mean_s": 0.1451761410701301,
+            "p50_s": 0.14962725900113583,
+            "p95_s": 0.1924999987706541,
+            "maximum_s": 0.8940417226403952
+          },
+          "mapping_s": {
+            "mean_s": 0.4071647095933928,
+            "p50_s": 0.36168960109353065,
+            "p95_s": 0.6537392573431134,
+            "maximum_s": 1.1840281039476395
+          },
+          "planning_and_control_s": {
+            "mean_s": 0.0497729111349999,
+            "p50_s": 0.050493091344833374,
+            "p95_s": 0.08480514604598284,
+            "maximum_s": 0.2178629394620657
+          },
+          "semantics_s": {
+            "mean_s": 0.04690638503936016,
+            "p50_s": 0.055957285687327385,
+            "p95_s": 0.07881089262664318,
+            "maximum_s": 0.179420942440629
+          },
+          "sensor_alignment_s": {
+            "mean_s": 0.020536561379628643,
+            "p50_s": 0.021247362717986107,
+            "p95_s": 0.02367500904947519,
+            "maximum_s": 0.03622142784297466
+          },
+          "total_s": {
+            "mean_s": 0.673219266498182,
+            "p50_s": 0.6523650139570236,
+            "p95_s": 0.9493503525853156,
+            "maximum_s": 1.4851180016994476
+          }
+        },
+        "second_leg_started": true,
+        "execution_scope": "两段均执行"
+      },
+      {
+        "label": "冻结复测1",
+        "case": "kitchen20_12",
+        "source_report": "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v16_repeat_01",
+        "task_success": true,
+        "strict": 0,
+        "practical": 1,
+        "collisions": 0,
+        "sim_seconds": 172.9,
+        "semantic_calls": 345,
+        "engineering_reexecuted": false,
+        "reviewed_arrivals": [
+          {
+            "category": "board",
+            "time_s": 60.3,
+            "observation_sequence": 603,
+            "stopped": true,
+            "held_half_second": true,
+            "source_fresh": true,
+            "independent_sources": [
+              598,
+              599,
+              600,
+              601,
+              602,
+              603
+            ],
+            "measured_gap_m": 0.2243962715288771,
+            "center_error": 0.010808882013948806,
+            "independent_review": {
+              "valid_review": true,
+              "scoring_protocol": "workarea_front_aligned_v1",
+              "visible_center_interval_normalized": [
+                0.517578125,
+                0.533203125
+              ],
+              "centered": true,
+              "target_identity_confirmed": true,
+              "physical_body_to_workarea_gap_m": 0.2228065549557905,
+              "near": true,
+              "controller_arrived": true,
+              "success": true,
+              "review_scope": "post_run_independent_raw_RGB_review",
+              "GT_policy_input": false,
+              "front_aligned": true,
+              "independent_front_yaw_error_rad": 0.05067607273353994
+            },
+            "geometry_audit": {
+              "sim_s": 60.3,
+              "scoring_protocol": "workarea_front_geometry_audit_v1",
+              "audit_only": true,
+              "category": "board",
+              "success": false,
+              "independent_target_center_x_normalized": 0.42723203053309033,
+              "independent_center_error_normalized": -0.07276796946690967,
+              "target_visible": true,
+              "centered": false,
+              "physical_body_to_workarea_gap_m": 0.2228065549557905,
+              "near": true,
+              "surface_normal_tolerance_applied": true,
+              "lateral_tolerance_applied": false,
+              "GT_policy_input": false,
+              "evaluation_only": true,
+              "geometry_gap_scope": "physical_robot_rectangles_to_target_workarea_XY_bounds",
+              "independent_front_yaw_error_rad": 0.05067607273353994,
+              "front_aligned": true,
+              "geometry_success": true,
+              "visible_working_region_review_required": true
+            },
+            "review_annotation": {
+              "case": "kitchen20_12",
+              "observation_sequence": 603,
+              "left_edge_interval_px": [
+                435,
+                455
+              ],
+              "right_edge_interval_px": [
+                890,
+                910
+              ],
+              "target_identity_confirmed": true,
+              "horizontal_extent_complete": true,
+              "region": "visible_board_working_face_excluding_handle_and_hanging_loop",
+              "note": "Complete wooden working face in this repetition original RGB; handle and loop excluded. Conservative boundaries.",
+              "reviewer": "assistant_visual_review_of_original_RGB",
+              "rgb_sha256": "d060cf31dbe561268bd6276fa34cdbb379484743b2a6de128a1cfdf20a5f6486"
+            }
+          },
+          {
+            "category": "sink",
+            "time_s": 172.9,
+            "observation_sequence": 1729,
+            "stopped": true,
+            "held_half_second": true,
+            "source_fresh": true,
+            "independent_sources": [
+              1724,
+              1725,
+              1726,
+              1727,
+              1728,
+              1729
+            ],
+            "measured_gap_m": 0.2242242676595394,
+            "center_error": -0.020689064848938066,
+            "independent_review": {
+              "valid_review": true,
+              "scoring_protocol": "workarea_front_aligned_v1",
+              "visible_center_interval_normalized": [
+                0.45703125,
+                0.51953125
+              ],
+              "centered": true,
+              "target_identity_confirmed": true,
+              "physical_body_to_workarea_gap_m": 0.2193165571883242,
+              "near": true,
+              "controller_arrived": true,
+              "success": true,
+              "review_scope": "post_run_independent_raw_RGB_review",
+              "GT_policy_input": false,
+              "front_aligned": true,
+              "independent_front_yaw_error_rad": 0.021303348529859132
+            },
+            "geometry_audit": {
+              "scoring_protocol": "workarea_front_geometry_audit_v1",
+              "audit_only": true,
+              "category": "sink",
+              "success": false,
+              "independent_target_center_x_normalized": 0.4764270240882714,
+              "independent_center_error_normalized": -0.023572975911728578,
+              "target_visible": true,
+              "centered": true,
+              "physical_body_to_workarea_gap_m": 0.2193165571883242,
+              "near": true,
+              "surface_normal_tolerance_applied": true,
+              "lateral_tolerance_applied": false,
+              "GT_policy_input": false,
+              "evaluation_only": true,
+              "geometry_gap_scope": "physical_robot_rectangles_to_target_workarea_XY_bounds",
+              "independent_front_yaw_error_rad": 0.021303348529859132,
+              "front_aligned": true,
+              "geometry_success": true,
+              "visible_working_region_review_required": true
+            },
+            "review_annotation": {
+              "case": "kitchen20_12",
+              "observation_sequence": 1729,
+              "left_edge_interval_px": [
+                140,
+                220
+              ],
+              "right_edge_interval_px": [
+                1030,
+                1110
+              ],
+              "target_identity_confirmed": true,
+              "horizontal_extent_complete": true,
+              "region": "visible_basin_excluding_faucet_and_stand",
+              "note": "Complete horizontal basin extent in this original final RGB. Conservative dark-rim and bowl intervals; faucet and stand excluded.",
+              "reviewer": "assistant_visual_review_of_original_RGB",
+              "rgb_sha256": "e1106eda800ece74ce0e40b9b4efe4d17bcec433b80a6a38394f9c36ae69ba93"
+            }
+          }
+        ],
+        "source_receipt_sha256": "7289187a2b76cee7ef0a68311075cc8bbab89be3cd359e038e54c070c29f52b4",
+        "computation": {
+          "current_support_geometry_s": {
+            "mean_s": 4.043985653474841e-07,
+            "p50_s": 3.7997961044311523e-07,
+            "p95_s": 5.010515451431274e-07,
+            "maximum_s": 9.959563612937927e-06
+          },
+          "final_lease_check_s": {
+            "mean_s": 0.004111979693992634,
+            "p50_s": 3.3047981560230255e-05,
+            "p95_s": 0.06168541489169001,
+            "maximum_s": 0.08386822417378426
+          },
+          "localization_s": {
+            "mean_s": 0.1457814781468986,
+            "p50_s": 0.1481802286580205,
+            "p95_s": 0.19219901198521255,
+            "maximum_s": 1.2668604347854853
+          },
+          "mapping_s": {
+            "mean_s": 0.40648681371650425,
+            "p50_s": 0.3602540036663413,
+            "p95_s": 0.6447120659984649,
+            "maximum_s": 1.0145702604204416
+          },
+          "planning_and_control_s": {
+            "mean_s": 0.04886091174503971,
+            "p50_s": 0.05024879891425371,
+            "p95_s": 0.0849896941334009,
+            "maximum_s": 0.24912569299340248
+          },
+          "semantics_s": {
+            "mean_s": 0.042703124146499384,
+            "p50_s": 0.048045312985777855,
+            "p95_s": 0.07422404019162059,
+            "maximum_s": 0.1717649195343256
+          },
+          "sensor_alignment_s": {
+            "mean_s": 0.020706943983502816,
+            "p50_s": 0.021078530699014664,
+            "p95_s": 0.02372988602146506,
+            "maximum_s": 0.572810648009181
+          },
+          "total_s": {
+            "mean_s": 0.6688534452660666,
+            "p50_s": 0.6466485308483243,
+            "p95_s": 0.9306605168618262,
+            "maximum_s": 1.8682300336658955
+          }
+        },
+        "second_leg_started": true,
+        "execution_scope": "两段均执行"
+      },
+      {
+        "label": "冻结复测2",
+        "case": "kitchen20_12",
+        "source_report": "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v16_repeat_02",
+        "task_success": true,
+        "strict": 0,
+        "practical": 1,
+        "collisions": 0,
+        "sim_seconds": 175.9,
+        "semantic_calls": 351,
+        "engineering_reexecuted": false,
+        "reviewed_arrivals": [
+          {
+            "category": "board",
+            "time_s": 73.7,
+            "observation_sequence": 737,
+            "stopped": true,
+            "held_half_second": true,
+            "source_fresh": true,
+            "independent_sources": [
+              732,
+              733,
+              734,
+              735,
+              736,
+              737
+            ],
+            "measured_gap_m": 0.22401749997095333,
+            "center_error": -0.047641255928180304,
+            "independent_review": {
+              "valid_review": true,
+              "scoring_protocol": "workarea_front_aligned_v1",
+              "visible_center_interval_normalized": [
+                0.455078125,
+                0.474609375
+              ],
+              "centered": true,
+              "target_identity_confirmed": true,
+              "physical_body_to_workarea_gap_m": 0.2232238249133469,
+              "near": true,
+              "controller_arrived": true,
+              "success": true,
+              "review_scope": "post_run_independent_raw_RGB_review",
+              "GT_policy_input": false,
+              "front_aligned": true,
+              "independent_front_yaw_error_rad": 0.02208569682194586
+            },
+            "geometry_audit": {
+              "sim_s": 73.7,
+              "scoring_protocol": "workarea_front_geometry_audit_v1",
+              "audit_only": true,
+              "category": "board",
+              "success": false,
+              "independent_target_center_x_normalized": 0.37768925406537035,
+              "independent_center_error_normalized": -0.12231074593462965,
+              "target_visible": true,
+              "centered": false,
+              "physical_body_to_workarea_gap_m": 0.2232238249133469,
+              "near": true,
+              "surface_normal_tolerance_applied": true,
+              "lateral_tolerance_applied": false,
+              "GT_policy_input": false,
+              "evaluation_only": true,
+              "geometry_gap_scope": "physical_robot_rectangles_to_target_workarea_XY_bounds",
+              "independent_front_yaw_error_rad": 0.02208569682194586,
+              "front_aligned": true,
+              "geometry_success": true,
+              "visible_working_region_review_required": true
+            },
+            "review_annotation": {
+              "case": "kitchen20_12",
+              "observation_sequence": 737,
+              "left_edge_interval_px": [
+                350,
+                375
+              ],
+              "right_edge_interval_px": [
+                815,
+                840
+              ],
+              "target_identity_confirmed": true,
+              "horizontal_extent_complete": true,
+              "region": "visible_board_working_face_excluding_handle_and_hanging_loop",
+              "note": "Complete wooden working face visible after actual pre-entry joint-heading correction; handle and loop excluded. Conservative boundaries from this original frame.",
+              "reviewer": "assistant_visual_review_of_original_RGB",
+              "rgb_sha256": "c4578d53c64815676055165b96f970a8cb3c0d84e53d23dafa0718d864cb0c7e"
+            }
+          },
+          {
+            "category": "sink",
+            "time_s": 175.9,
+            "observation_sequence": 1759,
+            "stopped": true,
+            "held_half_second": true,
+            "source_fresh": true,
+            "independent_sources": [
+              1754,
+              1755,
+              1756,
+              1757,
+              1758,
+              1759
+            ],
+            "measured_gap_m": 0.22467022116093482,
+            "center_error": -0.025656432696608555,
+            "independent_review": {
+              "valid_review": true,
+              "scoring_protocol": "workarea_front_aligned_v1",
+              "visible_center_interval_normalized": [
+                0.45703125,
+                0.51953125
+              ],
+              "centered": true,
+              "target_identity_confirmed": true,
+              "physical_body_to_workarea_gap_m": 0.21980635034226115,
+              "near": true,
+              "controller_arrived": true,
+              "success": true,
+              "review_scope": "post_run_independent_raw_RGB_review",
+              "GT_policy_input": false,
+              "front_aligned": true,
+              "independent_front_yaw_error_rad": 0.035937255438959544
+            },
+            "geometry_audit": {
+              "scoring_protocol": "workarea_front_geometry_audit_v1",
+              "audit_only": true,
+              "category": "sink",
+              "success": false,
+              "independent_target_center_x_normalized": 0.4796438876077687,
+              "independent_center_error_normalized": -0.020356112392231285,
+              "target_visible": true,
+              "centered": true,
+              "physical_body_to_workarea_gap_m": 0.21980635034226115,
+              "near": true,
+              "surface_normal_tolerance_applied": true,
+              "lateral_tolerance_applied": false,
+              "GT_policy_input": false,
+              "evaluation_only": true,
+              "geometry_gap_scope": "physical_robot_rectangles_to_target_workarea_XY_bounds",
+              "independent_front_yaw_error_rad": 0.035937255438959544,
+              "front_aligned": true,
+              "geometry_success": true,
+              "visible_working_region_review_required": true
+            },
+            "review_annotation": {
+              "case": "kitchen20_12",
+              "observation_sequence": 1759,
+              "left_edge_interval_px": [
+                140,
+                220
+              ],
+              "right_edge_interval_px": [
+                1030,
+                1110
+              ],
+              "target_identity_confirmed": true,
+              "horizontal_extent_complete": true,
+              "region": "visible_basin_excluding_faucet_and_stand",
+              "note": "Complete horizontal basin extent visible in this final original RGB. Conservative dark bowl/rim intervals, excluding faucet and support stand.",
+              "reviewer": "assistant_visual_review_of_original_RGB",
+              "rgb_sha256": "f2aa2d34bfbc725838ab7b029959329ee66e4b448a9a19a238d35643538b0146"
+            }
+          }
+        ],
+        "source_receipt_sha256": "22f8a7de17fa722ee6d681833df467cfecb7b0091bce5f48052439b9476ea7e9",
+        "computation": {
+          "current_support_geometry_s": {
+            "mean_s": 4.099883054467765e-07,
+            "p50_s": 3.91155481338501e-07,
+            "p95_s": 5.122274160385132e-07,
+            "maximum_s": 1.6540288925170898e-06
+          },
+          "final_lease_check_s": {
+            "mean_s": 0.0040061557422053405,
+            "p50_s": 3.3437274396419525e-05,
+            "p95_s": 0.06182594140991569,
+            "maximum_s": 0.08037014864385128
+          },
+          "localization_s": {
+            "mean_s": 0.16028477102200586,
+            "p50_s": 0.15687045734375715,
+            "p95_s": 0.21755354758352033,
+            "maximum_s": 1.4000601507723331
+          },
+          "mapping_s": {
+            "mean_s": 0.4347625751640986,
+            "p50_s": 0.41958438605070114,
+            "p95_s": 0.6578514624387026,
+            "maximum_s": 1.3093171659857035
+          },
+          "planning_and_control_s": {
+            "mean_s": 0.04885863942538642,
+            "p50_s": 0.05113792698830366,
+            "p95_s": 0.08580958871170878,
+            "maximum_s": 0.8233269192278385
+          },
+          "semantics_s": {
+            "mean_s": 0.043842759034173055,
+            "p50_s": 0.04776625894010067,
+            "p95_s": 0.07906539402902125,
+            "maximum_s": 0.18670986965298653
+          },
+          "sensor_alignment_s": {
+            "mean_s": 0.021429582630199465,
+            "p50_s": 0.021828805096447468,
+            "p95_s": 0.02490238295868039,
+            "maximum_s": 0.3016399908810854
+          },
+          "total_s": {
+            "mean_s": 0.7133846571372653,
+            "p50_s": 0.7152801146730781,
+            "p95_s": 0.9755079919472337,
+            "maximum_s": 2.258902996778488
+          }
+        },
+        "second_leg_started": true,
+        "execution_scope": "两段均执行"
+      }
+    ],
+    "complete_runs": 3,
+    "new_task_successes": 3,
+    "unique_initial_cases": 1,
+    "immutable_source_files": 482,
+    "source_manifest_sha256": "179b506d1c54b45580bb5c1346bebae8bbaf08c84b022a523a6f80f6cc2f1d90",
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "arm_operation_validated": false,
+    "automatic_retries": 0,
+    "automatic_parameter_tuning": false
+  },
+  "final_navigation_release": {
+    "version": "rgbd-v4final",
+    "policy": "rgbd-v4-target-centered-dev-v17",
+    "selection": "depth_method/v4_final_selection.json",
+    "report": "depth_method/releases/rgbd-v4final/index.html",
+    "completed_navigation_results": 15,
+    "user_frozen": true,
+    "independent_initial_cases": 12,
+    "latest_runtime_report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_20261116_v2/index.html",
+    "completed_navigation_results_scope": "V17 Sim 6.2: original 14 pre-correction records plus one corrected-scene case12; not one homogeneous success-rate cohort",
+    "scene_revision_execution_counts": {
+      "original_pre_visual_fix": 14,
+      "sink_facing_arrival_20261116": 1
+    }
+  },
+  "selected_navigation_policy": "rgbd-v4-target-centered-dev-v17",
+  "pre_sim62_evaluation_counters": {
+    "navigation_runs": 65,
+    "semantic_model_calls": 16144,
+    "unique_navigation_initial_cases": 4
+  },
+  "pre_sim62_latest_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v16_repeat_02",
+    "policy": "rgbd-v4-target-centered-dev-v16",
+    "generation": "rgbd-v4",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "completed_results": 1,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 1,
+    "strict": 0,
+    "practical": 1,
+    "collisions": 0,
+    "semantic_calls": 351,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "arrived_rgbd_confirmed",
+        "sim_seconds": 175.9,
+        "strict": false,
+        "practical": true,
+        "second_leg_started": true
+      }
+    ],
+    "engineering_checks": 2268,
+    "engineering_checks_passed": 2268,
+    "engineering_reexecuted": false,
+    "frozen_repetition": true,
+    "repetition_index": 2,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "old_scores_rewritten": false
+  },
+  "pre_sim62_final_navigation_release": {
+    "version": "rgbd-v4final",
+    "policy": "rgbd-v4-target-centered-dev-v17",
+    "selection": "depth_method/v4_final_selection.json",
+    "report": "depth_method/releases/rgbd-v4final/index.html",
+    "completed_navigation_results": 14,
+    "user_frozen": true,
+    "independent_initial_cases": 12,
+    "latest_runtime_report": "classroom_scene/evaluations/kitchen20_sim62_20261115_v1/index.html",
+    "completed_navigation_results_scope": "V17 on explicitly adapted Sim 6.2; includes two extra renderer runs of case03, excludes invalid compatibility diagnostics"
+  },
+  "isaaclab3_sim62_evaluation_20261116": {
+    "primary": {
+      "path": "classroom_scene/evaluations/kitchen20_sim62_20261115_v1",
+      "report": "classroom_scene/evaluations/kitchen20_sim62_20261115_v1/index.html",
+      "policy": "rgbd-v4-target-centered-dev-v17",
+      "generation": "rgbd-v4",
+      "suite": "scanned-kitchen20-v2",
+      "cases": [
+        "kitchen20_01",
+        "kitchen20_02",
+        "kitchen20_03",
+        "kitchen20_04",
+        "kitchen20_05",
+        "kitchen20_06",
+        "kitchen20_07",
+        "kitchen20_08",
+        "kitchen20_09",
+        "kitchen20_10",
+        "kitchen20_11",
+        "kitchen20_12"
+      ],
+      "renderer": "isaacsim_rtx",
+      "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+      "completed_results": 12,
+      "distinct_initial_cases": 12,
+      "new_arrival_protocol": "workarea_front_aligned_v1",
+      "v4_successes": 5,
+      "strict": 0,
+      "practical": 5,
+      "collisions": 0,
+      "frames": 10147,
+      "semantic_calls": 2037,
+      "tracking_failed_frames": 0,
+      "max_posthoc_position_error_m": 0.3352417986148901,
+      "cases_results": [
+        {
+          "case": "kitchen20_01",
+          "outcome": "v4_recovery_budget_exhausted",
+          "sim_seconds": 27.6,
+          "strict": false,
+          "practical": false,
+          "v4_success": false,
+          "second_leg_started": false
+        },
+        {
+          "case": "kitchen20_02",
+          "outcome": "arrived_rgbd_confirmed",
+          "sim_seconds": 65.9,
+          "strict": false,
+          "practical": true,
+          "v4_success": true,
+          "second_leg_started": false
+        },
+        {
+          "case": "kitchen20_03",
+          "outcome": "arrived_rgbd_confirmed",
+          "sim_seconds": 86.7,
+          "strict": false,
+          "practical": true,
+          "v4_success": true,
+          "second_leg_started": false
+        },
+        {
+          "case": "kitchen20_04",
+          "outcome": "arrived_rgbd_confirmed",
+          "sim_seconds": 64.1,
+          "strict": false,
+          "practical": true,
+          "v4_success": true,
+          "second_leg_started": false
+        },
+        {
+          "case": "kitchen20_05",
+          "outcome": "arrived_rgbd_confirmed",
+          "sim_seconds": 93.5,
+          "strict": false,
+          "practical": true,
+          "v4_success": true,
+          "second_leg_started": false
+        },
+        {
+          "case": "kitchen20_06",
+          "outcome": "v4_recovery_budget_exhausted",
+          "sim_seconds": 27.1,
+          "strict": false,
+          "practical": false,
+          "v4_success": false,
+          "second_leg_started": false
+        },
+        {
+          "case": "kitchen20_07",
+          "outcome": "arrived_rgbd_confirmed",
+          "sim_seconds": 57.1,
+          "strict": false,
+          "practical": true,
+          "v4_success": true,
+          "second_leg_started": false
+        },
+        {
+          "case": "kitchen20_08",
+          "outcome": "experiment_timeout",
+          "sim_seconds": 120.0,
+          "strict": false,
+          "practical": false,
+          "v4_success": false,
+          "second_leg_started": false
+        },
+        {
+          "case": "kitchen20_09",
+          "outcome": "v4_recovery_budget_exhausted",
+          "sim_seconds": 27.1,
+          "strict": false,
+          "practical": false,
+          "v4_success": false,
+          "second_leg_started": false
+        },
+        {
+          "case": "kitchen20_10",
+          "outcome": "v4_recovery_budget_exhausted",
+          "sim_seconds": 27.1,
+          "strict": false,
+          "practical": false,
+          "v4_success": false,
+          "second_leg_started": false
+        },
+        {
+          "case": "kitchen20_11",
+          "outcome": "experiment_timeout",
+          "sim_seconds": 240.0,
+          "strict": false,
+          "practical": false,
+          "v4_success": false,
+          "second_leg_started": true
+        },
+        {
+          "case": "kitchen20_12",
+          "outcome": "v4_recovery_budget_exhausted",
+          "sim_seconds": 177.3,
+          "strict": false,
+          "practical": false,
+          "v4_success": false,
+          "second_leg_started": true
+        }
+      ],
+      "engineering_checks": 2284,
+      "engineering_checks_passed": 2284,
+      "engineering_reexecuted": false,
+      "frozen_source_files": 485,
+      "formal_execution_records_including_extra_renderers": 14,
+      "extra_renderer_execution_records": 2,
+      "full_source_and_semantic_and_brake_replay_passed": true,
+      "actual_runtime_contract_passed": true,
+      "real_time_accepted": false,
+      "hardware_accepted": false,
+      "arm_operation_validated": false,
+      "old_scores_rewritten": false
+    },
+    "all_formal_frames": 11242,
+    "all_formal_SAM_calls": 2241,
+    "formal_execution_records": 14,
+    "excluded_compatibility_execution_records": 3,
+    "excluded_frames": 903,
+    "excluded_SAM_calls": 183,
+    "raw_execution_records_added": 17,
+    "raw_SAM_requests_added": 2424,
+    "renderer_comparison": {
+      "case": "kitchen20_03",
+      "RTX_reuses_primary_run": true,
+      "closed_loops": [
+        {
+          "backend": "isaacsim_rtx",
+          "outcome": "arrived_rgbd_confirmed",
+          "sim_seconds": 86.7,
+          "v4_success": true
+        },
+        {
+          "backend": "newton_warp",
+          "outcome": "nav3d_relocalization_failed",
+          "sim_seconds": 20.1,
+          "v4_success": false
+        },
+        {
+          "backend": "ovrtx",
+          "outcome": "arrived_rgbd_confirmed",
+          "sim_seconds": 89.2,
+          "v4_success": true
+        }
+      ],
+      "fixed_trajectory": "classroom_scene/evaluations/kitchen20_sim62_20261115_v1/fixed_replay/summary.json"
+    },
+    "explicit_native_entry": "depth_method/scripts/run_v4final_sim62.py",
+    "policy_sources_modified": 0,
+    "policy_parameters_changed": false,
+    "scene_geometry_changed": false,
+    "scene_revision_at_execution": "original_sink_yaw90_before_visual_fix",
+    "known_rendering_issues": [
+      "The original sink yaw was reversed relative to its approach side.",
+      "The original RTX leaf-only synchronization omitted instanced upper-body meshes; frozen report images retain that defect."
+    ],
+    "post_execution_correction_report": "classroom_scene/evaluations/kitchen20_sim62_visual_fix_20261116_v1/index.html",
+    "scores_apply_to_corrected_scene": false,
+    "regenerated_report_with_panels": "classroom_scene/evaluations/kitchen20_sim62_report_panels_20261116_v1/index.html"
+  },
+  "native_runtime_launcher": "depth_method/scripts/run_v4final_sim62.py",
+  "navigation_runs_exclusions": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_20261115_v1/execution_attempt_ledger.json",
+    "new_invalid_sensor_execution_records_excluded": 3,
+    "new_invalid_sensor_SAM_calls_excluded_from_primary_counter": 183
+  },
+  "scene_revision": "sink-facing-arrival-20261116",
+  "render_integration_revision": "complete-instanced-robot-hierarchy-v3",
+  "visual_fix_report": "classroom_scene/evaluations/kitchen20_sim62_report_panels_20261116_v1/index.html",
+  "latest_scene_validation_report": "classroom_scene/evaluations/kitchen20_sim62_report_panels_20261116_v1/index.html",
+  "pre_visual_fix_20261116_scene_hashes": {
+    "classroom_scene/maps/scanned_kitchen_v1/previous_workstations_static.usda": "64ce5a77cb7698235aaac65b5b0dd0769e6ced0cf366d9ec0fe1e551eabd38e7",
+    "classroom_scene/maps/scanned_kitchen_v1/layout.json": "15e798a27a739ff6597a4cb803fd96f24556dfb4334f58694c37a5ef33fdd929"
+  },
+  "visual_fix_20261116": {
+    "report": "classroom_scene/evaluations/kitchen20_sim62_visual_fix_20261116_v1/index.html",
+    "receipt": "classroom_scene/evaluations/kitchen20_sim62_visual_fix_20261116_v1/delivery_receipt.json",
+    "scene_revision": "sink-facing-arrival-20261116",
+    "changed_map_source": "classroom_scene/maps/scanned_kitchen_v1/previous_workstations_static.usda",
+    "sink_rotation_change_deg": 180,
+    "sink_old_yaw_deg": 90,
+    "sink_yaw_deg": 270,
+    "robot_rtx_update": "rigid-body ancestors, explicit complete Fabric hierarchy propagation, authored root scales restored each capture",
+    "shared_rtx_service_minimum_visual_binding_version": 3,
+    "native_spawn_geometry_receipt": "classroom_scene/evaluations/kitchen20_sim62_visual_fix_20261116_v1/geometry_validation.json",
+    "native_spawn_cases_passed": 20,
+    "native_spawn_headings_per_case": 181,
+    "native_overlap_queries": 14280,
+    "existing_entire_spawn_region_proof_retained": "classroom_scene/tasks/scanned_kitchen_blackboard_v2/geometry_preflight.json",
+    "geometry_proof_inheritance": "All six world furniture enclosing boxes unchanged; all other physical geometry unchanged. Additional new-runtime PhysX queries cover all original starts.",
+    "setup_preflight_retained_as_historical_source": "classroom_scene/evaluations/kitchen20_blackboard_start_20261109_v1/setup_check/native_preflight.json",
+    "material_shader_networks_unchanged": 39,
+    "material_bindings_unchanged": 26,
+    "new_navigation_runs": 0,
+    "new_semantic_model_calls": 0,
+    "corrected_scene_full_navigation_evaluated": false,
+    "old_scores_and_reports_unchanged": true,
+    "frozen_policy_unchanged": true,
+    "newton_warp_equivalent_rgb_accepted": false,
+    "regenerated_report_with_panels": "classroom_scene/evaluations/kitchen20_sim62_report_panels_20261116_v1/index.html"
+  },
+  "latest_complete_report": "depth_method/outputs/v4_basin_depth_continuity_20261118_v36/index.html",
+  "side_panel_report_20261116": {
+    "report": "classroom_scene/evaluations/kitchen20_sim62_report_panels_20261116_v1/index.html",
+    "receipt": "classroom_scene/evaluations/kitchen20_sim62_report_panels_20261116_v1/delivery_receipt.json",
+    "source_navigation_records": 14,
+    "source_distinct_cases": 12,
+    "embedded_videos": 18,
+    "video_size": [
+      960,
+      360
+    ],
+    "video_fps": 5,
+    "left_video_size": [
+      640,
+      360
+    ],
+    "right_panel_size": [
+      320,
+      360
+    ],
+    "diagnostics": [
+      "original_metric_depth",
+      "archived_RGB_SAM",
+      "recent_depth_derived_2D_map",
+      "longterm_depth_derived_2D_map",
+      "stage_leg_velocity_and_status"
+    ],
+    "new_navigation_runs": 0,
+    "new_semantic_calls": 0,
+    "original_scores_unchanged": true,
+    "original_reports_preserved": true,
+    "corrected_visual_replay_uses_historical_navigation_diagnostics": true,
+    "future_map_frames_used": false
+  },
+  "before_transfer12_20261116_latest_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_20261115_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_report_panels_20261116_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v17",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_01",
+      "kitchen20_02",
+      "kitchen20_03",
+      "kitchen20_04",
+      "kitchen20_05",
+      "kitchen20_06",
+      "kitchen20_07",
+      "kitchen20_08",
+      "kitchen20_09",
+      "kitchen20_10",
+      "kitchen20_11",
+      "kitchen20_12"
+    ],
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 12,
+    "distinct_initial_cases": 12,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 5,
+    "strict": 0,
+    "practical": 5,
+    "collisions": 0,
+    "frames": 10147,
+    "semantic_calls": 2037,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.3352417986148901,
+    "cases_results": [
+      {
+        "case": "kitchen20_01",
+        "outcome": "v4_recovery_budget_exhausted",
+        "sim_seconds": 27.6,
+        "strict": false,
+        "practical": false,
+        "v4_success": false,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_02",
+        "outcome": "arrived_rgbd_confirmed",
+        "sim_seconds": 65.9,
+        "strict": false,
+        "practical": true,
+        "v4_success": true,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_03",
+        "outcome": "arrived_rgbd_confirmed",
+        "sim_seconds": 86.7,
+        "strict": false,
+        "practical": true,
+        "v4_success": true,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_04",
+        "outcome": "arrived_rgbd_confirmed",
+        "sim_seconds": 64.1,
+        "strict": false,
+        "practical": true,
+        "v4_success": true,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_05",
+        "outcome": "arrived_rgbd_confirmed",
+        "sim_seconds": 93.5,
+        "strict": false,
+        "practical": true,
+        "v4_success": true,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_06",
+        "outcome": "v4_recovery_budget_exhausted",
+        "sim_seconds": 27.1,
+        "strict": false,
+        "practical": false,
+        "v4_success": false,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_07",
+        "outcome": "arrived_rgbd_confirmed",
+        "sim_seconds": 57.1,
+        "strict": false,
+        "practical": true,
+        "v4_success": true,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_08",
+        "outcome": "experiment_timeout",
+        "sim_seconds": 120.0,
+        "strict": false,
+        "practical": false,
+        "v4_success": false,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_09",
+        "outcome": "v4_recovery_budget_exhausted",
+        "sim_seconds": 27.1,
+        "strict": false,
+        "practical": false,
+        "v4_success": false,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_10",
+        "outcome": "v4_recovery_budget_exhausted",
+        "sim_seconds": 27.1,
+        "strict": false,
+        "practical": false,
+        "v4_success": false,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_11",
+        "outcome": "experiment_timeout",
+        "sim_seconds": 240.0,
+        "strict": false,
+        "practical": false,
+        "v4_success": false,
+        "second_leg_started": true
+      },
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "sim_seconds": 177.3,
+        "strict": false,
+        "practical": false,
+        "v4_success": false,
+        "second_leg_started": true
+      }
+    ],
+    "engineering_checks": 2284,
+    "engineering_checks_passed": 2284,
+    "engineering_reexecuted": false,
+    "frozen_source_files": 485,
+    "formal_execution_records_including_extra_renderers": 14,
+    "extra_renderer_execution_records": 2,
+    "full_source_and_semantic_and_brake_replay_passed": true,
+    "actual_runtime_contract_passed": true,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "arm_operation_validated": false,
+    "old_scores_rewritten": false,
+    "scene_revision_at_execution": "original_sink_yaw90_before_visual_fix",
+    "known_rendering_issues": [
+      "The original sink yaw was reversed relative to its approach side.",
+      "The original RTX leaf-only synchronization omitted instanced upper-body meshes; frozen report images retain that defect."
+    ],
+    "post_execution_correction_report": "classroom_scene/evaluations/kitchen20_sim62_visual_fix_20261116_v1/index.html",
+    "scores_apply_to_corrected_scene": false,
+    "original_report": "classroom_scene/evaluations/kitchen20_sim62_20261115_v1/index.html",
+    "report_regeneration_only": true
+  },
+  "before_transfer12_20261116_latest_navigation_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_20261115_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_report_panels_20261116_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v17",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_01",
+      "kitchen20_02",
+      "kitchen20_03",
+      "kitchen20_04",
+      "kitchen20_05",
+      "kitchen20_06",
+      "kitchen20_07",
+      "kitchen20_08",
+      "kitchen20_09",
+      "kitchen20_10",
+      "kitchen20_11",
+      "kitchen20_12"
+    ],
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 12,
+    "distinct_initial_cases": 12,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 5,
+    "strict": 0,
+    "practical": 5,
+    "collisions": 0,
+    "frames": 10147,
+    "semantic_calls": 2037,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.3352417986148901,
+    "cases_results": [
+      {
+        "case": "kitchen20_01",
+        "outcome": "v4_recovery_budget_exhausted",
+        "sim_seconds": 27.6,
+        "strict": false,
+        "practical": false,
+        "v4_success": false,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_02",
+        "outcome": "arrived_rgbd_confirmed",
+        "sim_seconds": 65.9,
+        "strict": false,
+        "practical": true,
+        "v4_success": true,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_03",
+        "outcome": "arrived_rgbd_confirmed",
+        "sim_seconds": 86.7,
+        "strict": false,
+        "practical": true,
+        "v4_success": true,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_04",
+        "outcome": "arrived_rgbd_confirmed",
+        "sim_seconds": 64.1,
+        "strict": false,
+        "practical": true,
+        "v4_success": true,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_05",
+        "outcome": "arrived_rgbd_confirmed",
+        "sim_seconds": 93.5,
+        "strict": false,
+        "practical": true,
+        "v4_success": true,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_06",
+        "outcome": "v4_recovery_budget_exhausted",
+        "sim_seconds": 27.1,
+        "strict": false,
+        "practical": false,
+        "v4_success": false,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_07",
+        "outcome": "arrived_rgbd_confirmed",
+        "sim_seconds": 57.1,
+        "strict": false,
+        "practical": true,
+        "v4_success": true,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_08",
+        "outcome": "experiment_timeout",
+        "sim_seconds": 120.0,
+        "strict": false,
+        "practical": false,
+        "v4_success": false,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_09",
+        "outcome": "v4_recovery_budget_exhausted",
+        "sim_seconds": 27.1,
+        "strict": false,
+        "practical": false,
+        "v4_success": false,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_10",
+        "outcome": "v4_recovery_budget_exhausted",
+        "sim_seconds": 27.1,
+        "strict": false,
+        "practical": false,
+        "v4_success": false,
+        "second_leg_started": false
+      },
+      {
+        "case": "kitchen20_11",
+        "outcome": "experiment_timeout",
+        "sim_seconds": 240.0,
+        "strict": false,
+        "practical": false,
+        "v4_success": false,
+        "second_leg_started": true
+      },
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "sim_seconds": 177.3,
+        "strict": false,
+        "practical": false,
+        "v4_success": false,
+        "second_leg_started": true
+      }
+    ],
+    "engineering_checks": 2284,
+    "engineering_checks_passed": 2284,
+    "engineering_reexecuted": false,
+    "frozen_source_files": 485,
+    "formal_execution_records_including_extra_renderers": 14,
+    "extra_renderer_execution_records": 2,
+    "full_source_and_semantic_and_brake_replay_passed": true,
+    "actual_runtime_contract_passed": true,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "arm_operation_validated": false,
+    "old_scores_rewritten": false,
+    "scene_revision_at_execution": "original_sink_yaw90_before_visual_fix",
+    "known_rendering_issues": [
+      "The original sink yaw was reversed relative to its approach side.",
+      "The original RTX leaf-only synchronization omitted instanced upper-body meshes; frozen report images retain that defect."
+    ],
+    "post_execution_correction_report": "classroom_scene/evaluations/kitchen20_sim62_visual_fix_20261116_v1/index.html",
+    "scores_apply_to_corrected_scene": false,
+    "original_report": "classroom_scene/evaluations/kitchen20_sim62_20261115_v1/index.html",
+    "report_regeneration_only": true
+  },
+  "corrected_scene_navigation_runs": 30,
+  "latest_single_case_report": "depth_method/outputs/v4_continuous_20261118_v37/index.html",
+  "continuous_transfer_20261116": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_20261116_v2",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_20261116_v2/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v17",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1577,
+    "semantic_calls": 316,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.1610332662202779,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "sim_seconds": 157.6,
+        "strict": false,
+        "practical": false,
+        "v4_success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ],
+    "engineering_checks": 2284,
+    "engineering_checks_passed": 2284,
+    "engineering_reexecuted": false,
+    "frozen_source_files": 485,
+    "full_source_and_semantic_and_brake_replay_passed": true,
+    "actual_runtime_contract_passed": true,
+    "automatic_retries": 0,
+    "automatic_parameter_tuning": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "arm_operation_validated": false,
+    "old_scores_rewritten": false,
+    "sensor_mode": "existing nominal WFOV unchanged"
+  },
+  "v18_continuous_transfer_20261116": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v18_20261116_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v18_20261116_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v18",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 684,
+    "semantic_calls": 137,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.009625454371055346,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v3_no_translational_progress",
+        "sim_seconds": 68.3,
+        "strict": false,
+        "practical": false,
+        "v4_success": false,
+        "source_completed": false,
+        "second_leg_started": false
+      }
+    ],
+    "engineering_checks": 2324,
+    "engineering_checks_passed": 2324,
+    "engineering_reexecuted": false,
+    "frozen_source_files": 489,
+    "full_source_and_semantic_and_brake_replay_passed": true,
+    "actual_runtime_contract_passed": true,
+    "automatic_retries": 0,
+    "automatic_parameter_tuning": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "arm_operation_validated": false,
+    "old_scores_rewritten": false,
+    "sensor_mode": "existing nominal WFOV unchanged",
+    "actual_geometry_commits": 0,
+    "actual_stage2_reverse_nonzero_frames": 0,
+    "candidate_not_default": true
+  },
+  "before_v18_transfer12_20261116_latest_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_20261116_v2",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_20261116_v2/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v17",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1577,
+    "semantic_calls": 316,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.1610332662202779,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "sim_seconds": 157.6,
+        "strict": false,
+        "practical": false,
+        "v4_success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ],
+    "engineering_checks": 2284,
+    "engineering_checks_passed": 2284,
+    "engineering_reexecuted": false,
+    "frozen_source_files": 485,
+    "full_source_and_semantic_and_brake_replay_passed": true,
+    "actual_runtime_contract_passed": true,
+    "automatic_retries": 0,
+    "automatic_parameter_tuning": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "arm_operation_validated": false,
+    "old_scores_rewritten": false,
+    "sensor_mode": "existing nominal WFOV unchanged"
+  },
+  "before_v18_transfer12_20261116_latest_navigation_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_20261116_v2",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_20261116_v2/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v17",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1577,
+    "semantic_calls": 316,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.1610332662202779,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "sim_seconds": 157.6,
+        "strict": false,
+        "practical": false,
+        "v4_success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ],
+    "engineering_checks": 2284,
+    "engineering_checks_passed": 2284,
+    "engineering_reexecuted": false,
+    "frozen_source_files": 485,
+    "full_source_and_semantic_and_brake_replay_passed": true,
+    "actual_runtime_contract_passed": true,
+    "automatic_retries": 0,
+    "automatic_parameter_tuning": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "arm_operation_validated": false,
+    "old_scores_rewritten": false,
+    "sensor_mode": "existing nominal WFOV unchanged"
+  },
+  "before_v19_transfer12_20261116_latest_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v18_20261116_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v18_20261116_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v18",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 684,
+    "semantic_calls": 137,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.009625454371055346,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v3_no_translational_progress",
+        "sim_seconds": 68.3,
+        "strict": false,
+        "practical": false,
+        "v4_success": false,
+        "source_completed": false,
+        "second_leg_started": false
+      }
+    ],
+    "engineering_checks": 2324,
+    "engineering_checks_passed": 2324,
+    "engineering_reexecuted": false,
+    "frozen_source_files": 489,
+    "full_source_and_semantic_and_brake_replay_passed": true,
+    "actual_runtime_contract_passed": true,
+    "automatic_retries": 0,
+    "automatic_parameter_tuning": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "arm_operation_validated": false,
+    "old_scores_rewritten": false,
+    "sensor_mode": "existing nominal WFOV unchanged",
+    "actual_geometry_commits": 0,
+    "actual_stage2_reverse_nonzero_frames": 0,
+    "candidate_not_default": true
+  },
+  "before_v19_transfer12_20261116_latest_navigation_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v18_20261116_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v18_20261116_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v18",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 684,
+    "semantic_calls": 137,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.009625454371055346,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v3_no_translational_progress",
+        "sim_seconds": 68.3,
+        "strict": false,
+        "practical": false,
+        "v4_success": false,
+        "source_completed": false,
+        "second_leg_started": false
+      }
+    ],
+    "engineering_checks": 2324,
+    "engineering_checks_passed": 2324,
+    "engineering_reexecuted": false,
+    "frozen_source_files": 489,
+    "full_source_and_semantic_and_brake_replay_passed": true,
+    "actual_runtime_contract_passed": true,
+    "automatic_retries": 0,
+    "automatic_parameter_tuning": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "arm_operation_validated": false,
+    "old_scores_rewritten": false,
+    "sensor_mode": "existing nominal WFOV unchanged",
+    "actual_geometry_commits": 0,
+    "actual_stage2_reverse_nonzero_frames": 0,
+    "candidate_not_default": true
+  },
+  "v19_continuous_transfer_20261116": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v19_20261116_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v19_20261116_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v19",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1185,
+    "semantic_calls": 238,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.13436233757374996,
+    "source_completed": true,
+    "second_leg_started": true,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 118.4,
+    "navigation_retries": 0,
+    "engineering_checks": 2353,
+    "engineering_gate_reused": true,
+    "policy_source_files": 492,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ]
+  },
+  "before_v21_transfer12_20261117_latest_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v19_20261116_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v19_20261116_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v19",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1185,
+    "semantic_calls": 238,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.13436233757374996,
+    "source_completed": true,
+    "second_leg_started": true,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 118.4,
+    "navigation_retries": 0,
+    "engineering_checks": 2353,
+    "engineering_gate_reused": true,
+    "policy_source_files": 492,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ]
+  },
+  "before_v21_transfer12_20261117_latest_navigation_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v19_20261116_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v19_20261116_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v19",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1185,
+    "semantic_calls": 238,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.13436233757374996,
+    "source_completed": true,
+    "second_leg_started": true,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 118.4,
+    "navigation_retries": 0,
+    "engineering_checks": 2353,
+    "engineering_gate_reused": true,
+    "policy_source_files": 492,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ]
+  },
+  "v21_continuous_transfer_20261117": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v21_20261117_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v21_20261117_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v21",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 684,
+    "semantic_calls": 137,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.15427080957343697,
+    "source_completed": false,
+    "second_leg_started": false,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 68.3,
+    "navigation_retries": 0,
+    "engineering_checks": 2434,
+    "engineering_gate_reused": true,
+    "policy_source_files": 502,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": false,
+        "second_leg_started": false
+      }
+    ]
+  },
+  "before_v22_transfer12_20261117_latest_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v21_20261117_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v21_20261117_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v21",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 684,
+    "semantic_calls": 137,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.15427080957343697,
+    "source_completed": false,
+    "second_leg_started": false,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 68.3,
+    "navigation_retries": 0,
+    "engineering_checks": 2434,
+    "engineering_gate_reused": true,
+    "policy_source_files": 502,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": false,
+        "second_leg_started": false
+      }
+    ]
+  },
+  "before_v22_transfer12_20261117_latest_navigation_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v21_20261117_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v21_20261117_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v21",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 684,
+    "semantic_calls": 137,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.15427080957343697,
+    "source_completed": false,
+    "second_leg_started": false,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 68.3,
+    "navigation_retries": 0,
+    "engineering_checks": 2434,
+    "engineering_gate_reused": true,
+    "policy_source_files": 502,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": false,
+        "second_leg_started": false
+      }
+    ]
+  },
+  "v22_continuous_transfer_20261117": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v22_20261117_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v22_20261117_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v22",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1060,
+    "semantic_calls": 213,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.15269138345997785,
+    "source_completed": true,
+    "second_leg_started": true,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 105.9,
+    "navigation_retries": 0,
+    "engineering_checks": 2469,
+    "engineering_gate_reused": true,
+    "policy_source_files": 506,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ]
+  },
+  "before_v23_transfer12_20261117_latest_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v22_20261117_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v22_20261117_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v22",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1060,
+    "semantic_calls": 213,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.15269138345997785,
+    "source_completed": true,
+    "second_leg_started": true,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 105.9,
+    "navigation_retries": 0,
+    "engineering_checks": 2469,
+    "engineering_gate_reused": true,
+    "policy_source_files": 506,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ]
+  },
+  "before_v23_transfer12_20261117_latest_navigation_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v22_20261117_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v22_20261117_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v22",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1060,
+    "semantic_calls": 213,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.15269138345997785,
+    "source_completed": true,
+    "second_leg_started": true,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 105.9,
+    "navigation_retries": 0,
+    "engineering_checks": 2469,
+    "engineering_gate_reused": true,
+    "policy_source_files": 506,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ]
+  },
+  "v23_continuous_transfer_20261117": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v23_20261117_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v23_20261117_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v23",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1200,
+    "semantic_calls": 241,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.14585380367586803,
+    "source_completed": true,
+    "second_leg_started": true,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 119.9,
+    "navigation_retries": 0,
+    "engineering_checks": 2497,
+    "engineering_gate_reused": true,
+    "policy_source_files": 511,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ]
+  },
+  "before_v24_transfer12_20261117_latest_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v23_20261117_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v23_20261117_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v23",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1200,
+    "semantic_calls": 241,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.14585380367586803,
+    "source_completed": true,
+    "second_leg_started": true,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 119.9,
+    "navigation_retries": 0,
+    "engineering_checks": 2497,
+    "engineering_gate_reused": true,
+    "policy_source_files": 511,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ]
+  },
+  "before_v24_transfer12_20261117_latest_navigation_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v23_20261117_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v23_20261117_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v23",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1200,
+    "semantic_calls": 241,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.14585380367586803,
+    "source_completed": true,
+    "second_leg_started": true,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 119.9,
+    "navigation_retries": 0,
+    "engineering_checks": 2497,
+    "engineering_gate_reused": true,
+    "policy_source_files": 511,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ]
+  },
+  "v24_continuous_transfer_20261117": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v24_20261117_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v24_20261117_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v24",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1200,
+    "semantic_calls": 241,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.14585380367586803,
+    "source_completed": true,
+    "second_leg_started": true,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 119.9,
+    "navigation_retries": 0,
+    "engineering_checks": 2520,
+    "engineering_gate_reused": true,
+    "policy_source_files": 515,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "faucet_anchor_enabled": false,
+    "integration_failure": "independent_faucet_observations_not_forwarded",
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ]
+  },
+  "before_v25_transfer12_20261117_latest_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v24_20261117_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v24_20261117_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v24",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1200,
+    "semantic_calls": 241,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.14585380367586803,
+    "source_completed": true,
+    "second_leg_started": true,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 119.9,
+    "navigation_retries": 0,
+    "engineering_checks": 2520,
+    "engineering_gate_reused": true,
+    "policy_source_files": 515,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "faucet_anchor_enabled": false,
+    "integration_failure": "independent_faucet_observations_not_forwarded",
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ]
+  },
+  "before_v25_transfer12_20261117_latest_navigation_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v24_20261117_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v24_20261117_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v24",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1200,
+    "semantic_calls": 241,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.14585380367586803,
+    "source_completed": true,
+    "second_leg_started": true,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 119.9,
+    "navigation_retries": 0,
+    "engineering_checks": 2520,
+    "engineering_gate_reused": true,
+    "policy_source_files": 515,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "faucet_anchor_enabled": false,
+    "integration_failure": "independent_faucet_observations_not_forwarded",
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ]
+  },
+  "v25_continuous_transfer_20261117": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v25_20261117_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v25_20261117_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v25",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1406,
+    "semantic_calls": 282,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.14585380367586803,
+    "source_completed": true,
+    "second_leg_started": true,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 140.5,
+    "navigation_retries": 0,
+    "engineering_checks": 2523,
+    "engineering_gate_reused": true,
+    "policy_source_files": 518,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "faucet_anchor_enabled": true,
+    "prior_current_task_execution": "v24_entry_wiring_failure",
+    "total_current_task_executions": 2,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ]
+  },
+  "before_v26_transfer12_20261117_latest_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v25_20261117_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v25_20261117_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v25",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1406,
+    "semantic_calls": 282,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.14585380367586803,
+    "source_completed": true,
+    "second_leg_started": true,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 140.5,
+    "navigation_retries": 0,
+    "engineering_checks": 2523,
+    "engineering_gate_reused": true,
+    "policy_source_files": 518,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "faucet_anchor_enabled": true,
+    "prior_current_task_execution": "v24_entry_wiring_failure",
+    "total_current_task_executions": 2,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ]
+  },
+  "before_v26_transfer12_20261117_latest_navigation_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v25_20261117_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v25_20261117_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v25",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1406,
+    "semantic_calls": 282,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.14585380367586803,
+    "source_completed": true,
+    "second_leg_started": true,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 140.5,
+    "navigation_retries": 0,
+    "engineering_checks": 2523,
+    "engineering_gate_reused": true,
+    "policy_source_files": 518,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "faucet_anchor_enabled": true,
+    "prior_current_task_execution": "v24_entry_wiring_failure",
+    "total_current_task_executions": 2,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ]
+  },
+  "v26_continuous_transfer_20261117": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v26_20261117_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v26_20261117_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v26",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 878,
+    "semantic_calls": 176,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.1434498793960008,
+    "source_completed": true,
+    "second_leg_started": true,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 87.7,
+    "navigation_retries": 0,
+    "engineering_checks": 2541,
+    "engineering_gate_reused": true,
+    "policy_source_files": 521,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "direct_faucet_target_enabled": true,
+    "basin_or_frame_semantic_pair_required": false,
+    "total_current_task_executions": 1,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ]
+  },
+  "before_v27_transfer12_20261117_latest_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v26_20261117_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v26_20261117_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v26",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 878,
+    "semantic_calls": 176,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.1434498793960008,
+    "source_completed": true,
+    "second_leg_started": true,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 87.7,
+    "navigation_retries": 0,
+    "engineering_checks": 2541,
+    "engineering_gate_reused": true,
+    "policy_source_files": 521,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "direct_faucet_target_enabled": true,
+    "basin_or_frame_semantic_pair_required": false,
+    "total_current_task_executions": 1,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ]
+  },
+  "before_v27_transfer12_20261117_latest_navigation_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v26_20261117_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v26_20261117_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v26",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 878,
+    "semantic_calls": 176,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.1434498793960008,
+    "source_completed": true,
+    "second_leg_started": true,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 87.7,
+    "navigation_retries": 0,
+    "engineering_checks": 2541,
+    "engineering_gate_reused": true,
+    "policy_source_files": 521,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "direct_faucet_target_enabled": true,
+    "basin_or_frame_semantic_pair_required": false,
+    "total_current_task_executions": 1,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ]
+  },
+  "v27_continuous_transfer_20261117": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v27_20261117_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v27_20261117_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v27",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1088,
+    "semantic_calls": 219,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.14245645027464135,
+    "source_completed": true,
+    "second_leg_started": true,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 108.7,
+    "navigation_retries": 0,
+    "engineering_checks": 2564,
+    "engineering_gate_reused": true,
+    "policy_source_files": 524,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "transfer_observation_radius_m": 1.5,
+    "full_engineering_executed_for_this_experiment": true,
+    "direct_faucet_target_enabled": true,
+    "basin_or_frame_semantic_pair_required": false,
+    "total_current_task_executions": 1,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ]
+  },
+  "before_v36_goal_latest_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v27_20261117_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v27_20261117_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v27",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1088,
+    "semantic_calls": 219,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.14245645027464135,
+    "source_completed": true,
+    "second_leg_started": true,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 108.7,
+    "navigation_retries": 0,
+    "engineering_checks": 2564,
+    "engineering_gate_reused": true,
+    "policy_source_files": 524,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "transfer_observation_radius_m": 1.5,
+    "full_engineering_executed_for_this_experiment": true,
+    "direct_faucet_target_enabled": true,
+    "basin_or_frame_semantic_pair_required": false,
+    "total_current_task_executions": 1,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ]
+  },
+  "before_v36_goal_latest_navigation_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v27_20261117_v1",
+    "report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v27_20261117_v1/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v27",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab v3.0.0 / Isaac Sim 6.2.0.0 (embedded build rc.14)",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "new_arrival_protocol": "workarea_front_aligned_v1",
+    "v4_successes": 0,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "frames": 1088,
+    "semantic_calls": 219,
+    "tracking_failed_frames": 0,
+    "max_posthoc_position_error_m": 0.14245645027464135,
+    "source_completed": true,
+    "second_leg_started": true,
+    "outcome": "v4_recovery_budget_exhausted",
+    "sim_seconds": 108.7,
+    "navigation_retries": 0,
+    "engineering_checks": 2564,
+    "engineering_gate_reused": true,
+    "policy_source_files": 524,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false,
+    "transfer_observation_radius_m": 1.5,
+    "full_engineering_executed_for_this_experiment": true,
+    "direct_faucet_target_enabled": true,
+    "basin_or_frame_semantic_pair_required": false,
+    "total_current_task_executions": 1,
+    "cases_results": [
+      {
+        "case": "kitchen20_12",
+        "outcome": "v4_recovery_budget_exhausted",
+        "success": false,
+        "source_completed": true,
+        "second_leg_started": true
+      }
+    ]
+  },
+  "before_v36_goal_latest_complete_report": "classroom_scene/evaluations/kitchen20_sim62_report_panels_20261116_v1/index.html",
+  "before_v36_goal_latest_single_case_report": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v27_20261117_v1/index.html",
+  "latest_optimized_candidate": "rgbd-v4-target-centered-dev-v37",
+  "basin_observation_goal_20261118": {
+    "status": "verified_local_repetition_and_original_continuous_case",
+    "report": "depth_method/outputs/v4_basin_depth_continuity_20261118_v36/index.html",
+    "all_actual_trial_ledger": {
+      "status": "ongoing_goal_not_published",
+      "updated_utc": "2026-11-17T22:18:18.150573+00:00",
+      "baseline_navigation_runs": 89,
+      "baseline_navigation_SAM_calls": 20585,
+      "new_completed_navigation_runs": 8,
+      "new_navigation_SAM_calls": 1515,
+      "cumulative_completed_navigation_runs": 97,
+      "cumulative_completed_navigation_SAM_calls": 22100,
+      "trials": [
+        {
+          "case": "classroom_scene/evaluations/kitchen20_sim62_sink03_v29_local_20261117_r1/runs/kitchen20_03",
+          "policy": "rgbd-v4-target-centered-dev-v29",
+          "outcome": "nav3d_relocalization_failed",
+          "sim_seconds": 94.6,
+          "frames": 947,
+          "navigation_SAM_calls": 174,
+          "contacts": 0
+        },
+        {
+          "case": "classroom_scene/evaluations/kitchen20_sim62_sink03_v30_local_20261118_r1/runs/kitchen20_03",
+          "policy": "rgbd-v4-target-centered-dev-v30",
+          "outcome": "experiment_timeout",
+          "sim_seconds": 120.0,
+          "frames": 1201,
+          "navigation_SAM_calls": 241,
+          "contacts": 0
+        },
+        {
+          "case": "classroom_scene/evaluations/kitchen20_sim62_sink03_v33_local_20261118_r1/runs/kitchen20_03",
+          "policy": "rgbd-v4-target-centered-dev-v33",
+          "outcome": "arrived_rgbd_confirmed",
+          "sim_seconds": 77.6,
+          "frames": 777,
+          "navigation_SAM_calls": 156,
+          "contacts": 0
+        },
+        {
+          "case": "classroom_scene/evaluations/kitchen20_sim62_sink03_v35_local_20261118_r1/runs/kitchen20_03",
+          "policy": "rgbd-v4-target-centered-dev-v35",
+          "outcome": "experiment_timeout",
+          "sim_seconds": 120.0,
+          "frames": 1201,
+          "navigation_SAM_calls": 241,
+          "contacts": 0
+        },
+        {
+          "case": "classroom_scene/evaluations/kitchen20_sim62_sink03_v36_local_20261118_r1/runs/kitchen20_03",
+          "policy": "rgbd-v4-target-centered-dev-v36",
+          "outcome": "arrived_rgbd_confirmed",
+          "sim_seconds": 74.2,
+          "frames": 743,
+          "navigation_SAM_calls": 149,
+          "contacts": 0
+        },
+        {
+          "case": "classroom_scene/evaluations/kitchen20_sim62_sink03_v36_local_20261118_r2/runs/kitchen20_03",
+          "policy": "rgbd-v4-target-centered-dev-v36",
+          "outcome": "arrived_rgbd_confirmed",
+          "sim_seconds": 73.1,
+          "frames": 732,
+          "navigation_SAM_calls": 147,
+          "contacts": 0
+        },
+        {
+          "case": "classroom_scene/evaluations/kitchen20_sim62_sink03_v36_local_20261118_r3/runs/kitchen20_03",
+          "policy": "rgbd-v4-target-centered-dev-v36",
+          "outcome": "arrived_rgbd_confirmed",
+          "sim_seconds": 75.2,
+          "frames": 753,
+          "navigation_SAM_calls": 151,
+          "contacts": 0
+        },
+        {
+          "case": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v36_20261118_v1/runs/kitchen20_12",
+          "policy": "rgbd-v4-target-centered-dev-v36",
+          "outcome": "arrived_rgbd_confirmed",
+          "sim_seconds": 127.6,
+          "frames": 1277,
+          "navigation_SAM_calls": 256,
+          "contacts": 0
+        }
+      ],
+      "ongoing_attempts": [],
+      "local_suite_status": "three_controller_arrivals_pending_independent_audit",
+      "continuous_status": "completed_pending_independent_audit",
+      "registry_unchanged": true,
+      "default_policy_unchanged": true
+    },
+    "local_stability": {
+      "passed": true,
+      "scope": "Three original case03 runs at same frozen configuration; not three distinct cases or broad stability",
+      "runs": [
+        {
+          "index": 1,
+          "case": "classroom_scene/evaluations/kitchen20_sim62_sink03_v36_local_20261118_r1/runs/kitchen20_03",
+          "physical_gap_m": 0.2185863737118121,
+          "front_angle_deg": 1.3596709128271913,
+          "sim_seconds": 74.2,
+          "frames": 743,
+          "SAM": 149,
+          "depth_witnesses": 35,
+          "camera_requests": 745,
+          "contacts": 0,
+          "all_nonzero_certificates": 603,
+          "frozen_source_manifest_sha256": "ff480eea6b8a1bb20a925e0e52746c066a5dd511faa21acd5aa7684865d588f4"
+        },
+        {
+          "index": 2,
+          "case": "classroom_scene/evaluations/kitchen20_sim62_sink03_v36_local_20261118_r2/runs/kitchen20_03",
+          "physical_gap_m": 0.21974965578037686,
+          "front_angle_deg": 1.2708813935508763,
+          "sim_seconds": 73.1,
+          "frames": 732,
+          "SAM": 147,
+          "depth_witnesses": 16,
+          "camera_requests": 734,
+          "contacts": 0,
+          "all_nonzero_certificates": 595,
+          "frozen_source_manifest_sha256": "ff480eea6b8a1bb20a925e0e52746c066a5dd511faa21acd5aa7684865d588f4"
+        },
+        {
+          "index": 3,
+          "case": "classroom_scene/evaluations/kitchen20_sim62_sink03_v36_local_20261118_r3/runs/kitchen20_03",
+          "physical_gap_m": 0.2190531927227739,
+          "front_angle_deg": 1.3853523120769935,
+          "sim_seconds": 75.2,
+          "frames": 753,
+          "SAM": 151,
+          "depth_witnesses": 37,
+          "camera_requests": 755,
+          "contacts": 0,
+          "all_nonzero_certificates": 618,
+          "frozen_source_manifest_sha256": "ff480eea6b8a1bb20a925e0e52746c066a5dd511faa21acd5aa7684865d588f4"
+        }
+      ],
+      "original_case03": true,
+      "default_v17_unchanged": true,
+      "real_time_accepted": false,
+      "hardware_accepted": false,
+      "admit_original_continuous_case12": true
+    },
+    "continuous_quality_path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v36_20261118_v1/runs/kitchen20_12/continuous_quality_validation.json",
+    "source_preservation_scope": "Frozen parent candidates plus all admitted release/scene/task/material inputs; authorized registry and additive AGENTS update only",
+    "offline_model_work_separate_from_navigation": {
+      "v28_image_encodings": 79,
+      "v29_prompt_comparison_image_encodings": 87,
+      "v29_prompt_decodes": 261,
+      "v29_static_holdout_image_encodings": 12
+    },
+    "old_failing_versions_preserved": [
+      "v29",
+      "v30",
+      "v33",
+      "v35"
+    ],
+    "default_policy_changed": false
+  },
+  "before_v37_transfer12_20261118_latest_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v36_20261118_v1",
+    "report": "depth_method/outputs/v4_basin_depth_continuity_20261118_v36/continuous.html",
+    "complete_comparison_report": "depth_method/outputs/v4_basin_depth_continuity_20261118_v36/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v36",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab3.0 / Isaac Sim6.2 PhysX",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "outcome": "arrived_rgbd_confirmed",
+    "sim_seconds": 127.6,
+    "frames": 1277,
+    "semantic_calls": 256,
+    "collisions": 0,
+    "new_arrival_protocol": "visible_workarea_with_explicit_current_semantic_or_registered_depth_continuity_v36",
+    "independent_visible_quality_success": true,
+    "source_completed": true,
+    "second_leg_started": true,
+    "original_task_scoring_preserved": {
+      "scoring_protocol": "full36_close_v3_surface_gap_and_3deg",
+      "category": "sink",
+      "GT_position_error_m": 0.11638008416149863,
+      "GT_yaw_error_rad": 0.04925370599507721,
+      "GT_end_xy": [
+        1.4675225019454956,
+        2.7380692958831787
+      ],
+      "reference_xy": [
+        1.5775000119209288,
+        2.7
+      ],
+      "reference_yaw": -0.0,
+      "GT_nearest_body_front_gap_m": 0.2190887343298038,
+      "GT_lateral_error_m": 0.03806929588317853,
+      "strict_success": false,
+      "practical_success": true,
+      "only_used_after_policy_execution": true,
+      "final_leg_strict_success": false,
+      "final_leg_practical_success": true,
+      "source_completed": true
+    },
+    "max_posthoc_position_error_m": 0.14815000788831156,
+    "engineering_full_total": 2643,
+    "engineering_full_passed": 2642,
+    "engineering_all_checks_passed": false,
+    "engineering_applicable_synchronous_passed": 2639,
+    "engineering_applicable_synchronous_total": 2639,
+    "policy_source_files": 557,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false
+  },
+  "before_v37_transfer12_20261118_latest_navigation_evaluation": {
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_v36_20261118_v1",
+    "report": "depth_method/outputs/v4_basin_depth_continuity_20261118_v36/continuous.html",
+    "complete_comparison_report": "depth_method/outputs/v4_basin_depth_continuity_20261118_v36/index.html",
+    "policy": "rgbd-v4-target-centered-dev-v36",
+    "generation": "rgbd-v4",
+    "suite": "scanned-kitchen20-v2",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "scene_revision_at_execution": "sink-facing-arrival-20261116",
+    "scores_apply_to_corrected_scene": true,
+    "renderer": "isaacsim_rtx",
+    "runtime": "Isaac Lab3.0 / Isaac Sim6.2 PhysX",
+    "completed_results": 1,
+    "distinct_initial_cases": 1,
+    "new_distinct_initial_cases": 0,
+    "outcome": "arrived_rgbd_confirmed",
+    "sim_seconds": 127.6,
+    "frames": 1277,
+    "semantic_calls": 256,
+    "collisions": 0,
+    "new_arrival_protocol": "visible_workarea_with_explicit_current_semantic_or_registered_depth_continuity_v36",
+    "independent_visible_quality_success": true,
+    "source_completed": true,
+    "second_leg_started": true,
+    "original_task_scoring_preserved": {
+      "scoring_protocol": "full36_close_v3_surface_gap_and_3deg",
+      "category": "sink",
+      "GT_position_error_m": 0.11638008416149863,
+      "GT_yaw_error_rad": 0.04925370599507721,
+      "GT_end_xy": [
+        1.4675225019454956,
+        2.7380692958831787
+      ],
+      "reference_xy": [
+        1.5775000119209288,
+        2.7
+      ],
+      "reference_yaw": -0.0,
+      "GT_nearest_body_front_gap_m": 0.2190887343298038,
+      "GT_lateral_error_m": 0.03806929588317853,
+      "strict_success": false,
+      "practical_success": true,
+      "only_used_after_policy_execution": true,
+      "final_leg_strict_success": false,
+      "final_leg_practical_success": true,
+      "source_completed": true
+    },
+    "max_posthoc_position_error_m": 0.14815000788831156,
+    "engineering_full_total": 2643,
+    "engineering_full_passed": 2642,
+    "engineering_all_checks_passed": false,
+    "engineering_applicable_synchronous_passed": 2639,
+    "engineering_applicable_synchronous_total": 2639,
+    "policy_source_files": 557,
+    "default_final_policy_changed": false,
+    "real_time_accepted": false,
+    "hardware_accepted": false
+  },
+  "before_v37_transfer12_20261118_latest_single_case_report": "depth_method/outputs/v4_basin_depth_continuity_20261118_v36/continuous.html",
+  "latest_v37_three_goal_evaluation": {
+    "report": "depth_method/outputs/v4_three_goal_20261118_v37/index.html",
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_fridge_v37_20261118_v1",
+    "policy": "rgbd-v4-target-centered-dev-v37",
+    "base_initial_case": "kitchen20_12",
+    "derived_chain": true,
+    "planned_goals": [
+      "board",
+      "sink",
+      "fridge"
+    ],
+    "dispatched_goals": [
+      "board",
+      "sink",
+      "fridge"
+    ],
+    "arrived_goals": [
+      "board",
+      "sink"
+    ],
+    "acceptance_basis": "practical_success",
+    "task_passed": false,
+    "per_goal_practical": {
+      "board": true,
+      "sink": true,
+      "fridge": false
+    },
+    "original_strict_success": false,
+    "outcome": "nav3d_no_certified_progress",
+    "continuous_handover_checks_passed": true,
+    "runtime_audits_passed": true,
+    "seconds": 244.3,
+    "frames": 2444,
+    "semantic_calls": 489,
+    "contacts": 0,
+    "completed_results": 1
+  },
+  "latest_v38_three_goal_evaluation": {
+    "report": "depth_method/outputs/v4_three_goal_20261118_v38/index.html",
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_fridge_v38_20261118_v1",
+    "policy": "rgbd-v4-target-centered-dev-v38",
+    "base_initial_case": "kitchen20_12",
+    "derived_chain": true,
+    "planned_goals": [
+      "board",
+      "sink",
+      "fridge"
+    ],
+    "dispatched_goals": [
+      "board",
+      "sink",
+      "fridge"
+    ],
+    "arrived_goals": [
+      "board",
+      "sink"
+    ],
+    "acceptance_basis": "practical_success",
+    "task_passed": false,
+    "per_goal_practical": {
+      "board": true,
+      "sink": true,
+      "fridge": false
+    },
+    "original_strict_success": false,
+    "outcome": "nav3d_relocalization_failed",
+    "continuous_handover_checks_passed": true,
+    "runtime_audits_passed": true,
+    "seconds": 213.6,
+    "frames": 2137,
+    "semantic_calls": 412,
+    "contacts": 0,
+    "completed_results": 1
+  },
+  "latest_v38_white_mini_fridge_three_goal_evaluation": {
+    "report": "depth_method/outputs/v4_three_goal_20261118_v38_white_mini_fridge/index.html",
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_fridge_v38_white_mini_fridge_20261118_v1",
+    "policy": "rgbd-v4-target-centered-dev-v38",
+    "fridge_prompt": "white mini fridge",
+    "semantic_threshold": 0.45,
+    "fridge_prompt_receipt": "depth_method/outputs/v4_three_goal_20261118_v38_white_mini_fridge/prompt_runtime_validation.json",
+    "base_initial_case": "kitchen20_12",
+    "derived_chain": true,
+    "planned_goals": [
+      "board",
+      "sink",
+      "fridge"
+    ],
+    "dispatched_goals": [
+      "board",
+      "sink",
+      "fridge"
+    ],
+    "arrived_goals": [
+      "board",
+      "sink"
+    ],
+    "acceptance_basis": "practical_success",
+    "task_passed": false,
+    "per_goal_practical": {
+      "board": true,
+      "sink": true,
+      "fridge": false
+    },
+    "original_strict_success": false,
+    "outcome": "v4_recovery_budget_exhausted",
+    "continuous_handover_checks_passed": true,
+    "runtime_audits_passed": true,
+    "seconds": 179.3,
+    "frames": 1794,
+    "semantic_calls": 360,
+    "contacts": 0,
+    "completed_results": 1
+  },
+  "latest_v38_guarded_offset_three_goal_evaluation": {
+    "report": "depth_method/outputs/v4_three_goal_20261118_v38_guarded_offset/index.html",
+    "path": "classroom_scene/evaluations/kitchen20_sim62_transfer12_fridge_v38_guarded_offset_20261118_v1",
+    "policy": "rgbd-v4-target-centered-dev-v38",
+    "policy_variant": "guarded_fridge_offset",
+    "offset_plans": [
+      {
+        "sequence": 1685,
+        "time_s": 168.5,
+        "normal_candidates": 9,
+        "lateral_offset_m": -0.195,
+        "point": [
+          1.949255598155617,
+          2.7819838330243893
+        ],
+        "route": [
+          [
+            2.242545753464523,
+            2.137676118344118
+          ],
+          [
+            1.949255598155617,
+            2.7819838330243893
+          ]
+        ]
+      }
+    ],
+    "final_offset_stop": {
+      "sequence": 1857,
+      "time_s": 185.7,
+      "gap_m": 0.22247850100656574,
+      "lateral_m": 0.21393125057220463,
+      "yaw_error_deg": 2.9426256747243134,
+      "current_depth_gap_m": 0.22477439939679755,
+      "stage3_displacement_m": 0.12457447534677059,
+      "posthoc_physical_gap_m": 0.22247850100656574,
+      "posthoc_original_practical_pose_criteria": {
+        "gap": true,
+        "lateral": false,
+        "heading": true,
+        "no_contact": true,
+        "physically_stopped": true
+      },
+      "posthoc_pose_meets_original_practical_limits": false,
+      "physical_feedback": {
+        "seconds": 0.5,
+        "max_speed_m_s": 4.649162292480733e-05,
+        "max_angular_speed_rad_s": 0.00026118305916701765,
+        "verified": true
+      },
+      "arm_operation_executed": false
+    },
+    "fridge_prompt": "white mini fridge",
+    "semantic_threshold": 0.45,
+    "fridge_prompt_receipt": "depth_method/outputs/v4_three_goal_20261118_v38_guarded_offset/prompt_runtime_validation.json",
+    "base_initial_case": "kitchen20_12",
+    "derived_chain": true,
+    "planned_goals": [
+      "board",
+      "sink",
+      "fridge"
+    ],
+    "dispatched_goals": [
+      "board",
+      "sink",
+      "fridge"
+    ],
+    "arrived_goals": [
+      "board",
+      "sink"
+    ],
+    "acceptance_basis": "practical_success",
+    "task_passed": false,
+    "per_goal_practical": {
+      "board": true,
+      "sink": true,
+      "fridge": false
+    },
+    "original_strict_success": false,
+    "outcome": "fridge_offset_approach_stopped",
+    "continuous_handover_checks_passed": true,
+    "runtime_audits_passed": true,
+    "seconds": 185.7,
+    "frames": 1858,
+    "semantic_calls": 374,
+    "contacts": 0,
+    "completed_results": 1
+  },
+  "latest_v5_memory_return_evaluation": {
+    "independent_static_model_requests": 5,
+    "report": "depth_method/outputs/v5_memory_viewpoint_return_20261119/index.html",
+    "base": "rgbd-v4final",
+    "base_initial_case": "kitchen20_12",
+    "goals": [
+      "board",
+      "sink",
+      "board"
+    ],
+    "runs": {
+      "v4": {
+        "path": "depth_method/outputs/v5_memory_return_20261119/reference/trial/runs/kitchen20_12",
+        "result_sha256": "a5e781de8ee3bd3fbafcd0b64823c1730638e9b4f61fddaa74270349bb556d96",
+        "seconds": 212.7,
+        "semantic_calls": 427,
+        "survey_requests": 0,
+        "practical_legs": [
+          true,
+          false
+        ],
+        "practical_success": false,
+        "outcome": "nav3d_no_certified_progress",
+        "contacts": 0
+      },
+      "v5_first": {
+        "path": "depth_method/outputs/v5_memory_return_20261119/trial/runs/kitchen20_12",
+        "result_sha256": "e17c26735b5171c626e47689476093aaf959053de5611071c09a76a08fabbd57",
+        "seconds": 157.1,
+        "semantic_calls": 316,
+        "survey_requests": 45,
+        "practical_legs": [
+          true,
+          true,
+          false
+        ],
+        "practical_success": false,
+        "outcome": "v4_recovery_budget_exhausted",
+        "contacts": 0
+      },
+      "v5": {
+        "path": "depth_method/outputs/v5_memory_viewpoint_return_20261119/trial/runs/kitchen20_12",
+        "result_sha256": "ac95fb8c02ba5a63142d828461c74077f47b14b8f601d52f745cc9a4090e52e6",
+        "seconds": 199.3,
+        "semantic_calls": 400,
+        "survey_requests": 54,
+        "practical_legs": [
+          true,
+          false
+        ],
+        "practical_success": false,
+        "outcome": "nav3d_no_certified_progress",
+        "contacts": 0
+      }
+    },
+    "acceptance": "practical_success",
+    "surveys_included_in_rgb_requests": true
+  },
+  "latest_v5_service_return_evaluation": {
+    "report": "depth_method/outputs/v5_service_return_20261119/index.html",
+    "case": "kitchen20_12",
+    "goals": [
+      "board",
+      "sink",
+      "board"
+    ],
+    "frames": 1801,
+    "semantic_calls": 362,
+    "surveys": 54,
+    "contacts": 0,
+    "seconds": 180.0,
+    "outcome": "v4_recovery_budget_exhausted",
+    "practical_success": false,
+    "per_dispatched_goal": [
+      true,
+      true,
+      false
+    ],
+    "policy_sha256": "c0bdfd7beb2002ba2f848ddcc1513896ed76832d2509e7f7a85c017cd6d0e8b5",
+    "navigation_runs": 1,
+    "matched_survey_benchmark_images": 8
+  },
+  "latest_v5_service_staging_evaluation": {
+    "report": "depth_method/outputs/v5_service_staging_20261119/index.html",
+    "case": "kitchen20_12",
+    "goals": [
+      "board",
+      "sink",
+      "board"
+    ],
+    "frames": 1810,
+    "semantic_calls": 364,
+    "surveys": 53,
+    "contacts": 0,
+    "seconds": 180.9,
+    "outcome": "arrived_rgbd_confirmed",
+    "practical_success": true,
+    "per_dispatched_goal": [
+      true,
+      true,
+      true
+    ],
+    "policy_sha256": "f3668908442afa9da4fbc2de0cd4fb74c0c87cc213caf3c9e861e04212cfddae",
+    "navigation_runs": 1,
+    "matched_survey_benchmark_images": 8
+  },
+  "v6_pitch35_fixed_case12": {
+    "case": "kitchen20_12",
+    "report": "depth_method/outputs/v6_angle_case12_20261203/index.html",
+    "case_runs": 1,
+    "seconds": 73.2,
+    "frames": 733,
+    "semantic_calls": 130,
+    "goals": [
+      "board",
+      "sink",
+      "board"
+    ],
+    "contacts": 0,
+    "outcome": "nav3d_relocalization_failed",
+    "per_dispatched_goal": [
+      false
+    ],
+    "profile": "v6_pitch35",
+    "fixed_camera_height_m": 0.98,
+    "depth_pitch_deg": 35,
+    "rgb_pitch_deg": 29
+  },
+  "v6_shoulder35_fixed_case12": {
+    "case": "kitchen20_12",
+    "report": "depth_method/outputs/v6_shoulder_case12_20261203/index.html",
+    "case_runs": 1,
+    "seconds": 84.9,
+    "frames": 850,
+    "semantic_calls": 170,
+    "goals": [
+      "board",
+      "sink",
+      "board"
+    ],
+    "contacts": 0,
+    "outcome": "v4_recovery_budget_exhausted",
+    "per_dispatched_goal": [
+      false
+    ],
+    "profile": "v6_shoulder35",
+    "fixed_camera_height_m": 0.9594221711158752,
+    "depth_pitch_deg": 35,
+    "rgb_pitch_deg": 29
+  }
+}

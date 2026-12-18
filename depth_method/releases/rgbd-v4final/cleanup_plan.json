@@ -1,0 +1,251 @@
+{
+  "user_authorization": "固定这一版本我最终版本。然后清除之前无用的实验记录",
+  "scope": "classroom_scene/evaluations",
+  "preserved_full": [
+    "kitchen20_blackboard_start_20261109_v1",
+    "kitchen20_v1",
+    "kitchen20_v4_operable_20261113_v16",
+    "kitchen20_v4_operable_20261113_v16_repeat_01",
+    "kitchen20_v4_operable_20261113_v16_repeat_02",
+    "kitchen20_v4_operable_20261113_v16_stability",
+    "kitchen20_v4_operable_20261113_v17"
+  ],
+  "eligible": [
+    {
+      "name": "kitchen20_blackboard_nav_20261109_v1"
+    },
+    {
+      "name": "kitchen20_frontal_optimization_20261111"
+    },
+    {
+      "name": "kitchen20_nav5_20261108_v1"
+    },
+    {
+      "name": "kitchen20_nav5_20261108_v2"
+    },
+    {
+      "name": "kitchen20_semantic_inspection_20261109_v1"
+    },
+    {
+      "name": "kitchen20_sink_closeup_prompts_20261111_v1"
+    },
+    {
+      "name": "kitchen20_sink_names_20261110_v1"
+    },
+    {
+      "name": "kitchen20_sync_navigation_20261109_v1"
+    },
+    {
+      "name": "kitchen20_transit_speed_20261108_v1"
+    },
+    {
+      "name": "kitchen20_transit_speed_20261109_v2"
+    },
+    {
+      "name": "kitchen20_transit_speed_20261109_v3"
+    },
+    {
+      "name": "kitchen20_transit_speed_20261109_v4"
+    },
+    {
+      "name": "kitchen20_transit_speed_20261109_v5"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261110_v1"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261110_v10"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261110_v11"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261110_v12"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261110_v13"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261110_v2"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261110_v3"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261110_v4"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261110_v5"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261110_v6"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261110_v7"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261110_v8"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261110_v9"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261111_v14"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261111_v15"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261111_v16"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261111_v17"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261111_v18"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261111_v19"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261111_v20"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261111_v21"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261111_v22"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261111_v22_fridge"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261111_v23_fridge"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261111_v24"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261111_v25"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261111_v26"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261111_v27"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261112_v28"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261112_v29"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261112_v29_native_v1"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261112_v30"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261112_v31"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261112_v32"
+    },
+    {
+      "name": "kitchen20_v3_rewrite_20261112_v33"
+    },
+    {
+      "name": "kitchen20_v4_centered_20261112_v1"
+    },
+    {
+      "name": "kitchen20_v4_centered_20261112_v2"
+    },
+    {
+      "name": "kitchen20_v4_centered_20261112_v3"
+    },
+    {
+      "name": "kitchen20_v4_failure_analysis_20261113_v1"
+    },
+    {
+      "name": "kitchen20_v4_operable_20261112_v4"
+    },
+    {
+      "name": "kitchen20_v4_operable_20261112_v5"
+    },
+    {
+      "name": "kitchen20_v4_operable_20261112_v6"
+    },
+    {
+      "name": "kitchen20_v4_operable_20261112_v7"
+    },
+    {
+      "name": "kitchen20_v4_operable_20261112_v8"
+    },
+    {
+      "name": "kitchen20_v4_operable_20261113_v10"
+    },
+    {
+      "name": "kitchen20_v4_operable_20261113_v10_repeat_01"
+    },
+    {
+      "name": "kitchen20_v4_operable_20261113_v10_repeat_02"
+    },
+    {
+      "name": "kitchen20_v4_operable_20261113_v10_stability"
+    },
+    {
+      "name": "kitchen20_v4_operable_20261113_v11"
+    },
+    {
+      "name": "kitchen20_v4_operable_20261113_v12"
+    },
+    {
+      "name": "kitchen20_v4_operable_20261113_v13"
+    },
+    {
+      "name": "kitchen20_v4_operable_20261113_v13_repeat_01"
+    },
+    {
+      "name": "kitchen20_v4_operable_20261113_v13_repeat_02"
+    },
+    {
+      "name": "kitchen20_v4_operable_20261113_v13_stability"
+    },
+    {
+      "name": "kitchen20_v4_operable_20261113_v14"
+    },
+    {
+      "name": "kitchen20_v4_operable_20261113_v15"
+    },
+    {
+      "name": "kitchen20_v4_operable_20261113_v15_repeat_01"
+    },
+    {
+      "name": "kitchen20_v4_operable_20261113_v15_repeat_02"
+    },
+    {
+      "name": "kitchen20_v4_operable_20261113_v15_stability"
+    },
+    {
+      "name": "kitchen20_v4_operable_20261113_v9"
+    },
+    {
+      "name": "kitchen20_yaw_recovery_20261108_v1"
+    },
+    {
+      "name": "kitchen20_yaw_recovery_20261108_v2"
+    },
+    {
+      "name": "kitchen20_yaw_recovery_20261108_v3"
+    },
+    {
+      "name": "kitchen20_yaw_recovery_20261108_v4"
+    },
+    {
+      "name": "kitchen20_yaw_repair_20261108"
+    }
+  ],
+  "frozen_sources_models_maps_radar_memory_wam_preserved": true,
+  "follow_symlinks": false
+}

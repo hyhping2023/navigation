@@ -1,0 +1,181 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@room.usda@]
+)
+def Xform "World"
+{
+    over "PhysicsScene" {
+        uint physxScene:timeStepsPerSecond = 120
+        bool physxScene:enableGPUDynamics = false
+    }
+    def DomeLight "Fill" {
+        float inputs:intensity = 420
+    }
+    def Xform "KitchenFrame"
+    {
+        matrix4d xformOp:transform = ((0.9949846319445196, -0.1000279070771196, 0.0, 0), (0.1000279070771196, 0.9949846319445196, 0.0, 0), (0, 0, 1, 0), (-1.8744546313021422, -2.8397445122695197, 0.0, 1))
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+        def Xform "RetainedFixtures" (prepend references = @fixtures.usda@</World>)
+        {
+            double3 xformOp:translate = (3.17, 6.25, 0)
+            float xformOp:rotateZ = 180
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            over "Workstations"
+            {
+                over "TableA" (active = false) {}
+                over "TableB" (active = false) {}
+                over "MiniFridge" (active = false) {}
+                over "CuttingBoard" {
+                    double3 xformOp:translate = (1.98, 5.468, 0.752)
+                }
+            }
+        }
+        def Xform "Tables"
+        {
+            def Xform "TableA" (prepend references = @../assets/table_current.usda@</Table>)
+            {
+            double3 xformOp:translate = (1.42, 0.75, 0)
+            float xformOp:rotateZ = 180
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+            def Xform "TableB" (prepend references = @../assets/table_current.usda@</Table>)
+            {
+            double3 xformOp:translate = (0.87, 2.0, 0)
+            float xformOp:rotateZ = 270
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+        }
+        def Xform "Items"
+        {
+            def Xform "Stove" (prepend references = @../assets/cookware.usda@</Models/Stove>)
+            {
+            double3 xformOp:translate = (0.88, 1.66, 0.75)
+            float xformOp:rotateZ = 90
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+            def Xform "Pot" (prepend references = @../assets/cookware.usda@</Models/Pot>)
+            {
+            double3 xformOp:translate = (0.876, 1.614, 0.851)
+            float xformOp:rotateZ = 90
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+            def Xform "MeasuringCup" (prepend references = @../assets/measuring_cup.usda@</Models/MeasuringCup>)
+            {
+            double3 xformOp:translate = (1.1, 1.81, 0.75)
+            float xformOp:rotateZ = 0
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+            def Xform "Fridge" (prepend references = @../assets/fridge.usda@</Models/Fridge>)
+            {
+            double3 xformOp:translate = (1.96, 0.905, 0.75)
+            float xformOp:rotateZ = 0
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+            def Xform "TomatoLeft" (prepend references = @../assets/produce.usda@</Models/Tomato>)
+            {
+            double3 xformOp:translate = (1.893, 0.985, 0.895)
+            float xformOp:rotateZ = 17
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+            def Xform "TomatoRight" (prepend references = @../assets/produce.usda@</Models/Tomato>)
+            {
+            double3 xformOp:translate = (2.027, 0.985, 0.895)
+            float xformOp:rotateZ = -23
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+            def Xform "Apple" (prepend references = @../assets/produce.usda@</Models/Apple>)
+            {
+            double3 xformOp:translate = (0.844, 2.082, 0.75)
+            float xformOp:rotateZ = 12
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+            def Xform "Pear" (prepend references = @../assets/produce.usda@</Models/Pear>)
+            {
+            double3 xformOp:translate = (0.896, 2.218, 0.75)
+            float xformOp:rotateZ = -38
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+            def Xform "Plate" (prepend references = @../assets/tableware.usda@</Models/Plate>)
+            {
+            double3 xformOp:translate = (1.565, 0.932, 0.75)
+            float xformOp:rotateZ = 0
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+            def Xform "WashBasin" (prepend references = @../assets/tableware.usda@</Models/WashBasin>)
+            {
+            double3 xformOp:translate = (1.565, 0.932, 0.7533)
+            float xformOp:rotateZ = 0
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+            def Xform "BowlLarge" (prepend references = @../assets/tableware.usda@</Models/BowlLarge>)
+            {
+            double3 xformOp:translate = (1.565, 0.932, 0.7575)
+            float xformOp:rotateZ = 0
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+            def Xform "BowlSmall" (prepend references = @../assets/tableware.usda@</Models/BowlSmall>)
+            {
+            double3 xformOp:translate = (1.565, 0.932, 0.779)
+            float xformOp:rotateZ = 0
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+            def Xform "Dicer" (prepend references = @../assets/dicer.usda@</Models/Dicer>)
+            {
+            double3 xformOp:translate = (1.218, 0.954, 0.777)
+            float xformOp:rotateZ = 0
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+            def Xform "SeasoningTray" (prepend references = @../assets/seasonings.usda@</Models/SeasoningTray>)
+            {
+            double3 xformOp:translate = (1.105, 2.14, 0.75)
+            float xformOp:rotateZ = 0
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+            def Xform "SaltShaker" (prepend references = @../assets/seasonings.usda@</Models/SaltShaker>)
+            {
+            double3 xformOp:translate = (1.105, 2.055, 0.756)
+            float xformOp:rotateZ = 0
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+            def Xform "SugarJar" (prepend references = @../assets/seasonings.usda@</Models/SugarJar>)
+            {
+            double3 xformOp:translate = (1.105, 2.198, 0.756)
+            float xformOp:rotateZ = 0
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+            def Xform "SugarLid" (prepend references = @../assets/seasonings.usda@</Models/SugarLid>)
+            {
+            double3 xformOp:translate = (1.105, 2.198, 0.806)
+            float xformOp:rotateZ = 0
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+            def Xform "SugarCube1" (prepend references = @../assets/seasonings.usda@</Models/SugarCube>)
+            {
+            double3 xformOp:translate = (1.105, 2.171, 0.7725)
+            float xformOp:rotateZ = 0
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+            def Xform "SugarCube2" (prepend references = @../assets/seasonings.usda@</Models/SugarCube>)
+            {
+            double3 xformOp:translate = (1.079, 2.214, 0.7725)
+            float xformOp:rotateZ = 0
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+            def Xform "SugarCube3" (prepend references = @../assets/seasonings.usda@</Models/SugarCube>)
+            {
+            double3 xformOp:translate = (1.131, 2.214, 0.7725)
+            float xformOp:rotateZ = 0
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+        }
+        def Xform "RobotDock" (prepend references = @robot_mount.usda@</Mount>)
+        {
+        double3 xformOp:translate = (2.08, 1.705, 0)
+        float xformOp:rotateZ = -95
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+    }
+}

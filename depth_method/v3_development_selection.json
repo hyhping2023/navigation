@@ -1,0 +1,185 @@
+{
+  "candidate": "rgbd-v3-circular-navigation-dev-v33",
+  "parent_revision": "rgbd-v3-circular-navigation-dev-v32",
+  "entry": "depth_method/candidates/rgbd-v3-circular-navigation-v33/run.py",
+  "source_files": 426,
+  "source_manifest_sha256": "793eab980a44dc13e847b26199a34a85d71a53918661538aa647e1ddbfc2aee6",
+  "status": "development_navigation_not_passed",
+  "report": "classroom_scene/evaluations/kitchen20_v3_rewrite_20261112_v33/index.html",
+  "report_directory": "classroom_scene/evaluations/kitchen20_v3_rewrite_20261112_v33",
+  "engineering_checks_passed": 2036,
+  "engineering_checks_total": 2036,
+  "all_engineering_checks_passed": true,
+  "synchronous_checks_passed": true,
+  "applicable_checks_passed": 2032,
+  "applicable_checks_total": 2032,
+  "new_tests_in_this_revision": 21,
+  "actual_navigation_runs": 1,
+  "completed_navigation_results": 1,
+  "cases": [
+    "kitchen20_12"
+  ],
+  "strict_successes": 0,
+  "practical_successes": 0,
+  "collision_runs": 0,
+  "runtime_outcome": "nav3d_relocalization_failed",
+  "semantic_calls": 282,
+  "sim_seconds": 150.8,
+  "actual_result": {
+    "path": "classroom_scene/evaluations/kitchen20_v3_rewrite_20261112_v33",
+    "policy": "rgbd-v3-circular-navigation-dev-v33",
+    "cases": [
+      "kitchen20_12"
+    ],
+    "completed_results": 1,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "outcome": "nav3d_relocalization_failed",
+    "sim_seconds": 150.8,
+    "semantic_calls": 282,
+    "source_strict": false,
+    "source_practical": false,
+    "second_leg_started": true,
+    "budget_seconds": 240,
+    "planned_budget_seconds": 240,
+    "budget_condition_matched": true,
+    "early_reference_by_category": {
+      "board": {
+        "locks": 1,
+        "first_lock_s": 86.6,
+        "first_metric_goal_s": 51.1,
+        "first_stage3_s": 101.8,
+        "arrival_s": 104.6,
+        "maximum_view_attempts": 1
+      },
+      "sink": {
+        "locks": 0,
+        "first_lock_s": null,
+        "first_metric_goal_s": 109.6,
+        "first_stage3_s": null,
+        "arrival_s": null,
+        "maximum_view_attempts": 2
+      }
+    },
+    "accepted_partial_range_frames": 0,
+    "engineering_reexecuted": true,
+    "engineering_checks": 2036,
+    "stopped_recoveries": 0,
+    "route_recoveries": 0,
+    "actual_returns": [
+      {
+        "time_s": 111.6,
+        "pose": [
+          2.3455043801520907,
+          2.404826947088958,
+          0.489571090849251
+        ],
+        "trajectory_id": "f24c2b0abd2a7ef04c891952c57d873f351404e61ceea37e937ac4dc7261ca39",
+        "selection": {
+          "result": "earlier_executed_transit_return_selected",
+          "candidate_checks": 1,
+          "desired_circle_extra_m": 0.08,
+          "entry_length_m": 0.03624117770942607,
+          "wider_return_selected": true,
+          "original_staging": [
+            2.393072045567613,
+            2.4427718327844485,
+            0.9546868402948264
+          ],
+          "return_pose": [
+            2.3341806503283276,
+            2.4016694432963432,
+            0.5139146179364023
+          ],
+          "return_source_sequence": 918,
+          "return_source_time_s": 91.8,
+          "lookback_length_m": 0.07480244031130119,
+          "total_exit_length_m": 0.11104361802072726,
+          "selected_circle_extra_m": 0.08343577554117304,
+          "executed_tail_points": 62,
+          "rectangle_path_certified": true,
+          "departure_prefix": {
+            "start": [
+              2.3341806503283276,
+              2.4016694432963432
+            ],
+            "end": [
+              2.5605535030993423,
+              2.2955782960298894
+            ],
+            "length_m": 0.25,
+            "heading_rad": -0.4382600396320081,
+            "next_goal_direction_used": true,
+            "execution_authorized": false
+          }
+        },
+        "reanchor_diagnostic": {
+          "source_sequence": 918,
+          "source_anchor": 81,
+          "trajectory_id": "f24c2b0abd2a7ef04c891952c57d873f351404e61ceea37e937ac4dc7261ca39",
+          "current_pose": [
+            2.3341806503283276,
+            2.4016694432963432,
+            0.5139146179364023
+          ],
+          "last_step_m": 0.0,
+          "last_step_rad": 0.0,
+          "maximum_step_m": 0.0,
+          "maximum_step_rad": 0.0,
+          "selected_again": false
+        },
+        "actual_circle_extra_m": 0.07500908513180388,
+        "actual_departure_prefix": {
+          "start": [
+            2.3455043801520907,
+            2.404826947088958
+          ],
+          "end": [
+            2.1687276848554538,
+            2.581603642385595
+          ],
+          "length_m": 0.25,
+          "heading_rad": 2.356194490192345,
+          "next_goal_direction_used": false,
+          "execution_authorized": false
+        }
+      }
+    ],
+    "runtime_validation_passed": true,
+    "original_scores_unchanged": true,
+    "real_time_accepted": false,
+    "hardware_accepted": false
+  },
+  "unique_v3_initial_cases": 2,
+  "total_v3_development_native_runs": 31,
+  "controller_arrival_profile": {
+    "enabled": true,
+    "reference_uses_practical_window": true,
+    "front_gap_min_m": 0.1,
+    "front_gap_max_m": 0.22,
+    "lateral_max_m": 0.12,
+    "yaw_max_rad": 0.08726646259971647,
+    "position_buffer_m": 0.015,
+    "yaw_buffer_rad": 0.015,
+    "local_correction_max_yaw_rad": 0.08726646259971647,
+    "local_correction_resume_yaw_rad": 0.02,
+    "local_correction_max_s": 3.0,
+    "maximum_local_corrections": 2
+  },
+  "map_generation_changed": false,
+  "map_geometric_rule_changed": false,
+  "default_release_changed": false,
+  "recommended_navigation_baseline": "rgbd-v3-circular-navigation-dev-v32",
+  "native_validation_failed": true,
+  "real_time_accepted": false,
+  "hardware_accepted": false,
+  "previous_review": "classroom_scene/evaluations/kitchen20_v3_rewrite_20261112_v32/index.html",
+  "known_gaps": [
+    "Actual outcome and unexercised branches remain separate",
+    "Source lateral error 17cm, including about 11.5cm capture geometry bias; whole practical score failed",
+    "Sink reference did not lock; one-resolution-only registration rejected at142.8s after three failed stopped recovery attempts",
+    "Absolute localization accuracy and real-time/hardware unaccepted",
+    "Initial whole practical score failed; conditional repetitions are not started"
+  ]
+}

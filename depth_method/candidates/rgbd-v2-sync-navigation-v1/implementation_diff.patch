@@ -1,0 +1,57 @@
+--- parent/depth_method/scripts/launch_femto_nav3d.py
++++ candidate/depth_method/scripts/launch_femto_nav3d.py
+@@ -42,13 +42,14 @@
+     baseline=json.loads((ROOT/'our_method/docs/v8final_registration_20261029/before_manifest.json').read_text())
+     paths=[]
+     for directory in ('femto_dev','rgbd_v2','adapters','evaluation','rgbdnav'):
+-        paths+=list((source/'depth_method'/directory).glob('*.py'))
++        paths += [p for p in (source/'depth_method'/directory).glob('*.py')
++                  if not (directory=='rgbd_v2' and p.name in ('control_process.py','native_loop.py','runtime.py'))]
+     paths+=list((source/'depth_method/assets').glob('femto_nominal_self_depth.*'))
+     paths+=list((source/'depth_method/config').glob('femto*.json'))
+     paths+=[source/'depth_method/config/method_v1.json',source/'depth_method/rgbd_v2/ray_raster.c']
+     paths+=[source/'depth_method/scripts'/name for name in (
+         'launch_femto_nav3d.py','native_process_lifecycle.py','replay_nav3d_leases.py','run_femto_nav3d_native.py',
+-        'serve_femto_three_stage_semantics.py','serve_depth_v2_system.py','serve_depth_v2_control.py')]
++        'serve_femto_three_stage_semantics.py')]
+     paths+=[source/'our_method'/name for name in baseline['frozen_runtime_source_sha256']]
+     return paths
+ 
+--- parent/depth_method/scripts/run_femto_nav3d_native.py
++++ candidate/depth_method/scripts/run_femto_nav3d_native.py
+@@ -37,6 +37,9 @@
+         from evaluation.full36 import score_surface,task_score
+         from femto_dev.stage2_nav3d import load_job_navigation_config
+         config=load_job_navigation_config(root,job)
++        from femto_dev.synchronous_execution import validate as validate_synchronous_execution
++        control_contract=validate_synchronous_execution(config)
++        write('control_execution.json',dict(control_contract,status='configured',control_ticks=0))
+         if config['development']['stage2_navigation'].get('depth_v2'):
+             from rgbd_v2.policy import DepthV2Policy as FemtoPolicy
+         speed=float(job['speed_rad_s'])
+@@ -193,14 +196,6 @@
+             angle=math.atan2(2*(q[0]*q[3]+q[1]*q[2]),1-2*(q[2]**2+q[3]**2))
+             return p,q,angle,v.numpy()[0].copy(),w.numpy()[0].copy()
+         p,q,angle,v,w=state();origin=p.copy();last_yaw=angle;true_rotation=0.;max_drift=0.
+-        if config['development']['stage2_navigation'].get('depth_v2',{}).get('system',{}).get('enabled',False):
+-            from rgbd_v2.native_loop import run_system_native
+-            def system_capture():
+-                return (array(rgb.get_data())[...,:3].astype(np.uint8).copy(),
+-                        array(depth.get_data()).squeeze().astype(np.float32).copy())
+-            await run_system_native(config,case,job,out,robot,dofs,state,render,system_capture,SM,app,
+-                box_hits,definitions,robot_root,omni.physx.get_physx_simulation_interface(),PhysicsSchemaTools)
+-            return
+         policy=FemtoPolicy(config,case.get('warmup_category') or case['target'],detector,peek_side=job.get('peek_side',0)) if close_profile else FemtoPolicy(config,case.get('warmup_category') or case['target'],detector)
+         if hasattr(policy,'set_followup_goal'):
+             policy.set_followup_goal(case['target'] if case.get('warmup_category') else None)
+@@ -254,6 +249,10 @@
+                 if tick%15==0:await app.next_update_async()
+         robot.set_dof_velocity_targets([[0,0]],dof_indices=dofs)
+         for _ in range(120):SM.step(update_fabric=True)
++        final_control_contract=validate_synchronous_execution(config)
++        if final_control_contract['control_loop_pid']!=control_contract['control_loop_pid']:
++            raise RuntimeError('Synchronous control ownership changed')
++        write('control_execution.json',dict(final_control_contract,status='completed',control_ticks=len(rows)))
+         np.save(out/'states_eval_only.npy',np.asarray(rows))
+         np.savez_compressed(out/'final_voxel_map.npz',free_at=policy.grid.free_at,occupied=policy.grid.occupied,seen=policy.grid.seen,source_budget=policy.grid.source_budget,current_pose=policy.grid.current_pose,pose_budget=policy.grid.pose_budget,time_s=policy.grid.time,prior_anchor=policy.checker.anchor)
+         policy.save_session(out/'saved_session')

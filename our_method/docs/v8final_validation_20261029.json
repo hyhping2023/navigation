@@ -1,0 +1,68 @@
+{
+  "status": "completed",
+  "passed": true,
+  "registered_at_utc": "2026-10-29T02:42:00.355630+00:00",
+  "selected_revision": "v8final",
+  "exclusive_default": true,
+  "origin_revision": "v7.6-r16-targeted-startup-observations-v15",
+  "configuration_metadata_changes": [
+    "method_revision"
+  ],
+  "algorithm_parameter_changes": [],
+  "default_config_matches_canonical": true,
+  "default_config_sha256": "f7fa442e1bd26429902803c1b5dcf227a6736bc5ec073954546e30f20a9693a0",
+  "runtime_source_files_verified": 126,
+  "changed_runtime_sources": [],
+  "protected_historical_files_verified": 20,
+  "changed_historical_files": [],
+  "previous_selection_archived_exactly": true,
+  "new_simulation_run": false,
+  "regression_tests": {
+    "passed": 476,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 116.331,
+    "junit": "docs/v8final_registration_20261029/tests.xml"
+  },
+  "launcher_prepare_only": {
+    "passed": true,
+    "cases": 4,
+    "worker_configurations": 4,
+    "directory": "run/v8final_validation_20261029"
+  },
+  "inherited_simulation_evidence": {
+    "revision": "v7.6-r16-targeted-startup-observations-v15",
+    "directory": "outputs/startup_information_20261028_v5",
+    "new_execution": false,
+    "cases": 4,
+    "handovers": 3,
+    "strict": 0,
+    "practical": 2,
+    "collisions": 0
+  },
+  "documentation_links_checked": 451,
+  "missing_documentation_links": [],
+  "documentation_and_registration_sha256": {
+    "AGENTS.md": "14a073c797bbb3f0e6f65d05437bdff8890315a09cc433bcedc27da07d1f7c55",
+    "README.md": "647fab6ccbe94303ece46ed1e9cd5ee40602c46f635aeb9f9e1f29b32c38f6a0",
+    "classroom_scene/NAVIGATION_CASES.md": "23d902fcef6b06ab3a4723f969a7e464219beb14b015db5ac23b274363136ce4",
+    "our_method/README.md": "bf7b673cf882e29ad4467e0fdd6e3f0a91ebbe99f40455d5574af25fcc3c7bc1",
+    "our_method/config/method.json": "f7fa442e1bd26429902803c1b5dcf227a6736bc5ec073954546e30f20a9693a0",
+    "our_method/config/method_v8final.json": "f7fa442e1bd26429902803c1b5dcf227a6736bc5ec073954546e30f20a9693a0",
+    "our_method/docs/V76_ITERATIONS.md": "2accafe0d417671075232b4cc32b5ff30c40468a63ada44b7b812f7d1ec1c606",
+    "our_method/docs/V8FINAL.md": "665f2f5b26da020a9e72f048271d3847ca7c2876d5eb942c3a8e8f7098d1fb4b",
+    "our_method/docs/v15_selection_20261028.json": "dc06f04a5f06ea8257c2a797027a3a04fff4570e176809495ce4189771a3ff7e",
+    "our_method/final_selection.json": "1fa63a627d8a2fc4ffd0ba3c9aeac252aefb5186c61b3def4461c250a3067157",
+    "our_method/provenance.json": "ef219b92453ed76f2147a0366ef38ec7b4b557dfe6cd4ddb207bdbd315955f16",
+    "our_method/run/current_task_state.json": "923bbb85e69aec3d39a3ffa558ab47bedacb396c5087224a24cb23a09e3cfa1b",
+    "our_method/scripts/run_v8final.py": "ef872e617623cc8b71081f3514975e41f584b05a1e65975030c775ced1873d1d",
+    "our_method/tests/test_final_v76.py": "080d691949ea50ce1407b78b4670d6b7f5a884a101b718c6d0cc0398df1ac5b3",
+    "our_method_startup_commit/README.md": "129a9a74db145a97bb75bbd57a6e2ec7c445dab99eec129968f94d68fa099fbd",
+    "our_method_startup_information/README.md": "7548d86661cae88b8a3909d2a25faa8f590d254776fcc1b0968756dd4e0c6e63",
+    "our_method_startup_optimization/README.md": "2aadea206230c9fea1dbb18f453fb114c34557d0d79fef5b1c27f62c7beb12ee",
+    "our_method_startup_resume/README.md": "d983043ffabe452008957d3391613a34dc56c5a4bcc58def51f8b0f5d89428c4",
+    "wam_nav/README.md": "376c7a66f01651b20a46a43173106ea9db11aaf239ba567a4d6528d516776e11",
+    "workspace_layout.json": "e72d5a7e356217631f204527a2fd9d4320a09ba0c74901d59f1723e0d359b17c"
+  },
+  "scope": "Exclusive release naming, fixed entry, documentation and provenance update. No controller or algorithm parameter changes; historical scores and frozen artifacts unchanged."
+}

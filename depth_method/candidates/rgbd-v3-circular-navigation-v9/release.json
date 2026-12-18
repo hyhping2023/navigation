@@ -1,0 +1,31 @@
+{
+  "selected_version": "rgbd-v3-circular-navigation-dev-v9",
+  "policy_revision": "rgbd-v3-circular-navigation-dev-v9",
+  "release_kind": "next_generation_development_candidate",
+  "source_manifest_sha256": "38710058ac5ccf5b0282532b9373a2e236681eff6f4ea03d339d2e16a7ec8992",
+  "entry_sha256": "965f7549e4c480397d1343b35d404cc3ee4a6b1b2ba40075ad00d0b87ac8040e",
+  "baseline_source_manifest_sha256": "4b90eefa9c8ea4586ead2d8c6310231b40040a87f5c2c4a912ad4629c1a33b9c",
+  "parent_source_manifest_sha256": "c38840c54466cb75dc8a566f8c732e89e3c46f4102b8a686065f0f0bcd68c214",
+  "expected_test_cases_sha256": "292216d35afe349b1e956e8285edf6bd368754c71c569cf732a33f2c48b48079",
+  "frozen_source_files": 389,
+  "modified_parent_source_files": 3,
+  "added_parent_source_files": 1,
+  "modified_parent_paths": [
+    "depth_method/rgbd_v3/__init__.py",
+    "depth_method/rgbd_v3/configuration.py",
+    "depth_method/rgbd_v3/localization.py"
+  ],
+  "added_parent_paths": [
+    "depth_method/config/femto_depth_v3_circular_navigation_v9.json"
+  ],
+  "algorithm_changed": true,
+  "map_generation_changed": false,
+  "localization_thresholds_changed": false,
+  "default_release_changed": false,
+  "reverse_scope": "stage3_retrace_exit_only",
+  "validation_scope": "synchronous_single_control_loop",
+  "real_time_accepted": false,
+  "hardware_accepted": false,
+  "pre_native_revision": "bidirectional_multiscale_depth_consensus_with_v8_identity_and_arrival_repairs",
+  "localization_acceptance_relaxed": false
+}

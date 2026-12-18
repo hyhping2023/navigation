@@ -1,0 +1,14 @@
+{
+  "scope_unchanged": true,
+  "initial_coordinators": [
+    [
+      978167,
+      "1367522966"
+    ]
+  ],
+  "additional_workers": 24,
+  "claim_rule": "atomic_archive_directory_creation_before_any_deletion",
+  "existing_archive_claims_are_skipped": true,
+  "first_coordinator_may_exit_on_claim_conflict": true,
+  "final_totals_source": "completed_per_experiment_cleanup_receipts"
+}

@@ -1,0 +1,275 @@
+{
+  "asset": "/workspace/navigation/kitchen_benchmark/robot/l1_baked_pads_v2.usda",
+  "articulation": "/L1/SDKModel/Geometry/xarm_body_link0",
+  "tcps": {
+    "left": "/L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link4/xarm_left_link5/xarm_left_link6/xarm_left_link7/xarm_left_hand/xarm_left_hand_tcp",
+    "right": "/L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4/xarm_right_link5/xarm_right_link6/xarm_right_link7/xarm_right_hand/xarm_right_hand_tcp"
+  },
+  "joints": {
+    "xarm_left_joint1": {
+      "unit": "rad",
+      "limits": {
+        "effort": "40",
+        "lower": "-3.490659",
+        "upper": "1.3962629999999998",
+        "velocity": "16.754666"
+      },
+      "axis": "0 0 1",
+      "driven": true,
+      "mimic": null
+    },
+    "xarm_left_joint2": {
+      "unit": "rad",
+      "limits": {
+        "effort": "40",
+        "lower": "-1.745329",
+        "upper": "1.745329",
+        "velocity": "16.754666"
+      },
+      "axis": "-1 0 0",
+      "driven": true,
+      "mimic": null
+    },
+    "xarm_left_joint3": {
+      "unit": "rad",
+      "limits": {
+        "effort": "27",
+        "lower": "-1.570796",
+        "upper": "1.570796",
+        "velocity": "5.445426"
+      },
+      "axis": "0 0 1",
+      "driven": true,
+      "mimic": null
+    },
+    "xarm_left_joint4": {
+      "unit": "rad",
+      "limits": {
+        "effort": "27",
+        "lower": "0.0",
+        "upper": "2.443461",
+        "velocity": "5.445426"
+      },
+      "axis": "0 1 0",
+      "driven": true,
+      "mimic": null
+    },
+    "xarm_left_joint5": {
+      "unit": "rad",
+      "limits": {
+        "effort": "7",
+        "lower": "-1.570796",
+        "upper": "1.570796",
+        "velocity": "20.943946"
+      },
+      "axis": "0 0 1",
+      "driven": true,
+      "mimic": null
+    },
+    "xarm_left_joint6": {
+      "unit": "rad",
+      "limits": {
+        "effort": "7",
+        "lower": "-0.785398",
+        "upper": "0.785398",
+        "velocity": "20.943946"
+      },
+      "axis": "1 0 0",
+      "driven": true,
+      "mimic": null
+    },
+    "xarm_left_joint7": {
+      "unit": "rad",
+      "limits": {
+        "effort": "7",
+        "lower": "-1.570796",
+        "upper": "1.570796",
+        "velocity": "20.943946"
+      },
+      "axis": "0 -1 0",
+      "driven": true,
+      "mimic": null
+    },
+    "xarm_right_joint1": {
+      "unit": "rad",
+      "limits": {
+        "effort": "40",
+        "lower": "-1.396263",
+        "upper": "3.490659",
+        "velocity": "16.754666"
+      },
+      "axis": "0 0 1",
+      "driven": true,
+      "mimic": null
+    },
+    "xarm_right_joint2": {
+      "unit": "rad",
+      "limits": {
+        "effort": "40",
+        "lower": "-1.745329",
+        "upper": "1.745329",
+        "velocity": "16.754666"
+      },
+      "axis": "-1 0 0",
+      "driven": true,
+      "mimic": null
+    },
+    "xarm_right_joint3": {
+      "unit": "rad",
+      "limits": {
+        "effort": "27",
+        "lower": "-1.570796",
+        "upper": "1.570796",
+        "velocity": "5.445426"
+      },
+      "axis": "0 0 1",
+      "driven": true,
+      "mimic": null
+    },
+    "xarm_right_joint4": {
+      "unit": "rad",
+      "limits": {
+        "effort": "27",
+        "lower": "0.0",
+        "upper": "2.443461",
+        "velocity": "5.445426"
+      },
+      "axis": "0 1 0",
+      "driven": true,
+      "mimic": null
+    },
+    "xarm_right_joint5": {
+      "unit": "rad",
+      "limits": {
+        "effort": "7",
+        "lower": "-1.570796",
+        "upper": "1.570796",
+        "velocity": "20.943946"
+      },
+      "axis": "0 0 1",
+      "driven": true,
+      "mimic": null
+    },
+    "xarm_right_joint6": {
+      "unit": "rad",
+      "limits": {
+        "effort": "7",
+        "lower": "-0.785398",
+        "upper": "0.785398",
+        "velocity": "20.943946"
+      },
+      "axis": "1 0 0",
+      "driven": true,
+      "mimic": null
+    },
+    "xarm_right_joint7": {
+      "unit": "rad",
+      "limits": {
+        "effort": "7",
+        "lower": "-1.570796",
+        "upper": "1.570796",
+        "velocity": "20.943946"
+      },
+      "axis": "0 1 0",
+      "driven": true,
+      "mimic": null
+    },
+    "xarm_left_finger_joint1": {
+      "unit": "m",
+      "limits": {
+        "effort": "333",
+        "lower": "0.0",
+        "upper": "0.044",
+        "velocity": "10.0"
+      },
+      "axis": "0 -1 0",
+      "driven": true,
+      "mimic": null
+    },
+    "xarm_left_finger_joint2": {
+      "unit": "m",
+      "limits": {
+        "effort": "333",
+        "lower": "0.0",
+        "upper": "0.044",
+        "velocity": "10.0"
+      },
+      "axis": "0 1 0",
+      "driven": false,
+      "mimic": "xarm_left_finger_joint1"
+    },
+    "xarm_right_finger_joint1": {
+      "unit": "m",
+      "limits": {
+        "effort": "333",
+        "lower": "0.0",
+        "upper": "0.044",
+        "velocity": "10.0"
+      },
+      "axis": "0 -1 0",
+      "driven": true,
+      "mimic": null
+    },
+    "xarm_right_finger_joint2": {
+      "unit": "m",
+      "limits": {
+        "effort": "333",
+        "lower": "0.0",
+        "upper": "0.044",
+        "velocity": "10.0"
+      },
+      "axis": "0 1 0",
+      "driven": false,
+      "mimic": "xarm_right_finger_joint1"
+    }
+  },
+  "collision_paths": [
+    "/L1/Chassis/CollisionEnvelope",
+    "/L1/AssemblyAdapter",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link4/xarm_left_link5/xarm_left_link6/xarm_left_link7/xarm_left_right_finger/xarm_left_right_finger_collision/Pad",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link4/xarm_left_link5/xarm_left_link6/xarm_left_link7/xarm_left_left_finger/xarm_left_left_finger_collision/Pad",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link4/xarm_left_link5/xarm_left_link6/xarm_left_link7/xarm_left_link7_collision/xarm_left_link7_collision",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link4/xarm_left_link5/xarm_left_link6/xarm_left_link7/xarm_left_hand_collision/xarm_left_hand_collision",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link4/xarm_left_link5/xarm_left_link6/xarm_left_link6_collision/xarm_left_link6_collision",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link4/xarm_left_link5/xarm_left_link5_collision/xarm_left_link5_collision",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link4/xarm_left_link4_collision/xarm_left_link4_collision",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link3_collision/xarm_left_link3_collision",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link2_collision/xarm_left_link2_collision",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link1_collision/xarm_left_link1_collision",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4/xarm_right_link5/xarm_right_link6/xarm_right_link7/xarm_right_right_finger/xarm_right_right_finger_collision/Pad",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4/xarm_right_link5/xarm_right_link6/xarm_right_link7/xarm_right_left_finger/xarm_right_left_finger_collision/Pad",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4/xarm_right_link5/xarm_right_link6/xarm_right_link7/xarm_right_link7_collision/xarm_left_link7_collision",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4/xarm_right_link5/xarm_right_link6/xarm_right_link7/xarm_right_hand_collision/xarm_left_hand_collision",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4/xarm_right_link5/xarm_right_link6/xarm_right_link6_collision/xarm_left_link6_collision",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4/xarm_right_link5/xarm_right_link5_collision/xarm_left_link5_collision",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4/xarm_right_link4_collision/xarm_left_link4_collision",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link3_collision/xarm_left_link3_collision",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link2_collision/xarm_left_link2_collision",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link1_collision/xarm_left_link1_collision",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_body_link0_collision/xarm_body_link0_collision",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link0_collision/xarm_left_link0_collision",
+    "/L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link0_collision/xarm_left_link0_collision"
+  ],
+  "rigid_links": {
+    "xarm_body_link0": "/L1/SDKModel/Geometry/xarm_body_link0",
+    "xarm_left_link1": "/L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1",
+    "xarm_left_link2": "/L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2",
+    "xarm_left_link3": "/L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3",
+    "xarm_left_link4": "/L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link4",
+    "xarm_left_link5": "/L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link4/xarm_left_link5",
+    "xarm_left_link6": "/L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link4/xarm_left_link5/xarm_left_link6",
+    "xarm_left_link7": "/L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link4/xarm_left_link5/xarm_left_link6/xarm_left_link7",
+    "xarm_left_right_finger": "/L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link4/xarm_left_link5/xarm_left_link6/xarm_left_link7/xarm_left_right_finger",
+    "xarm_left_left_finger": "/L1/SDKModel/Geometry/xarm_body_link0/xarm_left_link1/xarm_left_link2/xarm_left_link3/xarm_left_link4/xarm_left_link5/xarm_left_link6/xarm_left_link7/xarm_left_left_finger",
+    "xarm_right_link1": "/L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1",
+    "xarm_right_link2": "/L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2",
+    "xarm_right_link3": "/L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3",
+    "xarm_right_link4": "/L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4",
+    "xarm_right_link5": "/L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4/xarm_right_link5",
+    "xarm_right_link6": "/L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4/xarm_right_link5/xarm_right_link6",
+    "xarm_right_link7": "/L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4/xarm_right_link5/xarm_right_link6/xarm_right_link7",
+    "xarm_right_right_finger": "/L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4/xarm_right_link5/xarm_right_link6/xarm_right_link7/xarm_right_right_finger",
+    "xarm_right_left_finger": "/L1/SDKModel/Geometry/xarm_body_link0/xarm_right_link1/xarm_right_link2/xarm_right_link3/xarm_right_link4/xarm_right_link5/xarm_right_link6/xarm_right_link7/xarm_right_left_finger"
+  },
+  "urdf_sha256": "262f3ace9700495e40a936983f1f350457621647120974f072d5b2d209c74c2e"
+}

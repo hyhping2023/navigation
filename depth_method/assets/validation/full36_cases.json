@@ -1,0 +1,759 @@
+{
+  "revision": "femto-clear-spin-cases-v1",
+  "seed": 2026102907,
+  "scene": "/data2/share/huangyehua/navigation/classroom_scene/scenes/classroom_v5_rgbd.usda",
+  "groups": {
+    "door_cold_start": 12,
+    "station_transfer_continuous_session": 12,
+    "desk_random_cold_start": 6,
+    "workarea_random_cold_start": 6
+  },
+  "group_weights": {
+    "door_cold_start": 0.4,
+    "station_transfer_continuous_session": 0.4,
+    "desk_random_cold_start": 0.1,
+    "workarea_random_cold_start": 0.1
+  },
+  "rotation_contract": {
+    "guaranteed_radius_m": 0.5,
+    "setup_sampling_radius_m": 0.51,
+    "station_arrival_tolerance_m": 0.08,
+    "static_scene": true,
+    "fixed_arms": true,
+    "geometry_source": "setup-side conservative collider AABBs; native certification still required"
+  },
+  "policy_payload_keys": [
+    "rgb",
+    "depth_m",
+    "time_s",
+    "rgb_time_s",
+    "depth_time_s",
+    "sequence"
+  ],
+  "cases": [
+    {
+      "id": "door_cold_start_01",
+      "group": "door_cold_start",
+      "start_xy": [
+        1.0016564848127678,
+        0.8331886631245318
+      ],
+      "start_yaw": 1.5269307369104927,
+      "target": "fridge",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.9619293771757597,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.25,
+        4.4
+      ]
+    },
+    {
+      "id": "door_cold_start_02",
+      "group": "door_cold_start",
+      "start_xy": [
+        1.0525441900432793,
+        0.8376904841501212
+      ],
+      "start_yaw": 1.5586270707597474,
+      "target": "fridge",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.934774163062309,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.25,
+        4.4
+      ]
+    },
+    {
+      "id": "door_cold_start_03",
+      "group": "door_cold_start",
+      "start_xy": [
+        0.9714755341713001,
+        0.7546318482396505
+      ],
+      "start_yaw": 1.5536298365337455,
+      "target": "fridge",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.8841450213638646,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.25,
+        4.4
+      ]
+    },
+    {
+      "id": "door_cold_start_04",
+      "group": "door_cold_start",
+      "start_xy": [
+        1.0592130925690277,
+        0.6929977553821303
+      ],
+      "start_yaw": 1.6174013919867858,
+      "target": "fridge",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.8174452453477347,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.25,
+        4.4
+      ]
+    },
+    {
+      "id": "door_cold_start_05",
+      "group": "door_cold_start",
+      "start_xy": [
+        1.028134695935879,
+        0.6689135948587971
+      ],
+      "start_yaw": 1.6049218130413023,
+      "target": "board",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.8208831523925358,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.2,
+        4.08
+      ]
+    },
+    {
+      "id": "door_cold_start_06",
+      "group": "door_cold_start",
+      "start_xy": [
+        1.0337409124322459,
+        0.7259983159793514
+      ],
+      "start_yaw": 1.596454021147043,
+      "target": "board",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.8590478335864642,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.2,
+        4.08
+      ]
+    },
+    {
+      "id": "door_cold_start_07",
+      "group": "door_cold_start",
+      "start_xy": [
+        1.0175537079535242,
+        0.7679571309706384
+      ],
+      "start_yaw": 1.5229334695598598,
+      "target": "board",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.9014037381764127,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.2,
+        4.08
+      ]
+    },
+    {
+      "id": "door_cold_start_08",
+      "group": "door_cold_start",
+      "start_xy": [
+        1.046099435322112,
+        0.7749107732292466
+      ],
+      "start_yaw": 1.5601929861451758,
+      "target": "board",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.8886545000015805,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.2,
+        4.08
+      ]
+    },
+    {
+      "id": "door_cold_start_09",
+      "group": "door_cold_start",
+      "start_xy": [
+        0.96878386731963,
+        0.760593047645773
+      ],
+      "start_yaw": 1.4980983287872074,
+      "target": "sink",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.8869734980466153,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.2,
+        2.7
+      ]
+    },
+    {
+      "id": "door_cold_start_10",
+      "group": "door_cold_start",
+      "start_xy": [
+        0.9453556763172993,
+        0.8243770724305286
+      ],
+      "start_yaw": 1.6151402284838712,
+      "target": "sink",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.9178556761310348,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.2,
+        2.7
+      ]
+    },
+    {
+      "id": "door_cold_start_11",
+      "group": "door_cold_start",
+      "start_xy": [
+        0.9572014065051121,
+        0.6741181991409998
+      ],
+      "start_yaw": 1.5649297144848786,
+      "target": "sink",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.8145243051446683,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.2,
+        2.7
+      ]
+    },
+    {
+      "id": "door_cold_start_12",
+      "group": "door_cold_start",
+      "start_xy": [
+        0.9746416708038915,
+        0.6843989605338637
+      ],
+      "start_yaw": 1.5362666026436953,
+      "target": "sink",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.8339731141062406,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.2,
+        2.7
+      ]
+    },
+    {
+      "id": "station_transfer_continuous_session_01",
+      "group": "station_transfer_continuous_session",
+      "start_xy": [
+        0.9861431608967227,
+        0.6565527311050521
+      ],
+      "start_yaw": 1.527592937733587,
+      "target": "board",
+      "source_station": "fridge",
+      "spawn_disk_clearance_m": 0.82217811843657,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "warmup_category": "fridge",
+      "source_arrival_zone_xy": [
+        1.25,
+        4.4
+      ],
+      "no_teleport_after_warmup": true,
+      "evaluation_goal_xy": [
+        1.2,
+        4.08
+      ]
+    },
+    {
+      "id": "station_transfer_continuous_session_02",
+      "group": "station_transfer_continuous_session",
+      "start_xy": [
+        1.0392904602074242,
+        0.7559160983595208
+      ],
+      "start_yaw": 1.6246492965556671,
+      "target": "board",
+      "source_station": "fridge",
+      "spawn_disk_clearance_m": 0.8782128227459803,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "warmup_category": "fridge",
+      "source_arrival_zone_xy": [
+        1.25,
+        4.4
+      ],
+      "no_teleport_after_warmup": true,
+      "evaluation_goal_xy": [
+        1.2,
+        4.08
+      ]
+    },
+    {
+      "id": "station_transfer_continuous_session_03",
+      "group": "station_transfer_continuous_session",
+      "start_xy": [
+        0.9409048099502093,
+        0.8217911106445425
+      ],
+      "start_yaw": 1.5615291967910505,
+      "target": "sink",
+      "source_station": "fridge",
+      "spawn_disk_clearance_m": 0.9134048097639448,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "warmup_category": "fridge",
+      "source_arrival_zone_xy": [
+        1.25,
+        4.4
+      ],
+      "no_teleport_after_warmup": true,
+      "evaluation_goal_xy": [
+        1.2,
+        2.7
+      ]
+    },
+    {
+      "id": "station_transfer_continuous_session_04",
+      "group": "station_transfer_continuous_session",
+      "start_xy": [
+        1.0023249447424014,
+        0.791950789621506
+      ],
+      "start_yaw": 1.6160084327744146,
+      "target": "sink",
+      "source_station": "fridge",
+      "spawn_disk_clearance_m": 0.9295640917229383,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "warmup_category": "fridge",
+      "source_arrival_zone_xy": [
+        1.25,
+        4.4
+      ],
+      "no_teleport_after_warmup": true,
+      "evaluation_goal_xy": [
+        1.2,
+        2.7
+      ]
+    },
+    {
+      "id": "station_transfer_continuous_session_05",
+      "group": "station_transfer_continuous_session",
+      "start_xy": [
+        1.010610405807294,
+        0.7163184269658597
+      ],
+      "start_yaw": 1.5449340254645254,
+      "target": "fridge",
+      "source_station": "board",
+      "spawn_disk_clearance_m": 0.8673414760493535,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "warmup_category": "board",
+      "source_arrival_zone_xy": [
+        1.2,
+        4.08
+      ],
+      "no_teleport_after_warmup": true,
+      "evaluation_goal_xy": [
+        1.25,
+        4.4
+      ]
+    },
+    {
+      "id": "station_transfer_continuous_session_06",
+      "group": "station_transfer_continuous_session",
+      "start_xy": [
+        1.0326343508402827,
+        0.8090839204948108
+      ],
+      "start_yaw": 1.5990370850908187,
+      "target": "fridge",
+      "source_station": "board",
+      "spawn_disk_clearance_m": 0.9238328556374243,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "warmup_category": "board",
+      "source_arrival_zone_xy": [
+        1.2,
+        4.08
+      ],
+      "no_teleport_after_warmup": true,
+      "evaluation_goal_xy": [
+        1.25,
+        4.4
+      ]
+    },
+    {
+      "id": "station_transfer_continuous_session_07",
+      "group": "station_transfer_continuous_session",
+      "start_xy": [
+        1.0442168822802025,
+        0.7179074031661545
+      ],
+      "start_yaw": 1.497534582594248,
+      "target": "sink",
+      "source_station": "board",
+      "spawn_disk_clearance_m": 0.8460618953857745,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "warmup_category": "board",
+      "source_arrival_zone_xy": [
+        1.2,
+        4.08
+      ],
+      "no_teleport_after_warmup": true,
+      "evaluation_goal_xy": [
+        1.2,
+        2.7
+      ]
+    },
+    {
+      "id": "station_transfer_continuous_session_08",
+      "group": "station_transfer_continuous_session",
+      "start_xy": [
+        1.022655542094148,
+        0.8423219257103333
+      ],
+      "start_yaw": 1.5353919885611909,
+      "target": "sink",
+      "source_station": "board",
+      "spawn_disk_clearance_m": 0.9562747219232731,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "warmup_category": "board",
+      "source_arrival_zone_xy": [
+        1.2,
+        4.08
+      ],
+      "no_teleport_after_warmup": true,
+      "evaluation_goal_xy": [
+        1.2,
+        2.7
+      ]
+    },
+    {
+      "id": "station_transfer_continuous_session_09",
+      "group": "station_transfer_continuous_session",
+      "start_xy": [
+        1.0206126549281467,
+        0.8417832936554086
+      ],
+      "start_yaw": 1.5669723715126176,
+      "target": "fridge",
+      "source_station": "sink",
+      "spawn_disk_clearance_m": 0.9570807094569221,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "warmup_category": "sink",
+      "source_arrival_zone_xy": [
+        1.2,
+        2.7
+      ],
+      "no_teleport_after_warmup": true,
+      "evaluation_goal_xy": [
+        1.25,
+        4.4
+      ]
+    },
+    {
+      "id": "station_transfer_continuous_session_10",
+      "group": "station_transfer_continuous_session",
+      "start_xy": [
+        1.0426181159215286,
+        0.6667468988116295
+      ],
+      "start_yaw": 1.5916134734932088,
+      "target": "fridge",
+      "source_station": "sink",
+      "spawn_disk_clearance_m": 0.8092876433302436,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "warmup_category": "sink",
+      "source_arrival_zone_xy": [
+        1.2,
+        2.7
+      ],
+      "no_teleport_after_warmup": true,
+      "evaluation_goal_xy": [
+        1.25,
+        4.4
+      ]
+    },
+    {
+      "id": "station_transfer_continuous_session_11",
+      "group": "station_transfer_continuous_session",
+      "start_xy": [
+        0.9488848234173005,
+        0.8427526119706045
+      ],
+      "start_yaw": 1.588354273437,
+      "target": "board",
+      "source_station": "sink",
+      "spawn_disk_clearance_m": 0.921384823231036,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "warmup_category": "sink",
+      "source_arrival_zone_xy": [
+        1.2,
+        2.7
+      ],
+      "no_teleport_after_warmup": true,
+      "evaluation_goal_xy": [
+        1.2,
+        4.08
+      ]
+    },
+    {
+      "id": "station_transfer_continuous_session_12",
+      "group": "station_transfer_continuous_session",
+      "start_xy": [
+        0.9582402697401212,
+        0.7612475788667976
+      ],
+      "start_yaw": 1.6170489565201536,
+      "target": "board",
+      "source_station": "sink",
+      "spawn_disk_clearance_m": 0.8807556213228541,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "warmup_category": "sink",
+      "source_arrival_zone_xy": [
+        1.2,
+        2.7
+      ],
+      "no_teleport_after_warmup": true,
+      "evaluation_goal_xy": [
+        1.2,
+        4.08
+      ]
+    },
+    {
+      "id": "desk_random_cold_start_01",
+      "group": "desk_random_cold_start",
+      "start_xy": [
+        7.325978039875963,
+        3.3508635233538646
+      ],
+      "start_yaw": 1.9972110981130626,
+      "target": "fridge",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.6465219599377727,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.25,
+        4.4
+      ]
+    },
+    {
+      "id": "desk_random_cold_start_02",
+      "group": "desk_random_cold_start",
+      "start_xy": [
+        7.139506991945622,
+        2.130107413008097
+      ],
+      "start_yaw": 0.036137626947087664,
+      "target": "board",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.6328253543664298,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.2,
+        4.08
+      ]
+    },
+    {
+      "id": "desk_random_cold_start_03",
+      "group": "desk_random_cold_start",
+      "start_xy": [
+        7.24105960016377,
+        1.4646197770610554
+      ],
+      "start_yaw": 1.5419481348768729,
+      "target": "sink",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.6910596120846995,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.2,
+        2.7
+      ]
+    },
+    {
+      "id": "desk_random_cold_start_04",
+      "group": "desk_random_cold_start",
+      "start_xy": [
+        7.312816634164429,
+        1.4262315424462442
+      ],
+      "start_yaw": 1.013463322687696,
+      "target": "fridge",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.6596833656493066,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.25,
+        4.4
+      ]
+    },
+    {
+      "id": "desk_random_cold_start_05",
+      "group": "desk_random_cold_start",
+      "start_xy": [
+        7.092972442810871,
+        2.651329206445276
+      ],
+      "start_yaw": -2.8075013917977043,
+      "target": "board",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.5429724547318004,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.2,
+        4.08
+      ]
+    },
+    {
+      "id": "desk_random_cold_start_06",
+      "group": "desk_random_cold_start",
+      "start_xy": [
+        7.243276167646591,
+        1.1528765245002541
+      ],
+      "start_yaw": -2.659799892367811,
+      "target": "sink",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.7292238321671451,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.2,
+        2.7
+      ]
+    },
+    {
+      "id": "workarea_random_cold_start_01",
+      "group": "workarea_random_cold_start",
+      "start_xy": [
+        1.2836492354634275,
+        4.264093715546414
+      ],
+      "start_yaw": -0.9486505551989124,
+      "target": "board",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.6669125144717225,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.2,
+        4.08
+      ]
+    },
+    {
+      "id": "workarea_random_cold_start_02",
+      "group": "workarea_random_cold_start",
+      "start_xy": [
+        1.283138705026071,
+        4.321565397904619
+      ],
+      "start_yaw": -1.0279467661003454,
+      "target": "sink",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.667423044909079,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.2,
+        2.7
+      ]
+    },
+    {
+      "id": "workarea_random_cold_start_03",
+      "group": "workarea_random_cold_start",
+      "start_xy": [
+        1.010931875610176,
+        3.966713629045485
+      ],
+      "start_yaw": -2.1613390615382975,
+      "target": "fridge",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.8309318782923849,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.25,
+        4.4
+      ]
+    },
+    {
+      "id": "workarea_random_cold_start_04",
+      "group": "workarea_random_cold_start",
+      "start_xy": [
+        1.027515585270062,
+        4.110746974926406
+      ],
+      "start_yaw": -1.53156771955503,
+      "target": "sink",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.8475155879522709,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.2,
+        2.7
+      ]
+    },
+    {
+      "id": "workarea_random_cold_start_05",
+      "group": "workarea_random_cold_start",
+      "start_xy": [
+        1.0104414084464106,
+        2.7810734897326803
+      ],
+      "start_yaw": 0.401678717010161,
+      "target": "fridge",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.8304414111286196,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.25,
+        4.4
+      ]
+    },
+    {
+      "id": "workarea_random_cold_start_06",
+      "group": "workarea_random_cold_start",
+      "start_xy": [
+        1.1195265436535613,
+        2.5472963443955847
+      ],
+      "start_yaw": 2.792896389631914,
+      "target": "board",
+      "source_station": null,
+      "spawn_disk_clearance_m": 0.8604734567934735,
+      "declared_rotation_radius_m": 0.5,
+      "setup_and_scoring_only": true,
+      "evaluation_goal_xy": [
+        1.2,
+        4.08
+      ]
+    }
+  ],
+  "sampling_rejections": [],
+  "native_certification_complete": false,
+  "navigation_runs": 0,
+  "geometry_manifest_sha256": "c1ccb9f714d5f96eeb651597320972d7862b2d7c13131fc4fdfad87eadfe3793"
+}

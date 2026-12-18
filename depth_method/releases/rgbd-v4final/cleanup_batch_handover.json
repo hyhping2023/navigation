@@ -1,0 +1,630 @@
+{
+  "stopped_owned_workers": [
+    978167,
+    987504
+  ],
+  "scope_unchanged": true,
+  "reason": "resume_with_finer_disjoint_file_batches",
+  "counter_basis": "lower_bound_for_interrupted_partial_directories",
+  "per_experiment": {
+    "kitchen20_sink_names_20261110_v1": {
+      "experiment": "kitchen20_sink_names_20261110_v1",
+      "deleted_files": 137,
+      "deleted_directories": 6,
+      "deleted_logical_bytes": 4348307,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_sink_names_20261110_v1",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_blackboard_nav_20261109_v1": {
+      "experiment": "kitchen20_blackboard_nav_20261109_v1",
+      "deleted_files": 1938,
+      "deleted_directories": 58,
+      "deleted_logical_bytes": 576103177,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_blackboard_nav_20261109_v1",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_sync_navigation_20261109_v1": {
+      "experiment": "kitchen20_sync_navigation_20261109_v1",
+      "deleted_files": 5479,
+      "deleted_directories": 62,
+      "deleted_logical_bytes": 2721396760,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_sync_navigation_20261109_v1",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_frontal_optimization_20261111": {
+      "experiment": "kitchen20_frontal_optimization_20261111",
+      "deleted_files": 18,
+      "deleted_directories": 4,
+      "deleted_logical_bytes": 952355,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_frontal_optimization_20261111",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_nav5_20261108_v2": {
+      "experiment": "kitchen20_nav5_20261108_v2",
+      "deleted_files": 6794,
+      "deleted_directories": 232,
+      "deleted_logical_bytes": 1520421780,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_nav5_20261108_v2",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_nav5_20261108_v1": {
+      "experiment": "kitchen20_nav5_20261108_v1",
+      "deleted_files": 2970,
+      "deleted_directories": 165,
+      "deleted_logical_bytes": 40180853,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_nav5_20261108_v1",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_semantic_inspection_20261109_v1": {
+      "experiment": "kitchen20_semantic_inspection_20261109_v1",
+      "deleted_files": 428,
+      "deleted_directories": 27,
+      "deleted_logical_bytes": 36105090,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_semantic_inspection_20261109_v1",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_sink_closeup_prompts_20261111_v1": {
+      "experiment": "kitchen20_sink_closeup_prompts_20261111_v1",
+      "deleted_files": 15,
+      "deleted_directories": 2,
+      "deleted_logical_bytes": 5441068,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_sink_closeup_prompts_20261111_v1",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_transit_speed_20261108_v1": {
+      "experiment": "kitchen20_transit_speed_20261108_v1",
+      "deleted_files": 398,
+      "deleted_directories": 23,
+      "deleted_logical_bytes": 5099715,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_transit_speed_20261108_v1",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_transit_speed_20261109_v2": {
+      "experiment": "kitchen20_transit_speed_20261109_v2",
+      "deleted_files": 403,
+      "deleted_directories": 22,
+      "deleted_logical_bytes": 5126382,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_transit_speed_20261109_v2",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_transit_speed_20261109_v3": {
+      "experiment": "kitchen20_transit_speed_20261109_v3",
+      "deleted_files": 417,
+      "deleted_directories": 22,
+      "deleted_logical_bytes": 5456750,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_transit_speed_20261109_v3",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_transit_speed_20261109_v4": {
+      "experiment": "kitchen20_transit_speed_20261109_v4",
+      "deleted_files": 2924,
+      "deleted_directories": 53,
+      "deleted_logical_bytes": 1134056606,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_transit_speed_20261109_v4",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_transit_speed_20261109_v5": {
+      "experiment": "kitchen20_transit_speed_20261109_v5",
+      "deleted_files": 5278,
+      "deleted_directories": 57,
+      "deleted_logical_bytes": 2668973969,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_transit_speed_20261109_v5",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_v3_rewrite_20261110_v1": {
+      "experiment": "kitchen20_v3_rewrite_20261110_v1",
+      "deleted_files": 3903,
+      "deleted_directories": 94,
+      "deleted_logical_bytes": 1426208251,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_v3_rewrite_20261110_v1",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_v3_rewrite_20261110_v10": {
+      "experiment": "kitchen20_v3_rewrite_20261110_v10",
+      "deleted_files": 5320,
+      "deleted_directories": 60,
+      "deleted_logical_bytes": 2439581540,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_v3_rewrite_20261110_v10",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_v3_rewrite_20261110_v11": {
+      "experiment": "kitchen20_v3_rewrite_20261110_v11",
+      "deleted_files": 5768,
+      "deleted_directories": 60,
+      "deleted_logical_bytes": 2699099463,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_v3_rewrite_20261110_v11",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_v3_rewrite_20261110_v12": {
+      "experiment": "kitchen20_v3_rewrite_20261110_v12",
+      "deleted_files": 4575,
+      "deleted_directories": 66,
+      "deleted_logical_bytes": 2029867160,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_v3_rewrite_20261110_v12",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_v3_rewrite_20261110_v13": {
+      "experiment": "kitchen20_v3_rewrite_20261110_v13",
+      "deleted_files": 5344,
+      "deleted_directories": 59,
+      "deleted_logical_bytes": 2393056920,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_v3_rewrite_20261110_v13",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_v3_rewrite_20261110_v2": {
+      "experiment": "kitchen20_v3_rewrite_20261110_v2",
+      "deleted_files": 2863,
+      "deleted_directories": 81,
+      "deleted_logical_bytes": 856403823,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_v3_rewrite_20261110_v2",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_v3_rewrite_20261110_v3": {
+      "experiment": "kitchen20_v3_rewrite_20261110_v3",
+      "deleted_files": 3288,
+      "deleted_directories": 60,
+      "deleted_logical_bytes": 1422270356,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_v3_rewrite_20261110_v3",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_v3_rewrite_20261110_v4": {
+      "experiment": "kitchen20_v3_rewrite_20261110_v4",
+      "deleted_files": 4508,
+      "deleted_directories": 60,
+      "deleted_logical_bytes": 2037134315,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_v3_rewrite_20261110_v4",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_v3_rewrite_20261110_v5": {
+      "experiment": "kitchen20_v3_rewrite_20261110_v5",
+      "deleted_files": 3506,
+      "deleted_directories": 60,
+      "deleted_logical_bytes": 1432371349,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_v3_rewrite_20261110_v5",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_v3_rewrite_20261110_v6": {
+      "experiment": "kitchen20_v3_rewrite_20261110_v6",
+      "deleted_files": 3901,
+      "deleted_directories": 60,
+      "deleted_logical_bytes": 1638728139,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_v3_rewrite_20261110_v6",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_v3_rewrite_20261110_v7": {
+      "experiment": "kitchen20_v3_rewrite_20261110_v7",
+      "deleted_files": 5728,
+      "deleted_directories": 60,
+      "deleted_logical_bytes": 2729345170,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_v3_rewrite_20261110_v7",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_v3_rewrite_20261110_v8": {
+      "experiment": "kitchen20_v3_rewrite_20261110_v8",
+      "deleted_files": 3878,
+      "deleted_directories": 60,
+      "deleted_logical_bytes": 1595456120,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_v3_rewrite_20261110_v8",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_v3_rewrite_20261110_v9": {
+      "experiment": "kitchen20_v3_rewrite_20261110_v9",
+      "deleted_files": 4811,
+      "deleted_directories": 60,
+      "deleted_logical_bytes": 2175541699,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_v3_rewrite_20261110_v9",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_v3_rewrite_20261111_v14": {
+      "experiment": "kitchen20_v3_rewrite_20261111_v14",
+      "deleted_files": 5004,
+      "deleted_directories": 83,
+      "deleted_logical_bytes": 1529901366,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v3_rewrite_20261111_v15": {
+      "experiment": "kitchen20_v3_rewrite_20261111_v15",
+      "deleted_files": 4268,
+      "deleted_directories": 59,
+      "deleted_logical_bytes": 1845649513,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_v3_rewrite_20261111_v15",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_v3_rewrite_20261111_v16": {
+      "experiment": "kitchen20_v3_rewrite_20261111_v16",
+      "deleted_files": 4322,
+      "deleted_directories": 51,
+      "deleted_logical_bytes": 1513162900,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v3_rewrite_20261111_v17": {
+      "experiment": "kitchen20_v3_rewrite_20261111_v17",
+      "deleted_files": 3517,
+      "deleted_directories": 29,
+      "deleted_logical_bytes": 871418694,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v3_rewrite_20261111_v18": {
+      "experiment": "kitchen20_v3_rewrite_20261111_v18",
+      "deleted_files": 2943,
+      "deleted_directories": 57,
+      "deleted_logical_bytes": 315193440,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v4_operable_20261113_v10": {
+      "experiment": "kitchen20_v4_operable_20261113_v10",
+      "deleted_files": 1987,
+      "deleted_directories": 23,
+      "deleted_logical_bytes": 245677778,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v4_operable_20261113_v12": {
+      "experiment": "kitchen20_v4_operable_20261113_v12",
+      "deleted_files": 1005,
+      "deleted_directories": 26,
+      "deleted_logical_bytes": 181523354,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v4_operable_20261113_v13": {
+      "experiment": "kitchen20_v4_operable_20261113_v13",
+      "deleted_files": 562,
+      "deleted_directories": 24,
+      "deleted_logical_bytes": 140918622,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v4_operable_20261113_v13_repeat_01": {
+      "experiment": "kitchen20_v4_operable_20261113_v13_repeat_01",
+      "deleted_files": 460,
+      "deleted_directories": 20,
+      "deleted_logical_bytes": 177264385,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v3_rewrite_20261111_v23_fridge": {
+      "experiment": "kitchen20_v3_rewrite_20261111_v23_fridge",
+      "deleted_files": 2288,
+      "deleted_directories": 27,
+      "deleted_logical_bytes": 658835046,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v3_rewrite_20261112_v33": {
+      "experiment": "kitchen20_v3_rewrite_20261112_v33",
+      "deleted_files": 2259,
+      "deleted_directories": 30,
+      "deleted_logical_bytes": 334786793,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v3_rewrite_20261111_v21": {
+      "experiment": "kitchen20_v3_rewrite_20261111_v21",
+      "deleted_files": 2296,
+      "deleted_directories": 30,
+      "deleted_logical_bytes": 366334798,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v3_rewrite_20261111_v19": {
+      "experiment": "kitchen20_v3_rewrite_20261111_v19",
+      "deleted_files": 2271,
+      "deleted_directories": 26,
+      "deleted_logical_bytes": 277044161,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v3_rewrite_20261111_v20": {
+      "experiment": "kitchen20_v3_rewrite_20261111_v20",
+      "deleted_files": 2279,
+      "deleted_directories": 27,
+      "deleted_logical_bytes": 306450385,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v3_rewrite_20261111_v22": {
+      "experiment": "kitchen20_v3_rewrite_20261111_v22",
+      "deleted_files": 2293,
+      "deleted_directories": 25,
+      "deleted_logical_bytes": 327430701,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v3_rewrite_20261111_v22_fridge": {
+      "experiment": "kitchen20_v3_rewrite_20261111_v22_fridge",
+      "deleted_files": 2302,
+      "deleted_directories": 27,
+      "deleted_logical_bytes": 662230768,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v3_rewrite_20261111_v24": {
+      "experiment": "kitchen20_v3_rewrite_20261111_v24",
+      "deleted_files": 1094,
+      "deleted_directories": 51,
+      "deleted_logical_bytes": 67695359,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_v3_rewrite_20261111_v24",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_v3_rewrite_20261111_v25": {
+      "experiment": "kitchen20_v3_rewrite_20261111_v25",
+      "deleted_files": 459,
+      "deleted_directories": 21,
+      "deleted_logical_bytes": 6313794,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_v3_rewrite_20261111_v25",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_v3_rewrite_20261112_v28": {
+      "experiment": "kitchen20_v3_rewrite_20261112_v28",
+      "deleted_files": 2250,
+      "deleted_directories": 32,
+      "deleted_logical_bytes": 467467857,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v3_rewrite_20261112_v29": {
+      "experiment": "kitchen20_v3_rewrite_20261112_v29",
+      "deleted_files": 19,
+      "deleted_directories": 5,
+      "deleted_logical_bytes": 745802,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_v3_rewrite_20261112_v29",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_v3_rewrite_20261111_v27": {
+      "experiment": "kitchen20_v3_rewrite_20261111_v27",
+      "deleted_files": 2244,
+      "deleted_directories": 30,
+      "deleted_logical_bytes": 452569975,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v3_rewrite_20261111_v26": {
+      "experiment": "kitchen20_v3_rewrite_20261111_v26",
+      "deleted_files": 2237,
+      "deleted_directories": 26,
+      "deleted_logical_bytes": 488167608,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v3_rewrite_20261112_v29_native_v1": {
+      "experiment": "kitchen20_v3_rewrite_20261112_v29_native_v1",
+      "deleted_files": 2257,
+      "deleted_directories": 33,
+      "deleted_logical_bytes": 484393275,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v3_rewrite_20261112_v30": {
+      "experiment": "kitchen20_v3_rewrite_20261112_v30",
+      "deleted_files": 2251,
+      "deleted_directories": 26,
+      "deleted_logical_bytes": 458304078,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v3_rewrite_20261112_v31": {
+      "experiment": "kitchen20_v3_rewrite_20261112_v31",
+      "deleted_files": 1023,
+      "deleted_directories": 48,
+      "deleted_logical_bytes": 14813933,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_v3_rewrite_20261112_v31",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_v3_rewrite_20261112_v32": {
+      "experiment": "kitchen20_v3_rewrite_20261112_v32",
+      "deleted_files": 2256,
+      "deleted_directories": 26,
+      "deleted_logical_bytes": 341085644,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v4_centered_20261112_v1": {
+      "experiment": "kitchen20_v4_centered_20261112_v1",
+      "deleted_files": 2219,
+      "deleted_directories": 28,
+      "deleted_logical_bytes": 620664355,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v4_centered_20261112_v2": {
+      "experiment": "kitchen20_v4_centered_20261112_v2",
+      "deleted_files": 2211,
+      "deleted_directories": 27,
+      "deleted_logical_bytes": 720616984,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v4_centered_20261112_v3": {
+      "experiment": "kitchen20_v4_centered_20261112_v3",
+      "deleted_files": 2224,
+      "deleted_directories": 34,
+      "deleted_logical_bytes": 548418245,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v4_failure_analysis_20261113_v1": {
+      "experiment": "kitchen20_v4_failure_analysis_20261113_v1",
+      "deleted_files": 7,
+      "deleted_directories": 0,
+      "deleted_logical_bytes": 4479596,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_v4_failure_analysis_20261113_v1",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_v4_operable_20261112_v4": {
+      "experiment": "kitchen20_v4_operable_20261112_v4",
+      "deleted_files": 2165,
+      "deleted_directories": 106,
+      "deleted_logical_bytes": 35035539,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v4_operable_20261112_v5": {
+      "experiment": "kitchen20_v4_operable_20261112_v5",
+      "deleted_files": 2176,
+      "deleted_directories": 100,
+      "deleted_logical_bytes": 31623061,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v4_operable_20261112_v6": {
+      "experiment": "kitchen20_v4_operable_20261112_v6",
+      "deleted_files": 2190,
+      "deleted_directories": 30,
+      "deleted_logical_bytes": 624262678,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v4_operable_20261112_v7": {
+      "experiment": "kitchen20_v4_operable_20261112_v7",
+      "deleted_files": 2163,
+      "deleted_directories": 29,
+      "deleted_logical_bytes": 567733126,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v4_operable_20261112_v8": {
+      "experiment": "kitchen20_v4_operable_20261112_v8",
+      "deleted_files": 2175,
+      "deleted_directories": 29,
+      "deleted_logical_bytes": 495442902,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v4_operable_20261113_v10_repeat_01": {
+      "experiment": "kitchen20_v4_operable_20261113_v10_repeat_01",
+      "deleted_files": 1734,
+      "deleted_directories": 28,
+      "deleted_logical_bytes": 259534108,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v4_operable_20261113_v10_repeat_02": {
+      "experiment": "kitchen20_v4_operable_20261113_v10_repeat_02",
+      "deleted_files": 1121,
+      "deleted_directories": 28,
+      "deleted_logical_bytes": 213444677,
+      "finished": false,
+      "errors": []
+    },
+    "kitchen20_v4_operable_20261113_v10_stability": {
+      "experiment": "kitchen20_v4_operable_20261113_v10_stability",
+      "deleted_files": 13,
+      "deleted_directories": 0,
+      "deleted_logical_bytes": 381268801,
+      "finished": true,
+      "errors": [],
+      "metadata_archive": "depth_method/releases/rgbd-v4final/history/experiments/kitchen20_v4_operable_20261113_v10_stability",
+      "source_code_removed": false,
+      "models_removed": false
+    },
+    "kitchen20_v4_operable_20261113_v11": {
+      "experiment": "kitchen20_v4_operable_20261113_v11",
+      "deleted_files": 974,
+      "deleted_directories": 26,
+      "deleted_logical_bytes": 249346385,
+      "finished": false,
+      "errors": []
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "scope": "fixed_robot_geometry_range_template_only",
+  "source": "../outputs/femto_mount_preview_20261029_v4/self_occlusion_raw_z.npy",
+  "mask_source": "../outputs/femto_mount_preview_20261029_v4/self_occlusion_d20_mask.png",
+  "finite_robot_pixels": 656,
+  "floor_and_environment_pixels_in_template": 0,
+  "nominal_mount_depth_pitch_deg": 20,
+  "actual_hardware_calibrated": false
+}

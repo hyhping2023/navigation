@@ -1,0 +1,35 @@
+{
+  "selected_version": "rgbd-v3-circular-navigation-dev-v14",
+  "policy_revision": "rgbd-v3-circular-navigation-dev-v14",
+  "release_kind": "next_generation_development_candidate",
+  "source_manifest_sha256": "652107a92675fdb9e23497457af2fb4435081bd00529956de5bd58d40b58b1ce",
+  "entry_sha256": "397b95372b86922be20e8f0ea85634b52a4bb14d6dcbed3c383d08e3fd31405d",
+  "baseline_source_manifest_sha256": "4b90eefa9c8ea4586ead2d8c6310231b40040a87f5c2c4a912ad4629c1a33b9c",
+  "parent_source_manifest_sha256": "c3d76c32dcd10f7fea6530602d39dc8db4f0bcb055b1736ea98d479215189052",
+  "expected_test_cases_sha256": "33d32b59b1952ec3719012a6da13476a138d50481ca86449dc9d00375f8d9513",
+  "frozen_source_files": 396,
+  "modified_parent_source_files": 6,
+  "added_parent_source_files": 2,
+  "modified_parent_paths": [
+    "depth_method/rgbd_v3/__init__.py",
+    "depth_method/rgbd_v3/candidate_inspection.py",
+    "depth_method/rgbd_v3/configuration.py",
+    "depth_method/rgbd_v3/geometry.py",
+    "depth_method/rgbd_v3/policy.py",
+    "depth_method/rgbd_v3/trajectory.py"
+  ],
+  "added_parent_paths": [
+    "depth_method/rgbd_v3/transit_clearance.py",
+    "depth_method/config/femto_depth_v3_circular_navigation_v14.json"
+  ],
+  "algorithm_changed": true,
+  "map_generation_changed": false,
+  "localization_thresholds_changed": false,
+  "default_release_changed": false,
+  "reverse_scope": "stage3_retrace_exit_only",
+  "validation_scope": "synchronous_single_control_loop",
+  "real_time_accepted": false,
+  "hardware_accepted": false,
+  "pre_native_revision": "reserved_transit_routes_full_braking_speed_selection_and_exact_continuous_capsules",
+  "localization_acceptance_relaxed": false
+}

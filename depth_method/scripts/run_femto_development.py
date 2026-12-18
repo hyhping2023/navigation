@@ -1,0 +1,45 @@
+"""Independent nominal-simulation entry; not a Femto hardware driver."""
+import argparse,base64,hashlib,json,shutil,sys
+from pathlib import Path
+import cv2
+import numpy as np
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
+from femto_dev.navigation import FemtoPolicy,NativeFrame,load_development
+from rgbdnav.contracts import depth_from_mm
+from rgbdnav.targets import SAM31Camera
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--mode',choices=['prepare','stdin'],required=True);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--category',choices=['fridge','board','sink'],default='fridge');p.add_argument('--detector',choices=['sam31','none'],default='none');p.add_argument('--device',default='cuda:0');p.add_argument('--nominal-simulation',action='store_true');a=p.parse_args()
+    if a.mode=='stdin' and not a.nominal_simulation:p.error('This entry accepts the declared nominal simulation proxy only; hardware calibration is not implemented')
+    out=a.output.resolve();out.mkdir(parents=True,exist_ok=False);config=load_development()
+    hashes={}
+    pinned=json.loads((ROOT.parent/'our_method/docs/v8final_registration_20261029/before_manifest.json').read_text())['frozen_runtime_source_sha256']
+    paths=(list((ROOT/'femto_dev').glob('*.py'))+list((ROOT/'rgbdnav').glob('*.py'))+list((ROOT/'assets').glob('femto_nominal_self_depth.*'))+
+        [ROOT/'config/femto_development_v1.json',ROOT/'config/method_v1.json',Path(__file__)]+[ROOT.parent/'our_method'/name for name in pinned])
+    for path in paths:
+        rel=path.relative_to(ROOT.parent);dst=out/'source_snapshot'/rel;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(path,dst);hashes[str(rel)]=hashlib.sha256(path.read_bytes()).hexdigest()
+    (out/'manifest.json').write_text(json.dumps({'development_revision':'rgbd-femto-dev-v1','input_information_condition':config['development']['input_information_condition'],'source_sha256':hashes,'full_navigation_accepted':False},ensure_ascii=False,indent=2)+'\n')
+    (out/'derived_config.json').write_text(json.dumps(config,ensure_ascii=False,indent=2)+'\n')
+    if a.mode=='prepare':print(json.dumps({'output':str(out),'revision':'rgbd-femto-dev-v1','hardware_supported':False}));return
+    detector=SAM31Camera(config,a.device) if a.detector=='sam31' else None
+    policy=FemtoPolicy(config,a.category,detector)
+    keys={'rgb_png_b64','depth_png_b64','time_s','rgb_time_s','depth_time_s','sequence','applied_vw'}
+    with (out/'decisions.jsonl').open('w') as log:
+        for line in sys.stdin:
+            packet=json.loads(line)
+            if set(packet)=={'next_target'}:
+                policy.set_goal(packet['next_target']);print(json.dumps({'new_epoch':policy.epoch,'stage':1,'requires_receiver_epoch_switch':True}),flush=True);continue
+            if set(packet)!=keys:raise ValueError('Unexpected input; only native RGB-D fields and actuator feedback are allowed')
+            def decode(key):
+                data=cv2.imdecode(np.frombuffer(base64.b64decode(packet[key],validate=True),np.uint8),cv2.IMREAD_UNCHANGED)
+                if data is None:raise ValueError('Invalid PNG')
+                return data
+            frame=NativeFrame(cv2.cvtColor(decode('rgb_png_b64'),cv2.COLOR_BGR2RGB),depth_from_mm(decode('depth_png_b64')),packet['time_s'],packet['rgb_time_s'],packet['depth_time_s'],packet['sequence'])
+            result=policy.step_native(frame,packet['applied_vw'])
+            log.write(json.dumps(result)+'\n');log.flush();print(json.dumps(result),flush=True)
+            if detector is None and result['stage']==2:break
+
+
+if __name__=='__main__':main()

@@ -1,0 +1,51 @@
+{
+  "scene": "/home/ubuntu/hyh/navigation/scenes/kitchen_l1_recording_demo.usda",
+  "robot_root": "/World/L1Air/DemoPhysics",
+  "base_path": "/World/L1Air/DemoPhysics/Base",
+  "camera_path": "/World/L1Air/DemoPhysics/Base/Visual/SDKModel/Geometry/xarm_body_link0/NavigationRGBD",
+  "overview_camera": "/World/Cameras/RecordingDemo",
+  "wheel_radius_m": 0.06493695735931398,
+  "wheel_track_m": 0.3260039520263672,
+  "wheel_measurements": [
+    {
+      "component_id": 51,
+      "center_m": [
+        -0.000499594786836699,
+        0.16289301741723303,
+        0.06493196487426756
+      ],
+      "radius_from_bounds_m": 0.06493654823303223
+    },
+    {
+      "component_id": 84,
+      "center_m": [
+        -0.00047771368332116815,
+        -0.16311093460913417,
+        0.06495895385742184
+      ],
+      "radius_from_bounds_m": 0.06493736648559573
+    }
+  ],
+  "physics_hz": 120,
+  "control_hz": 30,
+  "observation_hz": 10,
+  "base_mass_kg_estimate": 35,
+  "wheel_mass_kg_estimate": 1,
+  "mode": "Physical wheel-joint drive with an uncalibrated simplified chassis; frozen arm posture",
+  "limitations": [
+    "Mass, inertia, friction and gains are estimates",
+    "Support wheels are approximated by low-friction spheres",
+    "CAD wheel visual shells remain part of the body; separate wheel collision bodies provide traction",
+    "One short static-kitchen task; no general navigation success claim"
+  ],
+  "capture_quality": {
+    "rgb_render_scale": 4,
+    "rgb_antialiasing": "none",
+    "overview_antialiasing": "dlss",
+    "dlss_mode": "quality",
+    "samples_per_pixel": 4,
+    "rt_subframes": 8,
+    "rgb_downsample": "box",
+    "rgb_reconstruction_sigma_px": 0.6
+  }
+}

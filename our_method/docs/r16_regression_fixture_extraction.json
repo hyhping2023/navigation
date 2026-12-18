@@ -1,0 +1,24 @@
+{
+  "records": [
+    {
+      "name": "startup096",
+      "frames": 1
+    },
+    {
+      "name": "bearing_stop_task_000095_a00",
+      "frames": 27
+    },
+    {
+      "name": "bearing_stop_task_000058_a00",
+      "frames": 14
+    },
+    {
+      "name": "rotation_pocket",
+      "frames": 30
+    },
+    {
+      "name": "parking_geometry_loss",
+      "frames": 25
+    }
+  ]
+}

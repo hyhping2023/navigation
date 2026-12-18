@@ -1,0 +1,41 @@
+{
+  "selected_version": "rgbd-v2-transit-speed-dev-v2",
+  "policy_revision": "rgbd-v2-transit-speed-dev-v2",
+  "release_kind": "independent_development_candidate",
+  "source_manifest_sha256": "d8f5e847b637eafeb43da1b474de5fd150f4008e6806ce7653331b0db6f275b3",
+  "entry_sha256": "6630a168c87b6f41a1ad5ec2bd2635792d4aed1133217a79f1ad6bb632012b1f",
+  "baseline_source_manifest_sha256": "4b90eefa9c8ea4586ead2d8c6310231b40040a87f5c2c4a912ad4629c1a33b9c",
+  "parent_source_manifest_sha256": "daf72339456f2a94117c3399b558a8495577131fe0ae06a8dd5f3a512556078d",
+  "frozen_source_files": 357,
+  "modified_parent_source_files": 13,
+  "added_parent_source_files": 4,
+  "modified_parent_paths": [
+    "depth_method/adapters/async_control.py",
+    "depth_method/femto_dev/stage2_execution.py",
+    "depth_method/femto_dev/stage2_nav3d.py",
+    "depth_method/rgbd_v2/configuration.py",
+    "depth_method/rgbd_v2/continuous_transit.py",
+    "depth_method/rgbd_v2/control_process.py",
+    "depth_method/rgbd_v2/plane_navigation.py",
+    "depth_method/rgbd_v2/planner.py",
+    "depth_method/rgbd_v2/planner_adapter.py",
+    "depth_method/rgbd_v2/policy.py",
+    "depth_method/rgbd_v2/system.py",
+    "depth_method/rgbdnav/receiver.py",
+    "our_method/rgbnav/motion_lease.py"
+  ],
+  "added_parent_paths": [
+    "depth_method/config/femto_depth_v2_transit_speed_v1.json",
+    "depth_method/femto_dev/stage2_motion_limits.py",
+    "depth_method/config/femto_depth_v2_transit_speed_v2.json",
+    "depth_method/femto_dev/stage2_receiver.py"
+  ],
+  "algorithm_changed": true,
+  "speed_and_checkpoint_parameters_changed": true,
+  "control_dependency_separation": true,
+  "localization_or_collision_thresholds_changed": false,
+  "default_release_changed": false,
+  "real_time_accepted": false,
+  "hardware_accepted": false,
+  "created_utc": "2026-11-08T16:03:55.694121+00:00"
+}

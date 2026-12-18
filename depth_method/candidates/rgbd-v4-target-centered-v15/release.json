@@ -1,0 +1,71 @@
+{
+  "selected_version": "rgbd-v4-target-centered-dev-v15",
+  "policy_revision": "rgbd-v4-target-centered-dev-v15",
+  "release_kind": "next_generation_development_candidate",
+  "source_manifest_sha256": "45e1dcbb4c96f98290ed06c9c4935db9760a1e1fe0d6325fabcea1195e9bcfbf",
+  "entry_sha256": "f1fd2de7311e5df4eaba4712987d7e7c8cfcd5876f3775683ef7d0ff29466942",
+  "baseline_source_manifest_sha256": "4b90eefa9c8ea4586ead2d8c6310231b40040a87f5c2c4a912ad4629c1a33b9c",
+  "parent_source_manifest_sha256": "18fd40d4670b959e09c7fa81635698c0ec8e4dcaa560443a04a86328b1aeba9d",
+  "expected_test_cases_sha256": "2f812749313d903e3f78378ed8339e8c519e8cd10daa893f901d60811d41bb80",
+  "frozen_source_files": 479,
+  "modified_parent_source_files": 2,
+  "added_parent_source_files": 3,
+  "modified_parent_paths": [
+    "depth_method/rgbd_v4/operable.py",
+    "depth_method/rgbd_v4/operable_config.py"
+  ],
+  "added_parent_paths": [
+    "depth_method/config/femto_depth_v4_target_centered_v15.json",
+    "depth_method/rgbd_v4/completed_view_bridge.py",
+    "depth_method/rgbd_v4/completed_view_config.py"
+  ],
+  "algorithm_changed": true,
+  "map_generation_changed": false,
+  "localization_thresholds_changed": false,
+  "default_release_changed": false,
+  "reverse_scope": "stage3_retrace_exit_only",
+  "validation_scope": "synchronous_single_control_loop",
+  "real_time_accepted": false,
+  "hardware_accepted": false,
+  "pre_native_revision": "bounded_complete_view_reuse_with_two_current_depth_sources",
+  "localization_acceptance_relaxed": false,
+  "map_geometric_rule_changed": false,
+  "multi_goal_budget_user_authorized": true,
+  "controller_arrival_profile_changed": false,
+  "navigation_budget_contract": {
+    "single_goal_seconds": 120.0,
+    "multi_goal_seconds": 240.0,
+    "startup_seconds": 45.0
+  },
+  "generation": "rgbd-v4",
+  "new_arrival_protocol": "workarea_front_aligned_v1",
+  "original_scores_preserved": true,
+  "map_temporal_policy_changed": false,
+  "sensor_contract_changed": false,
+  "identity_refresh_contract_changed": true,
+  "local_entry_reference_contract": {
+    "fresh_horizontal_source_before_entry": true,
+    "maximum_s": 24.0,
+    "maximum_translation_m": 0.35,
+    "source_time_restamped": false,
+    "current_depth_corroboration_required": true,
+    "localization_acceptance_relaxed": false
+  },
+  "optional_task_loop_closure": false,
+  "tracking_loss_recovery_unchanged": true,
+  "temporal_tile_restore_preserves_original_times": true,
+  "same_instance_stopped_measurement_consensus": true,
+  "tracking_thresholds_unchanged": true,
+  "measured_motion_initialization": true,
+  "pivot_translation_handover_guard": true,
+  "bearing_prefix_origin": "current_robot_pose",
+  "completed_view_bridge_contract": {
+    "maximum_source_age_s": 24.0,
+    "maximum_translation_m": 0.24,
+    "minimum_current_depth_sources": 2,
+    "minimum_interval_s": 0.2,
+    "source_time_restamped": false,
+    "original_entry_budget_s": 24.0,
+    "original_entry_translation_m": 0.35
+  }
+}

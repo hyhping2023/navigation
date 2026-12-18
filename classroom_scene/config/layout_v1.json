@@ -1,0 +1,220 @@
+{
+  "status": "Independent classroom scene v1, six student desks; inspect run evidence for simulation status",
+  "date": "2026-10-28",
+  "assumptions": [
+    "Room size and door/window locations are proposed, pending real classroom measurements.",
+    "Exactly two long worktables are included by default. Student desks are an optional display layer.",
+    "Mini-fridge XY dimensions are a conservative design envelope around inspected Palatial D00201 (0.48 x 0.5029 x 0.50 m)."
+  ],
+  "coordinates": "meters; origin at southwest inside floor corner; +X east, +Y north, +Z up; center_xy uses world coordinates",
+  "room": {
+    "size_xyz_m": [
+      8.0,
+      6.0,
+      3.0
+    ],
+    "entry_south_x_m": [
+      0.4,
+      1.6
+    ],
+    "windows_west_y_m": [
+      2.6,
+      4.8
+    ]
+  },
+  "objects": [
+    {
+      "id": "table_a",
+      "name": "长桌 A／冰箱桌",
+      "center_xy_m": [
+        1.75,
+        5.5
+      ],
+      "size_xy_m": [
+        1.8,
+        0.7
+      ],
+      "tabletop_z_m": 0.85,
+      "source_asset": "NVIDIA table_metal_stainless_a03",
+      "description": "采用现成 1.8 m 不锈钢工作桌；东西向，北侧距墙 0.15 m；和桌 B 端接，桌面不重叠。"
+    },
+    {
+      "id": "table_b",
+      "name": "长桌 B／案板桌",
+      "center_xy_m": [
+        2.3,
+        4.25
+      ],
+      "size_xy_m": [
+        0.7,
+        1.8
+      ],
+      "tabletop_z_m": 0.85,
+      "source_asset": "NVIDIA table_metal_stainless_a03",
+      "description": "同款长桌旋转 90°；主要从西侧接近，桌下层板与桌腿须纳入碰撞。"
+    },
+    {
+      "id": "mini_fridge",
+      "name": "桌面小冰箱 D00201",
+      "center_xy_m": [
+        1.25,
+        5.5
+      ],
+      "size_xy_m": [
+        0.5,
+        0.55
+      ],
+      "bottom_z_m": 0.85,
+      "height_m": 0.5,
+      "parent_support": "table_a",
+      "front": "south",
+      "source_size_xyz_m": [
+        0.4799999893,
+        0.5028997213,
+        0.5
+      ],
+      "source_asset": "PalatialSim/palatial-nv-asset-library D00201 at 69a87329036cec0440403351c12230970c4e67d8",
+      "description": "已检查 D00201 的几何和门关节；图中占地略放大为 0.50 × 0.55 m。保留原生东侧铰链，朝东南打开，远离西侧墙面；与桌 B 仍有间距。",
+      "door": {
+        "hinge_xy_m": [
+          1.5,
+          5.225
+        ],
+        "panel_width_m": 0.5,
+        "opening_deg": [
+          0,
+          100
+        ],
+        "opens_toward": "southeast",
+        "verification": "Conservative 2D design envelope only; actual authored hinge is at local (0.218, -0.1895, 0.26) m and door width is about 0.444 m"
+      }
+    },
+    {
+      "id": "cutting_board",
+      "name": "案板",
+      "center_xy_m": [
+        2.3,
+        4.1
+      ],
+      "size_xy_m": [
+        0.2600000286,
+        0.6027174584
+      ],
+      "bottom_z_m": 0.852,
+      "height_m": 0.0241382086,
+      "parent_support": "table_b",
+      "description": "按本地完整 USD 包围盒布置，长边沿桌 B；原素材以厘米为单位。"
+    },
+    {
+      "id": "sink_stand",
+      "name": "独立洗手台架",
+      "center_xy_m": [
+        2.3,
+        2.7
+      ],
+      "size_xy_m": [
+        0.65,
+        0.9
+      ],
+      "rim_z_m": 0.85,
+      "front": "west",
+      "description": "位于案板桌南端旁，和桌 B 净距 0.20 m；水槽加独立四腿钢架，不占用第二张桌面。"
+    },
+    {
+      "id": "blackboard",
+      "name": "黑板／白板",
+      "center_xy_m": [
+        5.7,
+        5.94
+      ],
+      "size_xy_m": [
+        3.4,
+        0.06
+      ],
+      "description": "放在北墙东段，与操作台分区；保留教室识别特征。"
+    }
+  ],
+  "reserved_turn_area": {
+    "center_xy_m": [
+      0.95,
+      3.8
+    ],
+    "diameter_m": 1.5,
+    "verification": "clearance allocation only; full robot and door geometry must be checked in simulation"
+  },
+  "approach_markers": [
+    {
+      "target": "mini_fridge",
+      "center_xy_m": [
+        1.25,
+        4.25
+      ],
+      "facing": "north",
+      "status": "illustrative, not a scored navigation goal"
+    },
+    {
+      "target": "cutting_board",
+      "center_xy_m": [
+        1.15,
+        4.1
+      ],
+      "facing": "east",
+      "status": "illustrative, not a scored navigation goal"
+    },
+    {
+      "target": "sink_stand",
+      "center_xy_m": [
+        1.15,
+        2.7
+      ],
+      "facing": "east",
+      "status": "illustrative, not a scored navigation goal"
+    }
+  ],
+  "optional_student_desks": {
+    "default_visible": true,
+    "table_size_xy_m": [
+      0.9,
+      0.5
+    ],
+    "centers_xy_m": [
+      [
+        4.65,
+        1.65
+      ],
+      [
+        6.6,
+        1.65
+      ],
+      [
+        4.65,
+        2.85
+      ],
+      [
+        6.6,
+        2.85
+      ],
+      [
+        4.65,
+        4.05
+      ],
+      [
+        6.6,
+        4.05
+      ]
+    ],
+    "minimum_x_m": 4.2,
+    "gap_to_worktable_east_edge_m": 1.55
+  },
+  "navigation_context": {
+    "source": "our_method/config/method.json",
+    "footprint_xy_m": [
+      -0.2985,
+      -0.2375,
+      0.2775,
+      0.2375
+    ],
+    "obstacle_margin_m": 0.04,
+    "note": "Use the full footprint and 3D body envelope for turning and overhanging tables. Startup motion radius is not a robot body radius."
+  }
+}

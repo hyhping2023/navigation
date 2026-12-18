@@ -1,0 +1,66 @@
+{
+  "design_revision": "femto-bolt-mount-selected-v1",
+  "date": "2026-10-29",
+  "status": "selected_nominal_mount_with_static_rtx_preview_not_hardware_calibrated",
+  "robot": {
+    "model": "VLAI L1 Air with mobile base",
+    "current_camera_present": false,
+    "current_camera_absence_confirmed_by_user": true,
+    "arms": "retained_fixed_navigation_posture",
+    "lift": "locked_at_preview_navigation_height"
+  },
+  "sensor": {"model": "Orbbec Femto Bolt", "count": 1, "rgb_used": true, "metric_depth_used": true, "lidar_used": false},
+  "selected_nominal_pose": {
+    "reference": "current_metric_frozen_robot_base_frame_X_forward_Y_left_Z_up",
+    "location": "front_of_upper_body_on_robot_midline_between_shoulders",
+    "optical_center_base_xyz_m": [0.13, 0.0, 0.98],
+    "depth_axis_pitch_down_deg": 20,
+    "rgb_axis_pitch_down_deg": 14,
+    "yaw_deg": 0,
+    "roll_deg": 0,
+    "depth_axis_down_relative_to_rgb_deg": 6,
+    "actual_rgb_to_depth_optical_translation_m": null,
+    "nominal_preview_optical_centres": "coincident_proxy_only",
+    "mechanical_bracket_angle_from_real_mounting_datum_deg": null,
+    "hardware_mount_transform_calibrated": false
+  },
+  "streams": {
+    "rgb": {"width":1280,"height":720,"target_fps":30,"nominal_fov_deg":[80,51],"roles":["semantic_station_recognition","rgbd_visual_odometry"]},
+    "depth": {"mode":"WFOV_2x2_binned","width":512,"height":512,"target_fps":30,"nominal_fov_deg":[120,120],"nominal_operating_range_m":[0.25,2.88],"roles":["metric_scale","height_and_visibility_mapping","local_geometry"]},
+    "map_native_depth_outside_rgb_overlap": true,
+    "attach_rgb_semantics_only_in_calibrated_overlap": true,
+    "current_rgbd_v1_native_dual_stream_adapter_implemented": false
+  },
+  "mechanical_preview": {
+    "camera_outer_dimensions_mm": [115.30,64.95,40.26],
+    "camera_geometry": "nominal_box_and_illustrative_lenses_not_vendor_cad",
+    "bracket_geometry": "orange_fixed_backplate_and_standoff_proxy_not_print_ready",
+    "robot_hole_pattern_measured": false,
+    "keep_thermal_channel_and_lenses_unobstructed": true,
+    "lift_changes_require_dynamic_extrinsics": true
+  },
+  "preview": {
+    "report": "../outputs/femto_mount_preview_20261029_v4/index.html",
+    "scene": "../outputs/femto_mount_preview_20261029_v4/classroom_femto_mount_preview.usda",
+    "renderer": "Isaac Sim native RTX",
+    "poses": ["door","desks","fridge_approach","fridge","board","sink"],
+    "depth_pitch_comparisons_deg": [15,20,25],
+    "static_rgb_depth_pairs": 18,
+    "real_device_frames": 0,
+    "navigation_runs": 0,
+    "real_sensor_distortion_noise_or_material_failures_modeled": false,
+    "pinhole_and_circular_validity_proxy": true,
+    "native_navigation_success_rate": null
+  },
+  "selection_limits": [
+    "Selection balances nominal near-ground depth and RGB station visibility among three angles, not a global hardware optimization",
+    "Near docking crops the upper fridge; acquire semantic observations before close approach and validate association thereafter",
+    "Robot self-occlusion and side/rear blind regions remain; nearest centre floor observation does not certify swept free volume",
+    "Print-ready bracket requires real mounting surface, hole pattern, cooling and cable measurements plus SDK calibration"
+  ],
+  "existing_release_settings_changed": false,
+  "sources": {
+    "specifications": "https://doc.orbbec.com/documentation/Orbbec%20Femto%20Bolt%20Documentation/Femto%20Bolt%20Hardware%20Specifications",
+    "coordinate_systems": "https://doc.orbbec.com/documentation/Orbbec%20Femto%20Bolt%20Documentation/Coordinate%20Systems%20%28iToF%20Camera%29"
+  }
+}

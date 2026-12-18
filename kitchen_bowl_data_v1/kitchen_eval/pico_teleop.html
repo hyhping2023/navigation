@@ -1,0 +1,185 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pico 4 Ultra 厨房示教</title>
+<style>
+body{margin:0;background:#101917;color:#e5eee8;font:18px/1.55 system-ui,sans-serif}
+main{max-width:980px;margin:30px auto;padding:0 20px}
+button,select{font:inherit;padding:12px 18px;margin:6px;border-radius:8px;border:1px solid #567;background:#243b31;color:#fff}
+.go{background:#abe6bb;color:#10271a}#status{color:#aee6bd}
+.box{background:#192a22;padding:18px;border-radius:10px;margin-top:18px}
+#rgb{width:100%;max-height:52vh;object-fit:contain;background:#050808}
+#hud{display:none}
+</style>
+<main>
+<h1>厨房 VR 示教 · Pico 4 Ultra</h1>
+<p id="status">连接服务器中</p>
+<label>任务 <select id="task"></select></label>
+<button id="start" class="go">开始新一轮</button>
+<button id="xr" class="go" disabled>连接 XR 手柄</button>
+<button id="xr-immersive" class="go" disabled>进入沉浸模式</button>
+<button id="pause" disabled>暂停 / 继续</button>
+<button id="finish" disabled>结束并评分</button>
+<p id="instruction">请先开始一轮，再进入 VR。</p>
+<p id="viewnote">当前显示：第三人称操作视角</p>
+<img id="rgb" alt="机器人第三人称操作视角">
+<div class="box">
+<b>控制映射</b>
+<p>VR 手柄：右摇杆底盘，左摇杆手臂，左扳机夹紧，左握把张开，左摇杆按下切换手臂。普通 Xbox 手柄：左摇杆手臂平移，右摇杆底盘前后/转向，LB/RB 手臂升降，LT/RT 夹紧/张开，D-pad 手腕旋转，A 切换左右臂，B 暂停/继续，X 慢速。</p>
+<p id="hands">尚未连接 XR 手柄</p>
+<p id="gamepad">普通手柄：未检测到</p>
+<p id="score"></p>
+<p>采集时头显需与服务器同一网络。使用 HTTPS 页面。首次遇到自签名证书提示，请先按浏览器指引信任此服务器，再重新打开页面。</p>
+</div>
+</main>
+<canvas id="hud" width="1920" height="1080"></canvas>
+<script>
+const $=s=>document.querySelector(s);
+let session=null,running=false,finish=false,side='left',keys=[],lastStep=-1,lock=false;
+let xrProgram=null,xrTexture=null,xrGL=null,xrQuad=null,xrMVP=null,xrRefSpace=null,xrPanelMatrix=null;
+let gamepadIndex=null,gamepadButtons=[],gamepadLastSend=0,gamepadLastSig="";
+const hud=$('#hud'),hctx=hud.getContext('2d');
+async function post(path,data){let r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});let j=await r.json();if(!r.ok)throw Error(j.error);return j}
+function withTimeout(p,ms,msg){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(Error(msg)),ms))])}
+$('#start').onclick=async()=>{try{await post('/start',{task:$('#task').value});$('#status').textContent='仿真启动中';$('#start').disabled=true;$('#finish').disabled=false;poll()}catch(e){$('#status').textContent=e.message}};
+function toggleRunning(){running=!running;$('#pause').textContent=running?'暂停':'继续';if(running)$('#status').textContent='采集中';else $('#status').textContent='已暂停';send()}
+$('#pause').onclick=toggleRunning;
+function gpAxis(v,pos,neg,out){if(v<-.25)out.push(neg);if(v>.25)out.push(pos)}
+function gamepadLoop(ts){
+  const gp=Array.from(navigator.getGamepads?navigator.getGamepads():[]).find(Boolean);
+  if(gp&&!session){
+    const b=gp.buttons||[],a=gp.axes||[];const pressed=i=>!!(b[i]&&(b[i].pressed||(b[i].value||0)>.5));
+    if(gamepadIndex!==gp.index){gamepadIndex=gp.index;$('#gamepad').textContent='普通手柄：已连接 '+gp.id}
+    if(pressed(0)&&!gamepadButtons[0])side=side==='left'?'right':'left';
+    if(pressed(1)&&!gamepadButtons[1])toggleRunning();
+    gamepadButtons=Array.from({length:b.length},(_,i)=>pressed(i));
+    const out=[];gpAxis(a[0]||0,'ArrowRight','ArrowLeft',out);gpAxis(a[1]||0,'ArrowDown','ArrowUp',out);
+    gpAxis(a[2]||0,'KeyE','KeyQ',out);gpAxis(a[3]||0,'KeyS','KeyW',out);
+    if(pressed(4))out.push('PageDown');if(pressed(5))out.push('PageUp');
+    if((b[6]?.value||0)>.35)out.push('KeyC');if((b[7]?.value||0)>.35)out.push('KeyV');
+    if(pressed(12))out.push('KeyI');if(pressed(13))out.push('KeyK');if(pressed(14))out.push('KeyL');if(pressed(15))out.push('KeyO');
+    if(pressed(2))out.push('ShiftRight');
+    if(out.length&&!running){running=true;$('#pause').textContent='暂停';$('#status').textContent='采集中'}
+    const sig=out.join(',');if(sig!==gamepadLastSig||ts-gamepadLastSend>50){keys=out;gamepadLastSig=sig;gamepadLastSend=ts;send()}
+  }else if(!gp&&gamepadIndex!==null){gamepadIndex=null;gamepadButtons=[];keys=[];$('#gamepad').textContent='普通手柄：未检测到'}
+  requestAnimationFrame(gamepadLoop);
+}
+window.addEventListener('gamepadconnected',e=>{gamepadIndex=e.gamepad.index;gamepadButtons=[];$('#gamepad').textContent='普通手柄：已连接 '+e.gamepad.id});
+window.addEventListener('gamepaddisconnected',()=>{gamepadIndex=null;gamepadButtons=[];keys=[];$('#gamepad').textContent='普通手柄：未检测到';send()});
+requestAnimationFrame(gamepadLoop);
+
+$('#finish').onclick=()=>{running=false;finish=true;send()};
+function axis(v,pos,neg){if(v<-.25)keys.push(neg);if(v>.25)keys.push(pos)}
+function controllerFrame(pose){
+  keys=[];let connected=[];
+  if(session){for(const src of session.inputSources){const gp=src.gamepad;if(!gp)continue;const hand=src.handedness;connected.push(hand);const a=gp.axes||[];const b=gp.buttons||[];
+    if(hand==='right'){axis(a[2]??a[0],'KeyD','KeyA');axis(a[3]??a[1],'KeyS','KeyW');if(b[4]?.pressed)keys.push('KeyQ');if(b[5]?.pressed)keys.push('KeyE');if((b[0]?.value||0)>.7)keys.push('ShiftRight');if((b[1]?.value||0)>.7)keys.push('KeyU')}
+    else if(hand==='left'){axis(a[2]??a[0],'ArrowRight','ArrowLeft');axis(a[3]??a[1],'ArrowDown','ArrowUp');if((b[0]?.value||0)>.55)keys.push('KeyC');if((b[1]?.value||0)>.55)keys.push('KeyV');if(b[3]?.pressed){side=side==='left'?'right':'left'}}
+  }}
+  $('#hands').textContent='已连接：'+(connected.join('、')||'未检测到');send();
+}
+function drawHud(){
+  const w=hud.width,h=hud.height;
+  hctx.fillStyle='#08110d';hctx.fillRect(0,0,w,h);
+  hctx.fillStyle='#d9ffe7';hctx.font='bold 40px sans-serif';hctx.fillText('Pico 4 Ultra · 厨房示教',40,58);
+  hctx.fillStyle='#9fc9b0';hctx.font='25px sans-serif';
+  hctx.fillText(($('#instruction').textContent||'等待指令').slice(0,60),40,98);
+  // camera panel
+  const ix=40,iy=130,iw=1270,ih=760;
+  hctx.fillStyle='#050808';hctx.fillRect(ix,iy,iw,ih);
+  const img=$('#rgb');if(img.complete&&img.naturalWidth){const s=Math.min(iw/img.naturalWidth,ih/img.naturalHeight);const dw=img.naturalWidth*s,dh=img.naturalHeight*s;hctx.drawImage(img,ix+(iw-dw)/2,iy+(ih-dh)/2,dw,dh)}
+  else {hctx.fillStyle='#9fc9b0';hctx.font='30px sans-serif';hctx.fillText('等待机器人相机画面…',ix+80,iy+110)}
+  // key panel
+  hctx.fillStyle='#10261c';hctx.fillRect(1340,130,540,760);
+  hctx.strokeStyle='#557a67';hctx.lineWidth=2;hctx.strokeRect(1340,130,540,760);
+  hctx.fillStyle='#abe6bb';hctx.font='bold 34px sans-serif';hctx.fillText('键位说明',1370,180);
+  hctx.fillStyle='#e5eee8';hctx.font='28px sans-serif';
+  const lines=['右摇杆：底盘移动','左摇杆：机械臂末端','左扳机：夹紧','左握把：张开','左摇杆按下：切换左右臂','右扳机：慢速','右握把：手腕旋转','系统按钮：不映射'];
+  let y=245;for(const line of lines){hctx.fillText(line,1370,y);y+=66}
+  hctx.fillStyle='#9fc9b0';hctx.font='25px sans-serif';hctx.fillText('VR 中使用手柄操作',1370,840);
+}
+function initGL(){
+  const c=document.createElement('canvas');const gl=c.getContext('webgl',{xrCompatible:true,alpha:false,antialias:false});if(!gl)throw Error('WebGL 不可用');
+  const vs=`attribute vec2 p;uniform mat4 u_mvp;varying vec2 uv;void main(){uv=vec2((p.x+1.0)*0.5,1.0-(p.y+1.0)*0.5);gl_Position=u_mvp*vec4(p,0.0,1.0);}`;
+  const fs=`precision mediump float;uniform sampler2D t;varying vec2 uv;void main(){gl_FragColor=texture2D(t,uv);}`;
+  const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s};
+  const prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);xrMVP=gl.getUniformLocation(prog,'u_mvp');
+  xrTexture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,xrTexture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  return {gl,prog};
+}
+function m4mul(a,b){const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s}return o}
+function m4trans(x,y,z){const m=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1]);return m}
+function m4scale(x,y,z){return new Float32Array([x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1])}
+function xrFrame(time,frame){
+  if(!session)return;
+  try{
+    drawHud();
+    if(xrGL&&session.renderState.baseLayer&&xrRefSpace){
+      const pose=frame.getViewerPose(xrRefSpace);
+      if(pose&&!xrPanelMatrix){
+        // World-locked panel roughly 2.4 m wide, 2.4 m in front of the
+        // initial gaze. It no longer follows head rotation.
+        xrPanelMatrix=m4mul(m4mul(pose.transform.matrix,m4trans(0,-0.10,-2.4)),m4scale(2.4,1.35,1));
+      }
+      const layer=session.renderState.baseLayer;
+      const gl=xrGL;
+      gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);
+      gl.viewport(0,0,layer.framebufferWidth,layer.framebufferHeight);
+      gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.bindTexture(gl.TEXTURE_2D,xrTexture);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,hud);
+      if(pose&&xrPanelMatrix){
+        for(const view of pose.views){
+          const vp=layer.getViewport(view);
+          gl.viewport(vp.x,vp.y,vp.width,vp.height);
+          const mvp=m4mul(m4mul(view.projectionMatrix,view.transform.inverse.matrix),xrPanelMatrix);
+          gl.uniformMatrix4fv(xrMVP,false,mvp);
+          gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+        }
+      }
+    }
+    controllerFrame(frame);
+  }catch(e){$('#status').textContent='XR 渲染错误：'+e.message}
+  session.requestAnimationFrame(xrFrame);
+}
+function inputFrame(time,frame){
+  if(!session)return;
+  try{controllerFrame(frame)}catch(e){$('#status').textContent='手柄读取失败：'+e.message}
+  session.requestAnimationFrame(inputFrame);
+}
+$('#xr').onclick=async()=>{
+  try{
+    if(session){session.end();return}
+    $('#xr').disabled=true;$('#xr').textContent='正在连接 XR 手柄…';
+    if(!navigator.xr)throw Error('当前浏览器没有 WebXR');
+    const supported=await withTimeout(navigator.xr.isSessionSupported('inline'),5000,'inline WebXR 检查超时');
+    if(!supported)throw Error('当前 PICO Browser 不支持 inline 手柄连接');
+    const s=await withTimeout(navigator.xr.requestSession('inline'),15000,'XR 手柄会话创建超时');
+    session=s;
+    session.addEventListener('end',()=>{session=null;running=false;keys=[];send();$('#xr').disabled=false;$('#xr').textContent='连接 XR 手柄';$('#status').textContent='XR 手柄已断开'});
+    $('#xr').textContent='断开 XR 手柄';$('#status').textContent='XR 手柄已连接（浏览器模式）';
+    session.requestAnimationFrame(inputFrame);
+  }catch(e){$('#status').textContent='XR 手柄连接失败：'+e.message;session=null;$('#xr').disabled=false;$('#xr').textContent='连接 XR 手柄'}
+};
+
+$('#xr-immersive').onclick=async()=>{
+  try{
+    if(session){session.end();return}
+    $('#xr-immersive').disabled=true;$('#xr-immersive').textContent='正在进入沉浸模式…';
+    if(!navigator.xr)throw Error('当前浏览器没有 WebXR');
+    const supported=await withTimeout(navigator.xr.isSessionSupported('immersive-vr'),5000,'immersive-vr 检查超时');
+    if(!supported)throw Error('当前 PICO Browser 未开放 immersive-vr');
+    const s=await withTimeout(navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']}),15000,'沉浸模式创建超时');
+    session=s;xrPanelMatrix=null;
+    xrRefSpace=await s.requestReferenceSpace('local-floor');
+    const glc=initGL();xrGL=glc.gl;xrProgram=glc.prog;await xrGL.makeXRCompatible();
+    session.updateRenderState({baseLayer:new XRWebGLLayer(session,xrGL,{antialias:false})});
+    session.addEventListener('end',()=>{session=null;running=false;keys=[];send();$('#xr-immersive').disabled=false;$('#xr-immersive').textContent='进入沉浸模式';$('#status').textContent='沉浸模式已断开'});
+    $('#xr-immersive').textContent='退出沉浸模式';$('#status').textContent='沉浸模式已连接，按暂停键后开始操作';
+    session.requestAnimationFrame(xrFrame);
+  }catch(e){$('#status').textContent='沉浸模式连接失败：'+e.message;session=null;$('#xr-immersive').disabled=false;$('#xr-immersive').textContent='进入沉浸模式'}
+};
+async function send(){if(lock)return;lock=true;try{await post('/input',{keys,running,finish,side,mode:'cartesian',joint:1,slow:keys.includes('ShiftRight')})}catch(e){$('#status').textContent='控制连接断开，已暂停';running=false;keys=[]}finally{lock=false}}
+async function poll(){try{const r=await fetch('/state');const s=await r.json();if(session){$('#status').textContent='XR 手柄已连接（浏览器模式）'}else if(!s.active){$('#status').textContent='等待开始新一轮'}else if(!s.ready){$('#status').textContent='仿真加载中'}else if(s.running){$('#status').textContent='采集中'}else{$('#status').textContent='仿真已就绪，可连接 XR 手柄或开始操作'}$('#start').disabled=s.active;$('#finish').disabled=!s.active;$('#instruction').textContent=s.instruction||'等待仿真加载';$('#pause').disabled=!s.ready;if(!running)$('#pause').textContent='开始操作';$('#xr').disabled=!s.ready;$('#xr-immersive').disabled=!s.ready;if((s.operator_rgb||s.rgb)&&s.step!==lastStep){$('#rgb').src='data:image/jpeg;base64,'+(s.operator_rgb||s.rgb);lastStep=s.step}if(s.score)$('#score').textContent=`评分 ${s.score.met}/${s.score.total} · ${s.score.success?'完成':'未完成'}`;if(s.report){$('#status').innerHTML='本轮结束 · <a target="_blank" href="'+s.report+'">查看报告</a>';$('#start').disabled=false;$('#finish').disabled=true;finish=false;return}setTimeout(poll,50)}catch(e){$('#status').textContent='连接中断：'+e.message;running=false;keys=[];setTimeout(poll,200)}}
+fetch('/tasks').then(r=>r.json()).then(xs=>{for(const x of xs){let o=document.createElement('option');o.value=x.id;o.textContent=x.id+' '+x.title;$('#task').append(o)}$('#task').value='B1';$('#status').textContent='已连接服务器，等待仿真状态';poll();}).catch(e=>{$('#status').textContent='连接服务器失败：'+e.message});
+window.addEventListener('blur',()=>{running=false;keys=[];send()});window.addEventListener('pagehide',()=>navigator.sendBeacon('/input',JSON.stringify({keys:[],running:false})));$('#finish').disabled=true;
+</script></html>
+

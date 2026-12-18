@@ -1,0 +1,85 @@
+{
+  "method_revision": "rgbd-v1",
+  "baseline": "v8final",
+  "release_scope": "engineering_v1",
+  "sensors": {"rgb": true, "metric_depth": true, "lidar": false, "imu": false, "wheel_odometry_for_localization": false},
+  "input_contract": "aligned_rgb_optical_axis_depth_only_v1",
+  "camera": {
+    "width": 640, "height": 480,
+    "K": [[337.20964008990796, 0, 320], [0, 337.20964008990796, 240], [0, 0, 1]],
+    "pixel_center_offset": 0.5,
+    "mount_position_base_m": [0.13, 0, 0.98], "pitch_down_deg": 15.0,
+    "depth_min_m": 0.2, "depth_max_m": 8.0,
+    "max_sync_error_s": 0.02,
+    "calibration_status": "ideal_classroom_v5_simulation_not_hardware_calibrated"
+  },
+  "geometry": {
+    "backend": "measured_rgbd_pnp", "monocular_depth": false,
+    "min_inliers": 30, "min_inlier_ratio": 0.4,
+    "max_reprojection_px": 2.0, "max_depth_residual_m": 0.08,
+    "max_speed_m_s": 0.5, "max_yaw_rate_rad_s": 1.2,
+    "translation_slack_m": 0.012, "rotation_slack_rad": 0.025,
+    "max_nonplanar_m": 0.04, "max_roll_pitch_rad": 0.06,
+    "max_reference_age_s": 0.5, "min_feature_spread_fraction": 0.01
+  },
+  "mapping": {
+    "representation": "3d_visibility_voxels_projected_to_2d", "extent_m": 12.0,
+    "resolution_m": 0.05, "z_resolution_m": 0.05,
+    "z_min_m": 0.05, "z_max_m": 1.15,
+    "integration_max_depth_m": 3.5, "obstacle_pixel_stride": 2,
+    "free_age_s": 3.0, "depth_error_constant_m": 0.015,
+    "depth_error_quadratic_m": 0.0025,
+    "unknown_is_traversable": false, "sticky_obstacles": true,
+    "floor_assumption": "static_level_floor_z0_no_steps_or_dropoffs"
+  },
+  "robot": {
+    "footprint_xy_m": [-0.2985, -0.2375, 0.2775, 0.2375],
+    "height_m": 1.10, "obstacle_margin_m": 0.04,
+    "arms": "retained_fixed_navigation_posture",
+    "collision_boxes_base": [
+      {"center": [-0.0105, 0, 0.15], "size": [0.576, 0.456, 0.18]},
+      {"center": [-0.03, 0, 0.65], "size": [0.25, 0.475, 0.77]}
+    ]
+  },
+  "execution": {
+    "linear_speed_m_s": 0.15, "angular_speed_rad_s": 0.4,
+    "max_command_delta_per_control": [0.02, 0.05],
+    "linear_acceleration_m_s2": 0.6, "angular_acceleration_rad_s2": 1.5,
+    "physics_hz": 120, "control_hz": 30, "observation_hz": 10,
+    "command_lease_s": 0.2,
+    "transition_linear_speed_m_s": 0.005, "transition_angular_speed_rad_s": 0.02,
+    "allow_backward_stages": [1], "max_observation_age_s": 0.2
+  },
+  "startup": {
+    "limit_s": 30, "radius_m": 0.45, "total_translation_m": 0.6,
+    "reverse_distance_m": 0.2, "max_moves": 4, "max_reverse_moves": 2,
+    "max_peeks": 6, "max_peek_rotation_rad": 1.6,
+    "coverage_bins": 72, "required_coverage_fraction": 1.0,
+    "min_pixels_per_bin": 20, "same_viewpoint_translation_m": 0.02,
+    "view_overlap_fraction": 0.4, "blindness_wait_s": 2.0,
+    "stopped_linear_m_s": 0.005, "stopped_yaw_rad_s": 0.02
+  },
+  "planner": {
+    "state": "SE2", "max_expansions": 2000, "primitive_s": 0.5,
+    "xy_key_m": 0.05, "yaw_key_rad": 0.12,
+    "goal_position_tolerance_m": 0.08, "goal_yaw_tolerance_rad": 0.12,
+    "frontier_min_range_m": 0.7, "frontier_max_range_m": 2.5
+  },
+  "perception": {
+    "model": "facebook/sam3.1", "revision": "616acbee0b9ed4177f1f389e3c13594a0a1f6398",
+    "threshold": 0.45, "min_mask_pixels": 80, "period_s": 0.5,
+    "confirmation_observations": 3, "confirmation_span_s": 0.8, "max_age_s": 1.0
+  },
+  "categories": {
+    "fridge": {"prompt": "refrigerator", "surface_prompt": "front door of the refrigerator"},
+    "board": {"prompt": "cutting board", "surface_prompt": "front edge of the work table below the cutting board"},
+    "sink": {"prompt": "sink", "surface_prompt": "front of the freestanding sink"}
+  },
+  "docking": {
+    "surface_standoff_m": 0.20, "min_surface_points": 40,
+    "plane_tolerance_m": 0.02, "min_plane_inlier_ratio": 0.6,
+    "max_target_surface_xy_m": 0.6,
+    "stationary_confirmations": 2, "stationary_span_s": 0.3,
+    "visual_center_tolerance_fraction": 0.08
+  }
+}

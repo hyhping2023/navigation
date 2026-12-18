@@ -1,0 +1,49 @@
+{
+  "applied": true,
+  "removed": [
+    {
+      "path": "run/start_r16_ten.py",
+      "files": 1,
+      "bytes": 4713,
+      "reason": "One-off evaluation runner replaced by scripts/run_r16_test10.py"
+    },
+    {
+      "path": "run/monitor_r16_ten.py",
+      "files": 1,
+      "bytes": 3022,
+      "reason": "One-off evaluation runner replaced by scripts/run_r16_test10.py"
+    },
+    {
+      "path": "rgbnav/__pycache__",
+      "files": 111,
+      "bytes": 1409765,
+      "reason": "Stale bytecode after source cleanup"
+    },
+    {
+      "path": "tests/__pycache__",
+      "files": 86,
+      "bytes": 2222979,
+      "reason": "Stale bytecode after source cleanup"
+    },
+    {
+      "path": "scripts/__pycache__",
+      "files": 34,
+      "bytes": 431035,
+      "reason": "Stale bytecode after source cleanup"
+    },
+    {
+      "path": "r16_tools/__pycache__",
+      "files": 6,
+      "bytes": 29814,
+      "reason": "Stale bytecode after source cleanup"
+    },
+    {
+      "path": ".pytest_cache",
+      "files": 5,
+      "bytes": 156737,
+      "reason": "Obsolete test discovery cache"
+    }
+  ],
+  "delete_files": 244,
+  "delete_bytes": 4258065
+}

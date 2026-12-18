@@ -1,0 +1,2257 @@
+[
+  {
+    "document": "AGENTS.md",
+    "target": "our_method/final_selection.json",
+    "exists": true
+  },
+  {
+    "document": "AGENTS.md",
+    "target": "our_method/config/method.json",
+    "exists": true
+  },
+  {
+    "document": "AGENTS.md",
+    "target": "our_method/config/method_v8final.json",
+    "exists": true
+  },
+  {
+    "document": "AGENTS.md",
+    "target": "our_method/scripts/run_v8final.py",
+    "exists": true
+  },
+  {
+    "document": "AGENTS.md",
+    "target": "our_method/README.md",
+    "exists": true
+  },
+  {
+    "document": "AGENTS.md",
+    "target": "our_method/docs/V8FINAL.md",
+    "exists": true
+  },
+  {
+    "document": "AGENTS.md",
+    "target": "our_method/docs/V76_ITERATIONS.md",
+    "exists": true
+  },
+  {
+    "document": "AGENTS.md",
+    "target": "our_method/docs/v15_selection_20261028.json",
+    "exists": true
+  },
+  {
+    "document": "AGENTS.md",
+    "target": "our_method/docs/v8final_validation_20261029.json",
+    "exists": true
+  },
+  {
+    "document": "AGENTS.md",
+    "target": "our_method/outputs/startup_information_20261028_v5/index.html",
+    "exists": true
+  },
+  {
+    "document": "AGENTS.md",
+    "target": "reports/wam_nav_20261026/WAM_Nav_Experiment_Report.html",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/README.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/docs/V8FINAL.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/final_selection.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/docs/V76_ITERATIONS.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "AGENTS.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/config/method_v8final.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/config/method.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/scripts/run_v8final.py",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/config/method_r16_startup_escape.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/config/method_r16_startup_observation.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/config/method_r16_startup_reverse.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/config/method_r16_final.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/outputs/startup_information_20261028_v5/index.html",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/outputs/startup_escape_20261028_v12/index.html",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/outputs/startup_escape_20261028_v6/index.html",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/outputs/startup_map_observation_regression_20261027_v2/index.html",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/outputs/startup_reverse_regression_20261027_v1/index.html",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/docs/V76_ITERATIONS.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/outputs/test_v76_r16_three_stage_10_20261024/index.html",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/outputs/test_v76_r16_full24_20261027_v2/index.html",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/final_selection.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/docs/r16_original_selection_20261024.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/outputs/relative_pose_servo_mpc_20261026_v1/Relative_Pose_Servo_MPC_Report.html",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "reports/slam_refinement_execution_20261026/SLAM_Refinement_Execution_Report.html",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "reports/staged_parking_mpc_20261026/Staged_Parking_MPC_Report.html",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "reports/recoverable_parking_mpc_20261026/Recoverable_Parking_MPC_Report.html",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "reports/slam_terminal_case_study_20261026/SLAM_Terminal_Case_Study.html",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "reports/goal_definition_audit_20261026/Goal_Definition_Audit.html",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "reports/stage3_attitude_comparison_20261026/Stage3_Controller_Comparison.html",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/docs/v15_selection_20261028.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "our_method/docs/v8final_validation_20261029.json",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "reports/wam_nav_20261026/WAM_Nav_Experiment_Report.html",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "AGENTS.md",
+    "exists": true
+  },
+  {
+    "document": "README.md",
+    "target": "wam_nav/README.md",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "final_selection.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "docs/V8FINAL.md",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "scripts/run_v8final.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "config/method.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "config/method_v8final.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "outputs/startup_information_20261028_v5/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "outputs/startup_information_20261028_v5/completion_receipt.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "../AGENTS.md",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "docs/V76_ITERATIONS.md",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "docs/v8final_validation_20261029.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "config/method.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "config/method_v8final.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "config/method_r16_startup_escape.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "config/method_r16_startup_observation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "config/method_r16_final.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "config/method_r16_startup_reverse.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "docs/V76_ITERATIONS.md",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "final_selection.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "outputs/test_v76_r16_three_stage_10_20261024/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "outputs/test_v76_r16_three_stage_10_20261024/README.md",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "rgbnav/continuous_policy.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "rgbnav/practical_navigator.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "rgbnav/startup_egress.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "rgbnav/startup_survey.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "rgbnav/startup_observation.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "rgbnav/motion_lease.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "rgbnav/startup_information.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "rgbnav/startup_route_edges.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "outputs/startup_information_20261028_v5/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "outputs/startup_information_20261028_v5/task_000127_a00_information_diagnosis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "docs/V76_ITERATIONS.md",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/summary.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/full_test_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/final_integrity_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/dashboard_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/embedded_media_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/report_browser_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "outputs/relative_pose_servo_mpc_20261026_v1/Relative_Pose_Servo_MPC_Report.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "outputs/relative_pose_servo_mpc_20261026_v1/analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "outputs/relative_pose_servo_mpc_20261026_v1/protocol.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "rgbnav/relative_pose.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "rgbnav/terminal_refinement.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "../reports/slam_refinement_execution_20261026/SLAM_Refinement_Execution_Report.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "rgbnav/slam_handoff.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "rgbnav/feasible_terminal.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "rgbnav/admissible_terminal.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "rgbnav/staged_parking.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "../reports/staged_parking_mpc_20261026/Staged_Parking_MPC_Report.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "../reports/recoverable_parking_mpc_20261026/Recoverable_Parking_MPC_Report.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "../reports/recoverable_parking_mpc_20261026/task_000047_before_after.mp4",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "../reports/slam_terminal_case_study_20261026/SLAM_Terminal_Case_Study.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "../reports/goal_definition_audit_20261026/Goal_Definition_Audit.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "rgbnav/recoverable_parking.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "../reports/stage3_attitude_comparison_20261026/Stage3_Controller_Comparison.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "../reports/stage3_attitude_comparison_20261026/comparison_overview.png",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "../reports/stage3_attitude_comparison_20261026/failure_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "rgbnav/stage3_attitude.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "rgbnav/stage3_fast_mpc.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "rgbnav/stage3_fast_runtime.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "docs/r16_cleanup_plan.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "docs/r16_cleanup_receipt.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "docs/r16_finalization_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/README.md",
+    "target": "docs/V76_ITERATIONS.md",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../config/method_v8final.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../config/method.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../scripts/run_v8final.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../final_selection.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "V8FINAL.md",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "v8final_validation_20261029.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "v15_selection_20261028.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../config/method_r16_startup_escape.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "v15_selection_20261028.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../final_selection.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../../AGENTS.md",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "r16_original_selection_20261024.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../README.md",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/startup_information_20261028_v5/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/startup_escape_20261028_v12/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/test_v76_r16_full24_20261027_v2/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/test_v76_r16_three_stage_10_20261024/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "lidar_latest_validation_20261028.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../config/method_r16_final.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../rgbnav/startup_egress.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../rgbnav/startup_survey.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../rgbnav/practical_navigator.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../rgbnav/motion_lease.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/test_v76_r16_three_stage_10_20261024/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/test_v76_r16_three_stage_10_20261024/README.md",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/test_v76_r16_three_stage_10_20261024/three_stage_ten_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "r16_cleanup_receipt.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "r16_finalization_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../rgbnav/startup_route.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../rgbnav/startup_route_shortcuts.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/startup_escape_20261028_v12/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/startup_escape_20261028_v12/startup_escape_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/startup_escape_20261028_v12/remaining_127_diagnosis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../rgbnav/startup_route.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../rgbnav/startup_egress.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../rgbnav/startup_brake.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/startup_escape_20261028_v6/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/startup_escape_20261028_v6/startup_escape_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/startup_escape_20261028_v6/final_integrity_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/startup_map_observation_regression_20261027_v1/engineering_stop_reason.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/startup_map_observation_regression_20261027_v2/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/startup_map_observation_regression_20261027_v2/startup_observation_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/startup_map_observation_regression_20261027_v2/braking_failure_replay.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/startup_map_observation_regression_20261027_v2/certified_start_branch_replay.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../config/method_r16_startup_reverse.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/startup_reverse_regression_20261027_v1/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/startup_reverse_regression_20261027_v1/startup_reverse_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/startup_reverse_regression_20261027_v1/reverse_disabled_control_comparison.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/startup_information_20261028_v1/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/startup_information_20261028_v2/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/startup_information_20261028_v3/full_test_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V76_ITERATIONS.md",
+    "target": "../outputs/startup_information_20261028_v4/full_test_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "../our_method/README.md",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "../our_method/final_selection.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "config/method.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "config/method_r16_startup_escape.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "config/method_r16_startup_observation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "config/method_r16_final.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "config/method_r16_startup_reverse.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "docs/V76_ITERATIONS.md",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "final_selection.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/test_v76_r16_three_stage_10_20261024/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/test_v76_r16_three_stage_10_20261024/README.md",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "rgbnav/continuous_policy.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "rgbnav/practical_navigator.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "rgbnav/startup_egress.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "rgbnav/startup_survey.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "rgbnav/startup_observation.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "rgbnav/motion_lease.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "rgbnav/startup_route.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "rgbnav/startup_egress.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "rgbnav/startup_brake.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/startup_escape_20261028_v6/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/startup_escape_20261028_v6/startup_escape_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/startup_escape_20261028_v6/final_integrity_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/startup_map_observation_regression_20261027_v1/engineering_stop_reason.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/startup_map_observation_regression_20261027_v2/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/startup_map_observation_regression_20261027_v2/startup_observation_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/startup_map_observation_regression_20261027_v2/braking_failure_replay.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/startup_map_observation_regression_20261027_v2/certified_start_branch_replay.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "config/method_r16_startup_reverse.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/startup_reverse_regression_20261027_v1/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/startup_reverse_regression_20261027_v1/startup_reverse_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/startup_reverse_regression_20261027_v1/reverse_disabled_control_comparison.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/summary.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/full_test_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/final_integrity_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/dashboard_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/embedded_media_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/report_browser_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/relative_pose_servo_mpc_20261026_v1/Relative_Pose_Servo_MPC_Report.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/relative_pose_servo_mpc_20261026_v1/analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "outputs/relative_pose_servo_mpc_20261026_v1/protocol.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "rgbnav/relative_pose.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "rgbnav/terminal_refinement.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "../reports/slam_refinement_execution_20261026/SLAM_Refinement_Execution_Report.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "rgbnav/slam_handoff.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "rgbnav/feasible_terminal.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "rgbnav/admissible_terminal.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "rgbnav/staged_parking.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "../reports/staged_parking_mpc_20261026/Staged_Parking_MPC_Report.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "../reports/recoverable_parking_mpc_20261026/Recoverable_Parking_MPC_Report.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "../reports/recoverable_parking_mpc_20261026/task_000047_before_after.mp4",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "../reports/slam_terminal_case_study_20261026/SLAM_Terminal_Case_Study.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "../reports/goal_definition_audit_20261026/Goal_Definition_Audit.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "rgbnav/recoverable_parking.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "../reports/stage3_attitude_comparison_20261026/Stage3_Controller_Comparison.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "../reports/stage3_attitude_comparison_20261026/comparison_overview.png",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "../reports/stage3_attitude_comparison_20261026/failure_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "rgbnav/stage3_attitude.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "rgbnav/stage3_fast_mpc.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "rgbnav/stage3_fast_runtime.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "docs/r16_cleanup_plan.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "docs/r16_cleanup_receipt.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "docs/r16_finalization_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_optimization/README.md",
+    "target": "docs/V76_ITERATIONS.md",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "../our_method/README.md",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "../our_method/final_selection.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "config/method.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "config/method_r16_startup_escape.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "config/method_r16_startup_observation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "config/method_r16_final.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "config/method_r16_startup_reverse.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "docs/V76_ITERATIONS.md",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "final_selection.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/test_v76_r16_three_stage_10_20261024/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/test_v76_r16_three_stage_10_20261024/README.md",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "rgbnav/continuous_policy.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "rgbnav/practical_navigator.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "rgbnav/startup_egress.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "rgbnav/startup_survey.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "rgbnav/startup_observation.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "rgbnav/motion_lease.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "rgbnav/startup_route.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "rgbnav/startup_route_shortcuts.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "rgbnav/startup_route.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "rgbnav/startup_egress.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "rgbnav/startup_brake.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/startup_escape_20261028_v6/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/startup_escape_20261028_v6/startup_escape_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/startup_escape_20261028_v6/final_integrity_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/startup_map_observation_regression_20261027_v1/engineering_stop_reason.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/startup_map_observation_regression_20261027_v2/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/startup_map_observation_regression_20261027_v2/startup_observation_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/startup_map_observation_regression_20261027_v2/braking_failure_replay.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/startup_map_observation_regression_20261027_v2/certified_start_branch_replay.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "config/method_r16_startup_reverse.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/startup_reverse_regression_20261027_v1/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/startup_reverse_regression_20261027_v1/startup_reverse_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/startup_reverse_regression_20261027_v1/reverse_disabled_control_comparison.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/summary.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/full_test_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/final_integrity_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/dashboard_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/embedded_media_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/report_browser_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/relative_pose_servo_mpc_20261026_v1/Relative_Pose_Servo_MPC_Report.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/relative_pose_servo_mpc_20261026_v1/analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "outputs/relative_pose_servo_mpc_20261026_v1/protocol.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "rgbnav/relative_pose.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "rgbnav/terminal_refinement.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "../reports/slam_refinement_execution_20261026/SLAM_Refinement_Execution_Report.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "rgbnav/slam_handoff.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "rgbnav/feasible_terminal.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "rgbnav/admissible_terminal.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "rgbnav/staged_parking.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "../reports/staged_parking_mpc_20261026/Staged_Parking_MPC_Report.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "../reports/recoverable_parking_mpc_20261026/Recoverable_Parking_MPC_Report.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "../reports/recoverable_parking_mpc_20261026/task_000047_before_after.mp4",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "../reports/slam_terminal_case_study_20261026/SLAM_Terminal_Case_Study.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "../reports/goal_definition_audit_20261026/Goal_Definition_Audit.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "rgbnav/recoverable_parking.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "../reports/stage3_attitude_comparison_20261026/Stage3_Controller_Comparison.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "../reports/stage3_attitude_comparison_20261026/comparison_overview.png",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "../reports/stage3_attitude_comparison_20261026/failure_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "rgbnav/stage3_attitude.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "rgbnav/stage3_fast_mpc.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "rgbnav/stage3_fast_runtime.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "docs/r16_cleanup_plan.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "docs/r16_cleanup_receipt.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "docs/r16_finalization_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_resume/README.md",
+    "target": "docs/V76_ITERATIONS.md",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "../our_method/README.md",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "../our_method/final_selection.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "config/method.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "config/method_r16_startup_escape.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "config/method_r16_startup_observation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "config/method_r16_final.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "config/method_r16_startup_reverse.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "docs/V76_ITERATIONS.md",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "final_selection.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/test_v76_r16_three_stage_10_20261024/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/test_v76_r16_three_stage_10_20261024/README.md",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/continuous_policy.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/practical_navigator.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/startup_egress.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/startup_survey.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/startup_observation.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/motion_lease.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/startup_information.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/startup_route_edges.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/startup_route.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/startup_route_shortcuts.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/startup_escape_20261028_v12/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/startup_escape_20261028_v12/startup_escape_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/startup_escape_20261028_v12/remaining_127_diagnosis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/startup_route.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/startup_egress.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/startup_brake.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/startup_escape_20261028_v6/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/startup_escape_20261028_v6/startup_escape_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/startup_escape_20261028_v6/final_integrity_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/startup_map_observation_regression_20261027_v1/engineering_stop_reason.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/startup_map_observation_regression_20261027_v2/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/startup_map_observation_regression_20261027_v2/startup_observation_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/startup_map_observation_regression_20261027_v2/braking_failure_replay.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/startup_map_observation_regression_20261027_v2/certified_start_branch_replay.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "config/method_r16_startup_reverse.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/startup_reverse_regression_20261027_v1/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/startup_reverse_regression_20261027_v1/startup_reverse_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/startup_reverse_regression_20261027_v1/reverse_disabled_control_comparison.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/summary.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/full_test_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/final_integrity_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/dashboard_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/embedded_media_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/report_browser_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/relative_pose_servo_mpc_20261026_v1/Relative_Pose_Servo_MPC_Report.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/relative_pose_servo_mpc_20261026_v1/analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "outputs/relative_pose_servo_mpc_20261026_v1/protocol.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/relative_pose.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/terminal_refinement.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "../reports/slam_refinement_execution_20261026/SLAM_Refinement_Execution_Report.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/slam_handoff.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/feasible_terminal.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/admissible_terminal.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/staged_parking.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "../reports/staged_parking_mpc_20261026/Staged_Parking_MPC_Report.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "../reports/recoverable_parking_mpc_20261026/Recoverable_Parking_MPC_Report.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "../reports/recoverable_parking_mpc_20261026/task_000047_before_after.mp4",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "../reports/slam_terminal_case_study_20261026/SLAM_Terminal_Case_Study.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "../reports/goal_definition_audit_20261026/Goal_Definition_Audit.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/recoverable_parking.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "../reports/stage3_attitude_comparison_20261026/Stage3_Controller_Comparison.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "../reports/stage3_attitude_comparison_20261026/comparison_overview.png",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "../reports/stage3_attitude_comparison_20261026/failure_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/stage3_attitude.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/stage3_fast_mpc.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "rgbnav/stage3_fast_runtime.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "docs/r16_cleanup_plan.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "docs/r16_cleanup_receipt.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "docs/r16_finalization_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_information/README.md",
+    "target": "docs/V76_ITERATIONS.md",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "../our_method/README.md",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "../our_method/final_selection.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "config/method.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "config/method_r16_startup_escape.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "config/method_r16_startup_observation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "config/method_r16_final.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "config/method_r16_startup_reverse.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "docs/V76_ITERATIONS.md",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "final_selection.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/test_v76_r16_three_stage_10_20261024/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/test_v76_r16_three_stage_10_20261024/README.md",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/continuous_policy.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/practical_navigator.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/startup_egress.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/startup_survey.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/startup_observation.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/motion_lease.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/startup_information.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/startup_route_edges.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/startup_information_20261028_v1/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/startup_route.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/startup_route_shortcuts.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/startup_escape_20261028_v12/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/startup_escape_20261028_v12/startup_escape_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/startup_escape_20261028_v12/remaining_127_diagnosis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/startup_route.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/startup_egress.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/startup_brake.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/startup_escape_20261028_v6/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/startup_escape_20261028_v6/startup_escape_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/startup_escape_20261028_v6/final_integrity_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/startup_map_observation_regression_20261027_v1/engineering_stop_reason.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/startup_map_observation_regression_20261027_v2/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/startup_map_observation_regression_20261027_v2/startup_observation_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/startup_map_observation_regression_20261027_v2/braking_failure_replay.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/startup_map_observation_regression_20261027_v2/certified_start_branch_replay.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "config/method_r16_startup_reverse.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/startup_reverse_regression_20261027_v1/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/startup_reverse_regression_20261027_v1/startup_reverse_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/startup_reverse_regression_20261027_v1/reverse_disabled_control_comparison.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/summary.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/full_test_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/final_integrity_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/dashboard_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/embedded_media_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/test_v76_r16_full24_20261027_v2/report_browser_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/relative_pose_servo_mpc_20261026_v1/Relative_Pose_Servo_MPC_Report.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/relative_pose_servo_mpc_20261026_v1/analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "outputs/relative_pose_servo_mpc_20261026_v1/protocol.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/relative_pose.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/terminal_refinement.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "../reports/slam_refinement_execution_20261026/SLAM_Refinement_Execution_Report.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/slam_handoff.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/feasible_terminal.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/admissible_terminal.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/staged_parking.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "../reports/staged_parking_mpc_20261026/Staged_Parking_MPC_Report.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "../reports/recoverable_parking_mpc_20261026/Recoverable_Parking_MPC_Report.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "../reports/recoverable_parking_mpc_20261026/task_000047_before_after.mp4",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "../reports/slam_terminal_case_study_20261026/SLAM_Terminal_Case_Study.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "../reports/goal_definition_audit_20261026/Goal_Definition_Audit.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/recoverable_parking.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "../reports/stage3_attitude_comparison_20261026/Stage3_Controller_Comparison.html",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "../reports/stage3_attitude_comparison_20261026/comparison_overview.png",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "../reports/stage3_attitude_comparison_20261026/failure_analysis.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/stage3_attitude.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/stage3_fast_mpc.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "rgbnav/stage3_fast_runtime.py",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "docs/r16_cleanup_plan.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "docs/r16_cleanup_receipt.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "docs/r16_finalization_validation.json",
+    "exists": true
+  },
+  {
+    "document": "our_method_startup_commit/README.md",
+    "target": "docs/V76_ITERATIONS.md",
+    "exists": true
+  },
+  {
+    "document": "wam_nav/README.md",
+    "target": "../reports/wam_nav_20261026/WAM_Nav_Experiment_Report.html",
+    "exists": true
+  },
+  {
+    "document": "wam_nav/README.md",
+    "target": "../AGENTS.md",
+    "exists": true
+  },
+  {
+    "document": "wam_nav/README.md",
+    "target": "../our_method/docs/V8FINAL.md",
+    "exists": true
+  },
+  {
+    "document": "classroom_scene/NAVIGATION_CASES.md",
+    "target": "../our_method/docs/V8FINAL.md",
+    "exists": true
+  },
+  {
+    "document": "classroom_scene/NAVIGATION_CASES.md",
+    "target": "outputs/rgbd_testcases_20261029_v4/review_standalone.html",
+    "exists": true
+  },
+  {
+    "document": "classroom_scene/NAVIGATION_CASES.md",
+    "target": "outputs/rgbd_testcases_20261029_v4/index.html",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V8FINAL.md",
+    "target": "../final_selection.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V8FINAL.md",
+    "target": "../config/method.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V8FINAL.md",
+    "target": "../config/method_v8final.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V8FINAL.md",
+    "target": "../scripts/run_v8final.py",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V8FINAL.md",
+    "target": "v8final_validation_20261029.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V8FINAL.md",
+    "target": "v15_selection_20261028.json",
+    "exists": true
+  },
+  {
+    "document": "our_method/docs/V8FINAL.md",
+    "target": "../outputs/startup_information_20261028_v5/index.html",
+    "exists": true
+  }
+]

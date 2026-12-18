@@ -1,0 +1,14 @@
+{
+  "version": "rgbd-v5-semantic-memory",
+  "parent_release_sha256": "ac21caf4758971306b3ad05d1609f265d165fded698ec29ad3e5b45ab58af085",
+  "files": {
+    "__init__.py": "835162fe259c8a2d2e56b291ac06fb3e53743b85c91eeaa9e6f9f59ae6a1b637",
+    "inventory.py": "b0b42a915152fa46b65dbcf343ae3396cff00fa7b720493e4b2f3ab2b0091b99",
+    "memory.py": "4de06dfadb06570897b8b080ef193ed43ae8079dd90e886b52f9a1f34c669c3a",
+    "policy.py": "f3668908442afa9da4fbc2de0cd4fb74c0c87cc213caf3c9e861e04212cfddae",
+    "survey.json": "bc05246a9f14c4846fa3f03b5449e1abd906b4c9e0c7b369e8e73584392412e0",
+    "transport.py": "47b1a1c69847272ae9ca051c4dfe68b23eb7f737512221a0a7f1b247f2b45dc8",
+    "worker.py": "f847102aedb6a9d51bc196c378807cbaae7a21e4298861b9e4525898270b291f"
+  },
+  "launcher_sha256": "76cb15fb315ea405fc5d2e0e2ec56f0a69f797edc4e825ce1b9d5b77b6fc88a7"
+}

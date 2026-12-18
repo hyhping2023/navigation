@@ -1,0 +1,59 @@
+{
+  "scope": "advisory_live_snapshot_not_acceptance",
+  "remaining_payload_files_upper_snapshot": 1390,
+  "remaining_payload_dirs": 2583,
+  "largest": [
+    {
+      "experiment": "kitchen20_v4_operable_20261113_v14",
+      "remaining_payload_files_upper_snapshot": 960,
+      "remaining_payload_dirs": 62,
+      "extensions": {
+        ".npy": 960
+      }
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261113_v13_repeat_02",
+      "remaining_payload_files_upper_snapshot": 430,
+      "remaining_payload_dirs": 61,
+      "extensions": {
+        ".npy": 430
+      }
+    },
+    {
+      "experiment": "kitchen20_blackboard_nav_20261109_v1",
+      "remaining_payload_files_upper_snapshot": 0,
+      "remaining_payload_dirs": 0,
+      "extensions": {}
+    },
+    {
+      "experiment": "kitchen20_frontal_optimization_20261111",
+      "remaining_payload_files_upper_snapshot": 0,
+      "remaining_payload_dirs": 0,
+      "extensions": {}
+    },
+    {
+      "experiment": "kitchen20_nav5_20261108_v1",
+      "remaining_payload_files_upper_snapshot": 0,
+      "remaining_payload_dirs": 0,
+      "extensions": {}
+    },
+    {
+      "experiment": "kitchen20_nav5_20261108_v2",
+      "remaining_payload_files_upper_snapshot": 0,
+      "remaining_payload_dirs": 0,
+      "extensions": {}
+    },
+    {
+      "experiment": "kitchen20_semantic_inspection_20261109_v1",
+      "remaining_payload_files_upper_snapshot": 0,
+      "remaining_payload_dirs": 0,
+      "extensions": {}
+    },
+    {
+      "experiment": "kitchen20_sink_closeup_prompts_20261111_v1",
+      "remaining_payload_files_upper_snapshot": 0,
+      "remaining_payload_dirs": 0,
+      "extensions": {}
+    }
+  ]
+}

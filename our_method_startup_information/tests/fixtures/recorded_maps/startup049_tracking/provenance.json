@@ -1,0 +1,18 @@
+{
+  "source": "/data2/share/huangyehua/navigation/our_method/outputs/startup_escape_20261028_v4/workers/worker_01/policy_outputs/episode_001_microwave",
+  "source_frame": 56,
+  "source_time_s": 5.6,
+  "source_npz_sha256": "b11199f4d818b4eb81e453f2135510505867f198458d42f58818f314506e2257",
+  "source_manifest_sha256": "d3d2767cc2e6eed247ca2d2d8d30847d4d5f31fb53d11d5f1d4f41b98daba917",
+  "fixture_sha256": "bc9ca8ae69adf3c3e1b32f8894e730f03f48421886e2cdb4e7893bb4bd6a9601",
+  "source_view_times_s": [
+    5.6,
+    0.9,
+    2.2,
+    3.9,
+    4.4,
+    4.9
+  ],
+  "source_eligibility_verified_by": "r16_tools.replay.restore / RayReplay.context",
+  "control_inputs": "Original C1 map, C1 poses, validated source rays and previously planned path; no world/reference pose."
+}

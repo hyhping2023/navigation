@@ -1,0 +1,114 @@
+{
+  "scene_id": "three-room-kitchen-bathroom-restroom-v1",
+  "units": "m",
+  "size_xyz_m": [
+    12,
+    8,
+    2.8
+  ],
+  "wall_thickness_m": 0.12,
+  "rooms": [
+    {
+      "id": "kitchen",
+      "name": "厨房",
+      "bounds_xy": [
+        0,
+        0,
+        6,
+        8
+      ],
+      "fixtures": "existing kitchen furnishings in a new shell"
+    },
+    {
+      "id": "bathroom",
+      "name": "浴室",
+      "bounds_xy": [
+        8,
+        3.5,
+        12,
+        8
+      ],
+      "fixtures": "shower,vanity,towel rail; no toilet"
+    },
+    {
+      "id": "restroom",
+      "name": "厕所",
+      "bounds_xy": [
+        8,
+        0,
+        12,
+        3.5
+      ],
+      "fixtures": "toilet,small basin,paper holder"
+    }
+  ],
+  "corridor": {
+    "bounds_xy": [
+      6,
+      0,
+      8,
+      8
+    ],
+    "width_m": 2
+  },
+  "doors": [
+    {
+      "id": "kitchen_door",
+      "axis": "x",
+      "position": 6,
+      "opening": [
+        1.6,
+        2.8
+      ],
+      "clear_width_m": 1.2
+    },
+    {
+      "id": "bathroom_door",
+      "axis": "x",
+      "position": 8,
+      "opening": [
+        5.2,
+        6.4
+      ],
+      "clear_width_m": 1.2
+    },
+    {
+      "id": "restroom_door",
+      "axis": "x",
+      "position": 8,
+      "opening": [
+        1.3,
+        2.5
+      ],
+      "clear_width_m": 1.2
+    }
+  ],
+  "door_height_m": 2.2,
+  "spawn_se2": [
+    7,
+    0.9,
+    1.5707963267948966
+  ],
+  "review_points": {
+    "kitchen": [
+      3.3,
+      3.7
+    ],
+    "bathroom": [
+      9.4,
+      5.8
+    ],
+    "restroom": [
+      9.4,
+      1.9
+    ]
+  },
+  "footprint_xy_m": [
+    -0.2985,
+    -0.2375,
+    0.2775,
+    0.2375
+  ],
+  "inspection_margin_m": 0.04,
+  "note": "Independent authored environment. Layout/source coordinates are for setup and scene checking, not navigation policy inputs. No robot or lidar is spawned by the environment stage."
+}

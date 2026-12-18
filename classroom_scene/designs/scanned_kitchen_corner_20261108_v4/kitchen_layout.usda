@@ -1,0 +1,170 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Xform "KitchenRoomFrame"
+    {
+        matrix4d xformOp:transform = ( (0.9949846319445196, -0.1000279070771196, 0, 0), (0.1000279070771196, 0.9949846319445196, -0, 0), (0, 0, 1, 0), (-1.8744546313021422, -2.8397445122695197, 0, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+
+        def Xform "KitchenCorner" (
+            prepend references = @previous_workstations_static.usda@</World>
+        )
+        {
+            float xformOp:rotateZ = 180
+            double3 xformOp:translate = (3.17, 6.25, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+    }
+
+    over "ClassroomAxis"
+    {
+        over "Classroom"
+        {
+            over "Classroom_scan_aligned"
+            {
+                over "Lighting_row_1___emitter_1_001"
+                {
+                    over "Lighting_row_1___emitter_1_001"
+                    {
+                        custom float inputs:exposure = 6
+                    }
+                }
+
+                over "Lighting_row_2___emitter_5_001"
+                {
+                    over "Lighting_row_2___emitter_5_001"
+                    {
+                        custom float inputs:exposure = 6
+                    }
+                }
+
+                over "Lighting_row_3___emitter_1_001"
+                {
+                    over "Lighting_row_3___emitter_1_001"
+                    {
+                        custom float inputs:exposure = 6
+                    }
+                }
+
+                over "Lighting_row_3___emitter_2_001"
+                {
+                    over "Lighting_row_3___emitter_2_001"
+                    {
+                        custom float inputs:exposure = 6
+                    }
+                }
+
+                over "Lighting_row_2___emitter_1_001"
+                {
+                    over "Lighting_row_2___emitter_1_001"
+                    {
+                        custom float inputs:exposure = 6
+                    }
+                }
+
+                over "Lighting_row_1___emitter_5_001"
+                {
+                    over "Lighting_row_1___emitter_5_001"
+                    {
+                        custom float inputs:exposure = 6
+                    }
+                }
+
+                over "Lighting_row_2___emitter_4_001"
+                {
+                    over "Lighting_row_2___emitter_4_001"
+                    {
+                        custom float inputs:exposure = 6
+                    }
+                }
+
+                over "Lighting_row_2___emitter_3_001"
+                {
+                    over "Lighting_row_2___emitter_3_001"
+                    {
+                        custom float inputs:exposure = 6
+                    }
+                }
+
+                over "Lighting_row_3___emitter_3_001"
+                {
+                    over "Lighting_row_3___emitter_3_001"
+                    {
+                        custom float inputs:exposure = 6
+                    }
+                }
+
+                over "Lighting_row_2___emitter_7_001"
+                {
+                    over "Lighting_row_2___emitter_7_001"
+                    {
+                        custom float inputs:exposure = 6
+                    }
+                }
+
+                over "Lighting_row_1___emitter_2_001"
+                {
+                    over "Lighting_row_1___emitter_2_001"
+                    {
+                        custom float inputs:exposure = 6
+                    }
+                }
+
+                over "Lighting_row_1___emitter_4_001"
+                {
+                    over "Lighting_row_1___emitter_4_001"
+                    {
+                        custom float inputs:exposure = 6
+                    }
+                }
+
+                over "Lighting_row_2___emitter_2_001"
+                {
+                    over "Lighting_row_2___emitter_2_001"
+                    {
+                        custom float inputs:exposure = 6
+                    }
+                }
+
+                over "Lighting_row_1___emitter_3_001"
+                {
+                    over "Lighting_row_1___emitter_3_001"
+                    {
+                        custom float inputs:exposure = 6
+                    }
+                }
+
+                over "Lighting_row_1___emitter_6_001"
+                {
+                    over "Lighting_row_1___emitter_6_001"
+                    {
+                        custom float inputs:exposure = 6
+                    }
+                }
+
+                over "Lighting_row_1___emitter_7_001"
+                {
+                    over "Lighting_row_1___emitter_7_001"
+                    {
+                        custom float inputs:exposure = 6
+                    }
+                }
+
+                over "Lighting_row_2___emitter_6_001"
+                {
+                    over "Lighting_row_2___emitter_6_001"
+                    {
+                        custom float inputs:exposure = 6
+                    }
+                }
+            }
+        }
+    }
+}
+

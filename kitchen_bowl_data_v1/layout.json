@@ -1,0 +1,52 @@
+{
+  "units": "m",
+  "frame": "kitchen-layout",
+  "coordinate_frame": {
+    "name": "kitchen-layout",
+    "description": "Same room-local frame as classroom_scene/maps/scanned_kitchen_v1/layout.json: +x toward the door wall, +y away from the blackboard, +z up.",
+    "units": "m",
+    "origin_world_m": [
+      -1.8744546313021422,
+      -2.8397445122695197,
+      0.0
+    ],
+    "ex": [
+      0.9949846319445196,
+      -0.1000279070771196,
+      0.0
+    ],
+    "ey": [
+      0.1000279070771196,
+      0.9949846319445196,
+      0.0
+    ],
+    "yaw_deg": -5.740777492523193
+  },
+  "fruit_area": {"center_xy_m": [0.87, 2.15], "size_xy_m": [0.26, 0.6027]},
+  "table_top": 0.75,
+  "robot_dock": {"xy": [2.08, 1.705], "yaw_deg": -95},
+  "cutting_board_origin": [1.19, 0.782, 0.752],
+  "prep_dock": {"xy": [1.54, 1.44], "yaw_deg": -90},
+  "instances": [
+    ["Stove","cookware","Stove",[0.88,1.66,0.75],90],
+    ["Pot","cookware","Pot",[0.876,1.614,0.851],90],
+    ["WaterBowl","water_bowl","WaterBowl",[1.13,1.86,0.750],0],
+    ["Fridge","fridge","Fridge",[1.96,0.905,0.75],0],
+    ["TomatoLeft","produce","Tomato",[1.893,0.985,0.895],17],
+    ["TomatoRight","produce","Tomato",[2.027,0.985,0.895],-23],
+    ["Apple","produce","Apple",[0.844,2.082,0.75],12],
+    ["Pear","produce","Pear",[0.896,2.218,0.75],-38],
+    ["Plate","tableware","Plate",[1.565,0.932,0.750],0],
+    ["WashBasin","tableware","WashBasin",[1.565,0.932,0.7533],0],
+    ["BowlLarge","tableware","BowlLarge",[1.565,0.932,0.7575],0],
+    ["BowlSmall","tableware","BowlSmall",[1.565,0.932,0.7790],0],
+    ["Dicer","dicer","Dicer",[1.218,0.954,0.777],0],
+    ["SeasoningTray","seasonings","SeasoningTray",[1.105,2.140,0.750],0],
+    ["SaltShaker","seasonings","SaltShaker",[1.105,2.055,0.756],0],
+    ["SugarJar","seasonings","SugarJar",[1.105,2.198,0.756],0],
+    ["SugarLid","seasonings","SugarLid",[1.105,2.198,0.806],0],
+    ["SugarCube1","seasonings","SugarCube",[1.105,2.171,0.7725],0],
+    ["SugarCube2","seasonings","SugarCube",[1.079,2.214,0.7725],0],
+    ["SugarCube3","seasonings","SugarCube",[1.131,2.214,0.7725],0]
+  ]
+}

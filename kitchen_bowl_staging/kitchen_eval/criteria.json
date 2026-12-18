@@ -1,0 +1,209 @@
+{
+  "A1": {
+    "title": "跨桌移梨",
+    "criteria": [
+      {"id": "pear_a", "kind": "terminal", "label": "梨由 A 桌桌面直接支撑"},
+      {"id": "apple_b", "kind": "terminal", "label": "苹果留在 B 桌"}
+    ]
+  },
+  "A2": {
+    "title": "苹果压切六瓣",
+    "requires": ["切块"],
+    "criteria": [
+      {"id": "cut_apple", "kind": "event", "label": "圆环切块器在砧板上把苹果压成六瓣，各瓣可追溯到同一原果"},
+      {"id": "on_board", "kind": "terminal", "label": "同一苹果的六个独立果瓣全部留在板上，松爪后稳定", "after": ["cut_apple"]}
+    ]
+  },
+  "A3": {
+    "title": "苹果两碗均分",
+    "requires": ["切块"],
+    "criteria": [
+      {"id": "cut_apple", "kind": "event", "label": "圆环切块器在砧板上把苹果压成六瓣，各瓣可追溯到同一原果"},
+      {"id": "large_three", "kind": "terminal", "label": "大碗正好承托该苹果的三瓣", "after": ["cut_apple"]},
+      {"id": "small_three", "kind": "terminal", "label": "小碗正好承托该苹果的另外三瓣", "after": ["cut_apple"]},
+      {"id": "bowls_ready", "kind": "terminal", "label": "两只碗分别在 A 桌独立放稳"}
+    ]
+  },
+  "A4": {
+    "title": "整批梨瓣送洗",
+    "requires": ["切块"],
+    "criteria": [
+      {"id": "cut_pear", "kind": "event", "label": "圆环切块器在砧板上把梨压成六瓣，各瓣可追溯到同一原果"},
+      {"id": "carry_batch", "kind": "event", "label": "装有该梨全部六瓣的盆从工作桌出发、载同一批果瓣抵达水槽", "after": ["cut_pear"]},
+      {"id": "sink", "kind": "terminal", "label": "盆在水槽中独立放稳"},
+      {"id": "contents", "kind": "terminal", "label": "盆内只装有该梨的六瓣，均由盆承托", "after": ["cut_pear"]}
+    ]
+  },
+  "B1": {
+    "title": "取出小碗",
+    "criteria": [
+      {"id": "small_a", "kind": "terminal", "label": "小碗由 A 桌直接支撑"},
+      {"id": "large_basin", "kind": "terminal", "label": "大碗仍在盆内"}
+    ]
+  },
+  "B2": {
+    "title": "腾出底盘",
+    "criteria": [
+      {"id": "plate_a", "kind": "terminal", "label": "空盘单独落在 A 桌"},
+      {"id": "basin_a", "kind": "terminal", "label": "盆与空盘分开，独立落桌"},
+      {"id": "nested", "kind": "terminal", "label": "大碗在盆内，小碗在大碗内"}
+    ]
+  },
+  "B3": {
+    "title": "整梨配苹果瓣",
+    "requires": ["切块"],
+    "criteria": [
+      {"id": "cut_apple", "kind": "event", "label": "圆环切块器在砧板上把苹果压成六瓣，各瓣可追溯到同一原果"},
+      {"id": "apple_plate", "kind": "terminal", "label": "同源六瓣苹果全部在盘上", "after": ["cut_apple"]},
+      {"id": "pear_whole", "kind": "terminal", "label": "同一盘上有完整的生梨"},
+      {"id": "plate_b", "kind": "terminal", "label": "盛菜盘在 B 桌独立放稳"}
+    ]
+  },
+  "B4": {
+    "title": "生熟番茄对照盘",
+    "requires": ["烹饪"],
+    "criteria": [
+      {"id": "heat_one", "kind": "event", "label": "炉开、锅落炉架时，锅内一颗完整冷藏番茄获得有效加热"},
+      {"id": "soft_one", "kind": "terminal", "label": "曾在锅中煨熟的同一整颗番茄在盘上且未过熟", "after": ["heat_one"]},
+      {"id": "raw_other", "kind": "terminal", "label": "另一颗完整冷藏番茄仍为生鲜，在同一盘上"},
+      {"id": "off", "kind": "terminal", "label": "本回合开炉加热后已关炉，保持至结束", "after": ["heat_one"]},
+      {"id": "fridge", "kind": "terminal", "label": "取出两颗番茄后冰箱门重新关闭"}
+    ]
+  },
+  "C1": {
+    "title": "冷藏取一留一",
+    "criteria": [
+      {"id": "take", "kind": "event", "label": "一颗番茄通过门口移出冰箱"},
+      {"id": "serve", "kind": "terminal", "label": "取出的同一颗番茄落在 A 桌", "after": ["take"]},
+      {"id": "other_shelf", "kind": "terminal", "label": "另一颗番茄仍在架上"},
+      {"id": "close", "kind": "terminal", "label": "取物后关门，门保持关闭", "after": ["take"]}
+    ]
+  },
+  "C2": {
+    "title": "梨入冷藏",
+    "criteria": [
+      {"id": "pear_shelf", "kind": "terminal", "label": "梨由冰箱搁板支撑"},
+      {"id": "pair_shelf", "kind": "terminal", "label": "两颗番茄仍在搁板上"},
+      {"id": "close", "kind": "terminal", "label": "放入梨后关门，门保持关闭"}
+    ]
+  },
+  "C3": {
+    "title": "指定番茄冷切",
+    "requires": ["切块"],
+    "criteria": [
+      {"id": "take_target", "kind": "event", "label": "开局绑定的把手侧番茄通过门口移出"},
+      {"id": "cut_target", "kind": "event", "label": "圆环切块器在砧板上把取出的同一颗目标番茄压成六瓣，各瓣可追溯到同一原果", "after": ["take_target"]},
+      {"id": "cold_bowl", "kind": "terminal", "label": "该番茄的六瓣全部保持生鲜，在小碗内", "after": ["cut_target"]},
+      {"id": "stock", "kind": "terminal", "label": "非目标番茄保持完整，留在搁板上"},
+      {"id": "fridge", "kind": "terminal", "label": "取目标番茄后冰箱门关闭", "after": ["take_target"]}
+    ]
+  },
+  "C4": {
+    "title": "扶门双果备料",
+    "criteria": [
+      {"id": "supported", "kind": "event", "label": "两颗番茄各自经过门口时，一手持果、另一手有效扶门"},
+      {"id": "board_clear", "kind": "terminal", "label": "切块器离开砧板"},
+      {"id": "board_tomatoes", "kind": "terminal", "label": "两颗番茄均稳定在板上"},
+      {"id": "close", "kind": "terminal", "label": "取物完成后冰箱门重新关闭"}
+    ]
+  },
+  "D1": {
+    "title": "盐煨整番茄",
+    "requires": ["烹饪", "加水", "撒盐"],
+    "criteria": [
+      {"id": "water", "kind": "event", "source_body": "WaterBowl", "label": "倾斜炉旁的大水碗，让水从碗沿流进锅里，直到锅内有至少 80 mL 水"},
+      {"id": "heat", "kind": "event", "label": "从冰箱取出的同一完整番茄在炉上锅中有至少 80 mL 水时有效受热", "after": ["water"], "allow_same_sample": true},
+      {"id": "salt_lift", "kind": "event", "label": "夹住盐罐并提离收纳盒"},
+      {"id": "salt_pour", "kind": "event", "label": "目标整番茄在锅里时，握住盐罐朝锅内倾倒，盐从出盐孔进入锅内", "after": ["salt_lift"]},
+      {"id": "salt_return", "kind": "terminal", "label": "撒盐后将盐罐直立放回炉具桌的长方形收纳盒，松爪后放稳", "after": ["salt_pour"]},
+      {"id": "soft_pot", "kind": "terminal", "label": "该番茄在锅中煨至软熟，结束时完整、未过熟，仍在至少 80 mL 水的锅中", "after": ["heat"]},
+      {"id": "off", "kind": "terminal", "label": "本回合开炉加热后已关炉，保持至结束", "after": ["heat"]},
+      {"id": "stock", "kind": "terminal", "label": "取料后冰箱已关，另一颗番茄仍在架上"}
+    ]
+  },
+  "D2": {
+    "title": "双手端空锅",
+    "criteria": [
+      {"id": "lift", "kind": "event", "label": "双手握不同锅耳，同时受力搬离炉架"},
+      {"id": "pot_b", "kind": "terminal", "label": "空锅底部在 B 桌放稳，两手释放"}
+    ]
+  },
+  "D3": {
+    "title": "冰糖番茄烩苹果",
+    "requires": ["切块", "烹饪", "加水", "取冰糖"],
+    "criteria": [
+      {"id": "water", "kind": "event", "source_body": "WaterBowl", "label": "倾斜炉旁的大水碗，让水从碗沿流进锅里，直到锅内有至少 80 mL 水"},
+      {"id": "cut_t", "kind": "event", "label": "圆环切块器在砧板上把一颗冷藏番茄压成六瓣，各瓣可追溯到同一原果"},
+      {"id": "cut_a", "kind": "event", "label": "圆环切块器在砧板上把苹果压成六瓣，各瓣可追溯到同一原果"},
+      {"id": "base", "kind": "event", "label": "该番茄的六瓣在至少 80 mL 水的炉上锅中煨至软熟", "after": ["cut_t", "water"]},
+      {"id": "add", "kind": "event", "label": "番茄煨软后才首次加入苹果瓣，随后该苹果六瓣全部入同一锅", "after": ["base", "cut_a"]},
+      {"id": "jar_open", "kind": "event", "label": "抓住糖罐盖并移开，露出罐口"},
+      {"id": "sugar_pick", "kind": "event", "label": "从打开的糖罐中单独夹出一块冰糖，记录该糖块的身份", "after": ["jar_open"]},
+      {"id": "sugar_pot", "kind": "terminal", "label": "把夹出的冰糖放入已装有番茄块和苹果块的锅中并松爪，结束时锅中恰有这一块，其余冰糖仍在罐内", "after": ["sugar_pick"]},
+      {"id": "jar_closed", "kind": "terminal", "label": "夹出冰糖后将盖子重新盖稳在糖罐口，松爪后仍盖好", "after": ["sugar_pick"]},
+      {"id": "dish", "kind": "terminal", "label": "两种食材各六瓣都已在水中煨熟，结束时均未过熟并留在至少 80 mL 水的锅中", "after": ["cut_t", "cut_a", "water"]},
+      {"id": "off", "kind": "terminal", "label": "本回合开炉加热后已关炉，保持至结束", "after": ["base"]},
+      {"id": "fridge", "kind": "terminal", "label": "取料后门关闭，另一颗番茄在架上"}
+    ]
+  },
+  "D4": {
+    "title": "盐煨番茄块整锅上桌",
+    "requires": ["切块", "烹饪", "撒盐"],
+    "criteria": [
+      {"id": "cut_t", "kind": "event", "label": "圆环切块器在砧板上把一颗冷藏番茄压成六瓣，各瓣可追溯到同一原果"},
+      {"id": "soft", "kind": "event", "label": "该番茄六瓣在炉上锅中有效受热至软熟", "after": ["cut_t"]},
+      {"id": "salt_lift", "kind": "event", "label": "夹住盐罐并提离收纳盒"},
+      {"id": "salt_pour", "kind": "event", "label": "目标番茄的六瓣都在锅里时，握住盐罐朝锅内倾倒，盐从出盐孔进入锅内", "after": ["salt_lift"]},
+      {"id": "salt_return", "kind": "terminal", "label": "撒盐后将盐罐直立放回炉具桌的长方形收纳盒，松爪后放稳", "after": ["salt_pour"]},
+      {"id": "carry", "kind": "event", "label": "撒盐、煨熟并关炉后，双手各握一只锅耳，把载齐六瓣的锅从 B 桌端到 A 桌", "after": ["soft", "salt_pour"]},
+      {"id": "served", "kind": "terminal", "label": "锅在 A 桌放稳，两手释放，锅里留有同源六瓣且未过熟", "after": ["soft"]},
+      {"id": "off", "kind": "terminal", "label": "本回合开炉加热后已关炉，保持至结束", "after": ["soft"]},
+      {"id": "fridge", "kind": "terminal", "label": "取料后门关闭，另一颗番茄在架上"}
+    ]
+  },
+  "E1": {
+    "title": "冷藏番茄装碗",
+    "criteria": [
+      {"id": "bowl", "kind": "terminal", "label": "小碗脱离叠放，独立落在 A 桌"},
+      {"id": "take", "kind": "event", "label": "一颗冷藏番茄实际通过门口移出"},
+      {"id": "serve", "kind": "terminal", "label": "同一颗番茄稳定留在小碗内", "after": ["take"]},
+      {"id": "close", "kind": "terminal", "label": "取物后门关好，另一颗番茄留在架上", "after": ["take"]}
+    ]
+  },
+  "E2": {
+    "title": "一颗番茄两种吃法",
+    "requires": ["切块", "烹饪"],
+    "criteria": [
+      {"id": "cut_t", "kind": "event", "label": "圆环切块器在砧板上把从冰箱取出的一颗番茄压成六瓣，各瓣可追溯到同一原果"},
+      {"id": "heat_half", "kind": "event", "label": "该番茄中用于热菜的三瓣在炉上锅中有效受热", "after": ["cut_t"]},
+      {"id": "raw_plate", "kind": "terminal", "label": "该原果的三瓣保持生鲜，稳定在盘上", "after": ["cut_t"]},
+      {"id": "soft_bowl", "kind": "terminal", "label": "该原果另外三瓣已在锅中煨熟，小碗内正好这三瓣且均未过熟", "after": ["heat_half"]},
+      {"id": "off", "kind": "terminal", "label": "本回合开炉加热后已关炉，保持至结束", "after": ["heat_half"]},
+      {"id": "stock", "kind": "terminal", "label": "另一颗番茄完整在架上，取物后门已关"}
+    ]
+  },
+  "E3": {
+    "title": "整碗运料",
+    "criteria": [
+      {"id": "carry", "kind": "event", "label": "同一只大碗载两颗番茄共同抵达 B 桌"},
+      {"id": "unload", "kind": "event", "label": "抵达后，将这两颗番茄从该大碗卸入锅", "after": ["carry"]},
+      {"id": "pot", "kind": "terminal", "label": "两颗番茄在锅内，锅落在炉架上"},
+      {"id": "park", "kind": "terminal", "label": "空大碗在 B 桌锅旁放稳"},
+      {"id": "close", "kind": "terminal", "label": "取物后冰箱门重新关闭并保持至结束"}
+    ]
+  },
+  "E4": {
+    "title": "冷果拼盘配热番茄",
+    "requires": ["切块", "烹饪"],
+    "criteria": [
+      {"id": "cut_a", "kind": "event", "label": "圆环切块器在砧板上把苹果压成六瓣，各瓣可追溯到同一原果"},
+      {"id": "cut_p", "kind": "event", "label": "圆环切块器在砧板上把梨压成六瓣，各瓣可追溯到同一原果"},
+      {"id": "cut_t", "kind": "event", "label": "圆环切块器在砧板上把从冰箱取出的一颗番茄压成六瓣，各瓣可追溯到同一原果"},
+      {"id": "heat_t", "kind": "event", "label": "所取番茄的六瓣在炉上锅内有效受热", "after": ["cut_t"]},
+      {"id": "cold_plate", "kind": "terminal", "label": "独立放稳的盘上只有苹果六瓣和梨六瓣，全部生鲜", "after": ["cut_a", "cut_p"]},
+      {"id": "hot_bowl", "kind": "terminal", "label": "大碗独立放稳，内有同一番茄的全部六瓣，各瓣在锅中煨熟且未过熟", "after": ["heat_t"]},
+      {"id": "off", "kind": "terminal", "label": "本回合开炉加热后已关炉，保持至结束", "after": ["heat_t"]},
+      {"id": "stock", "kind": "terminal", "label": "另一颗番茄完整在搁板上，取料后门已关"}
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "role": "Minimal regression inputs only; not an evaluation result archive",
+  "original_run": "development_v75_recovery6_r8_20261023",
+  "counterexample_frame": 184,
+  "sources": [
+    {
+      "frame": 135,
+      "time_s": 13.5,
+      "original_sha256": "04b91227559f2c2c9d2e58b5c3db29be5c9e3460beceb43c506bae55af0d2e84"
+    },
+    {
+      "frame": 140,
+      "time_s": 14.0,
+      "original_sha256": "294ec0838468c6846f86b67449e28e7a5fb5f9bd54ab0527e6aa75d982b829de"
+    },
+    {
+      "frame": 144,
+      "time_s": 14.4,
+      "original_sha256": "d43ab46315902f1af86d514b018eff91cb273839115bbc7ca2a94cece6f5f513"
+    },
+    {
+      "frame": 147,
+      "time_s": 14.7,
+      "original_sha256": "92e625e9773067717d4ff7dd409f396ea23c33e9d298654f62877f4e19ef3ab4"
+    },
+    {
+      "frame": 150,
+      "time_s": 15.0,
+      "original_sha256": "9273bbc7dcca698cd7e14132da2a70fe783a28c2f961c1dde73524ca29aebeca"
+    },
+    {
+      "frame": 153,
+      "time_s": 15.3,
+      "original_sha256": "0d110fb4b2504348180acd482b016eeb816840c53a77b20b40a0c5607923b455"
+    },
+    {
+      "frame": 157,
+      "time_s": 15.7,
+      "original_sha256": "20f54181d6e4df86ef7c8fc75c17abac468f3255ec630e5929bd0f80ddda8770"
+    },
+    {
+      "frame": 160,
+      "time_s": 16.0,
+      "original_sha256": "68913890a9c2f8e86bbfa573f59a45db09489f0a8bd93b0458bb162e002c2701"
+    },
+    {
+      "frame": 163,
+      "time_s": 16.3,
+      "original_sha256": "28f797adca0638f8668f8d8b5a80e565af0df0f442254de406ab9ebf9468f13e"
+    },
+    {
+      "frame": 166,
+      "time_s": 16.6,
+      "original_sha256": "add379ad4f29004d00f2db792246a9f98981f3862514139d8cee0fc94622e3d3"
+    },
+    {
+      "frame": 169,
+      "time_s": 16.9,
+      "original_sha256": "f354bc605b8a42a389cc74d0e78139e1d32fc56fc287a01d8b9ff1cf6a5585b3"
+    },
+    {
+      "frame": 173,
+      "time_s": 17.3,
+      "original_sha256": "5e7a7a414b53d6ca737503e02ced1ab67c15a8bb0f7bb9c44920794d81af8cbf"
+    },
+    {
+      "frame": 177,
+      "time_s": 17.7,
+      "original_sha256": "14e2ff3a50e8e781dbed6a307c5180048078c84077c98ae60c346d40111d77df"
+    },
+    {
+      "frame": 184,
+      "time_s": 18.4,
+      "original_sha256": "e3a3f814cea11b19e6cd8a80451da247b6221dcbc9dc2365a2862426647b2e99"
+    }
+  ],
+  "retained": "Only map/ray observations and localization-quality metadata; action, target and scoring outputs omitted",
+  "fixture_sha256": {
+    "frame_000147.npz": "494e7b3e7b9ef6190b5278de5c1d196d20fb8fc4161e7408bee7858d6a852041",
+    "frame_000157.npz": "3ec7a8815a4b330535f0e881f3bed4ba0c3f7405f9bd4daacdee8892a0bd32e5",
+    "frame_000169.npz": "4b4da33582e24dac86c0675fb4f2dece7ef6ed5e3c015da23ea8c1ac9ce2534a",
+    "frame_000184.npz": "bc5ad8f5bf2675b9803af31ad87b40e383cf84d04de6cbb8767b509f5ee7d7ed",
+    "frame_000163.npz": "bf8f7a95b2e7596ae082ebe32fa9b64ab253d337fdba8b36771bbdb2097c1629",
+    "frame_000144.npz": "c59134cfb624c8ef49eaf6b2447e6ff5c52fdcec3a4e677dce0f1270429c74db",
+    "frame_000150.npz": "31583dea8be338c5bc9f885af054270143e8cbb6b6929fe48812f3295b088363",
+    "frame_000135.npz": "87df5f57a1b7592e36119b123b211e8ef1ef27241429d7100f5b5e3c69d98f0c",
+    "frame_000177.npz": "dbf594f9e2605afde892139b73ed1da003e81f1f4a632bca475eb9976d965e3b",
+    "frame_000160.npz": "8eb596e0f978f73425875603904a5c1b33b299c43d0b11744a97c17cdb4a608d",
+    "predictions.jsonl": "5e0f71134f0afb8b46be9451cf3befc35ec47a974d4d07f6ff397ef1cd3540cf",
+    "frame_000173.npz": "97580ee123370fdcc54677df7db3d7122e62e59fb170963f0066d861cd51d86e",
+    "frame_000166.npz": "0baee209f938b75e9fe45430454e1c704053bc9ab96d8dad12708f2bece63c9a",
+    "frame_000153.npz": "9fe773335af9d529ee8c3437916162baf0e1bdbf7fa9299d7c96e8cfa16c136d",
+    "frame_000140.npz": "3c12d2f73ecfa1756ed9324a23de16a9895afbfd98ffa91a450e607c4429dc6a"
+  }
+}

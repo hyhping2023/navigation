@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": {
+    "old_actual_evaluation_unchanged": true,
+    "old_navigation_counters_unchanged": true,
+    "compatibility_depth_registry_unchanged": true,
+    "radar_release_unchanged": true
+  }
+}

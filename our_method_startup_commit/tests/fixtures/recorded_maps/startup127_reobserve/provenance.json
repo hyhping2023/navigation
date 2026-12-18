@@ -1,0 +1,16 @@
+{
+  "source": "/data2/share/huangyehua/navigation/our_method/outputs/startup_escape_20261028_v6/policy_outputs/episode_003_sink",
+  "source_frame": 74,
+  "source_time_s": 7.4,
+  "source_npz_sha256": "1b68ab151657b1f410ec76c85ac59346d7419edb844fea4d6fe2bfe15ec7f766",
+  "source_manifest_sha256": "bf9789360406a7c1cc15f51a64e3e1d0b9755d188e9f797d252ec6dd4f694388",
+  "fixture_sha256": "94c87b8afc187ad46b3c7ad9e32fcaccebe9ca7a8abd921c08f33306cbca8971",
+  "source_view_times_s": [
+    7.4,
+    2.6,
+    2.9,
+    3.4
+  ],
+  "source_eligibility_verified_by": "r16_tools.replay.restore / RayReplay.context",
+  "control_inputs": "Original C1 map, estimated pose and source rays; no world/reference pose."
+}

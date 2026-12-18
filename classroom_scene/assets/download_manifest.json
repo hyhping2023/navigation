@@ -1,0 +1,877 @@
+{
+  "created_utc": "2026-10-28T15:34:19.558292+00:00",
+  "packages": [
+    {
+      "repo": "PalatialSim/palatial-nv-asset-library",
+      "revision": "69a87329036cec0440403351c12230970c4e67d8",
+      "asset": "D00201",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/.metadata/D00201_benchmark.json",
+          "path": "assets/palatial/D00201/.metadata/D00201_benchmark.json",
+          "bytes": 74111,
+          "sha256": "56bad9de8ba11f4f7f2dad5dbac78a75d00098569eb894a47dee4f395647127f"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/.metadata/D00201_validation.json",
+          "path": "assets/palatial/D00201/.metadata/D00201_validation.json",
+          "bytes": 6980,
+          "sha256": "30ca46837bbbddeb782c031bad60a09fe1ccf5a037977868c900600b434814a4"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/.metadata/com.nvidia.simready.conformance.Package@1.0.0.json",
+          "path": "assets/palatial/D00201/.metadata/com.nvidia.simready.conformance.Package@1.0.0.json",
+          "bytes": 763,
+          "sha256": "2e4650a18044ad252c61d7113c27610b91bcb0f08a8c1e4d0c2a042eb7a9500c"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/.metadata/com.nvidia.simready.packaging.bom.json",
+          "path": "assets/palatial/D00201/.metadata/com.nvidia.simready.packaging.bom.json",
+          "bytes": 32285,
+          "sha256": "d64753ce405536c05bf30b36ee731465d8310e28d47de638c277da3f47885687"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/com.nvidia.simready.packaging.json",
+          "path": "assets/palatial/D00201/com.nvidia.simready.packaging.json",
+          "bytes": 929,
+          "sha256": "c39b88c46f981495cc5c3a92ec723198121e5b085443de767e9012a9c1fb7858"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/D00201.usd",
+          "path": "assets/palatial/D00201/simready_usd/D00201.usd",
+          "bytes": 1248077,
+          "sha256": "eece2456780ffad2077bddc7b7ff7f95f311a85000deb2f35f6efb69fad465b5"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/base_feet_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/base_feet_basecolor.png",
+          "bytes": 2024,
+          "sha256": "b1473b58a9a689ddfb2bfec6142d8f79239f1bbc7ceebdabf269172df6991be0"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/base_feet_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/base_feet_metallic.png",
+          "bytes": 1120,
+          "sha256": "ab5140637b7f6192e92fac400e32e957c8a7b1682cddd128e96e0bfbaef50639"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/base_feet_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/base_feet_normal.png",
+          "bytes": 29449,
+          "sha256": "55374bcf47e3df6d9fe85e2e8d790a123cd50cd177ecb0782938b71d7bd16327"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/base_feet_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/base_feet_roughness.png",
+          "bytes": 2024,
+          "sha256": "3fb2bd4e2d4fde1aae4d50dcb7fe58757ceb023562fc4e44ecef1315f6aae614"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/cabinet_shell_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/cabinet_shell_basecolor.png",
+          "bytes": 64964,
+          "sha256": "793644a25e652b9674b0a416ec5b3e5e41d8322260357012807c34c37017abb4"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/cabinet_shell_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/cabinet_shell_metallic.png",
+          "bytes": 55235,
+          "sha256": "5630edf42913f842e57308503a7e0977e721d09027a12c453b8878c22108cd37"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/cabinet_shell_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/cabinet_shell_normal.png",
+          "bytes": 190274,
+          "sha256": "ab3f25671029fa695d8ef768cfaa4e45529b963dcc8de164b0a139aa9075a00c"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/cabinet_shell_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/cabinet_shell_roughness.png",
+          "bytes": 64949,
+          "sha256": "216cf0b5e7a711d5b6dcf2376e8b86d8ff0ce6a2b140fac3d77acc4fd7e17d31"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_gasket_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_gasket_basecolor.png",
+          "bytes": 5952,
+          "sha256": "b6d978fc743e7755b4dce7f507ee3e99614c6525e3b7a618dda2284d8ee55b21"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_gasket_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_gasket_metallic.png",
+          "bytes": 3693,
+          "sha256": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_gasket_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_gasket_normal.png",
+          "bytes": 55839,
+          "sha256": "8e0d6349248972ef910cf2cc4de2b302914f1b0a7a5e04d7a06ac66c88237a9f"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_gasket_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_gasket_roughness.png",
+          "bytes": 5945,
+          "sha256": "904986939500bd90d493454100af6bc56a7c9d6439093bfaf20ea2c14003aee2"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_handle_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_handle_basecolor.png",
+          "bytes": 1985,
+          "sha256": "6617a987f92006b67cabd5f32c2f5022ab634eb882db65aa71ec4e4651f32c0e"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_handle_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_handle_metallic.png",
+          "bytes": 1120,
+          "sha256": "ab5140637b7f6192e92fac400e32e957c8a7b1682cddd128e96e0bfbaef50639"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_handle_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_handle_normal.png",
+          "bytes": 2572,
+          "sha256": "88a41fb77be73facbc972e53ea20a54b64313318211a6ed4dac7374a3acbf740"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_handle_post_bottom_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_handle_post_bottom_basecolor.png",
+          "bytes": 2207,
+          "sha256": "59522b00aa595444bce0f631812f567a0bd24a08be6c43da1915b249320a1f09"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_handle_post_bottom_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_handle_post_bottom_metallic.png",
+          "bytes": 1120,
+          "sha256": "ab5140637b7f6192e92fac400e32e957c8a7b1682cddd128e96e0bfbaef50639"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_handle_post_bottom_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_handle_post_bottom_normal.png",
+          "bytes": 4595,
+          "sha256": "fc78dab0d76a96fb5fcafb41ec3185eac226aedfa952f403e4c7c4695a991dae"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_handle_post_bottom_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_handle_post_bottom_roughness.png",
+          "bytes": 2239,
+          "sha256": "46f75fbd33f5908afa0eabccea0e862731d0194f4ace99691b24e639bbfd4c51"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_handle_post_top_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_handle_post_top_basecolor.png",
+          "bytes": 2232,
+          "sha256": "9c30f898418210458859891c426672e7b504affb1b34f5e5c9c0f1d1184438c2"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_handle_post_top_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_handle_post_top_metallic.png",
+          "bytes": 1120,
+          "sha256": "ab5140637b7f6192e92fac400e32e957c8a7b1682cddd128e96e0bfbaef50639"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_handle_post_top_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_handle_post_top_normal.png",
+          "bytes": 4783,
+          "sha256": "bc4a3c04402ada6e9fd7dd857d2d5ddbaaa7a9b4e48ae2b03bf8273f4b3c3f7c"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_handle_post_top_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_handle_post_top_roughness.png",
+          "bytes": 2240,
+          "sha256": "47eccacf5a321c53dc1fc9bbd9148abb804ea4c9dfd4ddf1b5decb98305ba70e"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_handle_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_handle_roughness.png",
+          "bytes": 1981,
+          "sha256": "b603a50d99bf034bd0ec1af59b18655bf0051fb66cd132601d5a6293989d36ce"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_hinge_knuckles_bottom_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_hinge_knuckles_bottom_basecolor.png",
+          "bytes": 1937,
+          "sha256": "788f52c86de5538c464974371856a0bf0aba77d19e419b955b44e19701fc495d"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_hinge_knuckles_bottom_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_hinge_knuckles_bottom_metallic.png",
+          "bytes": 1933,
+          "sha256": "4e0c78ad39c2725679be2e7c862e02b8bfeb0344316ebd4c6bcdc8c27bb503dd"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_hinge_knuckles_bottom_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_hinge_knuckles_bottom_normal.png",
+          "bytes": 1500,
+          "sha256": "44da437029c7d4f5d146ca74521d3494a7244d9031b18a7d0205f846f7fcdf7e"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_hinge_knuckles_bottom_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_hinge_knuckles_bottom_roughness.png",
+          "bytes": 1933,
+          "sha256": "1d01ec5a1a25a3261e34cb3902ff95ef9148e366d41e88a04e337256c494ac7d"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_hinge_knuckles_top_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_hinge_knuckles_top_basecolor.png",
+          "bytes": 1937,
+          "sha256": "788f52c86de5538c464974371856a0bf0aba77d19e419b955b44e19701fc495d"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_hinge_knuckles_top_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_hinge_knuckles_top_metallic.png",
+          "bytes": 1933,
+          "sha256": "4e0c78ad39c2725679be2e7c862e02b8bfeb0344316ebd4c6bcdc8c27bb503dd"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_hinge_knuckles_top_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_hinge_knuckles_top_normal.png",
+          "bytes": 1500,
+          "sha256": "44da437029c7d4f5d146ca74521d3494a7244d9031b18a7d0205f846f7fcdf7e"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_hinge_knuckles_top_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_hinge_knuckles_top_roughness.png",
+          "bytes": 1933,
+          "sha256": "1d01ec5a1a25a3261e34cb3902ff95ef9148e366d41e88a04e337256c494ac7d"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_hinge_seam_strip_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_hinge_seam_strip_basecolor.png",
+          "bytes": 1936,
+          "sha256": "f01103040222c443dd2a6b9c12366fc48666c13a4b331391c139df689fdf0964"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_hinge_seam_strip_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_hinge_seam_strip_metallic.png",
+          "bytes": 1120,
+          "sha256": "ab5140637b7f6192e92fac400e32e957c8a7b1682cddd128e96e0bfbaef50639"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_hinge_seam_strip_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_hinge_seam_strip_normal.png",
+          "bytes": 1500,
+          "sha256": "44da437029c7d4f5d146ca74521d3494a7244d9031b18a7d0205f846f7fcdf7e"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_hinge_seam_strip_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_hinge_seam_strip_roughness.png",
+          "bytes": 1933,
+          "sha256": "bf0addd1ed948fd8091d7bc9a63d2d000398cba80e557614c1d26481580502cb"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_panel_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_panel_basecolor.png",
+          "bytes": 18778,
+          "sha256": "98004e5c018625a8c55f1e5ee87e74a215ec5ef4edf58f426a8ad78fbffcf131"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_panel_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_panel_metallic.png",
+          "bytes": 13995,
+          "sha256": "1a5e57350822bcd0cdb03f4dc88a26b4a281ba170756106cf0e2df2b298a2cd2"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_panel_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_panel_normal.png",
+          "bytes": 84487,
+          "sha256": "eaaed60637f0d378ee4cd8d8d0c20efb9be34b887f8365c12a9d4a430a0c5a27"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_panel_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_panel_roughness.png",
+          "bytes": 18771,
+          "sha256": "d391b1001ad2c2f3aa91e62085551fcefd5b6f7fdb2287deb60274a513b934b4"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_shelf_rack_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_shelf_rack_basecolor.png",
+          "bytes": 6183,
+          "sha256": "5e56b36cf27d73b2a3d427c7035bcb1a9d0c958be7ef4d8056ab72b2d3cd16c5"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_shelf_rack_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_shelf_rack_metallic.png",
+          "bytes": 3693,
+          "sha256": "9a334c89c9511a9c155910ad84763ff23c8b112f0211566c41a19673f0552c6c"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_shelf_rack_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_shelf_rack_normal.png",
+          "bytes": 62090,
+          "sha256": "730358e91380d22a392f627e3bc61d8cb275bef952ff12389a38749a1c87ef46"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/door_shelf_rack_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/door_shelf_rack_roughness.png",
+          "bytes": 6147,
+          "sha256": "ab3e69318c4d9154d020cb8be69e6a0b674d6190f14633db9c8b86f8deeb0257"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_arm_bottom_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_arm_bottom_basecolor.png",
+          "bytes": 2248,
+          "sha256": "c53b150c0b72fa992f835203e62fd72c09952a5428db272647e7cd19374249e2"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_arm_bottom_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_arm_bottom_metallic.png",
+          "bytes": 2245,
+          "sha256": "5c11c82f41fd7618510c6427f6f1b874628a98ecd897be86d7e40c9f3809606d"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_arm_bottom_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_arm_bottom_normal.png",
+          "bytes": 1500,
+          "sha256": "44da437029c7d4f5d146ca74521d3494a7244d9031b18a7d0205f846f7fcdf7e"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_arm_bottom_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_arm_bottom_roughness.png",
+          "bytes": 2245,
+          "sha256": "1f02a8b657fd3f74f1576bd1603b424ba379ab5b9e43710ae031cc202f245f4b"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_arm_top_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_arm_top_basecolor.png",
+          "bytes": 2248,
+          "sha256": "c53b150c0b72fa992f835203e62fd72c09952a5428db272647e7cd19374249e2"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_arm_top_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_arm_top_metallic.png",
+          "bytes": 2245,
+          "sha256": "5c11c82f41fd7618510c6427f6f1b874628a98ecd897be86d7e40c9f3809606d"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_arm_top_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_arm_top_normal.png",
+          "bytes": 1500,
+          "sha256": "44da437029c7d4f5d146ca74521d3494a7244d9031b18a7d0205f846f7fcdf7e"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_arm_top_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_arm_top_roughness.png",
+          "bytes": 2245,
+          "sha256": "1f02a8b657fd3f74f1576bd1603b424ba379ab5b9e43710ae031cc202f245f4b"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_cover_bottom_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_cover_bottom_basecolor.png",
+          "bytes": 2140,
+          "sha256": "4e1eafec729663585a6612a2304d13a3ef1ea66609a5b0ea99b5171cbe57b478"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_cover_bottom_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_cover_bottom_metallic.png",
+          "bytes": 1120,
+          "sha256": "ab5140637b7f6192e92fac400e32e957c8a7b1682cddd128e96e0bfbaef50639"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_cover_bottom_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_cover_bottom_normal.png",
+          "bytes": 1500,
+          "sha256": "44da437029c7d4f5d146ca74521d3494a7244d9031b18a7d0205f846f7fcdf7e"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_cover_bottom_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_cover_bottom_roughness.png",
+          "bytes": 2138,
+          "sha256": "8e5a32d6634084a20e2867289718ee6681a8d2167c6d8e960c0ec6cafcedb629"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_cover_top_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_cover_top_basecolor.png",
+          "bytes": 2140,
+          "sha256": "4e1eafec729663585a6612a2304d13a3ef1ea66609a5b0ea99b5171cbe57b478"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_cover_top_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_cover_top_metallic.png",
+          "bytes": 1120,
+          "sha256": "ab5140637b7f6192e92fac400e32e957c8a7b1682cddd128e96e0bfbaef50639"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_cover_top_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_cover_top_normal.png",
+          "bytes": 1500,
+          "sha256": "44da437029c7d4f5d146ca74521d3494a7244d9031b18a7d0205f846f7fcdf7e"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_cover_top_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_cover_top_roughness.png",
+          "bytes": 2138,
+          "sha256": "8e5a32d6634084a20e2867289718ee6681a8d2167c6d8e960c0ec6cafcedb629"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_pin_bottom_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_pin_bottom_basecolor.png",
+          "bytes": 2283,
+          "sha256": "40f227f6a62419c7183d8c4acd026bb49edec2ea41132526b03e0a36f392943d"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_pin_bottom_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_pin_bottom_metallic.png",
+          "bytes": 2278,
+          "sha256": "27c81c836d490e54b1b6aa6fde0dc277871a8d20e58cafef3d17d0b15fa6c600"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_pin_bottom_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_pin_bottom_normal.png",
+          "bytes": 1500,
+          "sha256": "44da437029c7d4f5d146ca74521d3494a7244d9031b18a7d0205f846f7fcdf7e"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_pin_bottom_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_pin_bottom_roughness.png",
+          "bytes": 2278,
+          "sha256": "878f07c451772fcb1f59cb4dc5d5b69db8a0208e362c1ff1f24f76b0311d1601"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_pin_top_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_pin_top_basecolor.png",
+          "bytes": 2283,
+          "sha256": "40f227f6a62419c7183d8c4acd026bb49edec2ea41132526b03e0a36f392943d"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_pin_top_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_pin_top_metallic.png",
+          "bytes": 2278,
+          "sha256": "27c81c836d490e54b1b6aa6fde0dc277871a8d20e58cafef3d17d0b15fa6c600"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_pin_top_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_pin_top_normal.png",
+          "bytes": 1500,
+          "sha256": "44da437029c7d4f5d146ca74521d3494a7244d9031b18a7d0205f846f7fcdf7e"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/hinge_pin_top_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/hinge_pin_top_roughness.png",
+          "bytes": 2278,
+          "sha256": "878f07c451772fcb1f59cb4dc5d5b69db8a0208e362c1ff1f24f76b0311d1601"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/interior_liner_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/interior_liner_basecolor.png",
+          "bytes": 64821,
+          "sha256": "a0d0da47eb07a6e5dc69c4d2b4f6b24c990ae24190b72c3c27e057c408848b0c"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/interior_liner_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/interior_liner_metallic.png",
+          "bytes": 55235,
+          "sha256": "5630edf42913f842e57308503a7e0977e721d09027a12c453b8878c22108cd37"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/interior_liner_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/interior_liner_normal.png",
+          "bytes": 202799,
+          "sha256": "dce2e8965f0fb88e475f1e1f36e9cc17eba35e35fe70d41dea1d2351743bd855"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/interior_liner_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/interior_liner_roughness.png",
+          "bytes": 64795,
+          "sha256": "c881e5be8f3138909246fa54079cb5bead781b407cce1d5ee1376a144b968a9e"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/interior_shelf_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/interior_shelf_basecolor.png",
+          "bytes": 17031,
+          "sha256": "8de9f224acce599d6184c09f679e85f5b370505018f2253e30047c34b72fd965"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/interior_shelf_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/interior_shelf_metallic.png",
+          "bytes": 13995,
+          "sha256": "1a5e57350822bcd0cdb03f4dc88a26b4a281ba170756106cf0e2df2b298a2cd2"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/interior_shelf_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/interior_shelf_normal.png",
+          "bytes": 15960,
+          "sha256": "9d635534e475c7dc60f869767dbd9b0f37a94ddd7aa9a7b98642a6bd4febe8bc"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/interior_shelf_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/interior_shelf_roughness.png",
+          "bytes": 17029,
+          "sha256": "f7b4d9923588c72676397d2f3c478a1507f474fe3526e09cc38587411cc82a54"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/rear_condenser_panel_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/rear_condenser_panel_basecolor.png",
+          "bytes": 19667,
+          "sha256": "d1a03c9a3c1faf4dda14b104525232d75bd1a5d12b7b671ace24dd0c3825b97b"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/rear_condenser_panel_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/rear_condenser_panel_metallic.png",
+          "bytes": 19660,
+          "sha256": "38e0f9f9878df8348c2c089359a97fe41fd561513d64b0585673e500733f1e71"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/rear_condenser_panel_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/rear_condenser_panel_normal.png",
+          "bytes": 231061,
+          "sha256": "2b19a94bf68a1a262ac32dffe67bcce447c668bb883a8df202edc700e9971bf6"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/rear_condenser_panel_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/rear_condenser_panel_roughness.png",
+          "bytes": 19660,
+          "sha256": "1ebc02bfa1c9b35731c62a3737ccf5e6ffce5b4c6d2e7dc952e6d1e2f8ae4709"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/shelf_rail_left_alt_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/shelf_rail_left_alt_basecolor.png",
+          "bytes": 2702,
+          "sha256": "6039b6a817dc8c5364acf32ccb5e9097ce1168cff8d78caa03cf114ae0f92ebd"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/shelf_rail_left_alt_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/shelf_rail_left_alt_metallic.png",
+          "bytes": 1120,
+          "sha256": "ab5140637b7f6192e92fac400e32e957c8a7b1682cddd128e96e0bfbaef50639"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/shelf_rail_left_alt_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/shelf_rail_left_alt_normal.png",
+          "bytes": 3070,
+          "sha256": "d1343979506162ec5b7bbe1f80de7dc4ed51acbb35468c82560ff197d8d2da74"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/shelf_rail_left_alt_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/shelf_rail_left_alt_roughness.png",
+          "bytes": 2692,
+          "sha256": "e3a0e1615fce7cd232a2cb0562ce4cab8dcc24d5da136ab54853b2bad3233911"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/shelf_rail_left_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/shelf_rail_left_basecolor.png",
+          "bytes": 2702,
+          "sha256": "6039b6a817dc8c5364acf32ccb5e9097ce1168cff8d78caa03cf114ae0f92ebd"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/shelf_rail_left_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/shelf_rail_left_metallic.png",
+          "bytes": 1120,
+          "sha256": "ab5140637b7f6192e92fac400e32e957c8a7b1682cddd128e96e0bfbaef50639"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/shelf_rail_left_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/shelf_rail_left_normal.png",
+          "bytes": 3070,
+          "sha256": "d1343979506162ec5b7bbe1f80de7dc4ed51acbb35468c82560ff197d8d2da74"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/shelf_rail_left_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/shelf_rail_left_roughness.png",
+          "bytes": 2692,
+          "sha256": "e3a0e1615fce7cd232a2cb0562ce4cab8dcc24d5da136ab54853b2bad3233911"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/shelf_rail_right_alt_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/shelf_rail_right_alt_basecolor.png",
+          "bytes": 2702,
+          "sha256": "6039b6a817dc8c5364acf32ccb5e9097ce1168cff8d78caa03cf114ae0f92ebd"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/shelf_rail_right_alt_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/shelf_rail_right_alt_metallic.png",
+          "bytes": 1120,
+          "sha256": "ab5140637b7f6192e92fac400e32e957c8a7b1682cddd128e96e0bfbaef50639"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/shelf_rail_right_alt_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/shelf_rail_right_alt_normal.png",
+          "bytes": 3070,
+          "sha256": "d1343979506162ec5b7bbe1f80de7dc4ed51acbb35468c82560ff197d8d2da74"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/shelf_rail_right_alt_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/shelf_rail_right_alt_roughness.png",
+          "bytes": 2692,
+          "sha256": "e3a0e1615fce7cd232a2cb0562ce4cab8dcc24d5da136ab54853b2bad3233911"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/shelf_rail_right_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/shelf_rail_right_basecolor.png",
+          "bytes": 2702,
+          "sha256": "6039b6a817dc8c5364acf32ccb5e9097ce1168cff8d78caa03cf114ae0f92ebd"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/shelf_rail_right_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/shelf_rail_right_metallic.png",
+          "bytes": 1120,
+          "sha256": "ab5140637b7f6192e92fac400e32e957c8a7b1682cddd128e96e0bfbaef50639"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/shelf_rail_right_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/shelf_rail_right_normal.png",
+          "bytes": 3070,
+          "sha256": "d1343979506162ec5b7bbe1f80de7dc4ed51acbb35468c82560ff197d8d2da74"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/shelf_rail_right_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/shelf_rail_right_roughness.png",
+          "bytes": 2692,
+          "sha256": "e3a0e1615fce7cd232a2cb0562ce4cab8dcc24d5da136ab54853b2bad3233911"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/temp_dial_knob_basecolor.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/temp_dial_knob_basecolor.png",
+          "bytes": 1501,
+          "sha256": "bce387774911cfbf0e4cf95c3e087f2b494c9d3e8f7ad1445e67b2eb9a471caa"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/temp_dial_knob_metallic.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/temp_dial_knob_metallic.png",
+          "bytes": 1120,
+          "sha256": "ab5140637b7f6192e92fac400e32e957c8a7b1682cddd128e96e0bfbaef50639"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/temp_dial_knob_normal.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/temp_dial_knob_normal.png",
+          "bytes": 27295,
+          "sha256": "b121277f03f8c90c4ec99dee0c9bb345749ee2c5db8c6304ec40ab402e0b232d"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PalatialSim/palatial-nv-asset-library/resolve/69a87329036cec0440403351c12230970c4e67d8/D00201/simready_usd/textures/temp_dial_knob_roughness.png",
+          "path": "assets/palatial/D00201/simready_usd/textures/temp_dial_knob_roughness.png",
+          "bytes": 1499,
+          "sha256": "e8f5cb5e40d664f016dbe8ded299628def4be10531410383adcf82d044c60c71"
+        }
+      ],
+      "bytes": 2966460,
+      "excluded": "Only .thumbs previews"
+    },
+    {
+      "repo": "nvidia/simready-assets",
+      "revision": "653d91e182011f357cf1644013cc94ddf194d349",
+      "asset": "table_metal_stainless_a03",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/.metadata/LICENSE.txt",
+          "path": "assets/nvidia/table_metal_stainless_a03/.metadata/LICENSE.txt",
+          "bytes": 18657,
+          "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/.metadata/com.nvidia.simready.conformance.Package-Candidate@1.0.0.json",
+          "path": "assets/nvidia/table_metal_stainless_a03/.metadata/com.nvidia.simready.conformance.Package-Candidate@1.0.0.json",
+          "bytes": 893,
+          "sha256": "74b2e70ddd16958b57a1e5bb2236e902d5f0270b5fe22b08c6286508e0230088"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/.metadata/com.nvidia.simready.conformance.Package@1.0.0.json",
+          "path": "assets/nvidia/table_metal_stainless_a03/.metadata/com.nvidia.simready.conformance.Package@1.0.0.json",
+          "bytes": 763,
+          "sha256": "e5ab2c6d309fddfa7df14b25920b7f4ceddcf88c82917395a9efb19d0f7f02eb"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/.metadata/com.nvidia.simready.packaging.bom.json",
+          "path": "assets/nvidia/table_metal_stainless_a03/.metadata/com.nvidia.simready.packaging.bom.json",
+          "bytes": 13829,
+          "sha256": "cbf6ed9d3e2c18e611097f48a931e64173a340166896e1865764251d52f0ee41"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/.metadata/com.nvidia.simready.root_usds.json",
+          "path": "assets/nvidia/table_metal_stainless_a03/.metadata/com.nvidia.simready.root_usds.json",
+          "bytes": 105,
+          "sha256": "f6000eb8df7d40e35f3b59c9d2ad0b980b0b42953d57dda4bcf9299cfcaeaa9b"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/com.nvidia.simready.packaging.json",
+          "path": "assets/nvidia/table_metal_stainless_a03/com.nvidia.simready.packaging.json",
+          "bytes": 570,
+          "sha256": "63bd7f3e37b005a9108d3d6b4668a44b4efc78d748403fcf6bfa84f757a2f003"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/Textures/T_Plastic_Black_A_Albedo.png",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/Textures/T_Plastic_Black_A_Albedo.png",
+          "bytes": 839417,
+          "sha256": "00ad88d4a87014911c9bbbf554544621595c44313197a5d2004a7df340f69cdd"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/Textures/T_Plastic_Black_A_Normal.png",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/Textures/T_Plastic_Black_A_Normal.png",
+          "bytes": 750316,
+          "sha256": "531220b1e6d692b3f6f72a31f73c36cf9fe4a233a195e350156afaac81b5abf2"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/Textures/T_Plastic_Black_A_ORM.png",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/Textures/T_Plastic_Black_A_ORM.png",
+          "bytes": 844997,
+          "sha256": "86a06701c6898c5d0026c92432c01a06ca43b34eb37f08376b9746f0ffa8b6b5"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/Textures/T_Steel_A1_Albedo.png",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/Textures/T_Steel_A1_Albedo.png",
+          "bytes": 1088183,
+          "sha256": "e0719e8c3c19fb31c4254b93d671939be59ba9e0b55409608b502cea17d0c834"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/Textures/T_Steel_A1_Normal.png",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/Textures/T_Steel_A1_Normal.png",
+          "bytes": 596312,
+          "sha256": "e77d827725cac762bc9e6d8c5b169c9dd5ca1ac7ea80ce3bb8849f0f2dcb2a7b"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/Textures/T_Steel_A1_ORM.png",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/Textures/T_Steel_A1_ORM.png",
+          "bytes": 898809,
+          "sha256": "39b0ec860ba5e5f945787792c90f1d03382dba4188db3b6a2c4fbe0c46de89d3"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/payloads/MuJoCo/disabled.usda",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/MuJoCo/disabled.usda",
+          "bytes": 7736,
+          "sha256": "ed331a1f052c385b0bb9adea9c0ce85a1af59ebeb581a0e2c2d636ebcaa2065c"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/payloads/MuJoCo/enabled.usda",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/MuJoCo/enabled.usda",
+          "bytes": 8462,
+          "sha256": "168ef74880479b6fe47db87e401e7d7ae4c6aaa27c647c56d2ef91c04d844e52"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/payloads/Newton/disabled.usda",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/Newton/disabled.usda",
+          "bytes": 7736,
+          "sha256": "ed331a1f052c385b0bb9adea9c0ce85a1af59ebeb581a0e2c2d636ebcaa2065c"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/payloads/Newton/enabled.usda",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/Newton/enabled.usda",
+          "bytes": 8574,
+          "sha256": "870c325ffd3c49eff72bed7ad4455767b44cb87e89c4e9c1ef3460d86ba0ec63"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/payloads/PhysX/disabled.usda",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/PhysX/disabled.usda",
+          "bytes": 7736,
+          "sha256": "ed331a1f052c385b0bb9adea9c0ce85a1af59ebeb581a0e2c2d636ebcaa2065c"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/payloads/PhysX/enabled.usda",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/PhysX/enabled.usda",
+          "bytes": 8052,
+          "sha256": "16a9d0afb3326f9217cc397fb349c181d4eda517bd446882342508561acdad56"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/payloads/Physics/physics.usda",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/Physics/physics.usda",
+          "bytes": 8588,
+          "sha256": "7bb709135ba3356b01830eea34663261e8021433355a8be08d3814f4c04652e5"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/payloads/base.usda",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/base.usda",
+          "bytes": 10877,
+          "sha256": "807c7dd1c15d1a98b4212a63dfa478878c8d132cb1b88feaface59657ba33966"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/payloads/geometries.usd",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/geometries.usd",
+          "bytes": 758933,
+          "sha256": "eb58d3074dd4f1978e47f6d822f68a1e8b94327f59bbb6ea82decc61c4135315"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/payloads/instances.usda",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/instances.usda",
+          "bytes": 9710,
+          "sha256": "ffc2aaa16edddc0695596b7a6299a3e36f17d7aac01b6b4d7997519f7a7e6782"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/payloads/instances_mujoco.usda",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/instances_mujoco.usda",
+          "bytes": 9982,
+          "sha256": "587778a11c4c08f86499ac17dad664cef874fa34db76e31771ce3113f2a8762c"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/payloads/instances_newton.usda",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/instances_newton.usda",
+          "bytes": 9833,
+          "sha256": "35aaf24984ca0ceb99e4bb156f4a211d095b24c26df7f2d5bc50735fc12c5731"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/payloads/instances_physx.usda",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/instances_physx.usda",
+          "bytes": 9957,
+          "sha256": "f1e79def56bf92170a46d0b2581aa618dc2799c7b0f83dabd18dd181565357cc"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/payloads/materials.usda",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/payloads/materials.usda",
+          "bytes": 18702,
+          "sha256": "f65f7d2abbf105dda3249578b3c3d3f4538b3e666e113806152d7a37a74aabd3"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/sm_table_metal_stainless_a03_01.usd",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/sm_table_metal_stainless_a03_01.usd",
+          "bytes": 25056,
+          "sha256": "2b58aced1da3c86a9da79ecdc06bcc0ae49884d9e597a93f8c8afa3599759562"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/source_assets/OmniPBR.mdl",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/source_assets/OmniPBR.mdl",
+          "bytes": 16010,
+          "sha256": "6e6b3acbccd236e21a6c29964a431d2a53e77251cc6b8b1bc975eb1c62da1781"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/source_assets/OmniPBRBase.mdl",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/source_assets/OmniPBRBase.mdl",
+          "bytes": 19369,
+          "sha256": "a8fd9fe174e91892e94d06da90ba453a124024c2ce2c033be9d82c9e2f76a3b7"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/source_assets/OmniPBR_ClearCoat.mdl",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/source_assets/OmniPBR_ClearCoat.mdl",
+          "bytes": 29789,
+          "sha256": "d84c5ba482561c0eaea2e0c5b607358af549e36cd921773462f92dbc4f32cbc3"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/source_assets/T_Plastic_Black_A_Albedo.png",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/source_assets/T_Plastic_Black_A_Albedo.png",
+          "bytes": 839417,
+          "sha256": "00ad88d4a87014911c9bbbf554544621595c44313197a5d2004a7df340f69cdd"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/source_assets/T_Plastic_Black_A_Normal.png",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/source_assets/T_Plastic_Black_A_Normal.png",
+          "bytes": 750316,
+          "sha256": "531220b1e6d692b3f6f72a31f73c36cf9fe4a233a195e350156afaac81b5abf2"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/source_assets/T_Plastic_Black_A_ORM.png",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/source_assets/T_Plastic_Black_A_ORM.png",
+          "bytes": 844997,
+          "sha256": "86a06701c6898c5d0026c92432c01a06ca43b34eb37f08376b9746f0ffa8b6b5"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/source_assets/T_Steel_A1_Albedo.png",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/source_assets/T_Steel_A1_Albedo.png",
+          "bytes": 1088183,
+          "sha256": "e0719e8c3c19fb31c4254b93d671939be59ba9e0b55409608b502cea17d0c834"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/source_assets/T_Steel_A1_Normal.png",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/source_assets/T_Steel_A1_Normal.png",
+          "bytes": 596312,
+          "sha256": "e77d827725cac762bc9e6d8c5b169c9dd5ca1ac7ea80ce3bb8849f0f2dcb2a7b"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/simready-assets/resolve/653d91e182011f357cf1644013cc94ddf194d349/table_metal_stainless_a03/simready_usd/source_assets/T_Steel_A1_ORM.png",
+          "path": "assets/nvidia/table_metal_stainless_a03/simready_usd/source_assets/T_Steel_A1_ORM.png",
+          "bytes": 898809,
+          "sha256": "39b0ec860ba5e5f945787792c90f1d03382dba4188db3b6a2c4fbe0c46de89d3"
+        }
+      ],
+      "bytes": 11045987,
+      "excluded": "Only .thumbs previews"
+    }
+  ]
+}

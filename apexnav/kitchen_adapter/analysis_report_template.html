@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L1 ObjectNav · 完整测试回放与诊断</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1019;--panel:#121c2a;--line:#27364b;--text:#e5ecf6;--muted:#9cacc4;--blue:#7cb4ff;--orange:#ffa95d;--purple:#c09bff;--green:#72ddb5;--red:#ff8194}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}a{color:var(--blue)}button,select,input{font:inherit;color:inherit;background:#17253a;border:1px solid #354963;border-radius:7px;padding:7px 11px}button{cursor:pointer}button:hover,button.active{background:#29466c;border-color:var(--blue)}input{min-width:0;width:100%}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:.02em}h2{font-size:19px}h3{font-size:15px}small,.muted{color:var(--muted)}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}header{border-bottom:1px solid var(--line);padding:25px max(24px,calc((100vw - 1570px)/2));background:linear-gradient(120deg,#17273d,#0c1420)}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--blue);margin-bottom:6px}.sub{max-width:1100px;color:var(--muted);margin-top:8px}.wrap{max-width:1620px;padding:22px 24px 50px;margin:auto}.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:18px}.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 16px}.kpi strong{font-size:25px;display:block}.red{color:var(--red)}.green{color:var(--green)}.orange{color:var(--orange)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}.summary-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-bottom:18px}.summary-grid li{margin:8px 0}.cause-bar{display:grid;grid-template-columns:1fr 130px 27px;gap:10px;align-items:center;padding:6px 0}.bar-track{height:7px;background:#27364b;border-radius:6px;overflow:hidden}.bar-fill{height:100%;background:#7b9bf2}.notice{border-left:3px solid #567fbc;padding:9px 13px;background:#101d2e;margin-top:12px;color:#bccce2}.notice.warn{border-color:#e9aa55}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.toolbar input{max-width:240px}.layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:16px}.sidebar{position:sticky;top:12px;align-self:start;max-height:89vh;overflow:auto;padding:12px}.episode-button{width:100%;display:block;text-align:left;margin:7px 0;padding:10px;background:#132034;border:1px solid #2b3e59}.episode-button small{display:block}.badge{display:inline-block;padding:1px 7px;border-radius:4px;background:#3d2634;color:#ffb0bb;font-size:11px}.badge.timeout{background:#3a3020;color:#efc98d}.detail-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.detail-header h2{font-size:21px}.links{display:flex;gap:13px;flex-wrap:wrap;font-size:12px}.video-grid{display:grid;grid-template-columns:minmax(320px,1.16fr) minmax(270px,1fr);gap:15px}video{display:block;width:100%;aspect-ratio:4/3;background:#05080e;border-radius:8px}.video-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:11px 0}.video-controls input[type=range]{flex:1;min-width:100px;padding:0}.reason-box{padding:11px;border-radius:7px;background:#0c1420;min-height:65px}.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px 13px;margin:12px 0}.kv div{padding:8px 10px;border:1px solid #27364b;border-radius:6px}.kv b{display:block;font-size:15px}.kv small{display:block}.findings{margin:0 0 12px;padding-left:20px}.findings li{margin:6px 0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}.chart{display:block;width:100%;height:360px;touch-action:manipulation}.chart.small{height:245px}.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:11px;color:var(--muted);margin-top:7px}.legend span:before{content:"";display:inline-block;width:10px;height:3px;background:var(--swatch);vertical-align:middle;margin-right:5px}.chart-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}.caption{font-size:12px;color:var(--muted);margin-top:7px}.heat-scale{height:11px;border-radius:3px;margin:9px 0 4px}.scale-numbers{display:flex;justify-content:space-between;font:11px ui-monospace,monospace;color:var(--muted)}.keyframe-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.semantic-image{width:100%;aspect-ratio:4/3;object-fit:contain;background:#060c15;border-radius:8px}.keyframe-row{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}.table-scroll{overflow:auto;max-height:500px}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th,td{border-bottom:1px solid #29394f;padding:9px 10px;text-align:left}th{background:#15243a;position:sticky;top:0;color:#b7c6de}tbody tr:hover{background:#1e304b;cursor:pointer}td.number{text-align:right;font-family:ui-monospace,monospace}.section-gap{margin-top:17px}.pill{border:1px solid #384e6d;border-radius:30px;padding:2px 9px;font-size:11px;color:#b9cee9}.source-note{font-size:12px;line-height:1.8;color:#b1c0d5}footer{margin-top:20px;color:#8699b3;font-size:12px}#errors{display:none;color:#ffb5bd;background:#42222d;padding:18px}.reason-legend{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.reason-legend span{font-size:10px;border-radius:3px;padding:1px 6px;background:var(--reason-bg);color:#e3edf9}.test-notice{font-size:12px;color:#b8c9df;margin-bottom:8px}.flow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.flow span{border:1px solid #324761;padding:5px 8px;border-radius:6px}.details-list{padding-left:18px}.details-list li{margin:6px 0}.click{cursor:pointer}.toggle{font-size:12px;color:var(--muted);white-space:nowrap}.toggle input{width:auto;margin-right:4px}.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;margin-right:7px}
+@media(max-width:1150px){.kpis{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:210px minmax(0,1fr)}.video-grid,.keyframe-row{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.summary-grid{grid-template-columns:1fr}}
+@media(max-width:740px){header{padding:20px}h1{font-size:23px}.wrap{padding:15px 12px}.layout{grid-template-columns:1fr}.sidebar{position:relative;max-height:230px;display:flex;gap:7px;overflow:auto}.episode-button{min-width:195px;margin:0}.sidebar h3,.sidebar>small{display:none}.kpis{grid-template-columns:repeat(2,1fr);gap:7px}.panel{padding:13px}.video-grid{grid-template-columns:1fr}.chart{height:320px}.toolbar{gap:6px}.detail-header{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">L1 OBJECTNAV / TEST RUN 01 / FORENSIC REPLAY</div><h1>完整测试回放与失败诊断</h1><p class="sub">24 条原始测试 · 纯 RGB 输入 · 六动作差速执行。视频、真实轮速轨迹与每帧推理输出同步回放；语义图的来源、坐标对齐及诊断边界均明确标注。</p></header>
+<div id="errors"></div>
+<main class="wrap">
+<div class="kpis" id="kpis"></div>
+<div class="summary-grid">
+ <section class="panel"><h2>主要失败机制</h2><div id="cause-bars" style="margin-top:10px"></div><p class="caption">按日志行为分组，每条分配一个主诊断；不是经过干预实验验证的模型归因。</p></section>
+ <section class="panel"><h2>这次分析确认了什么</h2><ul id="overall-findings"></ul><div class="notice warn">0 次碰撞不代表已学会导航。此测试包含大量原地对齐和静止等待；全部 24 条均未满足位置、朝向及到达判定。</div></section>
+</div>
+<section class="panel source-note">
+ <h3>图的含义与数据来源</h3>
+ <p><b>原始语义热力图：</b>将原闭环保存的 BLIP-2 ITC 余弦分数，按推理观测位置落到 0.12m 网格并取均值。仅显示实际有观测的位置；灰色为无数据。它是视野整体语义评分，<b>不是像素注意力、目标概率或 ApexNav 完整语义地图</b>。按原 0.5s 感知周期及几何源切换推断刷新帧，排除 10Hz 缓存重复。</p>
+ <p><b>像素热力叠加图：</b>首／中／末关键帧由原版本固定权重离线复算。目标检测分数填入 MobileSAM 二值掩码，目标框为橙色、相似物框为蓝色；它<b>不是当时留存的掩码或逐像素概率</b>，未改变原测试动作和结果。</p>
+ <p><b>轨迹对齐：</b>真实物理轨迹与专家轨迹使用同一世界坐标。预测位姿、路径和重建锁定终点仅用初始位置与朝向转换到世界坐标，未拟合全轨迹、尺度或终点；真值仅用于事后分析。原日志未保存完整占据图、实时安全距离、目标点云和终止朝向变量，未记录的内容不补画成原始地图。前进／倒车对齐模式由原路径、位姿和转向符号按原控制器规则反推，并非直接记录的内部标志。</p>
+ <div class="links" style="margin-top:9px"><a href="summary.json">原始汇总 JSON</a><a href="analysis_assets/diagnostics.csv">诊断 CSV</a><a href="analysis_assets/ANALYSIS.md">逐条诊断文本</a><a href="analysis_assets/analysis.json">完整可视化数据</a><a href="semantic_replay/manifest.json">离线掩码来源记录</a></div><p class="caption">上述原始附件下载需保留原目录；报告查看、视频播放、图片和图表均已包含在此 HTML 中。</p>
+</section>
+<div class="toolbar" id="toolbar"><input id="query" placeholder="搜索任务 ID" aria-label="搜索任务"><select id="category" aria-label="目标类别"><option value="">全部目标类别</option></select><select id="outcome" aria-label="结果"><option value="">全部结果</option><option value="timeout">超时</option><option value="stopped_off_goal">错停</option></select><select id="diagnosis" aria-label="诊断"><option value="">全部诊断</option></select><button id="reset-filter">重置筛选</button></div>
+<div class="layout">
+ <aside class="panel sidebar" id="episode-list"></aside>
+ <article>
+  <section class="panel" id="episode-panel">
+   <div class="detail-header"><div><h2 id="episode-title"></h2><small id="episode-subtitle"></small></div><span id="episode-badge" class="badge"></span></div>
+   <div class="video-grid">
+    <div><video id="video" controls playsinline preload="metadata"></video><p id="video-status" class="caption" role="status">正在读取 HTML 内嵌视频…</p><div class="video-controls"><button id="back-second">−1s</button><input id="scrub" type="range" min="0" max="120" step="0.1" value="0" aria-label="仿真时间"><button id="next-second">+1s</button><span id="time-label" class="mono"></span><select id="rate" aria-label="回放速度"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></div><div class="reason-box" id="frame-reason"></div><div class="links" id="episode-links" style="margin-top:9px"></div></div>
+    <div><h3 id="diagnosis-title" class="orange"></h3><div class="kv" id="episode-metrics"></div><ul id="evidence" class="findings"></ul><p id="interpretation" class="source-note"></p></div>
+   </div>
+  </section>
+  <div class="grid2">
+   <section class="panel"><div class="chart-title"><h3>真实、专家与预测轨迹</h3><label class="toggle"><input type="checkbox" id="show-full" checked>完整轨迹</label></div><canvas id="trajectory" class="chart"></canvas><div class="legend"><span style="--swatch:#ffa95d">真实物理轨迹</span><span style="--swatch:#7299ce">专家参考</span><span style="--swatch:#c09bff">推理位姿</span><span style="--swatch:#72ddb5">评分锚点 ★</span><span style="--swatch:#f68eae">当前路径与航点</span><span style="--swatch:#ff667e">重建锁定终点 ×</span></div><p class="caption" id="map-caption"></p></section>
+   <section class="panel"><h3>原闭环输出 · 沿途语义评分热力图</h3><canvas id="semantic-map" class="chart"></canvas><div class="heat-scale" id="heat-scale"></div><div class="scale-numbers" id="heat-labels"></div><p class="caption">BLIP-2 ITC 余弦分数；按推理观测位置投影。颜色高低不等同于目标检测成功，未观测区域不插值。箭头为当前真实位姿。</p></section>
+  </div>
+  <section class="panel section-gap"><h3>语义、规划与动作时间轴 <small>点击图中时间即可跳转视频</small></h3><canvas id="timeline" class="chart small"></canvas><div class="legend"><span style="--swatch:#72ddb5">原始 ITC 分数</span><span style="--swatch:#79b8ff">可靠目标模式</span><span style="--swatch:#b291e4">探索模式</span><span style="--swatch:#ffb260">转向 token</span><span style="--swatch:#74d7bf">前进／后退 token</span><span style="--swatch:#70839e">暂停／到达</span></div><div id="reason-legend" class="reason-legend"></div></section>
+  <section class="panel section-gap"><h3>固定权重离线复算 · 关键帧像素语义热图</h3><div id="keyframe-tabs" class="keyframe-tabs"></div><div class="keyframe-row"><img id="semantic-image" class="semantic-image" alt="离线关键帧目标分数掩码叠加图"><div><div id="keyframe-description" class="source-note"></div><div class="table-scroll" style="max-height:250px;margin-top:12px"><table><thead><tr><th>检测标签</th><th>类别</th><th>检测分数</th><th>掩码像素</th></tr></thead><tbody id="detection-table"></tbody></table></div><div class="notice">图中颜色只覆盖该关键帧的检测目标掩码。离线结果可能与原日志复用的缓存帧不同；原始闭环 ITC 分数仍以时间轴为准。</div></div></div></section>
+  <section class="panel section-gap"><h3>位姿误差与目标位置关系 <small>全部为事后评分，不输入策略</small></h3><canvas id="errors-timeline" class="chart small"></canvas><p class="caption">蓝：视觉位姿相对真实位置误差；橙：真实位置距评分锚点；红：预测位置距重建锁定终点。8cm 虚线只对应位置验收，朝向还须满足 0.12rad。</p></section>
+ </article>
+</div>
+<section class="panel section-gap"><h2>24 条任务诊断总表</h2><p class="caption">点击任意一行进入该任务。停滞类型为原输出的行为分类，具体根因需结合证据栏与缺失遥测说明。</p><div class="table-scroll" style="margin-top:12px"><table id="overview"><thead><tr><th>任务</th><th>目标</th><th>结果</th><th>主要诊断</th><th>运动 m</th><th>转动 s</th><th>最长静止 s</th><th>终点误差 m</th><th>定位末漂移 m</th><th>目标模式 %</th></tr></thead><tbody></tbody></table></div></section>
+<section class="panel section-gap"><h2>诊断之后应验证的改动</h2><ol class="details-list"><li><b>先修复控制一致性：</b>为前进／倒车对齐模式加入保持或滞回，并与固定路径对照；锁定到达终点与实际跟踪终点必须一致；增加 waypoint_reached／无路径持续时间的恢复逻辑；将专用扫描预算与正常路径对齐转动分开。</li><li><b>再校准任务目标：</b>在训练／验证集确定目标接近位置与朝向，比较当前通用 0.8m 接近距离；对五个错停案例检查原始视频和离线目标掩码。不能只下调置信度门槛来“通过”这批测试。</li><li><b>补齐遥测后做消融：</b>保存占据／膨胀图、完整目标点云及融合分数、实时安全距离、前沿 ID、终端朝向。这样才能区分地图保守、真实障碍、检测误差和动作振荡。</li><li><b>保持当前测试为固定基线：</b>本报告只读取原始提交结果、添加事后图表与离线关键帧复算；未修改原动作、评分或结果。修改参数后先验证，再另开版本评测。</li></ol></section>
+<footer><span class="status-dot"></span><span id="integrity-label"></span><br>24 条原始 MP4、72 张关键帧热图及所有交互图表数据已直接嵌入此 HTML。只需复制本文件即可离线查看和播放，无 CDN 或外部媒体依赖。视频按任务解码，切换时释放上一条视频。CSV、原始推理日志等附件下载仍指向原结果目录。</footer>
+</main>
+<script id="report-data" type="application/json">__REPORT_DATA__</script>
+__EMBEDDED_MEDIA__
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('report-data').textContent);
+const $=id=>document.getElementById(id),video=$('video');
+const colors={actual:'#ffa95d',reference:'#7299ce',pred:'#c09bff',goal:'#72ddb5',path:'#f68eae',locked:'#ff667e',grid:'#243247',text:'#a5b6cd'};
+const actionNames=['左转','右转','前进','后退','暂停','到达'];
+const reasonColors={path_alignment:'#8a5c35',follow_path:'#216b5c',waypoint_reached:'#485a7c',translation_blocked:'#8b3c50',rotation_blocked:'#704d88',no_path:'#54667e',bounded_scan:'#9d713d',terminal_alignment:'#787044',confirming_target:'#367b64',predicted_goal_reached:'#336b99',arrival_latched:'#36615a',tracking_lost:'#923e5c'};
+let current=D.episodes[0],index=0,lastDraw=-1,keyframe=0,canvasMaps={};
+let mediaGeneration=0,videoObjectURL=null,mediaReady=Promise.resolve(false),pendingSeek=null;
+const fmt=(x,n=2)=>x===null||x===undefined||!Number.isFinite(+x)?'—':(+x).toFixed(n);
+const valid=p=>Array.isArray(p)&&p.length===2&&p.every(v=>v!==null&&Number.isFinite(v));
+function escapeText(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function nearest(times,time){let lo=0,hi=times.length-1;while(lo<hi){let m=(lo+hi+1)>>1;if(times[m]<=time)lo=m;else hi=m-1;}return lo;}
+function kpi(label,value,style=''){return `<div class="kpi"><small>${label}</small><strong class="${style}">${value}</strong></div>`;}
+function overview(){
+ $('kpis').innerHTML=kpi('已完成测试','24 / 24')+kpi('成功率','0%','red')+kpi('超时','19','orange')+kpi('停止位置不符','5','red')+kpi('碰撞','0','green')+kpi('原始 RGB 帧',D.aggregate.total_frames.toLocaleString());
+ const max=Math.max(...Object.values(D.aggregate.diagnosis_counts));
+ $('cause-bars').innerHTML=Object.entries(D.aggregate.diagnosis_counts).map(([key,n])=>`<div class="cause-bar click" data-cause="${key}"><span>${D.causes[key]}</span><div class="bar-track"><div class="bar-fill" style="width:${n/max*100}%"></div></div><b>${n}</b></div>`).join('');
+ document.querySelectorAll('[data-cause]').forEach(el=>el.onclick=()=>{$('diagnosis').value=el.dataset.cause;filter();});
+ const stuck=D.episodes.find(e=>e.diagnosis.code==='goal_lock');
+ $('overall-findings').innerHTML=`<li><b>平移仅占 ${(D.aggregate.moving_seconds/D.aggregate.total_sim_seconds*100).toFixed(1)}%：</b>原地转动 ${(D.aggregate.spin_seconds/D.aggregate.total_sim_seconds*100).toFixed(1)}%，近静止 ${(D.aggregate.idle_seconds/D.aggregate.total_sim_seconds*100).toFixed(1)}%。按实测线速度 ≥0.03m/s 计平移；低于该值且角速度 >0.10rad/s 计原地转动。</li><li><b>4 条原地振荡：</b>每条原地转动约 97–103 秒；其中 3 条反推的前进／倒车对齐模式反复切换，另 1 条与航点跳变高度相关。</li><li><b>确认一处终点逻辑不一致：</b>${stuck?stuck.id:''} 约 ${stuck?stuck.stats.goal_lock_inconsistency_seconds.toFixed(1):'—'} 秒到达了当前路径末端，却仍在等待旧的锁定终点。</li><li><b>5 条错停无法由定位漂移单独解释：</b>位置误差 0.53–1.41m，而到达时定位漂移约 0.04–0.21m。</li>`;
+ $('integrity-label').textContent=`已校验 ${D.integrity.frozen_sources_checked} 个原封存源码，变更 ${D.integrity.changed.length}；全部原提交文件哈希有效。报告生成于 ${new Date(D.generated_utc).toLocaleString('zh-CN')}。`;
+ [...new Set(D.episodes.map(e=>e.category))].forEach(c=>$('category').add(new Option(c,c)));
+ Object.entries(D.causes).forEach(([key,name])=>$('diagnosis').add(new Option(name,key)));
+ const tbody=$('overview').tBodies[0];
+ tbody.innerHTML=D.episodes.map(e=>`<tr data-episode="${e.id}"><td class="mono">${e.id}</td><td>${e.category}</td><td>${e.outcome==='timeout'?'超时':'错停'}</td><td>${e.diagnosis.label}</td><td class="number">${fmt(e.result.path_length_m)}</td><td class="number">${fmt(e.stats.spin_seconds,1)}</td><td class="number">${fmt(e.stats.longest_idle.duration_s,1)}</td><td class="number">${fmt(e.result.position_error_m)}</td><td class="number">${fmt(e.stats.vo_position_error_end_m)}</td><td class="number">${fmt(e.stats.target_mode_fraction*100,1)}</td></tr>`).join('');
+ tbody.querySelectorAll('tr').forEach(row=>row.onclick=()=>{choose(row.dataset.episode);$('episode-panel').scrollIntoView({behavior:'smooth',block:'start'});});
+ const stops=[0,.25,.5,.75,1].map(v=>{let c=D.palette[Math.round(v*255)];return `rgb(${c.join(',')}) ${v*100}%`;});
+ $('heat-scale').style.background=`linear-gradient(90deg,${stops.join(',')})`;
+ $('heat-labels').innerHTML=`<span>${fmt(D.color_range[0],3)}</span><span>原始 ITC cosine</span><span>${fmt(D.color_range[1],3)}</span>`;
+}
+function filter(){
+ const query=$('query').value.trim(),category=$('category').value,outcome=$('outcome').value,cause=$('diagnosis').value;
+ const filtered=D.episodes.filter(e=>(!query||e.id.includes(query))&&(!category||e.category===category)&&(!outcome||e.outcome===outcome)&&(!cause||e.diagnosis.code===cause));
+ $('episode-list').innerHTML=`<h3>任务列表</h3><small>${filtered.length} / 24 条 · 点击切换</small>`+filtered.map(e=>`<button class="episode-button ${e.id===current.id?'active':''}" data-id="${e.id}"><b class="mono">${e.id}</b><small>${e.category} · <span class="badge ${e.outcome==='timeout'?'timeout':''}">${e.outcome==='timeout'?'超时':'错停'}</span></small><small>${e.diagnosis.label}</small></button>`).join('');
+ $('episode-list').querySelectorAll('button').forEach(button=>button.onclick=()=>choose(button.dataset.id));
+}
+async function loadEmbeddedVideo(episode){
+ const generation=++mediaGeneration;pendingSeek=null;
+ video.removeAttribute('src');video.dataset.episode='';video.load();
+ if(videoObjectURL){URL.revokeObjectURL(videoObjectURL);videoObjectURL=null;}
+ $('video-status').textContent='正在解码 HTML 内嵌原始 MP4…';
+ try{
+  const chunks=document.querySelectorAll(`script[data-video-episode="${episode.id}"]`),parts=[];
+  if(!chunks.length)throw new Error('此 HTML 缺少任务的内嵌视频数据');
+  for(const chunk of chunks){
+   const raw=atob(chunk.textContent),bytes=new Uint8Array(raw.length);
+   for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+   parts.push(bytes);
+   await new Promise(resolve=>setTimeout(resolve,0));
+   if(generation!==mediaGeneration)return false;
+  }
+  videoObjectURL=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
+  video.src=videoObjectURL;video.dataset.episode=episode.id;video.load();video.playbackRate=+$('rate').value;
+  $('download-video').href=videoObjectURL;
+  $('video-status').textContent='HTML 内嵌原始 MP4 · 正在加载视频帧…';
+  return true;
+ }catch(error){
+  if(generation===mediaGeneration)$('video-status').textContent='内嵌视频读取失败：'+error.message;
+  return false;
+ }
+}
+function choose(id){
+ const target=D.episodes.find(e=>e.id===id);if(!target)return;
+ video.pause();current=target;index=0;lastDraw=-1;keyframe=0;
+ $('scrub').max=current.result.duration_sim_s;$('scrub').value=0;
+ $('episode-title').textContent=current.id+' · '+current.category;
+ $('episode-subtitle').textContent=`${current.result.duration_sim_s.toFixed(1)}s 仿真 · 120Hz 物理状态 · 视频 ${current.result.frames} 帧 · 初始化一致`;
+ $('episode-badge').className='badge '+(current.outcome==='timeout'?'timeout':'');$('episode-badge').textContent=current.outcome==='timeout'?'120s 超时':'输出 ARRIVE，但停止位置不合格';
+ $('diagnosis-title').textContent=current.diagnosis.label;
+ $('episode-metrics').innerHTML=[['真实路径',fmt(current.result.path_length_m)+' m'],['原地转动',fmt(current.stats.spin_seconds,1)+' s'],['真实终点误差',fmt(current.result.position_error_m)+' m'],['朝向误差',fmt(current.result.heading_error_rad)+' rad'],['定位末漂移',fmt(current.stats.vo_position_error_end_m)+' m'],['可靠目标模式',fmt(current.stats.target_mode_fraction*100,1)+' %']].map(([label,value])=>`<div><small>${label}</small><b>${value}</b></div>`).join('');
+ $('evidence').innerHTML=current.diagnosis.evidence.map(line=>`<li>${escapeText(line)}</li>`).join('');$('interpretation').textContent=current.diagnosis.interpretation;
+ $('episode-links').innerHTML=`<a id="download-video" download="${current.id}.mp4">下载内嵌原始 MP4</a><a href="episodes/${current.id}/trajectory.csv" title="需在原结果目录打开">原目录：真实轨迹 CSV</a><a href="episodes/${current.id}/observations.jsonl" title="需在原结果目录打开">原目录：推理输出</a><a href="analysis_assets/plots/${current.id}.svg" title="需在原结果目录打开">原目录：轨迹＋热图 SVG</a>`;
+ $('keyframe-tabs').innerHTML=current.keyframes.map((k,i)=>`<button data-keyframe="${i}" class="${i===0?'active':''}">${['首帧','中间帧','末帧'][i]} · ${k.time_s.toFixed(1)}s</button>`).join('');
+ $('keyframe-tabs').querySelectorAll('button').forEach(button=>button.onclick=()=>{showKeyframe(+button.dataset.keyframe);seek(current.keyframes[+button.dataset.keyframe].time_s);});
+ const unique=Object.keys(current.stats.model_reason_seconds).sort((a,b)=>current.stats.model_reason_seconds[b]-current.stats.model_reason_seconds[a]);
+ $('reason-legend').innerHTML=unique.map(r=>`<span style="--reason-bg:${reasonColors[r]||'#42516a'}">${D.reasons[r]||r} ${fmt(current.stats.model_reason_seconds[r],1)}s</span>`).join('');
+ filter();showKeyframe(0);mediaReady=loadEmbeddedVideo(target);render(true);
+ return mediaReady;
+}
+function showKeyframe(i){
+ keyframe=i;const k=current.keyframes[i];if(!k){$('semantic-image').removeAttribute('src');$('keyframe-description').textContent='此任务没有离线关键帧复算记录。';return;}
+ $('semantic-image').src=k.image;
+ $('keyframe-description').innerHTML=`<span class="pill">离线复算 · 非原掩码存档</span><p style="margin-top:9px">关键帧 <b>${k.time_s.toFixed(1)}s</b>，目标 <b>${escapeText(k.category)}</b>。整体 ITC <b>${fmt(k.itm_cosine,3)}</b>；目标掩码 ${k.target_mask_pixels.toLocaleString()} 像素；目标最高检测分数 ${fmt(k.maximum_target_detection_score,3)}。</p><p class="caption">此热图固定对应上面的关键帧时刻；其他播放时刻请看原始视频与原输出时间轴。</p>`+(current.id==='task_000134_a00'&&i===1?'<div class="notice warn">定性混淆线索：此帧多个不同的台面电器同时被标为 toaster。结合原视频查看其物体身份；没有真值像素掩码，因此未把这项观察当作量化误检率。</div>':'');
+ $('detection-table').innerHTML=k.detections.map(d=>`<tr><td>${escapeText(d.name)}</td><td>${d.label_index===0?'目标':'相似物'}</td><td>${fmt(d.score,3)}</td><td>${d.mask_pixels}</td></tr>`).join('')||'<tr><td colspan="4">该关键帧未产生检测掩码</td></tr>';
+ $('keyframe-tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',+b.dataset.keyframe===i));
+}
+function setupCanvas(id){
+ const canvas=$(id),width=Math.max(240,canvas.clientWidth),height=canvas.clientHeight,ratio=Math.min(window.devicePixelRatio||1,2);
+ if(canvas.width!==Math.round(width*ratio)||canvas.height!==Math.round(height*ratio)){canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);}
+ const ctx=canvas.getContext('2d');ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,width,height);ctx.font='11px system-ui';
+ return{canvas,ctx,width,height};
+}
+function mapBase(id){
+ const q=setupCanvas(id),{ctx,width,height}=q,b=current.bounds,padding={l:48,r:14,t:12,b:36};
+ const side=Math.min(width-padding.l-padding.r,height-padding.t-padding.b),left=padding.l+(width-padding.l-padding.r-side)/2,top=padding.t+(height-padding.t-padding.b-side)/2;
+ const tr=p=>[left+(p[0]-b[0])/(b[1]-b[0])*side,top+side-(p[1]-b[2])/(b[3]-b[2])*side];
+ ctx.fillStyle='#0c1522';ctx.fillRect(left,top,side,side);ctx.strokeStyle=colors.grid;ctx.lineWidth=1;
+ for(let i=0;i<=4;i++){let v=i/4,x=left+side*v,y=top+side*v;ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,top+side);ctx.moveTo(left,y);ctx.lineTo(left+side,y);ctx.stroke();ctx.fillStyle=colors.text;ctx.textAlign='center';ctx.fillText((b[0]+v*(b[1]-b[0])).toFixed(1),x,top+side+17);ctx.textAlign='right';ctx.fillText((b[3]-v*(b[3]-b[2])).toFixed(1),left-6,y+4);}
+ ctx.textAlign='center';ctx.fillText('World x (m)',left+side/2,height-3);ctx.save();ctx.translate(12,top+side/2);ctx.rotate(-Math.PI/2);ctx.fillText('World y (m)',0,0);ctx.restore();ctx.textAlign='left';
+ return{...q,tr,side,left,top};
+}
+function line(ctx,tr,points,color,width=1.6,dash=[]){
+ ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();let started=false;
+ for(const p of points){if(!valid(p)){started=false;continue;}let[x,y]=tr(p);if(!started){ctx.moveTo(x,y);started=true;}else ctx.lineTo(x,y);}ctx.stroke();ctx.setLineDash([]);
+}
+function point(ctx,tr,p,color,s=4,shape='dot'){
+ if(!valid(p))return;const[x,y]=tr(p);ctx.fillStyle=color;ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();
+ if(shape==='cross'){ctx.moveTo(x-s,y-s);ctx.lineTo(x+s,y+s);ctx.moveTo(x+s,y-s);ctx.lineTo(x-s,y+s);ctx.stroke();}
+ else if(shape==='star'){for(let k=0;k<10;k++){let a=k*Math.PI/5-Math.PI/2,r=k%2?s*.45:s;ctx.lineTo(x+r*Math.cos(a),y+r*Math.sin(a));}ctx.closePath();ctx.fill();}
+ else if(shape==='diamond'){ctx.moveTo(x,y-s);ctx.lineTo(x+s,y);ctx.lineTo(x,y+s);ctx.lineTo(x-s,y);ctx.closePath();ctx.fill();}
+ else{ctx.arc(x,y,s,0,2*Math.PI);ctx.fill();}
+}
+function arrow(ctx,tr,p,yaw,color){if(!valid(p)||yaw===null)return;const[x,y]=tr(p),size=10;ctx.save();ctx.translate(x,y);ctx.rotate(-yaw);ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(size,0);ctx.lineTo(-size*.7,-size*.55);ctx.lineTo(-size*.35,0);ctx.lineTo(-size*.7,size*.55);ctx.closePath();ctx.fill();ctx.restore();}
+function drawTrajectory(){
+ const q=mapBase('trajectory'),{ctx,tr}=q,s=current.series,n=$('show-full').checked?s.t.length:index+1;
+ line(ctx,tr,current.reference.xy,colors.reference,1.4);line(ctx,tr,s.actual_xy.slice(0,n),colors.actual,2.0);line(ctx,tr,s.pred_xy.slice(0,n),colors.pred,1.4,[4,3]);
+ const path=current.path_bank[s.path_id[index]]||[];line(ctx,tr,path,colors.path,2.3,[5,3]);
+ point(ctx,tr,current.goal,colors.goal,9,'star');point(ctx,tr,s.actual_xy[0],'#abc4e1',4);point(ctx,tr,s.locked_goal[index],colors.locked,7,'cross');point(ctx,tr,s.waypoint[index],colors.path,5,'diamond');
+ arrow(ctx,tr,s.actual_xy[index],s.actual_yaw[index],colors.actual);arrow(ctx,tr,s.pred_xy[index],s.pred_yaw[index],colors.pred);
+ $('map-caption').textContent=`真实轨迹：120Hz 物理记录，图中按观测时刻采样。当前定位误差 ${fmt(s.vo_error[index])}m；当前规划 ${s.mode[index]}，路径${s.complete[index]?'完整':'不完整／未记录'}。`;
+}
+function drawSemantic(){
+ const q=mapBase('semantic-map'),{ctx,tr}=q,h=current.heatmap;const cellPx=h.resolution/(current.bounds[1]-current.bounds[0])*q.side;
+ for(const[x,y,value,count]of h.cells){const ratio=Math.min(1,Math.max(0,(value-D.color_range[0])/(D.color_range[1]-D.color_range[0]))),c=D.palette[Math.round(ratio*255)],p=tr([x,y]);ctx.fillStyle=`rgba(${c.join(',')},.87)`;ctx.fillRect(p[0]-cellPx/2,p[1]-cellPx/2,cellPx,cellPx);}
+ line(ctx,tr,current.series.actual_xy,'#f3bd7c',1);line(ctx,tr,current.series.pred_xy,'#cad0ec',.9,[3,3]);point(ctx,tr,current.goal,colors.goal,8,'star');arrow(ctx,tr,current.series.actual_xy[index],current.series.actual_yaw[index],colors.actual);
+ canvasMaps['semantic-map']=q;
+}
+function chartBase(id,yMin,yMax,bottom=35){
+ const q=setupCanvas(id),{ctx,width,height}=q,left=48,right=14,top=15,w=width-left-right,h=height-top-bottom,T=current.result.duration_sim_s;
+ const x=t=>left+t/T*w,y=v=>top+(yMax-v)/(yMax-yMin)*h;
+ ctx.strokeStyle=colors.grid;ctx.lineWidth=1;ctx.fillStyle=colors.text;
+ for(let i=0;i<=4;i++){let v=yMin+(yMax-yMin)*i/4,Y=y(v);ctx.beginPath();ctx.moveTo(left,Y);ctx.lineTo(width-right,Y);ctx.stroke();ctx.textAlign='right';ctx.fillText(fmt(v,2),left-7,Y+3);}
+ for(let i=0;i<=6;i++){let t=T*i/6,X=x(t);ctx.beginPath();ctx.moveTo(X,top);ctx.lineTo(X,top+h);ctx.stroke();ctx.textAlign='center';ctx.fillText(t.toFixed(0),X,height-9);}
+ ctx.textAlign='left';ctx.fillText('s',width-11,height-9);canvasMaps[id]={left,w,T};
+ return{...q,x,y,left,w,h,top};
+}
+function seriesLine(q,values,color,dash=[]){const{ctx,x,y}=q;ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.setLineDash(dash);ctx.beginPath();let start=false;values.forEach((v,i)=>{if(v===null||!Number.isFinite(v)){start=false;return;}if(!start){ctx.moveTo(x(current.series.t[i]),y(v));start=true;}else ctx.lineTo(x(current.series.t[i]),y(v));});ctx.stroke();ctx.setLineDash([]);}
+function drawTimeline(){
+ const q=chartBase('timeline',D.color_range[0]-.01,D.color_range[1]+.01,80),{ctx,x,y,height}=q,s=current.series;
+ seriesLine(q,s.itm,colors.goal);const rows=[height-68,height-51,height-34];
+ for(let i=0;i<s.t.length-1;i++){let X=x(s.t[i]),W=Math.max(.6,x(s.t[i+1])-X);ctx.fillStyle=s.mode[i]==='target'?'#4c9fd4':s.mode[i]==='explore'?'#8565b0':'#46566b';ctx.fillRect(X,rows[0],W,12);ctx.fillStyle=[0,1].includes(s.action[i])?'#e4a05f':[2,3].includes(s.action[i])?'#55b59d':'#64758f';ctx.fillRect(X,rows[1],W,12);ctx.fillStyle=reasonColors[s.reason[i]]||'#42516a';ctx.fillRect(X,rows[2],W,12);}
+ ctx.fillStyle=colors.text;ctx.textAlign='right';['规划','动作','原因'].forEach((label,i)=>ctx.fillText(label,q.left-7,rows[i]+10));ctx.textAlign='left';cursorLine(q,s.t[index],height-22);
+}
+function cursorLine(q,time,stop){q.ctx.strokeStyle='#f2f7ff';q.ctx.lineWidth=1.2;q.ctx.beginPath();q.ctx.moveTo(q.x(time),q.top);q.ctx.lineTo(q.x(time),stop??q.height-25);q.ctx.stroke();}
+function drawErrors(){
+ const s=current.series,goal=current.goal,distance=s.actual_xy.map(p=>Math.hypot(p[0]-goal[0],p[1]-goal[1])),all=[...distance,...s.vo_error.filter(x=>x!==null),...s.locked_gap.filter(x=>x!==null)];
+ const q=chartBase('errors-timeline',0,Math.max(.3,...all)*1.1);seriesLine(q,s.vo_error,colors.reference);seriesLine(q,distance,colors.actual);seriesLine(q,s.locked_gap,colors.locked);
+ q.ctx.strokeStyle='#8adca9';q.ctx.setLineDash([4,4]);q.ctx.beginPath();q.ctx.moveTo(q.left,q.y(.08));q.ctx.lineTo(q.left+q.w,q.y(.08));q.ctx.stroke();q.ctx.setLineDash([]);cursorLine(q,s.t[index]);
+}
+function render(force=false){
+ const time=Math.min(video.currentTime||0,current.result.duration_sim_s),i=nearest(current.series.t,time);if(!force&&i===lastDraw)return;index=i;lastDraw=i;
+ const s=current.series;$('scrub').value=s.t[i];$('time-label').textContent=`${s.t[i].toFixed(1)} / ${current.result.duration_sim_s.toFixed(1)}s`;
+ $('frame-reason').innerHTML=`<b>${D.reasons[s.reason[i]]||s.reason[i]}</b> <span class="mono">${s.reason[i]}</span><br><small>模型意图：${actionNames[s.action[i]]}；低层实际 token：${actionNames[s.applied_action[i]]}；当前 v=${fmt(s.actual_vw[i][0],3)}m/s，ω=${fmt(s.actual_vw[i][1],3)}rad/s。目标可见预测：${s.visible[i]===null?'未记录':s.visible[i]?'是':'否'}；检测 ${s.detections[i]??'—'} 个；ITC ${fmt(s.itm[i],3)}。反推对齐模式：${s.inferred_reverse_alignment[i]===null?'—':s.inferred_reverse_alignment[i]?'倒车朝向':'前进朝向'}。</small>`;
+ drawTrajectory();drawSemantic();drawTimeline();drawErrors();
+}
+function seek(time){const value=Math.max(0,Math.min(current.result.duration_sim_s,time));if(video.dataset.episode!==current.id||video.readyState<1){pendingSeek=value;return;}video.currentTime=value;render(true);}
+video.addEventListener('timeupdate',()=>render());video.addEventListener('seeked',()=>render(true));video.addEventListener('loadedmetadata',()=>{if(pendingSeek!==null){video.currentTime=pendingSeek;pendingSeek=null;}render(true);});
+video.addEventListener('loadeddata',()=>{const item=D.media.videos.find(v=>v.id===current.id);$('video-status').textContent=`HTML 内嵌原始 MP4 · ${(item.bytes/1048576).toFixed(1)} MiB · 可离线播放、拖动和下载`;});
+let animationFrame;
+video.addEventListener('play',()=>{cancelAnimationFrame(animationFrame);const tick=()=>{render();if(!video.paused&&!video.ended)animationFrame=requestAnimationFrame(tick);};animationFrame=requestAnimationFrame(tick);});
+video.addEventListener('error',()=>{if(video.error)$('video-status').textContent='内嵌视频播放失败：'+video.error.message;});
+window.addEventListener('pagehide',()=>{if(videoObjectURL)URL.revokeObjectURL(videoObjectURL);});
+$('scrub').addEventListener('input',event=>seek(+event.target.value));$('rate').onchange=()=>video.playbackRate=+$('rate').value;
+$('back-second').onclick=()=>seek(video.currentTime-1);$('next-second').onclick=()=>seek(video.currentTime+1);$('show-full').onchange=()=>render(true);
+['query','category','outcome','diagnosis'].forEach(id=>$(id).addEventListener(id==='query'?'input':'change',filter));
+$('reset-filter').onclick=()=>{['query','category','outcome','diagnosis'].forEach(id=>$(id).value='');filter();};
+['timeline','errors-timeline'].forEach(id=>$(id).addEventListener('click',event=>{const c=canvasMaps[id],rect=$(id).getBoundingClientRect();if(c)seek((event.clientX-rect.left-c.left)/c.w*c.T);}));
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>render(true),100);});
+window.addEventListener('error',event=>{const box=$('errors');box.style.display='block';box.textContent='页面错误：'+event.message;});
+overview();filter();choose(current.id);
+window.reportAPI={data:D,choose,seek,render,showKeyframe,whenMediaReady:()=>mediaReady,getCurrent:()=>current,getFrameIndex:()=>index};
+</script>
+</body></html>

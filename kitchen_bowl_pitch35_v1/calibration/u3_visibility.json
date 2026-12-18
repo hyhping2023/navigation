@@ -1,0 +1,72 @@
+{
+  "source": "u3_close_cal_hold_v1",
+  "points_per_angle": 720,
+  "angles_deg": [
+    56.45251752796338,
+    51.77501593451216,
+    47.09751434106094,
+    42.42001274760973,
+    37.742511154158514,
+    33.065009560707296,
+    28.38750796725608,
+    23.710006373804866,
+    19.032504780353648,
+    14.35500318690243,
+    9.677501593451211,
+    5.0
+  ],
+  "observed_camera_to_dock_row": [
+    [
+      -9.71445146547012e-17,
+      -1.0000000000000002,
+      6.776263578034403e-21,
+      -5.347203588606825e-17
+    ],
+    [
+      0.2419218955996678,
+      3.469446951953614e-18,
+      0.9702957262759965,
+      -1.925929944387236e-34
+    ],
+    [
+      -0.9702957262759967,
+      -4.163336342344337e-17,
+      0.24192189559966773,
+      -1.5407439555097887e-33
+    ],
+    [
+      0.13000000000000006,
+      -4.440892098500626e-16,
+      0.9800000000000001,
+      1.0
+    ]
+  ],
+  "current": {
+    "dock": [
+      2.186868,
+      1.427,
+      -94.207806
+    ],
+    "visible_start_points": 0,
+    "reachable_visible_start_points": 0,
+    "sites_visible_in_range_at_all_12_angles": 0
+  },
+  "scanned": 650,
+  "clear_nominal_hull": 132,
+  "candidates_with_any_visible_in_range_start_point": 1,
+  "nominal_start_candidates": [
+    {
+      "dock": [
+        2.2,
+        1.6881974121262764,
+        -110
+      ],
+      "visible_start_points": 285,
+      "reachable_visible_start_points": 12,
+      "sites_visible_in_range_at_all_12_angles": 0
+    }
+  ],
+  "candidates_with_a_persistent_visible_point_inside_tcp_sphere": 0,
+  "best_candidates": [],
+  "scope": "CAD panel samples plus measured camera extrinsics, conservative base obstacles and loose shoulder-to-TCP upper bound. No arm IK, dynamics, self-occlusion, instance segmentation or success demonstration."
+}

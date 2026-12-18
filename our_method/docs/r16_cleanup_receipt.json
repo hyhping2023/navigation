@@ -1,0 +1,1438 @@
+{
+  "project": "/data2/share/huangyehua/navigation/our_method",
+  "created_at_utc": "2026-10-24T11:38:37.456527+00:00",
+  "scope": "our_method only: non-R16 results/configs/experiments/snapshots/entrypoints and obsolete tests",
+  "protected": "R16 reports/raw trajectories/frozen snapshots; all rgbnav runtime sources; shared weights/third_party/.venv/assets; datasets and sibling projects",
+  "kept_outputs": [
+    "README.md",
+    "development_v76_three_stage096_r16_20261024",
+    "r16_finalization_20261024",
+    "test_v76_r16_three_stage_10_20261024",
+    "v76_checks_r16_20261024"
+  ],
+  "kept_configs": [
+    "c1_self_occlusion.json",
+    "method.json",
+    "method_r16_final.json",
+    "method_v76_three_stage_r16.json"
+  ],
+  "kept_scripts": [
+    "analyze_forward_motion.py",
+    "analyze_v6_run.py",
+    "analyze_waypoint_runs.py",
+    "audit_curved_paths.py",
+    "audit_lattice_paths.py",
+    "audit_v7_artifacts.py",
+    "axis_arrival_checks.py",
+    "axis_arrival_checks_ledger.py",
+    "axis_arrival_checks_v2.py",
+    "build_axis_report.py",
+    "build_cached_v62_dashboard.py",
+    "build_forward_report.py",
+    "build_front_analysis.py",
+    "build_report.py",
+    "build_v3_report.py",
+    "check_report.js",
+    "cleanup_to_r16.py",
+    "download_sam31.py",
+    "enrich_v6_test_report.py",
+    "finalize_axis_retest.py",
+    "finalize_forward_retest.py",
+    "finalize_validation.py",
+    "metric_arrival_checks.py",
+    "replay_ray_refinement.py",
+    "run_r16_test10.py",
+    "setup.sh",
+    "tracking_extent_checks.py"
+  ],
+  "kept_tests": [
+    "test_angular_coverage.py",
+    "test_arrival_source_ledger_replay.py",
+    "test_axis_arrival_audit.py",
+    "test_axis_arrival_visual_replay.py",
+    "test_background_perception.py",
+    "test_bearing_clearance_navigation.py",
+    "test_clearance_recovery.py",
+    "test_current_edge_handoff.py",
+    "test_current_edge_parking.py",
+    "test_curvature.py",
+    "test_edge_alignment.py",
+    "test_edge_angular_parking.py",
+    "test_edge_route_priority.py",
+    "test_endpoint_braking.py",
+    "test_exact_observation_pockets.py",
+    "test_final_v76.py",
+    "test_frontal_confirmation.py",
+    "test_laser_bearings.py",
+    "test_laser_front.py",
+    "test_laser_only_pipeline.py",
+    "test_laser_search_refinement.py",
+    "test_moge_depth.py",
+    "test_practical_motion.py",
+    "test_ray_refinement.py",
+    "test_ray_replay.py",
+    "test_recovery_progress_budget.py",
+    "test_rendering_evaluation.py",
+    "test_source_observation_ledger.py",
+    "test_station_confirmation.py",
+    "test_supported_docking.py",
+    "test_target_background_guard.py",
+    "test_target_only_depth.py",
+    "test_target_turn.py",
+    "test_three_stage_startup.py",
+    "test_tracking_extent.py",
+    "test_tracking_extent_audit.py",
+    "test_v6_dashboard.py",
+    "test_v7_lidar.py",
+    "test_visual_tracking.py"
+  ],
+  "delete": [
+    {
+      "path": "outputs/development_v76_target_depth3_r7_20261023",
+      "files": 4845,
+      "bytes": 1124246845
+    },
+    {
+      "path": "outputs/development_v76_edge_alignment3_r11_20261024",
+      "files": 3971,
+      "bytes": 909726595
+    },
+    {
+      "path": "outputs/development_v76_three_stage096_r15_20261024",
+      "files": 545,
+      "bytes": 39200682
+    },
+    {
+      "path": "outputs/development_v76_target_depth3_r8_20261023",
+      "files": 3687,
+      "bytes": 859030781
+    },
+    {
+      "path": "outputs/development_v76_target_depth_offline_20261023",
+      "files": 6,
+      "bytes": 70159
+    },
+    {
+      "path": "outputs/v76_checks_r15_20261024",
+      "files": 3,
+      "bytes": 2733
+    },
+    {
+      "path": "outputs/development_v76_offline_20261023",
+      "files": 16,
+      "bytes": 4791809
+    },
+    {
+      "path": "outputs/development_v76_laser10_r5_20261023",
+      "files": 11773,
+      "bytes": 2334153934
+    },
+    {
+      "path": "outputs/development_v76_laser3_r2_20261023",
+      "files": 5629,
+      "bytes": 1117078752
+    },
+    {
+      "path": "outputs/development_v76_startup096_r13_20261024",
+      "files": 398,
+      "bytes": 11784464
+    },
+    {
+      "path": "outputs/v76_finalization_20261024",
+      "files": 113,
+      "bytes": 992039
+    },
+    {
+      "path": "outputs/development_v76_edge_alignment3_r9_20261023",
+      "files": 6523,
+      "bytes": 1727613274
+    },
+    {
+      "path": "outputs/development_v76_edge_alignment3_r12_20261024",
+      "files": 3886,
+      "bytes": 874453105
+    },
+    {
+      "path": "outputs/development_v76_edge_alignment_offline_20261023",
+      "files": 2,
+      "bytes": 11048
+    },
+    {
+      "path": "outputs/development_v76_laser3_r4_20261023",
+      "files": 6003,
+      "bytes": 1175312756
+    },
+    {
+      "path": "outputs/v76_checks_r13_20261024",
+      "files": 4,
+      "bytes": 7690
+    },
+    {
+      "path": "outputs/development_v76_edge_handoff_offline_20261024",
+      "files": 3,
+      "bytes": 7206
+    },
+    {
+      "path": "outputs/development_v76_target_depth3_r6_20261023",
+      "files": 3998,
+      "bytes": 900794672
+    },
+    {
+      "path": "outputs/development_v76_practical3_r1_20261023",
+      "files": 5705,
+      "bytes": 3763057145
+    },
+    {
+      "path": "outputs/development_v76_startup096_r14_20261024",
+      "files": 540,
+      "bytes": 44011318
+    },
+    {
+      "path": "outputs/development_v76_laser3_r3_20261023",
+      "files": 3832,
+      "bytes": 723346208
+    },
+    {
+      "path": "outputs/test_v76_r12_10_20261024",
+      "files": 11836,
+      "bytes": 2835341617
+    },
+    {
+      "path": "outputs/development_v76_edge_alignment3_r10_20261024",
+      "files": 5699,
+      "bytes": 1450659023
+    },
+    {
+      "path": "config/method_v75_metric_docking_r4.json",
+      "files": 1,
+      "bytes": 15888
+    },
+    {
+      "path": "config/method_v5.json",
+      "files": 1,
+      "bytes": 6501
+    },
+    {
+      "path": "config/method_v74_continuous_docking_r3.json",
+      "files": 1,
+      "bytes": 14042
+    },
+    {
+      "path": "config/method_v75_metric_docking_r5.json",
+      "files": 1,
+      "bytes": 15927
+    },
+    {
+      "path": "config/method_v75_metric_docking_r7.json",
+      "files": 1,
+      "bytes": 16209
+    },
+    {
+      "path": "config/method_v72_axis_docking.json",
+      "files": 1,
+      "bytes": 13044
+    },
+    {
+      "path": "config/method_v76_target_depth_r6.json",
+      "files": 1,
+      "bytes": 18846
+    },
+    {
+      "path": "config/method_v76_edge_alignment_r9.json",
+      "files": 1,
+      "bytes": 20342
+    },
+    {
+      "path": "config/method_v75_metric_docking_r3.json",
+      "files": 1,
+      "bytes": 15631
+    },
+    {
+      "path": "config/method_v76_three_stage_r15.json",
+      "files": 1,
+      "bytes": 21258
+    },
+    {
+      "path": "config/method_v76_edge_alignment_r11.json",
+      "files": 1,
+      "bytes": 20535
+    },
+    {
+      "path": "config/method_v76_laser_only_r6.json",
+      "files": 1,
+      "bytes": 18443
+    },
+    {
+      "path": "config/method_v543_budget8.json",
+      "files": 1,
+      "bytes": 8194
+    },
+    {
+      "path": "config/method_v52.json",
+      "files": 1,
+      "bytes": 6683
+    },
+    {
+      "path": "config/method_v541.json",
+      "files": 1,
+      "bytes": 8186
+    },
+    {
+      "path": "config/method_v6.json",
+      "files": 1,
+      "bytes": 9843
+    },
+    {
+      "path": "config/method_v76_edge_alignment_r10.json",
+      "files": 1,
+      "bytes": 20446
+    },
+    {
+      "path": "config/method_v51.json",
+      "files": 1,
+      "bytes": 6530
+    },
+    {
+      "path": "config/method_v74_continuous_docking_r2.json",
+      "files": 1,
+      "bytes": 13674
+    },
+    {
+      "path": "config/method_v76_target_depth_r7.json",
+      "files": 1,
+      "bytes": 18992
+    },
+    {
+      "path": "config/method_v7_c1.json",
+      "files": 1,
+      "bytes": 11850
+    },
+    {
+      "path": "config/method_v542.json",
+      "files": 1,
+      "bytes": 8186
+    },
+    {
+      "path": "config/method_v53.json",
+      "files": 1,
+      "bytes": 6761
+    },
+    {
+      "path": "config/method_v3.json",
+      "files": 1,
+      "bytes": 5453
+    },
+    {
+      "path": "config/method_v551_rolling.json",
+      "files": 1,
+      "bytes": 8717
+    },
+    {
+      "path": "config/method_v4.json",
+      "files": 1,
+      "bytes": 6031
+    },
+    {
+      "path": "config/method_v76_laser_only_r5.json",
+      "files": 1,
+      "bytes": 18216
+    },
+    {
+      "path": "config/method_v75_metric_docking_r8.json",
+      "files": 1,
+      "bytes": 16461
+    },
+    {
+      "path": "config/method_v76_laser_only_r4.json",
+      "files": 1,
+      "bytes": 18011
+    },
+    {
+      "path": "config/method_v543.json",
+      "files": 1,
+      "bytes": 8186
+    },
+    {
+      "path": "config/method_v62_moge2.json",
+      "files": 1,
+      "bytes": 11048
+    },
+    {
+      "path": "config/method_v76_edge_alignment_r12.json",
+      "files": 1,
+      "bytes": 20566
+    },
+    {
+      "path": "config/method_v76_practical.json",
+      "files": 1,
+      "bytes": 17949
+    },
+    {
+      "path": "config/method_v553_bounded_exit.json",
+      "files": 1,
+      "bytes": 8785
+    },
+    {
+      "path": "config/method_v75_metric_docking_r9.json",
+      "files": 1,
+      "bytes": 16840
+    },
+    {
+      "path": "config/method_v54.json",
+      "files": 1,
+      "bytes": 8184
+    },
+    {
+      "path": "config/method_v75_metric_docking_r11.json",
+      "files": 1,
+      "bytes": 17067
+    },
+    {
+      "path": "config/method_v74_continuous_docking_r4.json",
+      "files": 1,
+      "bytes": 14138
+    },
+    {
+      "path": "config/method_v76_adaptive_startup_r14.json",
+      "files": 1,
+      "bytes": 21035
+    },
+    {
+      "path": "config/method_v71_forward_laser.json",
+      "files": 1,
+      "bytes": 12384
+    },
+    {
+      "path": "config/method_v75_metric_docking.json",
+      "files": 1,
+      "bytes": 14825
+    },
+    {
+      "path": "config/method_v74_continuous_docking_r1.json",
+      "files": 1,
+      "bytes": 13501
+    },
+    {
+      "path": "config/method_v76_target_depth_r8.json",
+      "files": 1,
+      "bytes": 19169
+    },
+    {
+      "path": "config/method_v74_continuous_docking.json",
+      "files": 1,
+      "bytes": 14138
+    },
+    {
+      "path": "config/method_v552_rolling.json",
+      "files": 1,
+      "bytes": 8717
+    },
+    {
+      "path": "config/method_v61_safety_exploration.json",
+      "files": 1,
+      "bytes": 10832
+    },
+    {
+      "path": "config/method_v2.json",
+      "files": 1,
+      "bytes": 5432
+    },
+    {
+      "path": "config/method_v55_rolling.json",
+      "files": 1,
+      "bytes": 8695
+    },
+    {
+      "path": "config/method_v75_metric_docking_r6.json",
+      "files": 1,
+      "bytes": 16165
+    },
+    {
+      "path": "config/method_v76_laser_only_r2.json",
+      "files": 1,
+      "bytes": 17691
+    },
+    {
+      "path": "config/method_v73_target_boundary.json",
+      "files": 1,
+      "bytes": 13227
+    },
+    {
+      "path": "config/method_v76_laser_only_r3.json",
+      "files": 1,
+      "bytes": 17775
+    },
+    {
+      "path": "config/method_v75_metric_docking_r2.json",
+      "files": 1,
+      "bytes": 15291
+    },
+    {
+      "path": "config/method_v76_adaptive_startup_r13.json",
+      "files": 1,
+      "bytes": 20985
+    },
+    {
+      "path": "config/method_v75_metric_docking_r10.json",
+      "files": 1,
+      "bytes": 16825
+    },
+    {
+      "path": "tests/test_docking_region.py",
+      "files": 1,
+      "bytes": 4692
+    },
+    {
+      "path": "tests/test_continuous_docking.py",
+      "files": 1,
+      "bytes": 11393
+    },
+    {
+      "path": "tests/test_projected_middle.py",
+      "files": 1,
+      "bytes": 4216
+    },
+    {
+      "path": "tests/test_paired_handoff.py",
+      "files": 1,
+      "bytes": 3946
+    },
+    {
+      "path": "tests/test_late_station.py",
+      "files": 1,
+      "bytes": 10886
+    },
+    {
+      "path": "tests/test_navigation.py",
+      "files": 1,
+      "bytes": 3471
+    },
+    {
+      "path": "tests/test_front_alignment.py",
+      "files": 1,
+      "bytes": 15385
+    },
+    {
+      "path": "tests/test_cached_target_parking.py",
+      "files": 1,
+      "bytes": 5847
+    },
+    {
+      "path": "tests/test_inspection_transaction.py",
+      "files": 1,
+      "bytes": 6848
+    },
+    {
+      "path": "tests/test_metric_tracker_replay.py",
+      "files": 1,
+      "bytes": 7648
+    },
+    {
+      "path": "tests/test_waypoints.py",
+      "files": 1,
+      "bytes": 7207
+    },
+    {
+      "path": "tests/test_corridor_recovery.py",
+      "files": 1,
+      "bytes": 4271
+    },
+    {
+      "path": "tests/test_metric_front_memory.py",
+      "files": 1,
+      "bytes": 3603
+    },
+    {
+      "path": "tests/test_paired_approach_prototype.py",
+      "files": 1,
+      "bytes": 2465
+    },
+    {
+      "path": "tests/test_metric_navigation.py",
+      "files": 1,
+      "bytes": 3296
+    },
+    {
+      "path": "tests/test_lattice.py",
+      "files": 1,
+      "bytes": 6773
+    },
+    {
+      "path": "tests/test_continuous.py",
+      "files": 1,
+      "bytes": 5144
+    },
+    {
+      "path": "tests/test_inspection_route_handoff.py",
+      "files": 1,
+      "bytes": 4789
+    },
+    {
+      "path": "tests/test_boundary_pursuit.py",
+      "files": 1,
+      "bytes": 9815
+    },
+    {
+      "path": "tests/test_bounded_exit.py",
+      "files": 1,
+      "bytes": 4066
+    },
+    {
+      "path": "tests/test_rgb_height_guard.py",
+      "files": 1,
+      "bytes": 3573
+    },
+    {
+      "path": "tests/test_axis_docking.py",
+      "files": 1,
+      "bytes": 17338
+    },
+    {
+      "path": "tests/test_inspection_alignment.py",
+      "files": 1,
+      "bytes": 1824
+    },
+    {
+      "path": "tests/test_frustum_confirmation.py",
+      "files": 1,
+      "bytes": 5584
+    },
+    {
+      "path": "tests/test_reserved_station_tracking.py",
+      "files": 1,
+      "bytes": 5555
+    },
+    {
+      "path": "tests/test_adaptive_startup.py",
+      "files": 1,
+      "bytes": 10464
+    },
+    {
+      "path": "tests/test_task_recovery_handoffs.py",
+      "files": 1,
+      "bytes": 6332
+    },
+    {
+      "path": "tests/test_depth_benchmark.py",
+      "files": 1,
+      "bytes": 1416
+    },
+    {
+      "path": "tests/test_rolling.py",
+      "files": 1,
+      "bytes": 8059
+    },
+    {
+      "path": "tests/test_translated_height_guard.py",
+      "files": 1,
+      "bytes": 1430
+    },
+    {
+      "path": "tests/test_metric_front_stereo_prototype.py",
+      "files": 1,
+      "bytes": 1938
+    },
+    {
+      "path": "tests/test_active_search_safety.py",
+      "files": 1,
+      "bytes": 7689
+    },
+    {
+      "path": "tests/test_recovery.py",
+      "files": 1,
+      "bytes": 1733
+    },
+    {
+      "path": "tests/test_v75_transitions.py",
+      "files": 1,
+      "bytes": 5717
+    },
+    {
+      "path": "tests/test_v6_mapping.py",
+      "files": 1,
+      "bytes": 6468
+    },
+    {
+      "path": "tests/test_adaptive_entry.py",
+      "files": 1,
+      "bytes": 2115
+    },
+    {
+      "path": "tests/test_progress_command_horizon.py",
+      "files": 1,
+      "bytes": 1965
+    },
+    {
+      "path": "tests/test_v75_checked_station.py",
+      "files": 1,
+      "bytes": 5107
+    },
+    {
+      "path": "tests/test_inspection_viability.py",
+      "files": 1,
+      "bytes": 2996
+    },
+    {
+      "path": "tests/test_weak_cue_recovery.py",
+      "files": 1,
+      "bytes": 2692
+    },
+    {
+      "path": "tests/test_v71_forward.py",
+      "files": 1,
+      "bytes": 10602
+    },
+    {
+      "path": "scripts/probe_axis_region.py",
+      "files": 1,
+      "bytes": 4497
+    },
+    {
+      "path": "scripts/verify_axis_cleanup.py",
+      "files": 1,
+      "bytes": 2788
+    },
+    {
+      "path": "scripts/diagnose_close_sam.py",
+      "files": 1,
+      "bytes": 2298
+    },
+    {
+      "path": "scripts/analyze_center_alignment.py",
+      "files": 1,
+      "bytes": 3354
+    },
+    {
+      "path": "scripts/check_rolling_planning.py",
+      "files": 1,
+      "bytes": 2946
+    },
+    {
+      "path": "scripts/probe_c1_physx.py",
+      "files": 1,
+      "bytes": 3115
+    },
+    {
+      "path": "scripts/cleanup_non_v76_results.py",
+      "files": 1,
+      "bytes": 4449
+    },
+    {
+      "path": "scripts/export_collision_geometry.py",
+      "files": 1,
+      "bytes": 2483
+    },
+    {
+      "path": "scripts/diagnose_v73_replanning.py",
+      "files": 1,
+      "bytes": 16968
+    },
+    {
+      "path": "scripts/start_boundary_development.py",
+      "files": 1,
+      "bytes": 5298
+    },
+    {
+      "path": "scripts/check_v74_handoff.py",
+      "files": 1,
+      "bytes": 4397
+    },
+    {
+      "path": "scripts/build_v7_comparison.py",
+      "files": 1,
+      "bytes": 11236
+    },
+    {
+      "path": "scripts/check_front_correction.py",
+      "files": 1,
+      "bytes": 3022
+    },
+    {
+      "path": "scripts/start_axis_development.py",
+      "files": 1,
+      "bytes": 5518
+    },
+    {
+      "path": "scripts/check_front_replay.py",
+      "files": 1,
+      "bytes": 3309
+    },
+    {
+      "path": "scripts/check_v5_planning.py",
+      "files": 1,
+      "bytes": 2055
+    },
+    {
+      "path": "scripts/start_continuous_development.py",
+      "files": 1,
+      "bytes": 4352
+    },
+    {
+      "path": "scripts/probe_c1_native.py",
+      "files": 1,
+      "bytes": 3885
+    },
+    {
+      "path": "scripts/prune_axis_development.py",
+      "files": 1,
+      "bytes": 5535
+    },
+    {
+      "path": "scripts/build_v62_comparison.py",
+      "files": 1,
+      "bytes": 11631
+    },
+    {
+      "path": "scripts/check_waypoint_maps.py",
+      "files": 1,
+      "bytes": 2881
+    },
+    {
+      "path": "scripts/replay_metric_front_tracker.py",
+      "files": 1,
+      "bytes": 3879
+    },
+    {
+      "path": "scripts/start_forward_development.py",
+      "files": 1,
+      "bytes": 5890
+    },
+    {
+      "path": "scripts/development_report.py",
+      "files": 1,
+      "bytes": 5525
+    },
+    {
+      "path": "scripts/build_v61_comparison.py",
+      "files": 1,
+      "bytes": 6865
+    },
+    {
+      "path": "scripts/finalize_v7_retest.py",
+      "files": 1,
+      "bytes": 3349
+    },
+    {
+      "path": "scripts/check_v4_replay.py",
+      "files": 1,
+      "bytes": 2049
+    },
+    {
+      "path": "scripts/recheck_arrival_source_ledger.py",
+      "files": 1,
+      "bytes": 2390
+    },
+    {
+      "path": "scripts/probe_low_obstacle_memory.py",
+      "files": 1,
+      "bytes": 3192
+    },
+    {
+      "path": "scripts/audit_cleanup.py",
+      "files": 1,
+      "bytes": 2360
+    },
+    {
+      "path": "scripts/build_rolling_analysis.py",
+      "files": 1,
+      "bytes": 7038
+    },
+    {
+      "path": "scripts/check_v5_replay.py",
+      "files": 1,
+      "bytes": 2478
+    },
+    {
+      "path": "scripts/verify_axis_tracking.py",
+      "files": 1,
+      "bytes": 3446
+    },
+    {
+      "path": "scripts/prune_outputs.py",
+      "files": 1,
+      "bytes": 6788
+    },
+    {
+      "path": "scripts/check_collision_scan_height.py",
+      "files": 1,
+      "bytes": 3139
+    },
+    {
+      "path": "scripts/check_v3_models.py",
+      "files": 1,
+      "bytes": 1472
+    },
+    {
+      "path": "scripts/check_front_planning.py",
+      "files": 1,
+      "bytes": 3066
+    },
+    {
+      "path": "scripts/add_v73_review.py",
+      "files": 1,
+      "bytes": 4238
+    },
+    {
+      "path": "scripts/start_practical_development.py",
+      "files": 1,
+      "bytes": 5002
+    },
+    {
+      "path": "scripts/check_exit_replay.py",
+      "files": 1,
+      "bytes": 3484
+    },
+    {
+      "path": "scripts/finalize_v62_retest.py",
+      "files": 1,
+      "bytes": 4254
+    },
+    {
+      "path": "scripts/analyze_c1_mount.py",
+      "files": 1,
+      "bytes": 7378
+    },
+    {
+      "path": "run/append_r12_ten_diagnosis.py",
+      "files": 1,
+      "bytes": 4897
+    },
+    {
+      "path": "run/v76_edge_alignment_state.json",
+      "files": 1,
+      "bytes": 5626
+    },
+    {
+      "path": "run/v75_r9_freeze_release.json",
+      "files": 1,
+      "bytes": 438
+    },
+    {
+      "path": "run/v73_work_notes.json",
+      "files": 1,
+      "bytes": 6898
+    },
+    {
+      "path": "run/v75_r9_iteration_state.json",
+      "files": 1,
+      "bytes": 4674
+    },
+    {
+      "path": "run/v53_completed_task_state.json",
+      "files": 1,
+      "bytes": 3837
+    },
+    {
+      "path": "run/v75_r7_iteration_state.json",
+      "files": 1,
+      "bytes": 3570
+    },
+    {
+      "path": "run/v76_r12_ten_test_state.json",
+      "files": 1,
+      "bytes": 11140
+    },
+    {
+      "path": "run/v541_model_replay.log",
+      "files": 1,
+      "bytes": 32728
+    },
+    {
+      "path": "run/v54_model_replay.log",
+      "files": 1,
+      "bytes": 28463
+    },
+    {
+      "path": "run/policy_launch.json",
+      "files": 1,
+      "bytes": 629
+    },
+    {
+      "path": "run/v76_completion_audit_pending.json",
+      "files": 1,
+      "bytes": 3022
+    },
+    {
+      "path": "run/alignment_pilot_cleanup.log",
+      "files": 1,
+      "bytes": 554
+    },
+    {
+      "path": "run/v76_r1_freeze_release.json",
+      "files": 1,
+      "bytes": 468
+    },
+    {
+      "path": "run/v76_target_depth_state.json",
+      "files": 1,
+      "bytes": 3716
+    },
+    {
+      "path": "run/v76_r5_test_start_review_timeout.json",
+      "files": 1,
+      "bytes": 270
+    },
+    {
+      "path": "run/output_cleanup.log",
+      "files": 1,
+      "bytes": 1094
+    },
+    {
+      "path": "run/v75_r2_iteration_state.json",
+      "files": 1,
+      "bytes": 7112
+    },
+    {
+      "path": "run/v75_r10_freeze_release.json",
+      "files": 1,
+      "bytes": 545
+    },
+    {
+      "path": "run/v75_r9_partial_station_audit.json",
+      "files": 1,
+      "bytes": 3635
+    },
+    {
+      "path": "run/v75_r8_regressions.log",
+      "files": 1,
+      "bytes": 671
+    },
+    {
+      "path": "run/v74_r4_iteration_state.json",
+      "files": 1,
+      "bytes": 2246
+    },
+    {
+      "path": "run/v75_r9_regressions.log",
+      "files": 1,
+      "bytes": 751
+    },
+    {
+      "path": "run/v75_r8_partial_handoff_audit.json",
+      "files": 1,
+      "bytes": 3356
+    },
+    {
+      "path": "run/v75_r11_iteration_state.json",
+      "files": 1,
+      "bytes": 6816
+    },
+    {
+      "path": "run/v75_r6_regressions.log",
+      "files": 1,
+      "bytes": 661
+    },
+    {
+      "path": "run/pilot_output_cleanup.log",
+      "files": 1,
+      "bytes": 539
+    },
+    {
+      "path": "run/v62_model_preflight.json",
+      "files": 1,
+      "bytes": 1306
+    },
+    {
+      "path": "run/v76_iteration_state.json",
+      "files": 1,
+      "bytes": 11072
+    },
+    {
+      "path": "run/monitor_r12_ten.py",
+      "files": 1,
+      "bytes": 2915
+    },
+    {
+      "path": "run/v73_ten_work_notes.json",
+      "files": 1,
+      "bytes": 1670
+    },
+    {
+      "path": "run/v76_next_ten_plan.json",
+      "files": 1,
+      "bytes": 3145
+    },
+    {
+      "path": "run/v75_r8_iteration_state.json",
+      "files": 1,
+      "bytes": 8513
+    },
+    {
+      "path": "run/policy_ready.json",
+      "files": 1,
+      "bytes": 3953
+    },
+    {
+      "path": "run/v75_r10_regressions.log",
+      "files": 1,
+      "bytes": 751
+    },
+    {
+      "path": "run/v75_r6_iteration_state.json",
+      "files": 1,
+      "bytes": 4547
+    },
+    {
+      "path": "run/v75_r3_iteration_state.json",
+      "files": 1,
+      "bytes": 11999
+    },
+    {
+      "path": "run/v75_r3_next_actions.json",
+      "files": 1,
+      "bytes": 1446
+    },
+    {
+      "path": "run/v71_work_notes.json",
+      "files": 1,
+      "bytes": 8828
+    },
+    {
+      "path": "run/v76_r13_startup_state.json",
+      "files": 1,
+      "bytes": 278
+    },
+    {
+      "path": "run/v75_planning_followup_evidence_20261023.json",
+      "files": 1,
+      "bytes": 2341
+    },
+    {
+      "path": "run/v75_r4_iteration_state.json",
+      "files": 1,
+      "bytes": 7025
+    },
+    {
+      "path": "run/v75_r5_iteration_state.json",
+      "files": 1,
+      "bytes": 2477
+    },
+    {
+      "path": "run/v76_r6_candidate.json",
+      "files": 1,
+      "bytes": 7288
+    },
+    {
+      "path": "run/v76_r15_three_stage_state.json",
+      "files": 1,
+      "bytes": 304
+    },
+    {
+      "path": "run/v75_r10_iteration_state.json",
+      "files": 1,
+      "bytes": 4362
+    },
+    {
+      "path": "run/v7_work_notes.json",
+      "files": 1,
+      "bytes": 1731
+    },
+    {
+      "path": "run/correction_pilot_cleanup.log",
+      "files": 1,
+      "bytes": 559
+    },
+    {
+      "path": "run/v76_r14_startup_state.json",
+      "files": 1,
+      "bytes": 1311
+    },
+    {
+      "path": "run/policy.log",
+      "files": 1,
+      "bytes": 5025
+    },
+    {
+      "path": "run/stove_mask_diagnostic.log",
+      "files": 1,
+      "bytes": 1703
+    },
+    {
+      "path": "run/v75_r1_iteration_state.json",
+      "files": 1,
+      "bytes": 5235
+    },
+    {
+      "path": "run/v72_work_notes.json",
+      "files": 1,
+      "bytes": 13001
+    },
+    {
+      "path": "run/v75_r6_partial_inspection.json",
+      "files": 1,
+      "bytes": 42308
+    },
+    {
+      "path": "run/v74_optimization_state.json",
+      "files": 1,
+      "bytes": 6752
+    },
+    {
+      "path": "run/v75_r7_regressions.log",
+      "files": 1,
+      "bytes": 671
+    },
+    {
+      "path": "versions",
+      "files": 2039,
+      "bytes": 13768744
+    },
+    {
+      "path": "experiments",
+      "files": 4,
+      "bytes": 37773
+    },
+    {
+      "path": "experimental",
+      "files": 235,
+      "bytes": 1764417
+    },
+    {
+      "path": "research",
+      "files": 1,
+      "bytes": 9331
+    },
+    {
+      "path": "depth_benchmark",
+      "files": 3819,
+      "bytes": 1989246695
+    },
+    {
+      "path": "tests/fixtures/recorded_maps/parking_geometry_loss",
+      "files": 27,
+      "bytes": 350177
+    }
+  ],
+  "delete_entries": 223,
+  "delete_files": 85336,
+  "delete_bytes": 21902359871,
+  "applied": true,
+  "removed": [
+    "outputs/development_v76_three_stage096_r15_20261024",
+    "outputs/development_v76_target_depth_offline_20261023",
+    "outputs/v76_checks_r15_20261024",
+    "outputs/development_v76_offline_20261023",
+    "outputs/development_v76_target_depth3_r8_20261023",
+    "outputs/development_v76_edge_alignment3_r11_20261024",
+    "outputs/development_v76_startup096_r13_20261024",
+    "outputs/v76_finalization_20261024",
+    "outputs/development_v76_target_depth3_r7_20261023",
+    "outputs/development_v76_edge_alignment3_r12_20261024",
+    "outputs/development_v76_edge_alignment_offline_20261023",
+    "outputs/development_v76_laser3_r2_20261023",
+    "outputs/v76_checks_r13_20261024",
+    "outputs/development_v76_edge_handoff_offline_20261024",
+    "outputs/development_v76_startup096_r14_20261024",
+    "outputs/development_v76_edge_alignment3_r9_20261023",
+    "config/method_v75_metric_docking_r4.json",
+    "config/method_v5.json",
+    "config/method_v74_continuous_docking_r3.json",
+    "config/method_v75_metric_docking_r5.json",
+    "config/method_v75_metric_docking_r7.json",
+    "config/method_v72_axis_docking.json",
+    "config/method_v76_target_depth_r6.json",
+    "config/method_v76_edge_alignment_r9.json",
+    "config/method_v75_metric_docking_r3.json",
+    "config/method_v76_three_stage_r15.json",
+    "config/method_v76_edge_alignment_r11.json",
+    "config/method_v76_laser_only_r6.json",
+    "config/method_v543_budget8.json",
+    "config/method_v52.json",
+    "config/method_v541.json",
+    "config/method_v6.json",
+    "config/method_v76_edge_alignment_r10.json",
+    "config/method_v51.json",
+    "config/method_v74_continuous_docking_r2.json",
+    "config/method_v76_target_depth_r7.json",
+    "config/method_v7_c1.json",
+    "config/method_v542.json",
+    "config/method_v53.json",
+    "config/method_v3.json",
+    "config/method_v551_rolling.json",
+    "config/method_v4.json",
+    "config/method_v76_laser_only_r5.json",
+    "config/method_v75_metric_docking_r8.json",
+    "config/method_v76_laser_only_r4.json",
+    "config/method_v543.json",
+    "config/method_v62_moge2.json",
+    "config/method_v76_edge_alignment_r12.json",
+    "config/method_v76_practical.json",
+    "config/method_v553_bounded_exit.json",
+    "config/method_v75_metric_docking_r9.json",
+    "config/method_v54.json",
+    "config/method_v75_metric_docking_r11.json",
+    "config/method_v74_continuous_docking_r4.json",
+    "config/method_v76_adaptive_startup_r14.json",
+    "config/method_v71_forward_laser.json",
+    "config/method_v75_metric_docking.json",
+    "config/method_v74_continuous_docking_r1.json",
+    "config/method_v76_target_depth_r8.json",
+    "config/method_v74_continuous_docking.json",
+    "config/method_v552_rolling.json",
+    "config/method_v61_safety_exploration.json",
+    "config/method_v2.json",
+    "config/method_v55_rolling.json",
+    "config/method_v75_metric_docking_r6.json",
+    "config/method_v76_laser_only_r2.json",
+    "config/method_v73_target_boundary.json",
+    "config/method_v76_laser_only_r3.json",
+    "config/method_v75_metric_docking_r2.json",
+    "config/method_v76_adaptive_startup_r13.json",
+    "config/method_v75_metric_docking_r10.json",
+    "tests/test_docking_region.py",
+    "tests/test_continuous_docking.py",
+    "tests/test_projected_middle.py",
+    "tests/test_paired_handoff.py",
+    "tests/test_late_station.py",
+    "tests/test_navigation.py",
+    "tests/test_front_alignment.py",
+    "tests/test_cached_target_parking.py",
+    "tests/test_inspection_transaction.py",
+    "tests/test_metric_tracker_replay.py",
+    "tests/test_waypoints.py",
+    "tests/test_corridor_recovery.py",
+    "tests/test_metric_front_memory.py",
+    "tests/test_paired_approach_prototype.py",
+    "tests/test_metric_navigation.py",
+    "tests/test_lattice.py",
+    "tests/test_continuous.py",
+    "tests/test_inspection_route_handoff.py",
+    "tests/test_boundary_pursuit.py",
+    "tests/test_bounded_exit.py",
+    "tests/test_rgb_height_guard.py",
+    "tests/test_axis_docking.py",
+    "tests/test_inspection_alignment.py",
+    "tests/test_frustum_confirmation.py",
+    "tests/test_reserved_station_tracking.py",
+    "tests/test_adaptive_startup.py",
+    "tests/test_task_recovery_handoffs.py",
+    "tests/test_depth_benchmark.py",
+    "tests/test_rolling.py",
+    "tests/test_translated_height_guard.py",
+    "tests/test_metric_front_stereo_prototype.py",
+    "tests/test_active_search_safety.py",
+    "tests/test_recovery.py",
+    "tests/test_v75_transitions.py",
+    "tests/test_v6_mapping.py",
+    "tests/test_adaptive_entry.py",
+    "tests/test_progress_command_horizon.py",
+    "tests/test_v75_checked_station.py",
+    "tests/test_inspection_viability.py",
+    "tests/test_weak_cue_recovery.py",
+    "tests/test_v71_forward.py",
+    "scripts/probe_axis_region.py",
+    "scripts/verify_axis_cleanup.py",
+    "scripts/diagnose_close_sam.py",
+    "scripts/analyze_center_alignment.py",
+    "scripts/check_rolling_planning.py",
+    "scripts/probe_c1_physx.py",
+    "scripts/cleanup_non_v76_results.py",
+    "scripts/export_collision_geometry.py",
+    "scripts/diagnose_v73_replanning.py",
+    "scripts/start_boundary_development.py",
+    "scripts/check_v74_handoff.py",
+    "scripts/build_v7_comparison.py",
+    "scripts/check_front_correction.py",
+    "scripts/start_axis_development.py",
+    "scripts/check_front_replay.py",
+    "scripts/check_v5_planning.py",
+    "scripts/start_continuous_development.py",
+    "scripts/probe_c1_native.py",
+    "scripts/prune_axis_development.py",
+    "scripts/build_v62_comparison.py",
+    "scripts/check_waypoint_maps.py",
+    "scripts/replay_metric_front_tracker.py",
+    "scripts/start_forward_development.py",
+    "scripts/development_report.py",
+    "scripts/build_v61_comparison.py",
+    "scripts/finalize_v7_retest.py",
+    "scripts/check_v4_replay.py",
+    "scripts/recheck_arrival_source_ledger.py",
+    "scripts/probe_low_obstacle_memory.py",
+    "scripts/audit_cleanup.py",
+    "scripts/build_rolling_analysis.py",
+    "scripts/check_v5_replay.py",
+    "scripts/verify_axis_tracking.py",
+    "scripts/prune_outputs.py",
+    "scripts/check_collision_scan_height.py",
+    "scripts/check_v3_models.py",
+    "scripts/check_front_planning.py",
+    "scripts/add_v73_review.py",
+    "scripts/start_practical_development.py",
+    "scripts/check_exit_replay.py",
+    "scripts/finalize_v62_retest.py",
+    "scripts/analyze_c1_mount.py",
+    "run/append_r12_ten_diagnosis.py",
+    "run/v76_edge_alignment_state.json",
+    "run/v75_r9_freeze_release.json",
+    "run/v73_work_notes.json",
+    "run/v75_r9_iteration_state.json",
+    "run/v53_completed_task_state.json",
+    "run/v75_r7_iteration_state.json",
+    "run/v76_r12_ten_test_state.json",
+    "run/v541_model_replay.log",
+    "run/v54_model_replay.log",
+    "run/policy_launch.json",
+    "run/v76_completion_audit_pending.json",
+    "run/alignment_pilot_cleanup.log",
+    "run/v76_r1_freeze_release.json",
+    "run/v76_target_depth_state.json",
+    "run/v76_r5_test_start_review_timeout.json",
+    "run/output_cleanup.log",
+    "run/v75_r2_iteration_state.json",
+    "run/v75_r10_freeze_release.json",
+    "run/v75_r9_partial_station_audit.json",
+    "run/v75_r8_regressions.log",
+    "run/v74_r4_iteration_state.json",
+    "run/v75_r9_regressions.log",
+    "run/v75_r8_partial_handoff_audit.json",
+    "run/v75_r11_iteration_state.json",
+    "run/v75_r6_regressions.log",
+    "run/pilot_output_cleanup.log",
+    "run/v62_model_preflight.json",
+    "run/v76_iteration_state.json",
+    "run/monitor_r12_ten.py",
+    "run/v73_ten_work_notes.json",
+    "run/v76_next_ten_plan.json",
+    "run/v75_r8_iteration_state.json",
+    "run/policy_ready.json",
+    "run/v75_r10_regressions.log",
+    "run/v75_r6_iteration_state.json",
+    "run/v75_r3_iteration_state.json",
+    "run/v75_r3_next_actions.json",
+    "run/v71_work_notes.json",
+    "run/v76_r13_startup_state.json",
+    "run/v75_planning_followup_evidence_20261023.json",
+    "run/v75_r4_iteration_state.json",
+    "run/v75_r5_iteration_state.json",
+    "run/v76_r6_candidate.json",
+    "run/v76_r15_three_stage_state.json",
+    "run/v75_r10_iteration_state.json",
+    "run/v7_work_notes.json",
+    "run/correction_pilot_cleanup.log",
+    "run/v76_r14_startup_state.json",
+    "run/policy.log",
+    "run/stove_mask_diagnostic.log",
+    "run/v75_r1_iteration_state.json",
+    "run/v72_work_notes.json",
+    "run/v75_r6_partial_inspection.json",
+    "run/v74_optimization_state.json",
+    "run/v75_r7_regressions.log",
+    "outputs/development_v76_laser10_r5_20261023",
+    "experiments",
+    "experimental",
+    "research",
+    "outputs/development_v76_target_depth3_r6_20261023",
+    "tests/fixtures/recorded_maps/parking_geometry_loss",
+    "versions",
+    "outputs/development_v76_laser3_r3_20261023",
+    "outputs/development_v76_laser3_r4_20261023",
+    "outputs/development_v76_practical3_r1_20261023",
+    "outputs/development_v76_edge_alignment3_r10_20261024",
+    "depth_benchmark",
+    "outputs/test_v76_r12_10_20261024"
+  ],
+  "failed": [],
+  "directory_workers": 8,
+  "completed_at_utc": "2026-10-24T11:52:08.125248+00:00"
+}

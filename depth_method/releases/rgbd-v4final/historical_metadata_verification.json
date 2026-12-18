@@ -1,0 +1,476 @@
+{
+  "passed": true,
+  "experiments": 78,
+  "original_metadata_files_checked": 1947,
+  "results": [
+    {
+      "experiment": "kitchen20_blackboard_nav_20261109_v1",
+      "checked": 21,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_frontal_optimization_20261111",
+      "checked": 8,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_nav5_20261108_v1",
+      "checked": 27,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_nav5_20261108_v2",
+      "checked": 30,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_semantic_inspection_20261109_v1",
+      "checked": 15,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_sink_closeup_prompts_20261111_v1",
+      "checked": 7,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_sink_names_20261110_v1",
+      "checked": 10,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_sync_navigation_20261109_v1",
+      "checked": 30,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_transit_speed_20261108_v1",
+      "checked": 6,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_transit_speed_20261109_v2",
+      "checked": 5,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_transit_speed_20261109_v3",
+      "checked": 12,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_transit_speed_20261109_v4",
+      "checked": 18,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_transit_speed_20261109_v5",
+      "checked": 24,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261110_v1",
+      "checked": 16,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261110_v10",
+      "checked": 29,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261110_v11",
+      "checked": 29,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261110_v12",
+      "checked": 24,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261110_v13",
+      "checked": 31,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261110_v2",
+      "checked": 19,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261110_v3",
+      "checked": 19,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261110_v4",
+      "checked": 21,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261110_v5",
+      "checked": 23,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261110_v6",
+      "checked": 26,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261110_v7",
+      "checked": 25,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261110_v8",
+      "checked": 25,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261110_v9",
+      "checked": 26,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261111_v14",
+      "checked": 33,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261111_v15",
+      "checked": 27,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261111_v16",
+      "checked": 29,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261111_v17",
+      "checked": 31,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261111_v18",
+      "checked": 33,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261111_v19",
+      "checked": 35,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261111_v20",
+      "checked": 37,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261111_v21",
+      "checked": 36,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261111_v22",
+      "checked": 37,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261111_v22_fridge",
+      "checked": 22,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261111_v23_fridge",
+      "checked": 27,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261111_v24",
+      "checked": 21,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261111_v25",
+      "checked": 12,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261111_v26",
+      "checked": 36,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261111_v27",
+      "checked": 39,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261112_v28",
+      "checked": 32,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261112_v29",
+      "checked": 7,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261112_v29_native_v1",
+      "checked": 34,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261112_v30",
+      "checked": 36,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261112_v31",
+      "checked": 21,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261112_v32",
+      "checked": 41,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v3_rewrite_20261112_v33",
+      "checked": 45,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_centered_20261112_v1",
+      "checked": 29,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_centered_20261112_v2",
+      "checked": 34,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_centered_20261112_v3",
+      "checked": 34,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_failure_analysis_20261113_v1",
+      "checked": 20,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261112_v4",
+      "checked": 21,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261112_v5",
+      "checked": 18,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261112_v6",
+      "checked": 33,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261112_v7",
+      "checked": 30,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261112_v8",
+      "checked": 29,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261113_v10",
+      "checked": 32,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261113_v10_repeat_01",
+      "checked": 28,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261113_v10_repeat_02",
+      "checked": 26,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261113_v10_stability",
+      "checked": 9,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261113_v11",
+      "checked": 35,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261113_v12",
+      "checked": 32,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261113_v13",
+      "checked": 34,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261113_v13_repeat_01",
+      "checked": 26,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261113_v13_repeat_02",
+      "checked": 26,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261113_v13_stability",
+      "checked": 7,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261113_v14",
+      "checked": 37,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261113_v15",
+      "checked": 39,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261113_v15_repeat_01",
+      "checked": 31,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261113_v15_repeat_02",
+      "checked": 31,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261113_v15_stability",
+      "checked": 7,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_v4_operable_20261113_v9",
+      "checked": 32,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_yaw_recovery_20261108_v1",
+      "checked": 4,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_yaw_recovery_20261108_v2",
+      "checked": 25,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_yaw_recovery_20261108_v3",
+      "checked": 20,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_yaw_recovery_20261108_v4",
+      "checked": 18,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "experiment": "kitchen20_yaw_repair_20261108",
+      "checked": 3,
+      "errors": [],
+      "passed": true
+    }
+  ],
+  "original_scores_or_failure_records_rewritten": false
+}

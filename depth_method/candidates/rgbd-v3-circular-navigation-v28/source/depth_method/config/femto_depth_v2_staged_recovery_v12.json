@@ -1,0 +1,714 @@
+{
+  "revision": "rgbd-v2-staged-recovery-dev-v12",
+  "implementation_revision": "rgbd-v2-full-height-ray-map-dev-v2",
+  "exact_start_prior_intersections": true,
+  "start_prior_z_bounds_m": [
+    0.05,
+    1.15
+  ],
+  "scope": "full_height_ray_column_user_contract_independent_candidate",
+  "board_edge_below_target_m": 0.22,
+  "minimum_edge_extent_m": 0.12,
+  "maximum_surface_hypotheses": 3,
+  "edge_extent_tolerance_m": 0.03,
+  "target_outside_support_tolerance_m": 0.05,
+  "replan_period_s": 0.8,
+  "unknown_traversable": false,
+  "reverse_allowed": false,
+  "predicted_visibility_writes_map": false,
+  "map_clearing_recovery": false,
+  "lidar_used": false,
+  "slam": {
+    "backend": "native_rgbd_planar_keyframe_graph",
+    "keyframe_translation_m": 0.15,
+    "keyframe_yaw_rad": 0.25,
+    "keyframe_interval_s": 2.0,
+    "maximum_keyframes": 240,
+    "loop_min_separation": 8,
+    "loop_min_age_s": 8.0,
+    "loop_search_radius_m": 1.2,
+    "loop_search_yaw_rad": 0.65,
+    "loop_candidates": 3,
+    "minimum_matches": 40,
+    "minimum_inlier_ratio": 0.55,
+    "maximum_feature_residual_m": 0.018,
+    "minimum_feature_extent_m": 0.15,
+    "minimum_depth_overlap": 0.4,
+    "maximum_depth_residual_m": 0.025,
+    "maximum_loop_translation_innovation_m": 0.45,
+    "maximum_loop_yaw_innovation_rad": 0.3,
+    "odometry_sigma_xy_m": 0.015,
+    "odometry_sigma_yaw_rad": 0.015,
+    "loop_sigma_xy_m": 0.012,
+    "loop_sigma_yaw_rad": 0.012,
+    "maximum_graph_edge_error_sigma": 5.0,
+    "tracking_loss_limit_s": 8.0,
+    "local_refinement": {
+      "enabled": false
+    },
+    "local_graph": {
+      "enabled": false
+    },
+    "joint_depth": {
+      "enabled": true,
+      "method": "joint_residual",
+      "depth_weight": 0.25
+    },
+    "minimum_loop_excursion_m": 0.25,
+    "minimum_loop_excursion_rad": 0.4,
+    "minimum_normal_loop_innovation_m": 0.005,
+    "minimum_normal_loop_innovation_rad": 0.005
+  },
+  "evidence": {
+    "structure_max_age_s": 120.0,
+    "source_interval_s": 0.1,
+    "maximum_sources": 1201,
+    "minimum_structure_observations": 2,
+    "relative_pose_budget_m": 0.025,
+    "obstacle_clear_observations": 4,
+    "independent_clear_interval_s": 0.2,
+    "rectangle_query_mode": "adaptive_sparse_exact",
+    "source_box_proof_cache_limit": 4000000,
+    "vectorized_direct_rectangles": true,
+    "replay_projection_cache": true,
+    "qualify_motion_horizon": true,
+    "local_history_queries": true,
+    "exact_volume_result_cache_limit": 4000000,
+    "query_local_current_frame_free": true
+  },
+  "search": {
+    "xy_key_m": 0.04,
+    "yaw_key_rad": 0.12,
+    "primitive_s": 1.5,
+    "linear_speeds_m_s": [
+      0.12,
+      0.06
+    ],
+    "angular_rates_rad_s": [
+      0.0,
+      0.3,
+      -0.3
+    ],
+    "turn_rate_rad_s": 0.3,
+    "max_expansions": 700,
+    "soft_wall_budget_s": 0.25,
+    "horizon_m": 3.0,
+    "goal_position_tolerance_m": 0.05,
+    "goal_yaw_tolerance_rad": 0.08,
+    "sweep_translation_step_m": 0.0125,
+    "sweep_yaw_step_rad": 0.025,
+    "minimum_progress_m": 0.015,
+    "goal_relative_keys": true,
+    "terminal_yaw_connector": true,
+    "heading_follows_position_goal": true,
+    "terminal_heading_distance_m": 0.05,
+    "batch_primitive_proofs": false,
+    "resume_same_snapshot": true,
+    "exact_pose_cache": true,
+    "positive_volume_fine_intersections": true,
+    "clipped_measured_body_intersections": true,
+    "maximum_clipped_measured_cells": 64,
+    "resume_proposals_across_map_updates": true,
+    "proposal_start_tolerance_m": 0.05,
+    "proposal_start_tolerance_rad": 0.08,
+    "straight_prefix": {
+      "enabled": true,
+      "minimum_length_m": 0.17
+    },
+    "tracking_lookahead_m": 0.3,
+    "goal_session_reuse_distance_m": 0.05,
+    "goal_session_reuse_yaw_rad": 0.08,
+    "direct_task_pose_connection": true,
+    "fresh_task_connection_on_map_update": true,
+    "consume_settled_task_turn": true,
+    "track_task_turns_by_heading": true
+  },
+  "views": {
+    "rotation_position_drift_m": 0.06,
+    "angles_rad": [
+      0.06,
+      -0.06,
+      0.12,
+      -0.12,
+      0.24,
+      -0.24,
+      0.4,
+      -0.4,
+      0.65,
+      -0.65,
+      1.0,
+      -1.0
+    ],
+    "translation_durations_s": [
+      1.0,
+      2.0,
+      3.0,
+      4.0
+    ],
+    "translation_speed_m_s": 0.06,
+    "translation_rates_rad_s": [
+      0.0,
+      0.3,
+      -0.3
+    ],
+    "maximum_views": 12,
+    "total_budget_s": 45.0,
+    "one_view_budget_s": 24.0,
+    "hold_s": 0.6,
+    "minimum_new_frames": 2,
+    "position_tolerance_m": 0.015,
+    "yaw_tolerance_rad": 0.025,
+    "deduplicate_translation_m": 0.04,
+    "deduplicate_yaw_rad": 0.04,
+    "lookahead_s": 4.0,
+    "preemptive_distance_m": 0.0,
+    "maximum_blocker_probes": 96,
+    "preturn_angles_rad": [
+      0.4,
+      -0.4,
+      0.8,
+      -0.8,
+      1.2,
+      -1.2,
+      1.5707963267948966,
+      -1.5707963267948966
+    ],
+    "context_gain_weight": 0.15,
+    "maximum_path_checks": 96,
+    "soft_search_budget_s": 0.25,
+    "execution_reserve_s": 2.0,
+    "maximum_diagnostic_views": 2,
+    "diagnostic_minimum_yaw_rad": 0.24,
+    "optional_retry_s": 1.0,
+    "minimum_lateral_baseline_after_unproductive_m": 0.15,
+    "measured_return_support": true,
+    "return_source_limit": 64,
+    "return_pixel_stride": 8,
+    "return_cloud_voxel_m": 0.05,
+    "return_ray_step_m": 0.05,
+    "return_support_radius_m": 0.09,
+    "preparatory_minimum_baseline_m": 0.12,
+    "preparatory_gain_discount": 0.5,
+    "hold_and_reanchor_turn_after_drift": true,
+    "fair_search_across_stopped_frames": true,
+    "predict_whole_blocker_volume": false,
+    "critical_blocker_gain_required": true,
+    "minimum_critical_samples": 1,
+    "stop_before_proactive_search": true,
+    "proactive_diagnostic_translation_limit_m": 0.13,
+    "proactive_diagnostic_lateral_baseline_m": 0.08,
+    "proactive_diagnostic_requires_visible_probe": true,
+    "limit_by_remaining_execution_budget": true,
+    "pause_support_advance_clock": true,
+    "execution_time_scale": 1.2,
+    "strict_actual_observation_gain": true,
+    "require_lateral_before_unconfirmed_exploration": false,
+    "reanchor_hold_evidence_on_graph_change": true,
+    "finish_after_measured_critical_gain": true,
+    "require_whole_blocker_return_support": false,
+    "blocker_return_support_radius_m": 0.05,
+    "recovery_diagnostic_translation_limit_m": 0.24,
+    "recovery_diagnostic_lateral_baseline_m": 0.15,
+    "recovery_diagnostic_requires_visible_probe": true,
+    "reserve_bounded_lateral_diagnostic_checks": 2,
+    "prefer_complete_lateral_diagnostic": true,
+    "certified_runway_before_optional_view_m": 0.12,
+    "budget_hypothesis_generation": true,
+    "generation_budget_fraction": 0.4,
+    "maximum_scored_hypotheses": 64
+  },
+  "docking": {
+    "standoffs_m": [
+      0.12,
+      0.145,
+      0.17
+    ],
+    "tangent_offsets_m": [
+      0.0,
+      0.04,
+      -0.04,
+      0.075,
+      -0.075
+    ],
+    "maximum_candidates": 15,
+    "target_memory_s": 60.0,
+    "observation_standoff_extra_m": 0.48,
+    "standoff_reference": "registered_full_body_front",
+    "joint_route_selection": false,
+    "retain_connected_parameters": true,
+    "maximum_joint_route_queries": 3,
+    "stop_after_provably_best_connection": true
+  },
+  "fine_recovery": {
+    "linear_speeds_m_s": [
+      0.025,
+      0.015,
+      0.008
+    ],
+    "angular_rates_rad_s": [
+      0.0,
+      0.12,
+      -0.12,
+      0.25,
+      -0.25,
+      0.4,
+      -0.4
+    ],
+    "sweep_s": 0.4
+  },
+  "no_translation_timeout_s": 50.0,
+  "zero_command_timeout_s": 8.0,
+  "defer_normal_loops_during_observation_motion": true,
+  "face_remembered_target_once": false,
+  "initial_target_view_cone_rad": 0.45,
+  "preemptive_views_only_during_exploration": true,
+  "exploration_corridors": {
+    "angles_rad": [
+      0.0,
+      1.5707963267948966,
+      -1.5707963267948966,
+      1.1,
+      -1.1,
+      0.55,
+      -0.55,
+      2.2,
+      -2.2,
+      3.141592653589793
+    ],
+    "maximum_distance_m": 0.9,
+    "distance_step_m": 0.05,
+    "minimum_distance_m": 0.15,
+    "endpoint_fraction": 0.85,
+    "turn_cost_m_per_rad": 0.03,
+    "goal_reached_m": 0.05,
+    "heading_tolerance_rad": 0.08,
+    "soft_search_budget_s": 0.25,
+    "goal_length_fractions": [
+      1.0,
+      0.8,
+      0.6,
+      0.4
+    ],
+    "minimum_goal_distance_m": 0.18,
+    "localization_yaw_reserve_rad": 0.65,
+    "localization_score_weight_m": 0.1,
+    "fair_heading_search": true,
+    "visited_position_penalty_m": 0.3,
+    "visited_position_radius_m": 0.25,
+    "finish_transit_before_unconfirmed_support": true
+  },
+  "preemptive_probe_scope": "unknown_body_volume_before_selected_goal_with_actual_route_blocker",
+  "prefer_certified_target_progress": true,
+  "localization_views": {
+    "enabled": true,
+    "maximum_keyframes": 64,
+    "cloud_voxel_m": 0.04,
+    "feature_voxel_m": 0.03,
+    "projection_bin_pixels": 8,
+    "strong_feature_count": 80,
+    "minimum_feature_count": 40,
+    "strong_depth_eigenvalue": 0.004,
+    "minimum_depth_samples": 80,
+    "translation_sample_m": 0.1,
+    "yaw_sample_rad": 0.1,
+    "minimum_support": 0.6,
+    "prediction_writes_free_space": false,
+    "prediction_changes_localization_acceptance": false,
+    "current_frame_horizon": {
+      "enabled": true,
+      "duration_s": 0.4,
+      "sample_interval_s": 0.1
+    }
+  },
+  "approach_pending_endpoint_with_certified_prefix": true,
+  "target_identity": {
+    "retain_confirmed_identity": true,
+    "independent_of_endpoint": true,
+    "initial_top_crop_categories": [
+      "fridge"
+    ],
+    "current_depth_reconfirmation": {
+      "enabled": true,
+      "categories": [
+        "sink"
+      ],
+      "revision": "retained-finite-surface-current-target-depth-v1",
+      "writes_free_map": false,
+      "refreshes_surface_geometry": false
+    }
+  },
+  "target_approach_corridor": {
+    "enabled": true,
+    "entry_distance_m": 0.4,
+    "entry_lateral_m": 0.05,
+    "entry_yaw_rad": 0.08,
+    "reset_lateral_m": 0.1,
+    "reset_yaw_rad": 0.18,
+    "prepare_position_heading": true,
+    "latched_entry_phases": true,
+    "entry_position_latch_m": 0.05,
+    "entry_heading_hysteresis": true,
+    "forward_capture": {
+      "enabled": true,
+      "minimum_along_m": 0.05,
+      "maximum_lateral_m": 0.2,
+      "maximum_bearing_rad": 0.65,
+      "allow_after_completed_entry_heading": true,
+      "keep_prepared_while_goal_forward": true
+    }
+  },
+  "task_motion_before_lateral_observation": true,
+  "transit_goal_heading": true,
+  "adaptive_observation_approach": {
+    "enabled": true,
+    "offsets_m": [
+      0.1,
+      0.2,
+      0.32,
+      0.48
+    ]
+  },
+  "observation_tasks": {
+    "enabled": true,
+    "frontier_interval_s": 2.0,
+    "maximum_frontier_samples": 512,
+    "maximum_tasks": 128,
+    "frontier_weight_m": 0.25,
+    "visit_penalty_m": 0.1
+  },
+  "target_geometry": {
+    "enabled": true,
+    "extent_center_categories": [
+      "board"
+    ],
+    "voxel_m": 0.01,
+    "tangent_quantiles": [
+      0.02,
+      0.98
+    ],
+    "height_band_m": 0.04,
+    "maximum_tangent_span_m": 1.0,
+    "maximum_correction_m": 0.1,
+    "close_view_extent": {
+      "enabled": true,
+      "categories": [
+        "sink"
+      ],
+      "minimum_observations": 3,
+      "minimum_span_s": 0.3,
+      "maximum_age_s": 15.0,
+      "maximum_relative_pose_budget_m": 0.025,
+      "maximum_center_disagreement_m": 0.025,
+      "maximum_heading_error_rad": 0.2,
+      "minimum_width_ratio": 0.8,
+      "writes_free_map": false,
+      "refreshes_semantic_identity": false
+    }
+  },
+  "semantic_search": {
+    "enabled": true,
+    "memory_s": 30.0,
+    "inspection_distance_m": 1.0,
+    "inspections_per_instance": 2,
+    "prepare_advance_heading": true,
+    "advance_heading_tolerance_rad": 0.08,
+    "maximum_advance_s": 20.0,
+    "no_advance_progress_s": 5.0,
+    "joint_support_route_selection": true,
+    "maximum_support_candidates": 5,
+    "support_search_budget_s": 4.0,
+    "minimum_departure_prefix_m": 0.35,
+    "failed_support_retry_s": 1.0,
+    "short_prefix_preserves_task_intent": true,
+    "certified_heading_prefix_after_initial_turn": true,
+    "adaptive_heading_prefix_rate": true,
+    "heading_prefix_rates_rad_s": [
+      0.25,
+      0.12,
+      0.06
+    ],
+    "categories": [
+      "board",
+      "fridge",
+      "sink"
+    ]
+  },
+  "forward_alignment_recovery": true,
+  "target_bearing_views": {
+    "enabled": true,
+    "minimum_observations": 2,
+    "maximum_age_s": 1.2,
+    "association_yaw_rad": 0.25,
+    "maximum_turn_rad": 0.65,
+    "prefix_angles_rad": [
+      0.24,
+      0.12,
+      0.06
+    ],
+    "cropped_edge_extra_rad": 0.08,
+    "hold_s": 1.2,
+    "retry_s": 1.0,
+    "first_detection_hold_s": 1.0,
+    "retain_started_intent": true
+  },
+  "current_support_geometry": {
+    "enabled": true,
+    "categories": [
+      "board",
+      "fridge",
+      "sink"
+    ],
+    "activation_distance_m": 0.9,
+    "period_s": 0.2,
+    "maximum_age_s": 0.6,
+    "maximum_relative_pose_budget_m": 0.025,
+    "maximum_plane_shift_m": 0.35,
+    "maximum_normal_change_rad": 0.25,
+    "edge_overlap_tolerance_m": 0.03,
+    "height_tolerance_m": 0.02,
+    "minimum_overlap_m": 0.15,
+    "minimum_vertical_span_m": 0.02,
+    "maximum_points": 6000,
+    "require_current_near_forward": true,
+    "near_goal_distance_m": 0.35,
+    "recover_heading_when_stale": true
+  },
+  "proactive_views_only_for_unguided_exploration": false,
+  "retry_measured_task_after_unproductive_view": true,
+  "depth_v2": {
+    "implementation_revision": "rgbd-v2-layered-dev-v1",
+    "backend_mode": "full_height_single_map",
+    "require_full_padded_height": false,
+    "reuse_decision_goal_assessment_for_packet": true,
+    "recover_forward_capture_after_completed_entry": true,
+    "minimum_search_work_units": 1,
+    "progressive_root_search": true,
+    "align_with_native_stage_limits": true,
+    "entry_goal_commit": {
+      "enabled": true,
+      "revision": "rgbd-v2-entry-goal-commit-v1",
+      "categories": [
+        "board"
+      ],
+      "maximum_live_shift_m": 0.2,
+      "maximum_live_yaw_rad": 0.15,
+      "maximum_s": 45.0,
+      "writes_free_map": false,
+      "motion_authority": false
+    },
+    "continuous_transit": {
+      "enabled": true,
+      "revision": "rgbd-v2-continuous-transit-v1",
+      "maximum_distance_m": 0.6,
+      "lookahead_m": 0.3,
+      "arrival_distance_m": 0.04,
+      "maximum_cross_track_m": 0.08,
+      "blend_turn_rad": 0.12,
+      "hold_s": 0.2,
+      "minimum_hold_frames": 3,
+      "maximum_s": 20.0,
+      "maximum_live_shift_m": 0.1,
+      "maximum_live_yaw_rad": 0.15,
+      "transit_semantic_period_s": 2.0,
+      "allow_certified_blocked_prefix": true
+    },
+    "full_height_map": {
+      "revision": "rgbd-v2-full-height-ray-map-dev-v2",
+      "body_bounds_m": [
+        [
+          -0.29849999999999993,
+          -0.2375,
+          0.04132135957479477
+        ],
+        [
+          0.2775035500526428,
+          0.23760460389698712,
+          1.0350000000000001
+        ]
+      ],
+      "geometry_audit_sha256": "34b814264ac471c53135d95a31672e1ae807006e9ec0e3bfebbdae4e9194f1c5",
+      "resolution_m": 0.05,
+      "height_bin_max_m": 0.05,
+      "memory_s": 120.0,
+      "vertical_padding_m": 0.0,
+      "unknown_is_free": false,
+      "startup_rotation_assumed_clear": true,
+      "free_rule": "measured_ray_crosses_column_endpoint_outside_column",
+      "obstacle_rule": "all_valid_endpoints_clipped_before_xy_raster",
+      "measurement_model": "nominal_geometry_same_as_preceding_two_plane_candidate",
+      "user_authorization": "20261104_ray_crossing_with_endpoint_outside_column_is_free",
+      "full_volume_free_proof": false
+    },
+    "verified_start": {
+      "enabled": true,
+      "z_bounds_m": [
+        0.02,
+        1.15
+      ]
+    },
+    "staged_approach": {
+      "enabled": true,
+      "revision": "rgbd-v2-staged-approach-v1",
+      "front_standoff_m": 0.5,
+      "position_tolerance_m": 0.06,
+      "minimum_handover_gap_m": 0.32,
+      "maximum_handover_gap_m": 0.65,
+      "maximum_lateral_m": 0.1,
+      "maximum_heading_error_rad": 0.65,
+      "reserve_turn_rad": 0.12,
+      "stopped_observation_s": 0.3,
+      "minimum_observation_frames": 3,
+      "maximum_refinement_s": 45.0,
+      "outer_surface": {
+        "enabled": true,
+        "maximum_outward_shift_m": 0.35,
+        "maximum_inward_shift_m": 0.04,
+        "minimum_height_m": 0.2,
+        "minimum_vertical_span_m": 0.02,
+        "minimum_overlap_m": 0.16,
+        "maximum_normal_change_rad": 0.2,
+        "maximum_points": 6000,
+        "maximum_hypotheses": 8,
+        "voxel_m": 0.01,
+        "categories": [
+          "fridge",
+          "sink"
+        ]
+      },
+      "writes_free_map": false,
+      "reverse_allowed": false,
+      "retained_outer_geometry_s": 15.0,
+      "minimum_retained_surface_observations": 3,
+      "outward_boundary_recovery": {
+        "enabled": true,
+        "horizon_s": 0.4,
+        "minimum_gain_m": 0.001,
+        "maximum_speed_m_s": 0.06
+      },
+      "rescan_stale_identity_categories": [
+        "sink"
+      ],
+      "stable_outer_reference": {
+        "enabled": true,
+        "categories": [
+          "sink"
+        ],
+        "minimum_observations": 3,
+        "minimum_span_s": 0.3
+      },
+      "close_precision": {
+        "enabled": true,
+        "categories": [
+          "sink"
+        ],
+        "lateral_tolerance_m": 0.025,
+        "yaw_tolerance_rad": 0.012,
+        "maximum_heading_offset_rad": 0.45
+      },
+      "source_departure": {
+        "enabled": true,
+        "front_standoff_m": 0.12,
+        "longitudinal_tolerance_m": 0.008,
+        "uses_task_categories_only": true,
+        "motion_authority": false,
+        "turn_reserve": {
+          "enabled": true,
+          "standoffs_m": [
+            0.12,
+            0.145,
+            0.17,
+            0.195,
+            0.22,
+            0.245,
+            0.27
+          ],
+          "angle_rad": 1.5707963267948966,
+          "rate_rad_s": 0.2,
+          "maximum_candidates": 15,
+          "motion_authority": false
+        }
+      },
+      "refined_target_approach": {
+        "enabled": true,
+        "categories": [
+          "sink"
+        ],
+        "minimum_acquisition_gap_m": 0.4,
+        "maximum_heading_offset_rad": 0.65,
+        "forward_heading_error_rad": 0.08,
+        "block_raw_center_fallback": true,
+        "motion_authority": false,
+        "minimum_steering_lookahead_m": 0.08
+      },
+      "identity_with_retained_outer": {
+        "enabled": true,
+        "categories": [
+          "sink"
+        ],
+        "maximum_source_age_s": 45.0,
+        "minimum_support_observations": 3,
+        "refreshes_geometry": false,
+        "motion_authority": false
+      },
+      "qualified_goal_reference": {
+        "enabled": true,
+        "categories": [
+          "sink"
+        ],
+        "maximum_original_age_s": 45.0,
+        "maximum_initial_age_s": 15.0,
+        "maximum_relative_pose_budget_m": 0.025,
+        "maximum_plane_shift_m": 0.025,
+        "maximum_normal_change_rad": 0.08,
+        "maximum_center_shift_m": 0.025,
+        "writes_free_map": false,
+        "motion_authority": false
+      },
+      "forward_terminal_pose_choice": {
+        "enabled": true,
+        "categories": [
+          "sink"
+        ],
+        "source_only": true,
+        "maximum_goal_distance_m": 0.12,
+        "maximum_selections": 2,
+        "motion_authority": false,
+        "writes_free_map": false
+      }
+    }
+  },
+  "task_goal_reporting": true,
+  "semantic_experiment": {
+    "enabled": true,
+    "revision": "sam-target-prompt-experiment-v1",
+    "target_prompts": {
+      "board": [
+        "wooden cutting board"
+      ]
+    },
+    "threshold": 0.45,
+    "changes_surface_prompts": false,
+    "search_context_prompts": {
+      "sink": [
+        "table"
+      ]
+    },
+    "sink_parts": {
+      "enabled": true,
+      "revision": "sink-faucet-basin-pair-v1",
+      "retain_known_faucet": true,
+      "observe_with_primary": true,
+      "prefer_depth_verifiable_pair": true
+    }
+  },
+  "support_surface_experiment": {
+    "enabled": true,
+    "revision": "measured-support-face-selection-v1",
+    "minimum_vertical_span_m": 0.06,
+    "defer_occupied_surface_anchor": true,
+    "scope": "semantic_approach_face_only_not_3d_free_space",
+    "GT_input": false,
+    "initial_anchor_only": true
+  },
+  "target_association_diagnostics": true
+}

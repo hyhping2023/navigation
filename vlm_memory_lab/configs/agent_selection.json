@@ -1,0 +1,22 @@
+{
+  "revision": "qwen27b-agent-v1",
+  "selected_model": "qwen3.8-27b-fp8",
+  "api_base_url": "http://127.0.0.1:18527/v1",
+  "model_physical_gpus": [0, 1],
+  "simulation_physical_gpu": 3,
+  "controller": "scripts/qwen_agent_controller.py",
+  "native_runtime": "scripts/check_qwen_agent_runtime.py",
+  "host_launcher": "scripts/run_qwen_agent_native.py",
+  "latest_evidence": "runs/qwen_agent_navigation_20261115_v1",
+  "status": "bounded_agent_integration_validated",
+  "runtime_mode": "static_scene_stopped_inference_physics_paused",
+  "maximum_segment_s": 0.2,
+  "maximum_start_displacement_m": 0.028,
+  "general_depth_motor_permission": false,
+  "forward_and_reverse_supported": true,
+  "automatic_distance_completion": false,
+  "full_navigation_accepted": false,
+  "arrival_and_retreat_accepted": false,
+  "long_term_memory_transfer_accepted": false,
+  "training_runs": 0
+}

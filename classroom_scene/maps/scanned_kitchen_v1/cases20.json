@@ -1,0 +1,804 @@
+{
+  "revision": "scanned-kitchen20-v1",
+  "seed": 2026110801,
+  "scene": "/data2/share/huangyehua/navigation/classroom_scene/maps/scanned_kitchen_v1/navigation.usda",
+  "environment": "/data2/share/huangyehua/navigation/classroom_scene/maps/scanned_kitchen_v1/environment_isaac_sim.usda",
+  "groups": {
+    "door_blackboard_random_cold_start": 8,
+    "station_transfer_continuous_session": 12
+  },
+  "rotation_contract": {
+    "guaranteed_radius_m": 0.5,
+    "setup_sampling_radius_m": 0.51,
+    "fixed_arms": true,
+    "static_scene": true,
+    "full_turn_enclosing_radius_with_65mm_padding_m": 0.4668846217214699
+  },
+  "start_region_room_xy_m": [
+    [
+      7.9,
+      1.15
+    ],
+    [
+      8.75,
+      2.05
+    ]
+  ],
+  "station_definitions_eval_only": {
+    "fridge": {
+      "label": "冰箱",
+      "room_surface_xy": [
+        1.62,
+        1.0994382500648507
+      ],
+      "room_normal": [
+        0,
+        1
+      ],
+      "room_arrival_xy": [
+        1.62,
+        1.4969382500648507
+      ],
+      "surface_xy": [
+        1.5499999999999998,
+        5.150561749935149
+      ],
+      "normal": [
+        0,
+        -1
+      ],
+      "asset_prim": "/World/Workstations/MiniFridge",
+      "setup_and_scoring_only": true
+    },
+    "board": {
+      "label": "案板",
+      "room_surface_xy": [
+        1.2194382500648497,
+        2.15
+      ],
+      "room_normal": [
+        1,
+        0
+      ],
+      "room_arrival_xy": [
+        1.6169382500648497,
+        2.15
+      ],
+      "surface_xy": [
+        1.9505617499351502,
+        4.1
+      ],
+      "normal": [
+        -1,
+        0
+      ],
+      "asset_prim": "/World/Workstations/CuttingBoard",
+      "setup_and_scoring_only": true
+    },
+    "sink": {
+      "label": "洗手架",
+      "room_surface_xy": [
+        1.1949999880790712,
+        3.55
+      ],
+      "room_normal": [
+        1,
+        0
+      ],
+      "room_arrival_xy": [
+        1.5924999880790711,
+        3.55
+      ],
+      "surface_xy": [
+        1.9750000119209288,
+        2.7
+      ],
+      "normal": [
+        -1,
+        0
+      ],
+      "asset_prim": "/World/Workstations/Sink",
+      "setup_and_scoring_only": true
+    }
+  },
+  "coordinate_transform": {
+    "room_to_evaluation": "x=3.17-room_x; y=6.25-room_y; yaw=room_yaw+pi",
+    "rigid_only": true,
+    "scene_geometry_unchanged": true
+  },
+  "policy_payload_keys": [
+    "rgb",
+    "depth_m",
+    "time_s",
+    "rgb_time_s",
+    "depth_time_s",
+    "sequence"
+  ],
+  "protocol": {
+    "total_cases": 20,
+    "cold_start_cases": 8,
+    "continuous_transfer_cases": 12,
+    "transfer_pairs": 6,
+    "repetitions_per_pair": 2,
+    "automatic_retry": false,
+    "total_simulation_budget_per_case_s": 120,
+    "startup_budget_s": 45,
+    "warmup_included_in_total_budget": true,
+    "original_surface_scoring_unchanged": true,
+    "per_case_native_spawn_recheck_required": true,
+    "semantic_backend": "live_SAM3.1",
+    "no_GT_map_or_goal_coordinates_to_policy": true
+  },
+  "cases": [
+    {
+      "id": "kitchen20_01",
+      "group": "door_blackboard_random_cold_start",
+      "start_room_xy_m": [
+        8.292458194028217,
+        1.7152663288385148
+      ],
+      "start_room_yaw_rad": -2.1486526414499485,
+      "start_xy": [
+        -5.1224581940282174,
+        4.534733671161485
+      ],
+      "start_yaw": 0.9929400121398446,
+      "target": "fridge",
+      "source_station": null,
+      "setup_and_scoring_only": true,
+      "declared_rotation_radius_m": 0.5,
+      "setup_sampling_radius_m": 0.51,
+      "task_zh": "环视后寻找并接近冰箱",
+      "policy_goal_payload": {
+        "category": "fridge"
+      },
+      "status": "not_run",
+      "evaluation_goal_xy": [
+        1.5499999999999998,
+        4.753061749935149
+      ]
+    },
+    {
+      "id": "kitchen20_02",
+      "group": "door_blackboard_random_cold_start",
+      "start_room_xy_m": [
+        8.434492046984696,
+        1.3959500843511234
+      ],
+      "start_room_yaw_rad": -0.2995074127219408,
+      "start_xy": [
+        -5.264492046984696,
+        4.854049915648877
+      ],
+      "start_yaw": 2.8420852408678523,
+      "target": "board",
+      "source_station": null,
+      "setup_and_scoring_only": true,
+      "declared_rotation_radius_m": 0.5,
+      "setup_sampling_radius_m": 0.51,
+      "task_zh": "环视后寻找并接近案板",
+      "policy_goal_payload": {
+        "category": "board"
+      },
+      "status": "not_run",
+      "evaluation_goal_xy": [
+        1.5530617499351502,
+        4.1
+      ]
+    },
+    {
+      "id": "kitchen20_03",
+      "group": "door_blackboard_random_cold_start",
+      "start_room_xy_m": [
+        8.086560176797862,
+        1.16685099010564
+      ],
+      "start_room_yaw_rad": -3.072848360899202,
+      "start_xy": [
+        -4.916560176797862,
+        5.08314900989436
+      ],
+      "start_yaw": 0.06874429269059101,
+      "target": "sink",
+      "source_station": null,
+      "setup_and_scoring_only": true,
+      "declared_rotation_radius_m": 0.5,
+      "setup_sampling_radius_m": 0.51,
+      "task_zh": "环视后寻找并接近洗手架",
+      "policy_goal_payload": {
+        "category": "sink"
+      },
+      "status": "not_run",
+      "evaluation_goal_xy": [
+        1.5775000119209288,
+        2.7
+      ]
+    },
+    {
+      "id": "kitchen20_04",
+      "group": "door_blackboard_random_cold_start",
+      "start_room_xy_m": [
+        7.9304383810090595,
+        2.0415965808160346
+      ],
+      "start_room_yaw_rad": -2.330373256912143,
+      "start_xy": [
+        -4.76043838100906,
+        4.208403419183965
+      ],
+      "start_yaw": 0.8112193966776502,
+      "target": "board",
+      "source_station": null,
+      "setup_and_scoring_only": true,
+      "declared_rotation_radius_m": 0.5,
+      "setup_sampling_radius_m": 0.51,
+      "task_zh": "环视后寻找并接近案板",
+      "policy_goal_payload": {
+        "category": "board"
+      },
+      "status": "not_run",
+      "evaluation_goal_xy": [
+        1.5530617499351502,
+        4.1
+      ]
+    },
+    {
+      "id": "kitchen20_05",
+      "group": "door_blackboard_random_cold_start",
+      "start_room_xy_m": [
+        8.046667912967168,
+        1.675685684556413
+      ],
+      "start_room_yaw_rad": -0.7076897675626768,
+      "start_xy": [
+        -4.876667912967168,
+        4.574314315443587
+      ],
+      "start_yaw": 2.4339028860271164,
+      "target": "sink",
+      "source_station": null,
+      "setup_and_scoring_only": true,
+      "declared_rotation_radius_m": 0.5,
+      "setup_sampling_radius_m": 0.51,
+      "task_zh": "环视后寻找并接近洗手架",
+      "policy_goal_payload": {
+        "category": "sink"
+      },
+      "status": "not_run",
+      "evaluation_goal_xy": [
+        1.5775000119209288,
+        2.7
+      ]
+    },
+    {
+      "id": "kitchen20_06",
+      "group": "door_blackboard_random_cold_start",
+      "start_room_xy_m": [
+        8.413925013475573,
+        1.796777865513423
+      ],
+      "start_room_yaw_rad": 2.804650505456479,
+      "start_xy": [
+        -5.2439250134755735,
+        4.453222134486577
+      ],
+      "start_yaw": -0.33694214813331436,
+      "target": "fridge",
+      "source_station": null,
+      "setup_and_scoring_only": true,
+      "declared_rotation_radius_m": 0.5,
+      "setup_sampling_radius_m": 0.51,
+      "task_zh": "环视后寻找并接近冰箱",
+      "policy_goal_payload": {
+        "category": "fridge"
+      },
+      "status": "not_run",
+      "evaluation_goal_xy": [
+        1.5499999999999998,
+        4.753061749935149
+      ]
+    },
+    {
+      "id": "kitchen20_07",
+      "group": "door_blackboard_random_cold_start",
+      "start_room_xy_m": [
+        8.167082367859612,
+        2.04969594257276
+      ],
+      "start_room_yaw_rad": 0.8299893863005918,
+      "start_xy": [
+        -4.997082367859612,
+        4.20030405742724
+      ],
+      "start_yaw": -2.3116032672892017,
+      "target": "board",
+      "source_station": null,
+      "setup_and_scoring_only": true,
+      "declared_rotation_radius_m": 0.5,
+      "setup_sampling_radius_m": 0.51,
+      "task_zh": "环视后寻找并接近案板",
+      "policy_goal_payload": {
+        "category": "board"
+      },
+      "status": "not_run",
+      "evaluation_goal_xy": [
+        1.5530617499351502,
+        4.1
+      ]
+    },
+    {
+      "id": "kitchen20_08",
+      "group": "door_blackboard_random_cold_start",
+      "start_room_xy_m": [
+        8.557917433686288,
+        2.0370343301314855
+      ],
+      "start_room_yaw_rad": -1.316919642429448,
+      "start_xy": [
+        -5.3879174336862885,
+        4.212965669868515
+      ],
+      "start_yaw": 1.824673011160345,
+      "target": "sink",
+      "source_station": null,
+      "setup_and_scoring_only": true,
+      "declared_rotation_radius_m": 0.5,
+      "setup_sampling_radius_m": 0.51,
+      "task_zh": "环视后寻找并接近洗手架",
+      "policy_goal_payload": {
+        "category": "sink"
+      },
+      "status": "not_run",
+      "evaluation_goal_xy": [
+        1.5775000119209288,
+        2.7
+      ]
+    },
+    {
+      "id": "kitchen20_09",
+      "group": "station_transfer_continuous_session",
+      "start_room_xy_m": [
+        8.213030131234017,
+        1.590189137928089
+      ],
+      "start_room_yaw_rad": -0.6003601335680555,
+      "start_xy": [
+        -5.043030131234017,
+        4.659810862071911
+      ],
+      "start_yaw": 2.5412325200217376,
+      "target": "board",
+      "source_station": "fridge",
+      "setup_and_scoring_only": true,
+      "declared_rotation_radius_m": 0.5,
+      "setup_sampling_radius_m": 0.51,
+      "task_zh": "从冰箱工作区转移到案板",
+      "policy_goal_payload": {
+        "category": "board"
+      },
+      "status": "not_run",
+      "evaluation_goal_xy": [
+        1.5530617499351502,
+        4.1
+      ],
+      "warmup_category": "fridge",
+      "no_teleport_after_warmup": true,
+      "source_arrival_zone_xy": [
+        1.5499999999999998,
+        4.753061749935149
+      ],
+      "warmup_required": true,
+      "warmup_failure_counts_as_task_failure": true,
+      "retains_measured_map_and_pose": true
+    },
+    {
+      "id": "kitchen20_10",
+      "group": "station_transfer_continuous_session",
+      "start_room_xy_m": [
+        8.04466969005596,
+        1.4377701060295964
+      ],
+      "start_room_yaw_rad": -0.14125325793217547,
+      "start_xy": [
+        -4.87466969005596,
+        4.812229893970404
+      ],
+      "start_yaw": 3.0003393956576176,
+      "target": "sink",
+      "source_station": "fridge",
+      "setup_and_scoring_only": true,
+      "declared_rotation_radius_m": 0.5,
+      "setup_sampling_radius_m": 0.51,
+      "task_zh": "从冰箱工作区转移到洗手架",
+      "policy_goal_payload": {
+        "category": "sink"
+      },
+      "status": "not_run",
+      "evaluation_goal_xy": [
+        1.5775000119209288,
+        2.7
+      ],
+      "warmup_category": "fridge",
+      "no_teleport_after_warmup": true,
+      "source_arrival_zone_xy": [
+        1.5499999999999998,
+        4.753061749935149
+      ],
+      "warmup_required": true,
+      "warmup_failure_counts_as_task_failure": true,
+      "retains_measured_map_and_pose": true
+    },
+    {
+      "id": "kitchen20_11",
+      "group": "station_transfer_continuous_session",
+      "start_room_xy_m": [
+        8.02068264906309,
+        1.331368934591086
+      ],
+      "start_room_yaw_rad": 1.7991725728867731,
+      "start_xy": [
+        -4.85068264906309,
+        4.918631065408914
+      ],
+      "start_yaw": -1.3424200807030202,
+      "target": "fridge",
+      "source_station": "board",
+      "setup_and_scoring_only": true,
+      "declared_rotation_radius_m": 0.5,
+      "setup_sampling_radius_m": 0.51,
+      "task_zh": "从案板工作区转移到冰箱",
+      "policy_goal_payload": {
+        "category": "fridge"
+      },
+      "status": "not_run",
+      "evaluation_goal_xy": [
+        1.5499999999999998,
+        4.753061749935149
+      ],
+      "warmup_category": "board",
+      "no_teleport_after_warmup": true,
+      "source_arrival_zone_xy": [
+        1.5530617499351502,
+        4.1
+      ],
+      "warmup_required": true,
+      "warmup_failure_counts_as_task_failure": true,
+      "retains_measured_map_and_pose": true
+    },
+    {
+      "id": "kitchen20_12",
+      "group": "station_transfer_continuous_session",
+      "start_room_xy_m": [
+        8.534903183518972,
+        1.492949374970408
+      ],
+      "start_room_yaw_rad": 2.10061963119474,
+      "start_xy": [
+        -5.364903183518972,
+        4.757050625029592
+      ],
+      "start_yaw": -1.0409730223950533,
+      "target": "sink",
+      "source_station": "board",
+      "setup_and_scoring_only": true,
+      "declared_rotation_radius_m": 0.5,
+      "setup_sampling_radius_m": 0.51,
+      "task_zh": "从案板工作区转移到洗手架",
+      "policy_goal_payload": {
+        "category": "sink"
+      },
+      "status": "not_run",
+      "evaluation_goal_xy": [
+        1.5775000119209288,
+        2.7
+      ],
+      "warmup_category": "board",
+      "no_teleport_after_warmup": true,
+      "source_arrival_zone_xy": [
+        1.5530617499351502,
+        4.1
+      ],
+      "warmup_required": true,
+      "warmup_failure_counts_as_task_failure": true,
+      "retains_measured_map_and_pose": true
+    },
+    {
+      "id": "kitchen20_13",
+      "group": "station_transfer_continuous_session",
+      "start_room_xy_m": [
+        8.016082090093457,
+        1.5019697234876974
+      ],
+      "start_room_yaw_rad": 0.4757691747751083,
+      "start_xy": [
+        -4.846082090093457,
+        4.748030276512303
+      ],
+      "start_yaw": -2.6658234788146853,
+      "target": "fridge",
+      "source_station": "sink",
+      "setup_and_scoring_only": true,
+      "declared_rotation_radius_m": 0.5,
+      "setup_sampling_radius_m": 0.51,
+      "task_zh": "从洗手架工作区转移到冰箱",
+      "policy_goal_payload": {
+        "category": "fridge"
+      },
+      "status": "not_run",
+      "evaluation_goal_xy": [
+        1.5499999999999998,
+        4.753061749935149
+      ],
+      "warmup_category": "sink",
+      "no_teleport_after_warmup": true,
+      "source_arrival_zone_xy": [
+        1.5775000119209288,
+        2.7
+      ],
+      "warmup_required": true,
+      "warmup_failure_counts_as_task_failure": true,
+      "retains_measured_map_and_pose": true
+    },
+    {
+      "id": "kitchen20_14",
+      "group": "station_transfer_continuous_session",
+      "start_room_xy_m": [
+        8.268454808844263,
+        2.049642580617361
+      ],
+      "start_room_yaw_rad": 2.835024131770089,
+      "start_xy": [
+        -5.098454808844263,
+        4.200357419382639
+      ],
+      "start_yaw": -0.3065685218197045,
+      "target": "board",
+      "source_station": "sink",
+      "setup_and_scoring_only": true,
+      "declared_rotation_radius_m": 0.5,
+      "setup_sampling_radius_m": 0.51,
+      "task_zh": "从洗手架工作区转移到案板",
+      "policy_goal_payload": {
+        "category": "board"
+      },
+      "status": "not_run",
+      "evaluation_goal_xy": [
+        1.5530617499351502,
+        4.1
+      ],
+      "warmup_category": "sink",
+      "no_teleport_after_warmup": true,
+      "source_arrival_zone_xy": [
+        1.5775000119209288,
+        2.7
+      ],
+      "warmup_required": true,
+      "warmup_failure_counts_as_task_failure": true,
+      "retains_measured_map_and_pose": true
+    },
+    {
+      "id": "kitchen20_15",
+      "group": "station_transfer_continuous_session",
+      "start_room_xy_m": [
+        8.688784439228051,
+        1.6134292603524256
+      ],
+      "start_room_yaw_rad": -1.0761647390979152,
+      "start_xy": [
+        -5.518784439228051,
+        4.636570739647574
+      ],
+      "start_yaw": 2.065427914491878,
+      "target": "board",
+      "source_station": "fridge",
+      "setup_and_scoring_only": true,
+      "declared_rotation_radius_m": 0.5,
+      "setup_sampling_radius_m": 0.51,
+      "task_zh": "从冰箱工作区转移到案板",
+      "policy_goal_payload": {
+        "category": "board"
+      },
+      "status": "not_run",
+      "evaluation_goal_xy": [
+        1.5530617499351502,
+        4.1
+      ],
+      "warmup_category": "fridge",
+      "no_teleport_after_warmup": true,
+      "source_arrival_zone_xy": [
+        1.5499999999999998,
+        4.753061749935149
+      ],
+      "warmup_required": true,
+      "warmup_failure_counts_as_task_failure": true,
+      "retains_measured_map_and_pose": true
+    },
+    {
+      "id": "kitchen20_16",
+      "group": "station_transfer_continuous_session",
+      "start_room_xy_m": [
+        8.4868069709287,
+        1.3514268270698122
+      ],
+      "start_room_yaw_rad": 0.9168982044458787,
+      "start_xy": [
+        -5.316806970928701,
+        4.898573172930188
+      ],
+      "start_yaw": -2.224694449143915,
+      "target": "sink",
+      "source_station": "fridge",
+      "setup_and_scoring_only": true,
+      "declared_rotation_radius_m": 0.5,
+      "setup_sampling_radius_m": 0.51,
+      "task_zh": "从冰箱工作区转移到洗手架",
+      "policy_goal_payload": {
+        "category": "sink"
+      },
+      "status": "not_run",
+      "evaluation_goal_xy": [
+        1.5775000119209288,
+        2.7
+      ],
+      "warmup_category": "fridge",
+      "no_teleport_after_warmup": true,
+      "source_arrival_zone_xy": [
+        1.5499999999999998,
+        4.753061749935149
+      ],
+      "warmup_required": true,
+      "warmup_failure_counts_as_task_failure": true,
+      "retains_measured_map_and_pose": true
+    },
+    {
+      "id": "kitchen20_17",
+      "group": "station_transfer_continuous_session",
+      "start_room_xy_m": [
+        7.959596725138129,
+        1.4296375847062583
+      ],
+      "start_room_yaw_rad": 3.098672767657236,
+      "start_xy": [
+        -4.7895967251381295,
+        4.820362415293742
+      ],
+      "start_yaw": -0.042919885932557265,
+      "target": "fridge",
+      "source_station": "board",
+      "setup_and_scoring_only": true,
+      "declared_rotation_radius_m": 0.5,
+      "setup_sampling_radius_m": 0.51,
+      "task_zh": "从案板工作区转移到冰箱",
+      "policy_goal_payload": {
+        "category": "fridge"
+      },
+      "status": "not_run",
+      "evaluation_goal_xy": [
+        1.5499999999999998,
+        4.753061749935149
+      ],
+      "warmup_category": "board",
+      "no_teleport_after_warmup": true,
+      "source_arrival_zone_xy": [
+        1.5530617499351502,
+        4.1
+      ],
+      "warmup_required": true,
+      "warmup_failure_counts_as_task_failure": true,
+      "retains_measured_map_and_pose": true
+    },
+    {
+      "id": "kitchen20_18",
+      "group": "station_transfer_continuous_session",
+      "start_room_xy_m": [
+        8.563230640486712,
+        1.2353142238092234
+      ],
+      "start_room_yaw_rad": -0.4293954004822944,
+      "start_xy": [
+        -5.393230640486712,
+        5.014685776190777
+      ],
+      "start_yaw": 2.7121972531074987,
+      "target": "sink",
+      "source_station": "board",
+      "setup_and_scoring_only": true,
+      "declared_rotation_radius_m": 0.5,
+      "setup_sampling_radius_m": 0.51,
+      "task_zh": "从案板工作区转移到洗手架",
+      "policy_goal_payload": {
+        "category": "sink"
+      },
+      "status": "not_run",
+      "evaluation_goal_xy": [
+        1.5775000119209288,
+        2.7
+      ],
+      "warmup_category": "board",
+      "no_teleport_after_warmup": true,
+      "source_arrival_zone_xy": [
+        1.5530617499351502,
+        4.1
+      ],
+      "warmup_required": true,
+      "warmup_failure_counts_as_task_failure": true,
+      "retains_measured_map_and_pose": true
+    },
+    {
+      "id": "kitchen20_19",
+      "group": "station_transfer_continuous_session",
+      "start_room_xy_m": [
+        8.169923528647951,
+        1.6102916659727053
+      ],
+      "start_room_yaw_rad": 2.4798889773286596,
+      "start_xy": [
+        -4.999923528647951,
+        4.639708334027294
+      ],
+      "start_yaw": -0.6617036762611337,
+      "target": "fridge",
+      "source_station": "sink",
+      "setup_and_scoring_only": true,
+      "declared_rotation_radius_m": 0.5,
+      "setup_sampling_radius_m": 0.51,
+      "task_zh": "从洗手架工作区转移到冰箱",
+      "policy_goal_payload": {
+        "category": "fridge"
+      },
+      "status": "not_run",
+      "evaluation_goal_xy": [
+        1.5499999999999998,
+        4.753061749935149
+      ],
+      "warmup_category": "sink",
+      "no_teleport_after_warmup": true,
+      "source_arrival_zone_xy": [
+        1.5775000119209288,
+        2.7
+      ],
+      "warmup_required": true,
+      "warmup_failure_counts_as_task_failure": true,
+      "retains_measured_map_and_pose": true
+    },
+    {
+      "id": "kitchen20_20",
+      "group": "station_transfer_continuous_session",
+      "start_room_xy_m": [
+        7.9822766550408275,
+        1.6757511415210096
+      ],
+      "start_room_yaw_rad": 0.6510802051805671,
+      "start_xy": [
+        -4.812276655040828,
+        4.57424885847899
+      ],
+      "start_yaw": -2.4905124484092265,
+      "target": "board",
+      "source_station": "sink",
+      "setup_and_scoring_only": true,
+      "declared_rotation_radius_m": 0.5,
+      "setup_sampling_radius_m": 0.51,
+      "task_zh": "从洗手架工作区转移到案板",
+      "policy_goal_payload": {
+        "category": "board"
+      },
+      "status": "not_run",
+      "evaluation_goal_xy": [
+        1.5530617499351502,
+        4.1
+      ],
+      "warmup_category": "sink",
+      "no_teleport_after_warmup": true,
+      "source_arrival_zone_xy": [
+        1.5775000119209288,
+        2.7
+      ],
+      "warmup_required": true,
+      "warmup_failure_counts_as_task_failure": true,
+      "retains_measured_map_and_pose": true
+    }
+  ],
+  "navigation_runs": 0,
+  "native_certification_complete": false
+}

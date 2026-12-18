@@ -1,0 +1,152 @@
+{
+  "selected_development": "rgbd-femto-dev-v1",
+  "status": "full36_native_experiment_complete; navigation_not_accepted",
+  "registered_date": "2026-10-29",
+  "released_depth_baseline": "rgbd-v1",
+  "released_radar_baseline": "v8final",
+  "existing_release_entries_changed": false,
+  "config": "config/femto_development_v1.json",
+  "entry": "scripts/run_femto_development.py",
+  "design_and_implementation": "docs/FEMTO_CLEAR_SPIN_DEVELOPMENT.md",
+  "sensor_information_condition": "native_nominal_RGB_depth_plus_declared_clear_stationary_rotation_start",
+  "lidar_used": false,
+  "imu_used": false,
+  "wheel_odometry_for_localization": false,
+  "hardware_calibration_or_slip_detection_accepted": false,
+  "default_startup": "settle_segmented_stationary_rotation_observe_handover; no translation_or_egress_search",
+  "new_case_manifest": "outputs/femto_clear_spin_cases_20261029_v1/setup_manifest.json",
+  "startup_report": "outputs/femto_fast_map_review_20261029_v2/index.html",
+  "startup_validation": {
+    "final_native_round": "outputs/femto_startup_native_20261029_v5",
+    "final_development_cases": 3,
+    "panorama_handovers": 3,
+    "contacts": 0,
+    "simulation_seconds": {
+      "door": 25.1,
+      "desks": 25.3,
+      "workarea": 25.0
+    },
+    "all_repeated_native_startup_executions_with_failures": 12,
+    "independent_heldout_claim": false,
+    "current_engineering_tests_passed": 62,
+    "validation": "outputs/femto_startup_review_20261029_v2/validation_final.json",
+    "record_scope": "historical_0.35_rad_s_startup_round_v5"
+  },
+  "task_priority_runtime_integrated": false,
+  "session_continuity_implemented_but_complete_transfer_not_validated": true,
+  "historical_startup_report": "outputs/femto_startup_review_20261029_v2/index.html",
+  "current_engineering_tests_passed": 101,
+  "current_tests": "outputs/femto_full36_20261029_preflight_v1/tests_final.xml",
+  "default_startup_angular_speed_rad_s": 0.6,
+  "travel_planner_angular_speed_rad_s": 0.4,
+  "optional_fast_config": "config/femto_fast_mapping_v1.json",
+  "fast_mapping_validation": {
+    "report": "outputs/femto_fast_map_review_20261029_v2/index.html",
+    "summary": "outputs/femto_fast_map_review_20261029_v2/summary.json",
+    "native_rounds": [
+      "outputs/femto_fast_map_native_20261029_v1",
+      "outputs/femto_fast_map_native_20261029_v2",
+      "outputs/femto_fast_map_native_20261029_v3"
+    ],
+    "fast_0p8_startup_handovers": 5,
+    "fast_0p8_navigation_attempts": 6,
+    "complete_navigation_successes": 0,
+    "contacts": 0,
+    "sam31_current_frame_calls": 238,
+    "sam31_frames_with_target_masks": 24,
+    "geometrically_confirmed_targets": 0,
+    "stage2_nonzero_commands": 0,
+    "default_0p6_startup_diagnostic_handovers": 2,
+    "default_0p6_startup_diagnostic_cases": 2,
+    "default_0p6_handover_seconds": [
+      18.1,
+      18.0
+    ],
+    "additional_0p35_diagnostic_handover_seconds": 25.0,
+    "independent_heldout": false,
+    "weighted_36_protocol_executed": false,
+    "infrastructure_failures_before_first_policy_frame": 5,
+    "startup_only_diagnostics": 3
+  },
+  "historical_rotation_only_navigation_summary": {
+    "complete_navigation_runs": 6,
+    "full_navigation_success_rate": 0.0,
+    "full_navigation_score_scope": "unweighted_six_development_attempts_with_new_blocked_stop_protocol; not_v8final_or_released_rgbd_v1",
+    "post_native_changes": {
+      "default_selected_rad_s": 0.6,
+      "travel_primitives_capped_rad_s": 0.4,
+      "navigation_reexecuted_after_selection": false,
+      "engineering_tests_passed": 66,
+      "native_source_snapshots_preserved": true
+    }
+  },
+  "latest_experiment": "full36_experiment.json",
+  "latest_experiment_information_condition": "single_fixed_RGBD_plus_unchanged_original_0p50m_prior; original_36_starts_and_goal_order",
+  "latest_experiment_entry": "scripts/run_full36_parallel.py",
+  "latest_closer_goal": "close_approach_experiment.json",
+  "latest_report": "outputs/femto_full36_review_20261029_v1/Femto_36_Case_Report.html",
+  "closer_goal_summary": {
+    "same_start_best_actual_gap_m": 0.3476990493178238,
+    "same_start_close_goal_reached": false,
+    "new_nearfield_start_actual_gap_m": 0.12398690452326688,
+    "new_nearfield_start_strict_success": true,
+    "nearfield_not_original_start_route_success": true
+  },
+  "latest_profile": "full36_close_v3",
+  "latest_alignment_summary": {
+    "aligned_cases": 4,
+    "confirmed_arrivals": 3,
+    "strict_successes": 2,
+    "practical_successes": 3,
+    "unchanged_close_v1_paired_controls": 1,
+    "total_native_executions": 5,
+    "current_frame_model_calls": 284,
+    "collisions": 0,
+    "actual_arrived_yaw_error_deg": [
+      0.3825891386440323,
+      0.3505240270497524,
+      0.22648464575784413
+    ],
+    "actual_arrived_gap_m": [
+      0.14028523948629834,
+      0.13037263133067878,
+      0.13919830968384383
+    ],
+    "same_start_original_controller_yaw_deg": 5.019863802033776,
+    "failed_startup_cases": 1,
+    "old_results_unchanged": true
+  },
+  "latest_report_status": "complete; unresolved_safety_replay_in_one_case",
+  "historical_three_stage_and_close_summary": {
+    "attempts": 40,
+    "distinct_initial_poses": 7,
+    "model_calls": 2820,
+    "collisions": 0,
+    "mixed_success_rate": null,
+    "reason": "repeated_development_across_source_revisions_initial_conditions_and_goal_protocols",
+    "primary_v9_strict": 0,
+    "primary_v9_practical": 0,
+    "primary_v9_cases": 3,
+    "old_standard_short_smoke_strict": 1,
+    "old_standard_short_smoke_cases": 2,
+    "old_smoke_board_rejected_by_user_as_too_far": true,
+    "continuous_sink_leg_executed": false
+  },
+  "latest_experiment_execution_summary": {
+    "attempts": 36,
+    "task_units": 36,
+    "strict": 0,
+    "practical": 0,
+    "collisions": 0,
+    "model_calls": 2816,
+    "safety_replay_passed_cases": 35,
+    "rejected_replay_commands": 100,
+    "any_estimated_target_cases": 6,
+    "continuous_target_legs_executed": 0,
+    "protocol": "full36_close_v3",
+    "not_independent_heldout": true,
+    "not_combined_with_previous_repeated_development_runs": true
+  },
+  "active_second_stage_development": "stage2_navigation_selection.json",
+  "active_second_stage_scope": "independent_RGBD_graph_SLAM_and_3d_body_navigation; historical_full36_summary_preserved"
+}

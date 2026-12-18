@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "passed": true,
+  "registered_at_utc": "2026-10-28T10:32:44.041787+00:00",
+  "selected_revision": "v7.6-r16-targeted-startup-observations-v15",
+  "selection_record": "final_selection.json",
+  "selected_by_user": true,
+  "default_matches_canonical_and_frozen_evaluation": true,
+  "default_config_sha256": "d3d694ed5b511d3e56c3712ce65816cddad07b9a63be0d62cbb3ef819af3cc96",
+  "runtime_source_files_verified": 126,
+  "current_runtime_and_configuration_unchanged": true,
+  "protected_evaluation_artifacts_unchanged": true,
+  "old_selection_archived_exactly": true,
+  "archived_selection_sha256": "5b7a567cb4246c22bb42caaad7ad952315be39907beddb61c8536ab821cb7697",
+  "new_simulation_run": false,
+  "new_algorithm_tests_run": false,
+  "reused_verified_evidence": {
+    "evaluation": "outputs/startup_information_20261028_v5",
+    "test_count": 476,
+    "nonzero_startup_commands_certified": 570,
+    "embedded_videos": 8,
+    "offline_browser_passed": true,
+    "report_sha256": "3e11b56cc9bfbb3df7fcc41519cc63d3406032d09e54ef292b5a6d9b513fa80e",
+    "full_test_analysis_sha256": "9c37e8081ebcedf485397d340f1a1b085e9d098bfd5eafd9e20390cde12900cc"
+  },
+  "documentation_links_checked": 141,
+  "missing_documentation_links": [],
+  "documentation_and_registration_sha256": {
+    "AGENTS.md": "15114c888f91464756ab206087df577ed3b5a4bc33e4a96de499c199e836325d",
+    "README.md": "356e359bf7a8f4c08efa01311f82b980de20ec60afb239c72470a97dd008ee07",
+    "our_method/README.md": "87453d3767ff6880f87c62a7c165fcca09d57242c87819b68d447b270763f3f6",
+    "our_method/final_selection.json": "dc06f04a5f06ea8257c2a797027a3a04fff4570e176809495ce4189771a3ff7e",
+    "our_method/docs/V76_ITERATIONS.md": "79790a4fcddd322ca93599ba65809d71869c67215fe25ad591ecc14794a67230",
+    "our_method/docs/r16_original_selection_20261024.json": "5b7a567cb4246c22bb42caaad7ad952315be39907beddb61c8536ab821cb7697"
+  },
+  "history_moved_to": "docs/V76_ITERATIONS.md",
+  "scope": "Version registration, documentation organization and archived-evidence verification only. Existing scores, reports, runtime code, configurations and media remain unchanged."
+}

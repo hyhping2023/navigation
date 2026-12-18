@@ -1,0 +1,219 @@
+{
+  "schema": "kitchen-fixture-calibration-v1",
+  "robot_layer_sha256": "708d9f0cd8ff841a75649950545248393072fbb02155daa8aca857974fd63973",
+  "asset_sha256": {},
+  "values": {
+    "pad_patches_verified": true,
+    "pad_patches": {
+      "xarm_right_right_finger": {
+        "center": [
+          0,
+          0.0077,
+          0.074
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "half": [
+          0.012,
+          0.0072
+        ],
+        "tolerance": 0.0013
+      },
+      "xarm_right_left_finger": {
+        "center": [
+          0,
+          -0.0077,
+          0.074
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "half": [
+          0.012,
+          0.0072
+        ],
+        "tolerance": 0.0013
+      },
+      "xarm_left_right_finger": {
+        "center": [
+          0,
+          0.0077,
+          0.074
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "half": [
+          0.012,
+          0.0072
+        ],
+        "tolerance": 0.0013
+      },
+      "xarm_left_left_finger": {
+        "center": [
+          0,
+          -0.0077,
+          0.074
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "half": [
+          0.012,
+          0.0072
+        ],
+        "tolerance": 0.0013
+      }
+    }
+  },
+  "receipts": {
+    "fixture_06.json": {
+      "sha256": "1e7a6cf521a960fe1e241ad9c9c9eb5a7627522452616bd5b9def283c55aeb1e",
+      "fixture_passed": true,
+      "hold_ticks": 60,
+      "classified_pad_ticks": {
+        "xarm_right_right_finger": 60,
+        "xarm_right_left_finger": 60
+      },
+      "classified_pad_points": {
+        "xarm_right_right_finger": 180,
+        "xarm_right_left_finger": 180
+      },
+      "recorded_points": {
+        "xarm_right_right_finger": 180,
+        "xarm_right_left_finger": 180
+      }
+    },
+    "fixture_left_01.json": {
+      "sha256": "9adb884dc96abd352d9656567196a05a153bf5237977b8547a6f967416e5e152",
+      "fixture_passed": true,
+      "hold_ticks": 60,
+      "classified_pad_ticks": {
+        "xarm_left_right_finger": 60,
+        "xarm_left_left_finger": 60
+      },
+      "classified_pad_points": {
+        "xarm_left_right_finger": 180,
+        "xarm_left_left_finger": 180
+      },
+      "recorded_points": {
+        "xarm_left_right_finger": 180,
+        "xarm_left_left_finger": 180
+      }
+    },
+    "fixture_left_-0.006.json": {
+      "sha256": "ea02f137a2219e4954f100f3699bf55aef2e14d71077216d6969da1454643ffe",
+      "fixture_passed": true,
+      "hold_ticks": 60,
+      "classified_pad_ticks": {
+        "xarm_left_right_finger": 60,
+        "xarm_left_left_finger": 60
+      },
+      "classified_pad_points": {
+        "xarm_left_right_finger": 180,
+        "xarm_left_left_finger": 180
+      },
+      "recorded_points": {
+        "xarm_left_right_finger": 180,
+        "xarm_left_left_finger": 180
+      }
+    },
+    "fixture_left_0.006.json": {
+      "sha256": "1670e313eb54aea7b7cfb5c2bb36ce0b3ec9f34917fdc492a582487ca5e1b802",
+      "fixture_passed": true,
+      "hold_ticks": 60,
+      "classified_pad_ticks": {
+        "xarm_left_right_finger": 60,
+        "xarm_left_left_finger": 60
+      },
+      "classified_pad_points": {
+        "xarm_left_right_finger": 180,
+        "xarm_left_left_finger": 180
+      },
+      "recorded_points": {
+        "xarm_left_right_finger": 180,
+        "xarm_left_left_finger": 180
+      }
+    },
+    "fixture_right_-0.006.json": {
+      "sha256": "3a59475de9174d0f05e843c167669e3fc7f6159c2fda1c2de62def2eb5daba19",
+      "fixture_passed": true,
+      "hold_ticks": 60,
+      "classified_pad_ticks": {
+        "xarm_right_right_finger": 60,
+        "xarm_right_left_finger": 60
+      },
+      "classified_pad_points": {
+        "xarm_right_right_finger": 180,
+        "xarm_right_left_finger": 180
+      },
+      "recorded_points": {
+        "xarm_right_right_finger": 180,
+        "xarm_right_left_finger": 180
+      }
+    },
+    "fixture_right_0.006.json": {
+      "sha256": "519fc3deb567a40c9494712efe599b8ab0da99ea836b1cc78ef067075c3f874a",
+      "fixture_passed": true,
+      "hold_ticks": 60,
+      "classified_pad_ticks": {
+        "xarm_right_right_finger": 60,
+        "xarm_right_left_finger": 60
+      },
+      "classified_pad_points": {
+        "xarm_right_right_finger": 180,
+        "xarm_right_left_finger": 180
+      },
+      "recorded_points": {
+        "xarm_right_right_finger": 180,
+        "xarm_right_left_finger": 180
+      }
+    },
+    "backstop_01.json": {
+      "sha256": "63b56193997456b66ed5bf5a443e5dc02551ca6ee0ddcde618b9809c419f41d7",
+      "fixture_passed": true,
+      "backstop_contacts": {
+        "xarm_right_right_finger": 53,
+        "xarm_right_left_finger": 49,
+        "xarm_left_right_finger": 49,
+        "xarm_left_left_finger": 53
+      },
+      "false_pad_points": {
+        "xarm_right_right_finger": 0,
+        "xarm_right_left_finger": 0,
+        "xarm_left_right_finger": 0,
+        "xarm_left_left_finger": 0
+      }
+    }
+  },
+  "scope": "Four SDK distal finger faces. 48 mm diameter upright cylinder on a 120 mm pedestal at centered and \u00b16 mm lateral offsets, and four 7 mm radius proximal outer-surface backstops."
+}

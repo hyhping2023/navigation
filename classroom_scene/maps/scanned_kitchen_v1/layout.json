@@ -1,0 +1,336 @@
+{
+  "status": "Current evaluation environment; sink orientation corrected 180 degrees on 2026-11-16; positions and furniture enclosing bounds unchanged",
+  "room": {
+    "size_xy_m": [
+      9.842000007629395,
+      6.685999870300293
+    ],
+    "origin_world_m": [
+      -1.8744546313021422,
+      -2.8397445122695197,
+      0.0
+    ],
+    "ex": [
+      0.9949846319445196,
+      -0.1000279070771196,
+      0.0
+    ],
+    "ey": [
+      0.1000279070771196,
+      0.9949846319445196,
+      -0.0
+    ],
+    "yaw_deg": -5.740777492523193,
+    "coordinates": "Room-local meters, origin at floor corner beside blackboard farthest from door; +X toward door wall, +Y away from blackboard"
+  },
+  "scene_paths": {
+    "isaac_sim": "/data2/share/huangyehua/navigation/classroom_scene/maps/scanned_kitchen_v1/environment_isaac_sim.usda",
+    "high_detail": "/data2/share/huangyehua/navigation/classroom_scene/maps/scanned_kitchen_v1/environment_high_detail.usda"
+  },
+  "anchors": {
+    "blackboard": {
+      "prim": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Blackboard___dark_green_black/Blackboard___left_geometry_002",
+      "minimum_m": [
+        1.9734998345375054,
+        0.08750004321336734,
+        0.858486220240593
+      ],
+      "maximum_m": [
+        7.918499827384948,
+        0.1325000450015071,
+        2.1034862250089645
+      ]
+    },
+    "door_glass": {
+      "prim": "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Door_glass___soft_daylight/Door_1___tall_glass__1_mesh_002",
+      "minimum_m": [
+        9.944998783059416,
+        0.5004998147487639,
+        0.3959861844778061
+      ],
+      "maximum_m": [
+        9.956999736838045,
+        6.0154997408390045,
+        1.835986241698265
+      ]
+    }
+  },
+  "objects": [
+    {
+      "id": "TableA",
+      "label": "工作台 A／冰箱台",
+      "minimum_m": [
+        0.5200258624553673,
+        0.4005617499351509,
+        0.0
+      ],
+      "maximum_m": [
+        2.319974137544631,
+        1.0994382500648507,
+        0.8500053286552429
+      ],
+      "center_m": [
+        1.419999999999999,
+        0.7500000000000009,
+        0.42500266432762146
+      ],
+      "size_m": [
+        1.7999482750892637,
+        0.6988765001296998,
+        0.8500053286552429
+      ],
+      "colliders": 1
+    },
+    {
+      "id": "TableB",
+      "label": "工作台 B／案板台",
+      "minimum_m": [
+        0.5205617499351494,
+        1.1000258624553685,
+        0.0
+      ],
+      "maximum_m": [
+        1.2194382500648497,
+        2.8999741375446324,
+        0.8500053286552429
+      ],
+      "center_m": [
+        0.8699999999999996,
+        2.0000000000000004,
+        0.42500266432762146
+      ],
+      "size_m": [
+        0.6988765001297004,
+        1.799948275089264,
+        0.8500053286552429
+      ],
+      "colliders": 1
+    },
+    {
+      "id": "MiniFridge",
+      "label": "原桌面小冰箱",
+      "minimum_m": [
+        1.3800000053644172,
+        0.49855013936758086,
+        0.851
+      ],
+      "maximum_m": [
+        1.8599999946355812,
+        1.00144986063242,
+        1.351
+      ],
+      "center_m": [
+        1.6199999999999992,
+        0.7500000000000004,
+        1.101
+      ],
+      "size_m": [
+        0.47999998927116394,
+        0.5028997212648392,
+        0.5
+      ],
+      "colliders": 198
+    },
+    {
+      "id": "CuttingBoard",
+      "label": "原案板",
+      "minimum_m": [
+        0.7399999856948851,
+        1.8486412708042197,
+        0.852
+      ],
+      "maximum_m": [
+        1.0000000143051146,
+        2.451358729195782,
+        0.8761382086277008
+      ],
+      "center_m": [
+        0.8699999999999999,
+        2.150000000000001,
+        0.8640691043138504
+      ],
+      "size_m": [
+        0.2600000286102295,
+        0.6027174583915622,
+        0.024138208627700775
+      ],
+      "colliders": 1
+    },
+    {
+      "id": "Sink",
+      "label": "原水槽／龙头",
+      "minimum_m": [
+        0.6011330139636991,
+        3.112760502099991,
+        0.5066809639334678
+      ],
+      "maximum_m": [
+        1.1388669860363003,
+        3.9872394979000094,
+        1.093570232383728
+      ],
+      "center_m": [
+        0.8699999999999997,
+        3.5500000000000003,
+        0.800125598158598
+      ],
+      "size_m": [
+        0.5377339720726012,
+        0.8744789958000183,
+        0.5868892684502601
+      ],
+      "colliders": 6
+    },
+    {
+      "id": "SinkFrame",
+      "label": "原独立洗手架",
+      "minimum_m": [
+        0.545000011920929,
+        3.100000011920929,
+        3.3527612630646075e-10
+      ],
+      "maximum_m": [
+        1.1949999880790712,
+        3.9999999880790713,
+        0.850000000372529
+      ],
+      "center_m": [
+        0.8700000000000001,
+        3.5500000000000003,
+        0.42500000035390256
+      ],
+      "size_m": [
+        0.6499999761581422,
+        0.8999999761581421,
+        0.8500000000372528
+      ],
+      "colliders": 14
+    }
+  ],
+  "tall_objects_blackboard_horizontal_gap_m": 0.11349983990192425,
+  "tabletop_below_blackboard_bottom_m": 0.008480891585350037,
+  "structural_obstacles": [
+    {
+      "id": "existing_side_column",
+      "label": "原侧墙凸柱",
+      "minimum_m": [
+        0.0,
+        2.5829998552799225,
+        0.0
+      ],
+      "maximum_m": [
+        0.42999982833862305,
+        3.7029997408390045,
+        3.223618820309639
+      ],
+      "source": "Original wall mesh, planar front faces",
+      "note": "Base trim protrudes slightly beyond the wall surface; included in overlap checks"
+    }
+  ],
+  "furniture_room_surface_intersections": {
+    "TableA": 0,
+    "TableB": 0,
+    "MiniFridge": 0,
+    "CuttingBoard": 0,
+    "Sink": 0,
+    "SinkFrame": 0
+  },
+  "geometry_check_scope": "Exact room triangles vs furniture enclosing boxes, 5mm inner contact tolerance; intended floor support excluded, not full native contact or robot-motion validation",
+  "previous_workstation_source": "/data2/share/huangyehua/navigation/classroom_scene/scenes/classroom_v1.usda",
+  "uniform_scale": 1.0,
+  "deinstanced_roots": 6,
+  "disabled_rigid_bodies": 12,
+  "disabled_joints": 4,
+  "light_count": 17,
+  "light_exposure_ev": 6.0,
+  "camera_iso": 200,
+  "reserve_turn_area": {
+    "center_xy_m": [
+      2.3,
+      2.5
+    ],
+    "diameter_m": 1.5,
+    "status": "Design reservation only; no robot motion certification"
+  },
+  "sink_to_table_gap_m": 0.20002587437629682,
+  "fridge_door_reservation": {
+    "hinge_xy_m": [
+      1.37,
+      1.025
+    ],
+    "radius_m": 0.5,
+    "angles_deg": [
+      0,
+      100
+    ],
+    "scope": "Conservative design envelope inherited from the old layout; no physical open-door simulation"
+  },
+  "approach_points": [
+    {
+      "target": "MiniFridge",
+      "room_xy_m": [
+        1.75,
+        2.0
+      ],
+      "heading_deg": -90
+    },
+    {
+      "target": "CuttingBoard",
+      "room_xy_m": [
+        2.05,
+        2.15
+      ],
+      "heading_deg": 180
+    },
+    {
+      "target": "Sink",
+      "room_xy_m": [
+        2.05,
+        3.55
+      ],
+      "heading_deg": 180
+    }
+  ],
+  "main_aisle": {
+    "room_xy_centerline_m": [
+      [
+        9.55,
+        3.35
+      ],
+      [
+        2.85,
+        3.35
+      ]
+    ],
+    "width_m": 1.5,
+    "scope": "Reserved design strip; not a path planned by navigation"
+  },
+  "physical_scale_note": "Uses source export meter scale; no new independent tape/ruler measurement",
+  "utilities_note": "Existing sink and frame reused; actual water supply/drain connection not surveyed",
+  "navigation_runs": 0,
+  "semantic_model_calls": 0,
+  "navigation_defaults_changed": false,
+  "input_sha256": {
+    "/data2/share/huangyehua/navigation/classroom_scene/scenes/classroom_v1.usda": "2d5c2c8df94eba2d34226cf8fc342e975a385012e5c5f446bacf25a0ad52d9db",
+    "/data2/share/huangyehua/navigation/reports/classroom_export_comparison_20261108_v5/isaac_sim_lit.usda": "73dd7ae8427c74441d90b8da972756468e4d73c61e62a0a18ff5fee6acd825b5",
+    "/data2/share/huangyehua/navigation/reports/classroom_export_comparison_20261108_v5/high_detail_lit.usda": "3073ae45265eb4e3a619ef91bab0eb37dae5af2af83f8fb6d61213503440bf58"
+  },
+  "sink_orientation_revision": {
+    "revision": "sink-facing-arrival-20261116",
+    "evaluation_prim": "/World/Workstations/Sink",
+    "old_evaluation_yaw_deg": 90,
+    "evaluation_yaw_deg": 270,
+    "rotation_about_original_center_deg": 180,
+    "center_room_m": [
+      0.87,
+      3.55
+    ],
+    "approach_side_evaluation_world": [
+      -1,
+      0,
+      0
+    ],
+    "faucet_facing": "toward approach side; faucet base on far side of basin",
+    "material_parameters_changed": false
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "scene_version": "classroom-rgbd-v5-baked-metric",
+  "date": "2026-10-29",
+  "status": "18 known-map physical reference navigation cases recorded and reviewed",
+  "scene_usd": "scenes/classroom_v5_rgbd.usda",
+  "layout_config": "config/rgbd_cases_v4.json",
+  "preview": "outputs/rgbd_testcases_20261029_v4/index.html",
+  "frozen_preview_scene": "outputs/demo_20261028_v2/classroom_snapshot.usda",
+  "simulation_result": "outputs/demo_20261028_v2/simulation_result.json",
+  "artifact_validation": "outputs/demo_20261028_v2/artifact_validation.json",
+  "asset_download_manifest": "assets/download_manifest.json",
+  "room_size_m": [
+    8,
+    6,
+    3
+  ],
+  "worktables": 2,
+  "student_desks_and_chairs": 6,
+  "fridge": {
+    "asset": "Palatial Mini Fridge D00201",
+    "native_hinge_range_deg": [
+      0,
+      100
+    ],
+    "demo_target_deg": 90,
+    "maximum_actual_open_deg": 89.9968537872708,
+    "final_closed_deg": 0.04213321917936039,
+    "demo_provenance_scene": "scenes/classroom_v1.usda"
+  },
+  "runs": [
+    {
+      "directory": "outputs/demo_20261028_v1",
+      "status": "capture error retained",
+      "note": "Image writer completion preceded visibility of its file; physical door cycle had not begun."
+    },
+    {
+      "directory": "outputs/demo_20261028_v2",
+      "status": "complete",
+      "checks_passed": true
+    },
+    {
+      "directory": "outputs/rgbd_testcases_20261029_v1",
+      "status": "superseded: SDK visual nested articulation"
+    },
+    {
+      "directory": "outputs/rgbd_testcases_20261029_v2",
+      "status": "failed: SDK variant regenerated joints and non-metric root"
+    },
+    {
+      "directory": "outputs/rgbd_testcases_20261029_v3",
+      "status": "failed: non-metric root rejected depth"
+    },
+    {
+      "directory": "outputs/rgbd_testcases_20261029_v4",
+      "status": "complete: 18 reference cases, 5832 RGB-D pairs, zero reported collisions"
+    }
+  ],
+  "scope": "Independent classroom RGB-D reference collection with known-map/native-pose controller; not a depth-navigation policy evaluation. Full arm geometry retained in fixed pose. Radar defaults and prior archives unchanged.",
+  "reproduction": [
+    "Run scripts/fetch_assets.py with standard Python to obtain the pinned packages.",
+    "Run scripts/build_scene.py with an OpenUSD Python interpreter and Pillow.",
+    "On simulator host fyp, run scripts/launch_preview.py --output <a new absolute output folder> --gpu 0.",
+    "Run scripts/build_report.py --run <output folder> with imageio-ffmpeg installed.",
+    "For current navigation recording, use NAVIGATION_CASES.md and scripts/launch_rgbd_cases.py in new output directories."
+  ],
+  "original_scene_version": "classroom-prototype-8x6-v1",
+  "original_layout_config": "config/layout_v1.json",
+  "fridge_demo_preview": "outputs/demo_20261028_v2/index.html",
+  "frozen_navigation_scene": "outputs/rgbd_testcases_20261029_v4/classroom_snapshot.usda",
+  "navigation_summary": "outputs/rgbd_testcases_20261029_v4/summary.json",
+  "navigation_validation": "outputs/rgbd_testcases_20261029_v4/recording_validation.json",
+  "browser_validation": "outputs/rgbd_testcases_20261029_v4/browser_validation.json",
+  "standalone_navigation_review": "outputs/rgbd_testcases_20261029_v4/review_standalone.html"
+}

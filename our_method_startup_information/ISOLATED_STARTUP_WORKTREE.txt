@@ -1,0 +1,1 @@
+Independent startup candidate source; large assets are shared symlinks. Main v1 evaluation stays frozen.

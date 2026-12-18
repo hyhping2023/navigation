@@ -1,0 +1,16 @@
+{
+  "selected_version": "rgbd-v2-yaw-recovery-dev-v2",
+  "policy_revision": "rgbd-v2-yaw-recovery-dev-v2",
+  "release_kind": "independent_development_candidate",
+  "source_manifest_sha256": "28fa76fea77eb74ff85b1c64062c8325d0a06c10cac6607f92f88dc305274a99",
+  "entry_sha256": "b402bdc017fe0c3f25641b7ae3033ac8dfd0cf01485ec5bf0bef693c194f83ac",
+  "baseline_source_manifest_sha256": "4b90eefa9c8ea4586ead2d8c6310231b40040a87f5c2c4a912ad4629c1a33b9c",
+  "frozen_source_files": 352,
+  "algorithm_changed": true,
+  "thresholds_changed": false,
+  "default_release_changed": false,
+  "real_time_accepted": false,
+  "hardware_accepted": false,
+  "created_utc": "2026-11-08T12:51:10.165758+00:00",
+  "pre_native_revision": 1
+}

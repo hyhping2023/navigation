@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "verified_at": "2026-11-18T23:32:15+08:00",
+  "selected_version": "rgbd-v4final",
+  "policy_revision": "rgbd-v4-target-centered-dev-v38",
+  "policy_variant": "guarded_fridge_offset",
+  "source_files": 566,
+  "source_manifest_sha256": "2ec005d89231f64ac15a55cd04a2d30aee4878a4737802c37651f54bdc729485",
+  "engineering": {
+    "receipt": "depth_method/releases/rgbd-v4final/evidence/v38_engineering/engineering_gate.json",
+    "sha256": "d6ff872573a11f49e0d3665f33944a27ec952f1c4331dc07709d1738fe2d1201",
+    "xml_sha256": "f6882ea79c26b808425eebd78424a7b261faca044735bac3e6888cc05ebfc1ae",
+    "passed": 2671,
+    "total": 2671,
+    "qualified_source_receipt": "depth_method/outputs/v4_three_goal_20261118_v38_guarded_offset/engineering_01/engineering_gate.json",
+    "tests_reexecuted_for_release": false
+  },
+  "navigation": {
+    "completed_results": 1,
+    "case": "kitchen20_12",
+    "result": "classroom_scene/evaluations/kitchen20_sim62_transfer12_fridge_v38_guarded_offset_20261118_v1/runs/kitchen20_12/result.json",
+    "result_sha256": "52266da15cdbd8996db5cbf4ae0152e65c5086c8ca94201e3c99d4900667bc21",
+    "report": "depth_method/outputs/v4_three_goal_20261118_v38_guarded_offset/index.html",
+    "report_sha256": "0be45661c337474bc72419295470b11cda82137e50a3531ae562cd993e80b022",
+    "practical_success": false,
+    "strict_success": false,
+    "passed_legs": [
+      "board",
+      "sink"
+    ],
+    "planned_legs": [
+      "board",
+      "sink",
+      "fridge"
+    ],
+    "outcome": "fridge_offset_approach_stopped",
+    "simulated_seconds": 185.7,
+    "frames": 1858,
+    "model_calls": 374,
+    "contacts": 0,
+    "fridge_stop_lateral_m": 0.21393125057220463,
+    "fridge_practical_lateral_limit_m": 0.15,
+    "fridge_stop_yaw_error_deg": 2.9426256747243134,
+    "fridge_stop_gap_m": 0.22247850100656574,
+    "executed_underlying_runner_sha256": "44fdcd54c9955f3829d41fc9561c261d33ba9986de6788d064ead60d85b61612"
+  },
+  "isolated_preflight_checks": [
+    {
+      "path": "evidence/v38_promotion_smoke.vKKCyYDV/admission_compat_case12.json",
+      "sha256": "99975f18cce2fa1f08868dae3e5388d87f3bc748b802beb1c07fb53b8bb7a631"
+    },
+    {
+      "path": "evidence/v38_promotion_smoke.vKKCyYDV/admission_container_case12.json",
+      "sha256": "99975f18cce2fa1f08868dae3e5388d87f3bc748b802beb1c07fb53b8bb7a631"
+    },
+    {
+      "path": "evidence/v38_promotion_smoke.vKKCyYDV/admission_continuous_preflight.json",
+      "sha256": "fd1f4ba4ddcefc49223d25a3a8de8e5ec60428c638d2c3584ae49d02d2e4795f"
+    },
+    {
+      "path": "evidence/v38_promotion_smoke.vKKCyYDV/admission_continuous_runs_kitchen20_12.json",
+      "sha256": "99975f18cce2fa1f08868dae3e5388d87f3bc748b802beb1c07fb53b8bb7a631"
+    },
+    {
+      "path": "evidence/v38_promotion_smoke.vKKCyYDV/admission_registered_preflight.json",
+      "sha256": "d6e650dd6c2253a39ec27265a1dfc2c1fca46f2caafdcfbf7aa17d7ba1e147ee"
+    },
+    {
+      "path": "evidence/v38_promotion_smoke.vKKCyYDV/admission_registered_runs_kitchen20_01.json",
+      "sha256": "d6e650dd6c2253a39ec27265a1dfc2c1fca46f2caafdcfbf7aa17d7ba1e147ee"
+    },
+    {
+      "path": "evidence/v38_promotion_smoke.vKKCyYDV/admission_registered_runs_kitchen20_12.json",
+      "sha256": "951ac7590aec7239c52d5bfead46e88f2a42b820e9058f62e6540660040aab53"
+    }
+  ],
+  "adapted_continuous_runner_matches_real_run": true,
+  "standard_suite_sequence_retained": true,
+  "original_case12_prepare_verified": true,
+  "incorrect_prompt_rejected": true,
+  "html_links_verified": true,
+  "scene_layers": 26,
+  "scene_prims": 923,
+  "scene_asset_errors": 0,
+  "old_release_archive_files": 18,
+  "previous_final_archive": "depth_method/releases/rgbd-v4final/history/v17-final-20261113",
+  "current_evaluation_registry_unchanged": true,
+  "navigation_runs_added": 0,
+  "model_calls_added": 0,
+  "existing_total_navigation_runs": 102,
+  "existing_total_model_calls": 23996,
+  "bound_entry_sha256": {
+    "depth_method/scripts/run_v4.py": "3c0c8390879deb1957c1ce47bcb9fbc39c6160caacc82515bf02770db9161ef2",
+    "depth_method/scripts/run_v4final.py": "6a62a6fa4576922b078e001d5d5a56f87180ec0e51d030e1cb08b432bd404395",
+    "depth_method/scripts/run_v4final_sim62.py": "5fb31b1e1bf07dbb78f8947b22a57b383d8a90538e53b91916aaac8480b277ee",
+    "depth_method/v4_final_selection.json": "8d193a65ebb93fd32e6a28948a85e096bec51e0675d162de2daa68d50518e2ab",
+    "depth_method/releases/rgbd-v4final/release_selection.json": "ac21caf4758971306b3ad05d1609f265d165fded698ec29ad3e5b45ab58af085",
+    "depth_method/releases/rgbd-v4final/sim62_three_goal.py": "57bbe6e074d976d5b3ad99bd75d3b5599325e763ffe1bc248c20dfd6afe745fd"
+  },
+  "final_release_summary_sha256": "0b2816e5353f46eac2859f9f73903fcd4013d2aca3236cdb062d6e2c152f5c8e",
+  "real_time_accepted": false,
+  "hardware_accepted": false
+}

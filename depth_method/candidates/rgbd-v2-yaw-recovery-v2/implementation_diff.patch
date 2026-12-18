@@ -1,0 +1,2053 @@
+--- baseline/depth_method/config/femto_depth_v2_yaw_recovery_v1.json
++++ candidate/depth_method/config/femto_depth_v2_yaw_recovery_v1.json
+@@ -0,0 +1,806 @@
++{
++  "revision": "rgbd-v2-yaw-recovery-dev-v1",
++  "implementation_revision": "rgbd-v2-full-height-ray-map-dev-v2",
++  "exact_start_prior_intersections": true,
++  "start_prior_z_bounds_m": [
++    0.05,
++    1.15
++  ],
++  "scope": "full_height_ray_column_user_contract_independent_candidate",
++  "board_edge_below_target_m": 0.22,
++  "minimum_edge_extent_m": 0.12,
++  "maximum_surface_hypotheses": 3,
++  "edge_extent_tolerance_m": 0.03,
++  "target_outside_support_tolerance_m": 0.05,
++  "replan_period_s": 0.8,
++  "unknown_traversable": false,
++  "reverse_allowed": false,
++  "predicted_visibility_writes_map": false,
++  "map_clearing_recovery": false,
++  "lidar_used": false,
++  "slam": {
++    "backend": "native_rgbd_planar_keyframe_graph",
++    "keyframe_translation_m": 0.15,
++    "keyframe_yaw_rad": 0.25,
++    "keyframe_interval_s": 2.0,
++    "maximum_keyframes": 240,
++    "loop_min_separation": 8,
++    "loop_min_age_s": 8.0,
++    "loop_search_radius_m": 1.2,
++    "loop_search_yaw_rad": 0.65,
++    "loop_candidates": 3,
++    "minimum_matches": 40,
++    "minimum_inlier_ratio": 0.55,
++    "maximum_feature_residual_m": 0.018,
++    "minimum_feature_extent_m": 0.15,
++    "minimum_depth_overlap": 0.4,
++    "maximum_depth_residual_m": 0.025,
++    "maximum_loop_translation_innovation_m": 0.45,
++    "maximum_loop_yaw_innovation_rad": 0.3,
++    "odometry_sigma_xy_m": 0.015,
++    "odometry_sigma_yaw_rad": 0.015,
++    "loop_sigma_xy_m": 0.012,
++    "loop_sigma_yaw_rad": 0.012,
++    "maximum_graph_edge_error_sigma": 5.0,
++    "tracking_loss_limit_s": 8.0,
++    "local_refinement": {
++      "enabled": false
++    },
++    "local_graph": {
++      "enabled": false
++    },
++    "joint_depth": {
++      "enabled": true,
++      "method": "joint_residual",
++      "depth_weight": 0.25
++    },
++    "minimum_loop_excursion_m": 0.25,
++    "minimum_loop_excursion_rad": 0.4,
++    "minimum_normal_loop_innovation_m": 0.005,
++    "minimum_normal_loop_innovation_rad": 0.005,
++    "stationary_depth_origin_enabled": true
++  },
++  "evidence": {
++    "structure_max_age_s": 120.0,
++    "source_interval_s": 0.1,
++    "maximum_sources": 1201,
++    "minimum_structure_observations": 2,
++    "relative_pose_budget_m": 0.025,
++    "obstacle_clear_observations": 4,
++    "independent_clear_interval_s": 0.2,
++    "rectangle_query_mode": "adaptive_sparse_exact",
++    "source_box_proof_cache_limit": 4000000,
++    "vectorized_direct_rectangles": true,
++    "replay_projection_cache": true,
++    "qualify_motion_horizon": true,
++    "local_history_queries": true,
++    "exact_volume_result_cache_limit": 4000000,
++    "query_local_current_frame_free": true
++  },
++  "search": {
++    "xy_key_m": 0.04,
++    "yaw_key_rad": 0.12,
++    "primitive_s": 1.5,
++    "linear_speeds_m_s": [
++      0.12,
++      0.06
++    ],
++    "angular_rates_rad_s": [
++      0.0,
++      0.3,
++      -0.3
++    ],
++    "turn_rate_rad_s": 0.3,
++    "max_expansions": 700,
++    "soft_wall_budget_s": 0.25,
++    "horizon_m": 3.0,
++    "goal_position_tolerance_m": 0.05,
++    "goal_yaw_tolerance_rad": 0.08,
++    "sweep_translation_step_m": 0.0125,
++    "sweep_yaw_step_rad": 0.025,
++    "minimum_progress_m": 0.015,
++    "goal_relative_keys": true,
++    "terminal_yaw_connector": true,
++    "heading_follows_position_goal": true,
++    "terminal_heading_distance_m": 0.05,
++    "batch_primitive_proofs": false,
++    "resume_same_snapshot": true,
++    "exact_pose_cache": true,
++    "positive_volume_fine_intersections": true,
++    "clipped_measured_body_intersections": true,
++    "maximum_clipped_measured_cells": 64,
++    "resume_proposals_across_map_updates": true,
++    "proposal_start_tolerance_m": 0.05,
++    "proposal_start_tolerance_rad": 0.08,
++    "straight_prefix": {
++      "enabled": true,
++      "minimum_length_m": 0.17
++    },
++    "tracking_lookahead_m": 0.3,
++    "goal_session_reuse_distance_m": 0.05,
++    "goal_session_reuse_yaw_rad": 0.08,
++    "direct_task_pose_connection": true,
++    "fresh_task_connection_on_map_update": true,
++    "consume_settled_task_turn": true,
++    "track_task_turns_by_heading": true
++  },
++  "views": {
++    "rotation_position_drift_m": 0.06,
++    "angles_rad": [
++      0.06,
++      -0.06,
++      0.12,
++      -0.12,
++      0.24,
++      -0.24,
++      0.4,
++      -0.4,
++      0.65,
++      -0.65,
++      1.0,
++      -1.0
++    ],
++    "translation_durations_s": [
++      1.0,
++      2.0,
++      3.0,
++      4.0
++    ],
++    "translation_speed_m_s": 0.06,
++    "translation_rates_rad_s": [
++      0.0,
++      0.3,
++      -0.3
++    ],
++    "maximum_views": 12,
++    "total_budget_s": 45.0,
++    "one_view_budget_s": 24.0,
++    "hold_s": 0.6,
++    "minimum_new_frames": 2,
++    "position_tolerance_m": 0.015,
++    "yaw_tolerance_rad": 0.025,
++    "deduplicate_translation_m": 0.04,
++    "deduplicate_yaw_rad": 0.04,
++    "lookahead_s": 4.0,
++    "preemptive_distance_m": 0.0,
++    "maximum_blocker_probes": 96,
++    "preturn_angles_rad": [
++      0.4,
++      -0.4,
++      0.8,
++      -0.8,
++      1.2,
++      -1.2,
++      1.5707963267948966,
++      -1.5707963267948966
++    ],
++    "context_gain_weight": 0.15,
++    "maximum_path_checks": 96,
++    "soft_search_budget_s": 0.25,
++    "execution_reserve_s": 2.0,
++    "maximum_diagnostic_views": 2,
++    "diagnostic_minimum_yaw_rad": 0.24,
++    "optional_retry_s": 1.0,
++    "minimum_lateral_baseline_after_unproductive_m": 0.15,
++    "measured_return_support": true,
++    "return_source_limit": 64,
++    "return_pixel_stride": 8,
++    "return_cloud_voxel_m": 0.05,
++    "return_ray_step_m": 0.05,
++    "return_support_radius_m": 0.09,
++    "preparatory_minimum_baseline_m": 0.12,
++    "preparatory_gain_discount": 0.5,
++    "hold_and_reanchor_turn_after_drift": true,
++    "fair_search_across_stopped_frames": true,
++    "predict_whole_blocker_volume": false,
++    "critical_blocker_gain_required": true,
++    "minimum_critical_samples": 1,
++    "stop_before_proactive_search": true,
++    "proactive_diagnostic_translation_limit_m": 0.13,
++    "proactive_diagnostic_lateral_baseline_m": 0.08,
++    "proactive_diagnostic_requires_visible_probe": true,
++    "limit_by_remaining_execution_budget": true,
++    "pause_support_advance_clock": true,
++    "execution_time_scale": 1.2,
++    "strict_actual_observation_gain": true,
++    "require_lateral_before_unconfirmed_exploration": false,
++    "reanchor_hold_evidence_on_graph_change": true,
++    "finish_after_measured_critical_gain": true,
++    "require_whole_blocker_return_support": false,
++    "blocker_return_support_radius_m": 0.05,
++    "recovery_diagnostic_translation_limit_m": 0.24,
++    "recovery_diagnostic_lateral_baseline_m": 0.15,
++    "recovery_diagnostic_requires_visible_probe": true,
++    "reserve_bounded_lateral_diagnostic_checks": 2,
++    "prefer_complete_lateral_diagnostic": true,
++    "certified_runway_before_optional_view_m": 0.12,
++    "budget_hypothesis_generation": true,
++    "generation_budget_fraction": 0.4,
++    "maximum_scored_hypotheses": 64
++  },
++  "docking": {
++    "standoffs_m": [
++      0.12,
++      0.145,
++      0.17
++    ],
++    "tangent_offsets_m": [
++      0.0,
++      0.04,
++      -0.04,
++      0.075,
++      -0.075
++    ],
++    "maximum_candidates": 15,
++    "target_memory_s": 60.0,
++    "observation_standoff_extra_m": 0.48,
++    "standoff_reference": "registered_full_body_front",
++    "joint_route_selection": false,
++    "retain_connected_parameters": true,
++    "maximum_joint_route_queries": 3,
++    "stop_after_provably_best_connection": true
++  },
++  "fine_recovery": {
++    "linear_speeds_m_s": [
++      0.025,
++      0.015,
++      0.008
++    ],
++    "angular_rates_rad_s": [
++      0.0,
++      0.12,
++      -0.12,
++      0.25,
++      -0.25,
++      0.4,
++      -0.4
++    ],
++    "sweep_s": 0.4
++  },
++  "no_translation_timeout_s": 50.0,
++  "zero_command_timeout_s": 8.0,
++  "defer_normal_loops_during_observation_motion": true,
++  "face_remembered_target_once": false,
++  "initial_target_view_cone_rad": 0.45,
++  "preemptive_views_only_during_exploration": true,
++  "exploration_corridors": {
++    "angles_rad": [
++      0.0,
++      1.5707963267948966,
++      -1.5707963267948966,
++      1.1,
++      -1.1,
++      0.55,
++      -0.55,
++      2.2,
++      -2.2,
++      3.141592653589793
++    ],
++    "maximum_distance_m": 0.9,
++    "distance_step_m": 0.05,
++    "minimum_distance_m": 0.15,
++    "endpoint_fraction": 0.85,
++    "turn_cost_m_per_rad": 0.03,
++    "goal_reached_m": 0.05,
++    "heading_tolerance_rad": 0.08,
++    "soft_search_budget_s": 0.25,
++    "goal_length_fractions": [
++      1.0,
++      0.8,
++      0.6,
++      0.4
++    ],
++    "minimum_goal_distance_m": 0.18,
++    "localization_yaw_reserve_rad": 0.65,
++    "localization_score_weight_m": 0.1,
++    "fair_heading_search": true,
++    "visited_position_penalty_m": 0.3,
++    "visited_position_radius_m": 0.25,
++    "finish_transit_before_unconfirmed_support": true
++  },
++  "preemptive_probe_scope": "unknown_body_volume_before_selected_goal_with_actual_route_blocker",
++  "prefer_certified_target_progress": true,
++  "localization_views": {
++    "enabled": true,
++    "maximum_keyframes": 64,
++    "cloud_voxel_m": 0.04,
++    "feature_voxel_m": 0.03,
++    "projection_bin_pixels": 8,
++    "strong_feature_count": 80,
++    "minimum_feature_count": 40,
++    "strong_depth_eigenvalue": 0.004,
++    "minimum_depth_samples": 80,
++    "translation_sample_m": 0.1,
++    "yaw_sample_rad": 0.1,
++    "minimum_support": 0.6,
++    "prediction_writes_free_space": false,
++    "prediction_changes_localization_acceptance": false,
++    "current_frame_horizon": {
++      "enabled": true,
++      "duration_s": 0.4,
++      "sample_interval_s": 0.1
++    }
++  },
++  "approach_pending_endpoint_with_certified_prefix": true,
++  "target_identity": {
++    "retain_confirmed_identity": true,
++    "independent_of_endpoint": true,
++    "initial_top_crop_categories": [
++      "fridge"
++    ],
++    "current_depth_reconfirmation": {
++      "enabled": true,
++      "categories": [
++        "sink"
++      ],
++      "revision": "retained-finite-surface-current-target-depth-v1",
++      "writes_free_map": false,
++      "refreshes_surface_geometry": false
++    }
++  },
++  "target_approach_corridor": {
++    "enabled": true,
++    "entry_distance_m": 0.4,
++    "entry_lateral_m": 0.05,
++    "entry_yaw_rad": 0.08,
++    "reset_lateral_m": 0.1,
++    "reset_yaw_rad": 0.18,
++    "prepare_position_heading": true,
++    "latched_entry_phases": true,
++    "entry_position_latch_m": 0.05,
++    "entry_heading_hysteresis": true,
++    "forward_capture": {
++      "enabled": true,
++      "minimum_along_m": 0.05,
++      "maximum_lateral_m": 0.2,
++      "maximum_bearing_rad": 0.65,
++      "allow_after_completed_entry_heading": true,
++      "keep_prepared_while_goal_forward": true
++    }
++  },
++  "task_motion_before_lateral_observation": true,
++  "transit_goal_heading": true,
++  "adaptive_observation_approach": {
++    "enabled": true,
++    "offsets_m": [
++      0.1,
++      0.2,
++      0.32,
++      0.48
++    ]
++  },
++  "observation_tasks": {
++    "enabled": true,
++    "frontier_interval_s": 2.0,
++    "maximum_frontier_samples": 512,
++    "maximum_tasks": 128,
++    "frontier_weight_m": 0.25,
++    "visit_penalty_m": 0.1
++  },
++  "target_geometry": {
++    "enabled": true,
++    "extent_center_categories": [
++      "board"
++    ],
++    "voxel_m": 0.01,
++    "tangent_quantiles": [
++      0.02,
++      0.98
++    ],
++    "height_band_m": 0.04,
++    "maximum_tangent_span_m": 1.0,
++    "maximum_correction_m": 0.1,
++    "close_view_extent": {
++      "enabled": true,
++      "categories": [
++        "sink"
++      ],
++      "minimum_observations": 3,
++      "minimum_span_s": 0.3,
++      "maximum_age_s": 15.0,
++      "maximum_relative_pose_budget_m": 0.025,
++      "maximum_center_disagreement_m": 0.025,
++      "maximum_heading_error_rad": 0.2,
++      "minimum_width_ratio": 0.8,
++      "writes_free_map": false,
++      "refreshes_semantic_identity": false
++    }
++  },
++  "semantic_search": {
++    "enabled": true,
++    "memory_s": 30.0,
++    "inspection_distance_m": 1.0,
++    "inspections_per_instance": 2,
++    "prepare_advance_heading": true,
++    "advance_heading_tolerance_rad": 0.08,
++    "maximum_advance_s": 20.0,
++    "no_advance_progress_s": 5.0,
++    "joint_support_route_selection": true,
++    "maximum_support_candidates": 5,
++    "support_search_budget_s": 4.0,
++    "minimum_departure_prefix_m": 0.35,
++    "failed_support_retry_s": 1.0,
++    "short_prefix_preserves_task_intent": true,
++    "certified_heading_prefix_after_initial_turn": true,
++    "adaptive_heading_prefix_rate": true,
++    "heading_prefix_rates_rad_s": [
++      0.25,
++      0.12,
++      0.06
++    ],
++    "categories": [
++      "board",
++      "fridge",
++      "sink"
++    ]
++  },
++  "forward_alignment_recovery": true,
++  "target_bearing_views": {
++    "enabled": true,
++    "minimum_observations": 2,
++    "maximum_age_s": 1.2,
++    "association_yaw_rad": 0.25,
++    "maximum_turn_rad": 0.65,
++    "prefix_angles_rad": [
++      0.24,
++      0.12,
++      0.06
++    ],
++    "cropped_edge_extra_rad": 0.08,
++    "hold_s": 1.2,
++    "retry_s": 1.0,
++    "first_detection_hold_s": 1.0,
++    "retain_started_intent": true
++  },
++  "current_support_geometry": {
++    "enabled": true,
++    "categories": [
++      "board",
++      "fridge",
++      "sink"
++    ],
++    "activation_distance_m": 0.9,
++    "period_s": 0.2,
++    "maximum_age_s": 0.6,
++    "maximum_relative_pose_budget_m": 0.025,
++    "maximum_plane_shift_m": 0.35,
++    "maximum_normal_change_rad": 0.25,
++    "edge_overlap_tolerance_m": 0.03,
++    "height_tolerance_m": 0.02,
++    "minimum_overlap_m": 0.15,
++    "minimum_vertical_span_m": 0.02,
++    "maximum_points": 6000,
++    "require_current_near_forward": true,
++    "near_goal_distance_m": 0.35,
++    "recover_heading_when_stale": true
++  },
++  "proactive_views_only_for_unguided_exploration": false,
++  "retry_measured_task_after_unproductive_view": true,
++  "depth_v2": {
++    "implementation_revision": "rgbd-v2-layered-dev-v1",
++    "backend_mode": "full_height_single_map",
++    "require_full_padded_height": false,
++    "reuse_decision_goal_assessment_for_packet": true,
++    "recover_forward_capture_after_completed_entry": true,
++    "minimum_search_work_units": 1,
++    "progressive_root_search": true,
++    "align_with_native_stage_limits": true,
++    "entry_goal_commit": {
++      "enabled": true,
++      "revision": "rgbd-v2-entry-goal-commit-v1",
++      "categories": [
++        "board"
++      ],
++      "maximum_live_shift_m": 0.2,
++      "maximum_live_yaw_rad": 0.15,
++      "maximum_s": 45.0,
++      "writes_free_map": false,
++      "motion_authority": false
++    },
++    "continuous_transit": {
++      "enabled": true,
++      "revision": "rgbd-v2-continuous-transit-v1",
++      "maximum_distance_m": 0.6,
++      "lookahead_m": 0.3,
++      "arrival_distance_m": 0.04,
++      "maximum_cross_track_m": 0.08,
++      "blend_turn_rad": 0.12,
++      "hold_s": 0.2,
++      "minimum_hold_frames": 3,
++      "maximum_s": 20.0,
++      "maximum_live_shift_m": 0.1,
++      "maximum_live_yaw_rad": 0.15,
++      "transit_semantic_period_s": 2.0,
++      "allow_certified_blocked_prefix": true
++    },
++    "full_height_map": {
++      "revision": "rgbd-v2-full-height-ray-map-dev-v2",
++      "body_bounds_m": [
++        [
++          -0.29849999999999993,
++          -0.2375,
++          0.04132135957479477
++        ],
++        [
++          0.2775035500526428,
++          0.23760460389698712,
++          1.0350000000000001
++        ]
++      ],
++      "geometry_audit_sha256": "34b814264ac471c53135d95a31672e1ae807006e9ec0e3bfebbdae4e9194f1c5",
++      "resolution_m": 0.05,
++      "height_bin_max_m": 0.05,
++      "memory_s": 120.0,
++      "vertical_padding_m": 0.0,
++      "unknown_is_free": false,
++      "startup_rotation_assumed_clear": true,
++      "free_rule": "measured_ray_crosses_column_endpoint_outside_column",
++      "obstacle_rule": "all_valid_endpoints_clipped_before_xy_raster",
++      "measurement_model": "nominal_geometry_same_as_preceding_two_plane_candidate",
++      "user_authorization": "20261104_ray_crossing_with_endpoint_outside_column_is_free",
++      "full_volume_free_proof": false
++    },
++    "verified_start": {
++      "enabled": true,
++      "z_bounds_m": [
++        0.02,
++        1.15
++      ]
++    },
++    "staged_approach": {
++      "enabled": true,
++      "revision": "rgbd-v2-staged-approach-v1",
++      "front_standoff_m": 0.5,
++      "position_tolerance_m": 0.06,
++      "minimum_handover_gap_m": 0.32,
++      "maximum_handover_gap_m": 0.65,
++      "maximum_lateral_m": 0.1,
++      "maximum_heading_error_rad": 0.65,
++      "reserve_turn_rad": 0.12,
++      "stopped_observation_s": 0.3,
++      "minimum_observation_frames": 3,
++      "maximum_refinement_s": 45.0,
++      "outer_surface": {
++        "enabled": true,
++        "maximum_outward_shift_m": 0.35,
++        "maximum_inward_shift_m": 0.04,
++        "minimum_height_m": 0.2,
++        "minimum_vertical_span_m": 0.02,
++        "minimum_overlap_m": 0.16,
++        "maximum_normal_change_rad": 0.2,
++        "maximum_points": 6000,
++        "maximum_hypotheses": 8,
++        "voxel_m": 0.01,
++        "categories": [
++          "fridge",
++          "sink"
++        ]
++      },
++      "writes_free_map": false,
++      "reverse_allowed": false,
++      "retained_outer_geometry_s": 15.0,
++      "minimum_retained_surface_observations": 3,
++      "outward_boundary_recovery": {
++        "enabled": true,
++        "horizon_s": 0.4,
++        "minimum_gain_m": 0.001,
++        "maximum_speed_m_s": 0.06
++      },
++      "rescan_stale_identity_categories": [
++        "sink"
++      ],
++      "stable_outer_reference": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "minimum_observations": 3,
++        "minimum_span_s": 0.3
++      },
++      "close_precision": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "lateral_tolerance_m": 0.025,
++        "yaw_tolerance_rad": 0.012,
++        "maximum_heading_offset_rad": 0.45
++      },
++      "source_departure": {
++        "enabled": true,
++        "front_standoff_m": 0.12,
++        "longitudinal_tolerance_m": 0.008,
++        "uses_task_categories_only": true,
++        "motion_authority": false,
++        "turn_reserve": {
++          "enabled": true,
++          "standoffs_m": [
++            0.12,
++            0.145,
++            0.17,
++            0.195,
++            0.22,
++            0.245,
++            0.27
++          ],
++          "angle_rad": 1.5707963267948966,
++          "rate_rad_s": 0.2,
++          "maximum_candidates": 15,
++          "motion_authority": false
++        }
++      },
++      "refined_target_approach": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "minimum_acquisition_gap_m": 0.4,
++        "maximum_heading_offset_rad": 0.65,
++        "forward_heading_error_rad": 0.08,
++        "block_raw_center_fallback": true,
++        "motion_authority": false,
++        "minimum_steering_lookahead_m": 0.08
++      },
++      "identity_with_retained_outer": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "maximum_source_age_s": 45.0,
++        "minimum_support_observations": 3,
++        "refreshes_geometry": false,
++        "motion_authority": false
++      },
++      "qualified_goal_reference": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "maximum_original_age_s": 45.0,
++        "maximum_initial_age_s": 15.0,
++        "maximum_relative_pose_budget_m": 0.025,
++        "maximum_plane_shift_m": 0.025,
++        "maximum_normal_change_rad": 0.08,
++        "maximum_center_shift_m": 0.025,
++        "writes_free_map": false,
++        "motion_authority": false
++      },
++      "forward_terminal_pose_choice": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "source_only": true,
++        "maximum_goal_distance_m": 0.12,
++        "maximum_selections": 2,
++        "motion_authority": false,
++        "writes_free_map": false
++      },
++      "qualified_identity_priority": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "require_qualified_reference": true,
++        "refreshes_geometry": false,
++        "writes_free_map": false,
++        "motion_authority": false
++      },
++      "handover_survey": {
++        "enabled": true,
++        "from_categories": [
++          "sink"
++        ],
++        "categories": [
++          "fridge"
++        ],
++        "angles_rad": [
++          1.5707963267948966,
++          -1.5707963267948966
++        ],
++        "rate_rad_s": 0.3,
++        "maximum_s": 10.0,
++        "hold_s": 0.6,
++        "minimum_frames": 3,
++        "maximum_views": 1,
++        "writes_free_map": false,
++        "motion_authority": false
++      },
++      "qualified_outer_correspondence": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "maximum_plane_shift_m": 0.025,
++        "maximum_normal_change_rad": 0.08,
++        "requires_current_points": true,
++        "writes_free_map": false,
++        "motion_authority": false,
++        "require_original_semantic_predicates": true
++      },
++      "precision_entry": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "outward_offset_m": 0.08,
++        "position_tolerance_m": 0.015,
++        "yaw_tolerance_rad": 0.025,
++        "travel_heading_error_rad": 0.04,
++        "maximum_final_heading_error_rad": 0.08,
++        "requires_qualified_reference": true,
++        "writes_free_map": false,
++        "motion_authority": false
++      },
++      "qualified_entry_checkpoint": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "requires_fresh_qualified_outer": true,
++        "uses_original_support_age_limit": true,
++        "requires_fresh_identity_to_start": true,
++        "requires_fresh_identity_at_checkpoint": true,
++        "refreshes_semantic_identity": false,
++        "motion_authority": false,
++        "writes_free_map": false
++      },
++      "source_normal_extent_projection": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "uses_original_source_normal": true,
++        "refreshes_source_time": false,
++        "updates_semantic_identity": false,
++        "writes_free_map": false,
++        "motion_authority": false
++      },
++      "precision_arrival_region": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "longitudinal_fraction": 0.5,
++        "uses_original_tolerances": true,
++        "requires_stopped_native_endpoint": true,
++        "writes_free_map": false,
++        "motion_authority": false
++      }
++    }
++  },
++  "task_goal_reporting": true,
++  "semantic_experiment": {
++    "enabled": true,
++    "revision": "sam-target-prompt-experiment-v1",
++    "target_prompts": {
++      "board": [
++        "wooden cutting board"
++      ]
++    },
++    "threshold": 0.45,
++    "changes_surface_prompts": false,
++    "search_context_prompts": {
++      "sink": [
++        "table"
++      ]
++    },
++    "sink_parts": {
++      "enabled": true,
++      "revision": "sink-faucet-basin-pair-v1",
++      "retain_known_faucet": true,
++      "observe_with_primary": true,
++      "prefer_depth_verifiable_pair": true
++    }
++  },
++  "support_surface_experiment": {
++    "enabled": true,
++    "revision": "measured-support-face-selection-v1",
++    "minimum_vertical_span_m": 0.06,
++    "defer_occupied_surface_anchor": true,
++    "scope": "semantic_approach_face_only_not_3d_free_space",
++    "GT_input": false,
++    "initial_anchor_only": true
++  },
++  "target_association_diagnostics": true
++}
+--- baseline/depth_method/config/femto_depth_v2_yaw_recovery_v2.json
++++ candidate/depth_method/config/femto_depth_v2_yaw_recovery_v2.json
+@@ -0,0 +1,807 @@
++{
++  "revision": "rgbd-v2-yaw-recovery-dev-v2",
++  "implementation_revision": "rgbd-v2-full-height-ray-map-dev-v2",
++  "exact_start_prior_intersections": true,
++  "start_prior_z_bounds_m": [
++    0.05,
++    1.15
++  ],
++  "scope": "full_height_ray_column_user_contract_independent_candidate",
++  "board_edge_below_target_m": 0.22,
++  "minimum_edge_extent_m": 0.12,
++  "maximum_surface_hypotheses": 3,
++  "edge_extent_tolerance_m": 0.03,
++  "target_outside_support_tolerance_m": 0.05,
++  "replan_period_s": 0.8,
++  "unknown_traversable": false,
++  "reverse_allowed": false,
++  "predicted_visibility_writes_map": false,
++  "map_clearing_recovery": false,
++  "lidar_used": false,
++  "slam": {
++    "backend": "native_rgbd_planar_keyframe_graph",
++    "keyframe_translation_m": 0.15,
++    "keyframe_yaw_rad": 0.25,
++    "keyframe_interval_s": 2.0,
++    "maximum_keyframes": 240,
++    "loop_min_separation": 8,
++    "loop_min_age_s": 8.0,
++    "loop_search_radius_m": 1.2,
++    "loop_search_yaw_rad": 0.65,
++    "loop_candidates": 3,
++    "minimum_matches": 40,
++    "minimum_inlier_ratio": 0.55,
++    "maximum_feature_residual_m": 0.018,
++    "minimum_feature_extent_m": 0.15,
++    "minimum_depth_overlap": 0.4,
++    "maximum_depth_residual_m": 0.025,
++    "maximum_loop_translation_innovation_m": 0.45,
++    "maximum_loop_yaw_innovation_rad": 0.3,
++    "odometry_sigma_xy_m": 0.015,
++    "odometry_sigma_yaw_rad": 0.015,
++    "loop_sigma_xy_m": 0.012,
++    "loop_sigma_yaw_rad": 0.012,
++    "maximum_graph_edge_error_sigma": 5.0,
++    "tracking_loss_limit_s": 8.0,
++    "local_refinement": {
++      "enabled": false
++    },
++    "local_graph": {
++      "enabled": false
++    },
++    "joint_depth": {
++      "enabled": true,
++      "method": "joint_residual",
++      "depth_weight": 0.25
++    },
++    "minimum_loop_excursion_m": 0.25,
++    "minimum_loop_excursion_rad": 0.4,
++    "minimum_normal_loop_innovation_m": 0.005,
++    "minimum_normal_loop_innovation_rad": 0.005,
++    "stationary_depth_origin_enabled": true,
++    "stationary_rgb_yaw_enabled": true
++  },
++  "evidence": {
++    "structure_max_age_s": 120.0,
++    "source_interval_s": 0.1,
++    "maximum_sources": 1201,
++    "minimum_structure_observations": 2,
++    "relative_pose_budget_m": 0.025,
++    "obstacle_clear_observations": 4,
++    "independent_clear_interval_s": 0.2,
++    "rectangle_query_mode": "adaptive_sparse_exact",
++    "source_box_proof_cache_limit": 4000000,
++    "vectorized_direct_rectangles": true,
++    "replay_projection_cache": true,
++    "qualify_motion_horizon": true,
++    "local_history_queries": true,
++    "exact_volume_result_cache_limit": 4000000,
++    "query_local_current_frame_free": true
++  },
++  "search": {
++    "xy_key_m": 0.04,
++    "yaw_key_rad": 0.12,
++    "primitive_s": 1.5,
++    "linear_speeds_m_s": [
++      0.12,
++      0.06
++    ],
++    "angular_rates_rad_s": [
++      0.0,
++      0.3,
++      -0.3
++    ],
++    "turn_rate_rad_s": 0.3,
++    "max_expansions": 700,
++    "soft_wall_budget_s": 0.25,
++    "horizon_m": 3.0,
++    "goal_position_tolerance_m": 0.05,
++    "goal_yaw_tolerance_rad": 0.08,
++    "sweep_translation_step_m": 0.0125,
++    "sweep_yaw_step_rad": 0.025,
++    "minimum_progress_m": 0.015,
++    "goal_relative_keys": true,
++    "terminal_yaw_connector": true,
++    "heading_follows_position_goal": true,
++    "terminal_heading_distance_m": 0.05,
++    "batch_primitive_proofs": false,
++    "resume_same_snapshot": true,
++    "exact_pose_cache": true,
++    "positive_volume_fine_intersections": true,
++    "clipped_measured_body_intersections": true,
++    "maximum_clipped_measured_cells": 64,
++    "resume_proposals_across_map_updates": true,
++    "proposal_start_tolerance_m": 0.05,
++    "proposal_start_tolerance_rad": 0.08,
++    "straight_prefix": {
++      "enabled": true,
++      "minimum_length_m": 0.17
++    },
++    "tracking_lookahead_m": 0.3,
++    "goal_session_reuse_distance_m": 0.05,
++    "goal_session_reuse_yaw_rad": 0.08,
++    "direct_task_pose_connection": true,
++    "fresh_task_connection_on_map_update": true,
++    "consume_settled_task_turn": true,
++    "track_task_turns_by_heading": true
++  },
++  "views": {
++    "rotation_position_drift_m": 0.06,
++    "angles_rad": [
++      0.06,
++      -0.06,
++      0.12,
++      -0.12,
++      0.24,
++      -0.24,
++      0.4,
++      -0.4,
++      0.65,
++      -0.65,
++      1.0,
++      -1.0
++    ],
++    "translation_durations_s": [
++      1.0,
++      2.0,
++      3.0,
++      4.0
++    ],
++    "translation_speed_m_s": 0.06,
++    "translation_rates_rad_s": [
++      0.0,
++      0.3,
++      -0.3
++    ],
++    "maximum_views": 12,
++    "total_budget_s": 45.0,
++    "one_view_budget_s": 24.0,
++    "hold_s": 0.6,
++    "minimum_new_frames": 2,
++    "position_tolerance_m": 0.015,
++    "yaw_tolerance_rad": 0.025,
++    "deduplicate_translation_m": 0.04,
++    "deduplicate_yaw_rad": 0.04,
++    "lookahead_s": 4.0,
++    "preemptive_distance_m": 0.0,
++    "maximum_blocker_probes": 96,
++    "preturn_angles_rad": [
++      0.4,
++      -0.4,
++      0.8,
++      -0.8,
++      1.2,
++      -1.2,
++      1.5707963267948966,
++      -1.5707963267948966
++    ],
++    "context_gain_weight": 0.15,
++    "maximum_path_checks": 96,
++    "soft_search_budget_s": 0.25,
++    "execution_reserve_s": 2.0,
++    "maximum_diagnostic_views": 2,
++    "diagnostic_minimum_yaw_rad": 0.24,
++    "optional_retry_s": 1.0,
++    "minimum_lateral_baseline_after_unproductive_m": 0.15,
++    "measured_return_support": true,
++    "return_source_limit": 64,
++    "return_pixel_stride": 8,
++    "return_cloud_voxel_m": 0.05,
++    "return_ray_step_m": 0.05,
++    "return_support_radius_m": 0.09,
++    "preparatory_minimum_baseline_m": 0.12,
++    "preparatory_gain_discount": 0.5,
++    "hold_and_reanchor_turn_after_drift": true,
++    "fair_search_across_stopped_frames": true,
++    "predict_whole_blocker_volume": false,
++    "critical_blocker_gain_required": true,
++    "minimum_critical_samples": 1,
++    "stop_before_proactive_search": true,
++    "proactive_diagnostic_translation_limit_m": 0.13,
++    "proactive_diagnostic_lateral_baseline_m": 0.08,
++    "proactive_diagnostic_requires_visible_probe": true,
++    "limit_by_remaining_execution_budget": true,
++    "pause_support_advance_clock": true,
++    "execution_time_scale": 1.2,
++    "strict_actual_observation_gain": true,
++    "require_lateral_before_unconfirmed_exploration": false,
++    "reanchor_hold_evidence_on_graph_change": true,
++    "finish_after_measured_critical_gain": true,
++    "require_whole_blocker_return_support": false,
++    "blocker_return_support_radius_m": 0.05,
++    "recovery_diagnostic_translation_limit_m": 0.24,
++    "recovery_diagnostic_lateral_baseline_m": 0.15,
++    "recovery_diagnostic_requires_visible_probe": true,
++    "reserve_bounded_lateral_diagnostic_checks": 2,
++    "prefer_complete_lateral_diagnostic": true,
++    "certified_runway_before_optional_view_m": 0.12,
++    "budget_hypothesis_generation": true,
++    "generation_budget_fraction": 0.4,
++    "maximum_scored_hypotheses": 64
++  },
++  "docking": {
++    "standoffs_m": [
++      0.12,
++      0.145,
++      0.17
++    ],
++    "tangent_offsets_m": [
++      0.0,
++      0.04,
++      -0.04,
++      0.075,
++      -0.075
++    ],
++    "maximum_candidates": 15,
++    "target_memory_s": 60.0,
++    "observation_standoff_extra_m": 0.48,
++    "standoff_reference": "registered_full_body_front",
++    "joint_route_selection": false,
++    "retain_connected_parameters": true,
++    "maximum_joint_route_queries": 3,
++    "stop_after_provably_best_connection": true
++  },
++  "fine_recovery": {
++    "linear_speeds_m_s": [
++      0.025,
++      0.015,
++      0.008
++    ],
++    "angular_rates_rad_s": [
++      0.0,
++      0.12,
++      -0.12,
++      0.25,
++      -0.25,
++      0.4,
++      -0.4
++    ],
++    "sweep_s": 0.4
++  },
++  "no_translation_timeout_s": 50.0,
++  "zero_command_timeout_s": 8.0,
++  "defer_normal_loops_during_observation_motion": true,
++  "face_remembered_target_once": false,
++  "initial_target_view_cone_rad": 0.45,
++  "preemptive_views_only_during_exploration": true,
++  "exploration_corridors": {
++    "angles_rad": [
++      0.0,
++      1.5707963267948966,
++      -1.5707963267948966,
++      1.1,
++      -1.1,
++      0.55,
++      -0.55,
++      2.2,
++      -2.2,
++      3.141592653589793
++    ],
++    "maximum_distance_m": 0.9,
++    "distance_step_m": 0.05,
++    "minimum_distance_m": 0.15,
++    "endpoint_fraction": 0.85,
++    "turn_cost_m_per_rad": 0.03,
++    "goal_reached_m": 0.05,
++    "heading_tolerance_rad": 0.08,
++    "soft_search_budget_s": 0.25,
++    "goal_length_fractions": [
++      1.0,
++      0.8,
++      0.6,
++      0.4
++    ],
++    "minimum_goal_distance_m": 0.18,
++    "localization_yaw_reserve_rad": 0.65,
++    "localization_score_weight_m": 0.1,
++    "fair_heading_search": true,
++    "visited_position_penalty_m": 0.3,
++    "visited_position_radius_m": 0.25,
++    "finish_transit_before_unconfirmed_support": true
++  },
++  "preemptive_probe_scope": "unknown_body_volume_before_selected_goal_with_actual_route_blocker",
++  "prefer_certified_target_progress": true,
++  "localization_views": {
++    "enabled": true,
++    "maximum_keyframes": 64,
++    "cloud_voxel_m": 0.04,
++    "feature_voxel_m": 0.03,
++    "projection_bin_pixels": 8,
++    "strong_feature_count": 80,
++    "minimum_feature_count": 40,
++    "strong_depth_eigenvalue": 0.004,
++    "minimum_depth_samples": 80,
++    "translation_sample_m": 0.1,
++    "yaw_sample_rad": 0.1,
++    "minimum_support": 0.6,
++    "prediction_writes_free_space": false,
++    "prediction_changes_localization_acceptance": false,
++    "current_frame_horizon": {
++      "enabled": true,
++      "duration_s": 0.4,
++      "sample_interval_s": 0.1
++    }
++  },
++  "approach_pending_endpoint_with_certified_prefix": true,
++  "target_identity": {
++    "retain_confirmed_identity": true,
++    "independent_of_endpoint": true,
++    "initial_top_crop_categories": [
++      "fridge"
++    ],
++    "current_depth_reconfirmation": {
++      "enabled": true,
++      "categories": [
++        "sink"
++      ],
++      "revision": "retained-finite-surface-current-target-depth-v1",
++      "writes_free_map": false,
++      "refreshes_surface_geometry": false
++    }
++  },
++  "target_approach_corridor": {
++    "enabled": true,
++    "entry_distance_m": 0.4,
++    "entry_lateral_m": 0.05,
++    "entry_yaw_rad": 0.08,
++    "reset_lateral_m": 0.1,
++    "reset_yaw_rad": 0.18,
++    "prepare_position_heading": true,
++    "latched_entry_phases": true,
++    "entry_position_latch_m": 0.05,
++    "entry_heading_hysteresis": true,
++    "forward_capture": {
++      "enabled": true,
++      "minimum_along_m": 0.05,
++      "maximum_lateral_m": 0.2,
++      "maximum_bearing_rad": 0.65,
++      "allow_after_completed_entry_heading": true,
++      "keep_prepared_while_goal_forward": true
++    }
++  },
++  "task_motion_before_lateral_observation": true,
++  "transit_goal_heading": true,
++  "adaptive_observation_approach": {
++    "enabled": true,
++    "offsets_m": [
++      0.1,
++      0.2,
++      0.32,
++      0.48
++    ]
++  },
++  "observation_tasks": {
++    "enabled": true,
++    "frontier_interval_s": 2.0,
++    "maximum_frontier_samples": 512,
++    "maximum_tasks": 128,
++    "frontier_weight_m": 0.25,
++    "visit_penalty_m": 0.1
++  },
++  "target_geometry": {
++    "enabled": true,
++    "extent_center_categories": [
++      "board"
++    ],
++    "voxel_m": 0.01,
++    "tangent_quantiles": [
++      0.02,
++      0.98
++    ],
++    "height_band_m": 0.04,
++    "maximum_tangent_span_m": 1.0,
++    "maximum_correction_m": 0.1,
++    "close_view_extent": {
++      "enabled": true,
++      "categories": [
++        "sink"
++      ],
++      "minimum_observations": 3,
++      "minimum_span_s": 0.3,
++      "maximum_age_s": 15.0,
++      "maximum_relative_pose_budget_m": 0.025,
++      "maximum_center_disagreement_m": 0.025,
++      "maximum_heading_error_rad": 0.2,
++      "minimum_width_ratio": 0.8,
++      "writes_free_map": false,
++      "refreshes_semantic_identity": false
++    }
++  },
++  "semantic_search": {
++    "enabled": true,
++    "memory_s": 30.0,
++    "inspection_distance_m": 1.0,
++    "inspections_per_instance": 2,
++    "prepare_advance_heading": true,
++    "advance_heading_tolerance_rad": 0.08,
++    "maximum_advance_s": 20.0,
++    "no_advance_progress_s": 5.0,
++    "joint_support_route_selection": true,
++    "maximum_support_candidates": 5,
++    "support_search_budget_s": 4.0,
++    "minimum_departure_prefix_m": 0.35,
++    "failed_support_retry_s": 1.0,
++    "short_prefix_preserves_task_intent": true,
++    "certified_heading_prefix_after_initial_turn": true,
++    "adaptive_heading_prefix_rate": true,
++    "heading_prefix_rates_rad_s": [
++      0.25,
++      0.12,
++      0.06
++    ],
++    "categories": [
++      "board",
++      "fridge",
++      "sink"
++    ]
++  },
++  "forward_alignment_recovery": true,
++  "target_bearing_views": {
++    "enabled": true,
++    "minimum_observations": 2,
++    "maximum_age_s": 1.2,
++    "association_yaw_rad": 0.25,
++    "maximum_turn_rad": 0.65,
++    "prefix_angles_rad": [
++      0.24,
++      0.12,
++      0.06
++    ],
++    "cropped_edge_extra_rad": 0.08,
++    "hold_s": 1.2,
++    "retry_s": 1.0,
++    "first_detection_hold_s": 1.0,
++    "retain_started_intent": true
++  },
++  "current_support_geometry": {
++    "enabled": true,
++    "categories": [
++      "board",
++      "fridge",
++      "sink"
++    ],
++    "activation_distance_m": 0.9,
++    "period_s": 0.2,
++    "maximum_age_s": 0.6,
++    "maximum_relative_pose_budget_m": 0.025,
++    "maximum_plane_shift_m": 0.35,
++    "maximum_normal_change_rad": 0.25,
++    "edge_overlap_tolerance_m": 0.03,
++    "height_tolerance_m": 0.02,
++    "minimum_overlap_m": 0.15,
++    "minimum_vertical_span_m": 0.02,
++    "maximum_points": 6000,
++    "require_current_near_forward": true,
++    "near_goal_distance_m": 0.35,
++    "recover_heading_when_stale": true
++  },
++  "proactive_views_only_for_unguided_exploration": false,
++  "retry_measured_task_after_unproductive_view": true,
++  "depth_v2": {
++    "implementation_revision": "rgbd-v2-layered-dev-v1",
++    "backend_mode": "full_height_single_map",
++    "require_full_padded_height": false,
++    "reuse_decision_goal_assessment_for_packet": true,
++    "recover_forward_capture_after_completed_entry": true,
++    "minimum_search_work_units": 1,
++    "progressive_root_search": true,
++    "align_with_native_stage_limits": true,
++    "entry_goal_commit": {
++      "enabled": true,
++      "revision": "rgbd-v2-entry-goal-commit-v1",
++      "categories": [
++        "board"
++      ],
++      "maximum_live_shift_m": 0.2,
++      "maximum_live_yaw_rad": 0.15,
++      "maximum_s": 45.0,
++      "writes_free_map": false,
++      "motion_authority": false
++    },
++    "continuous_transit": {
++      "enabled": true,
++      "revision": "rgbd-v2-continuous-transit-v1",
++      "maximum_distance_m": 0.6,
++      "lookahead_m": 0.3,
++      "arrival_distance_m": 0.04,
++      "maximum_cross_track_m": 0.08,
++      "blend_turn_rad": 0.12,
++      "hold_s": 0.2,
++      "minimum_hold_frames": 3,
++      "maximum_s": 20.0,
++      "maximum_live_shift_m": 0.1,
++      "maximum_live_yaw_rad": 0.15,
++      "transit_semantic_period_s": 2.0,
++      "allow_certified_blocked_prefix": true
++    },
++    "full_height_map": {
++      "revision": "rgbd-v2-full-height-ray-map-dev-v2",
++      "body_bounds_m": [
++        [
++          -0.29849999999999993,
++          -0.2375,
++          0.04132135957479477
++        ],
++        [
++          0.2775035500526428,
++          0.23760460389698712,
++          1.0350000000000001
++        ]
++      ],
++      "geometry_audit_sha256": "34b814264ac471c53135d95a31672e1ae807006e9ec0e3bfebbdae4e9194f1c5",
++      "resolution_m": 0.05,
++      "height_bin_max_m": 0.05,
++      "memory_s": 120.0,
++      "vertical_padding_m": 0.0,
++      "unknown_is_free": false,
++      "startup_rotation_assumed_clear": true,
++      "free_rule": "measured_ray_crosses_column_endpoint_outside_column",
++      "obstacle_rule": "all_valid_endpoints_clipped_before_xy_raster",
++      "measurement_model": "nominal_geometry_same_as_preceding_two_plane_candidate",
++      "user_authorization": "20261104_ray_crossing_with_endpoint_outside_column_is_free",
++      "full_volume_free_proof": false
++    },
++    "verified_start": {
++      "enabled": true,
++      "z_bounds_m": [
++        0.02,
++        1.15
++      ]
++    },
++    "staged_approach": {
++      "enabled": true,
++      "revision": "rgbd-v2-staged-approach-v1",
++      "front_standoff_m": 0.5,
++      "position_tolerance_m": 0.06,
++      "minimum_handover_gap_m": 0.32,
++      "maximum_handover_gap_m": 0.65,
++      "maximum_lateral_m": 0.1,
++      "maximum_heading_error_rad": 0.65,
++      "reserve_turn_rad": 0.12,
++      "stopped_observation_s": 0.3,
++      "minimum_observation_frames": 3,
++      "maximum_refinement_s": 45.0,
++      "outer_surface": {
++        "enabled": true,
++        "maximum_outward_shift_m": 0.35,
++        "maximum_inward_shift_m": 0.04,
++        "minimum_height_m": 0.2,
++        "minimum_vertical_span_m": 0.02,
++        "minimum_overlap_m": 0.16,
++        "maximum_normal_change_rad": 0.2,
++        "maximum_points": 6000,
++        "maximum_hypotheses": 8,
++        "voxel_m": 0.01,
++        "categories": [
++          "fridge",
++          "sink"
++        ]
++      },
++      "writes_free_map": false,
++      "reverse_allowed": false,
++      "retained_outer_geometry_s": 15.0,
++      "minimum_retained_surface_observations": 3,
++      "outward_boundary_recovery": {
++        "enabled": true,
++        "horizon_s": 0.4,
++        "minimum_gain_m": 0.001,
++        "maximum_speed_m_s": 0.06
++      },
++      "rescan_stale_identity_categories": [
++        "sink"
++      ],
++      "stable_outer_reference": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "minimum_observations": 3,
++        "minimum_span_s": 0.3
++      },
++      "close_precision": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "lateral_tolerance_m": 0.025,
++        "yaw_tolerance_rad": 0.012,
++        "maximum_heading_offset_rad": 0.45
++      },
++      "source_departure": {
++        "enabled": true,
++        "front_standoff_m": 0.12,
++        "longitudinal_tolerance_m": 0.008,
++        "uses_task_categories_only": true,
++        "motion_authority": false,
++        "turn_reserve": {
++          "enabled": true,
++          "standoffs_m": [
++            0.12,
++            0.145,
++            0.17,
++            0.195,
++            0.22,
++            0.245,
++            0.27
++          ],
++          "angle_rad": 1.5707963267948966,
++          "rate_rad_s": 0.2,
++          "maximum_candidates": 15,
++          "motion_authority": false
++        }
++      },
++      "refined_target_approach": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "minimum_acquisition_gap_m": 0.4,
++        "maximum_heading_offset_rad": 0.65,
++        "forward_heading_error_rad": 0.08,
++        "block_raw_center_fallback": true,
++        "motion_authority": false,
++        "minimum_steering_lookahead_m": 0.08
++      },
++      "identity_with_retained_outer": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "maximum_source_age_s": 45.0,
++        "minimum_support_observations": 3,
++        "refreshes_geometry": false,
++        "motion_authority": false
++      },
++      "qualified_goal_reference": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "maximum_original_age_s": 45.0,
++        "maximum_initial_age_s": 15.0,
++        "maximum_relative_pose_budget_m": 0.025,
++        "maximum_plane_shift_m": 0.025,
++        "maximum_normal_change_rad": 0.08,
++        "maximum_center_shift_m": 0.025,
++        "writes_free_map": false,
++        "motion_authority": false
++      },
++      "forward_terminal_pose_choice": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "source_only": true,
++        "maximum_goal_distance_m": 0.12,
++        "maximum_selections": 2,
++        "motion_authority": false,
++        "writes_free_map": false
++      },
++      "qualified_identity_priority": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "require_qualified_reference": true,
++        "refreshes_geometry": false,
++        "writes_free_map": false,
++        "motion_authority": false
++      },
++      "handover_survey": {
++        "enabled": true,
++        "from_categories": [
++          "sink"
++        ],
++        "categories": [
++          "fridge"
++        ],
++        "angles_rad": [
++          1.5707963267948966,
++          -1.5707963267948966
++        ],
++        "rate_rad_s": 0.3,
++        "maximum_s": 10.0,
++        "hold_s": 0.6,
++        "minimum_frames": 3,
++        "maximum_views": 1,
++        "writes_free_map": false,
++        "motion_authority": false
++      },
++      "qualified_outer_correspondence": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "maximum_plane_shift_m": 0.025,
++        "maximum_normal_change_rad": 0.08,
++        "requires_current_points": true,
++        "writes_free_map": false,
++        "motion_authority": false,
++        "require_original_semantic_predicates": true
++      },
++      "precision_entry": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "outward_offset_m": 0.08,
++        "position_tolerance_m": 0.015,
++        "yaw_tolerance_rad": 0.025,
++        "travel_heading_error_rad": 0.04,
++        "maximum_final_heading_error_rad": 0.08,
++        "requires_qualified_reference": true,
++        "writes_free_map": false,
++        "motion_authority": false
++      },
++      "qualified_entry_checkpoint": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "requires_fresh_qualified_outer": true,
++        "uses_original_support_age_limit": true,
++        "requires_fresh_identity_to_start": true,
++        "requires_fresh_identity_at_checkpoint": true,
++        "refreshes_semantic_identity": false,
++        "motion_authority": false,
++        "writes_free_map": false
++      },
++      "source_normal_extent_projection": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "uses_original_source_normal": true,
++        "refreshes_source_time": false,
++        "updates_semantic_identity": false,
++        "writes_free_map": false,
++        "motion_authority": false
++      },
++      "precision_arrival_region": {
++        "enabled": true,
++        "categories": [
++          "sink"
++        ],
++        "longitudinal_fraction": 0.5,
++        "uses_original_tolerances": true,
++        "requires_stopped_native_endpoint": true,
++        "writes_free_map": false,
++        "motion_authority": false
++      }
++    }
++  },
++  "task_goal_reporting": true,
++  "semantic_experiment": {
++    "enabled": true,
++    "revision": "sam-target-prompt-experiment-v1",
++    "target_prompts": {
++      "board": [
++        "wooden cutting board"
++      ]
++    },
++    "threshold": 0.45,
++    "changes_surface_prompts": false,
++    "search_context_prompts": {
++      "sink": [
++        "table"
++      ]
++    },
++    "sink_parts": {
++      "enabled": true,
++      "revision": "sink-faucet-basin-pair-v1",
++      "retain_known_faucet": true,
++      "observe_with_primary": true,
++      "prefer_depth_verifiable_pair": true
++    }
++  },
++  "support_surface_experiment": {
++    "enabled": true,
++    "revision": "measured-support-face-selection-v1",
++    "minimum_vertical_span_m": 0.06,
++    "defer_occupied_surface_anchor": true,
++    "scope": "semantic_approach_face_only_not_3d_free_space",
++    "GT_input": false,
++    "initial_anchor_only": true
++  },
++  "target_association_diagnostics": true
++}
+--- baseline/depth_method/femto_dev/navigation.py
++++ candidate/depth_method/femto_dev/navigation.py
+@@ -22,6 +22,7 @@
+ from rgbdnav.targets import TargetTracker, vertical_plane
+ from rgbdnav.receiver import CameraReceiver
+ from rgbnav.motion_lease import leased_motion_safe
++from .stationary_yaw import SurfaceSamplePyramid,register_stationary_yaw,register_stationary_depth_pair
+ 
+ ROOT=Path(__file__).resolve().parents[1]
+ 
+@@ -137,7 +138,7 @@
+     return yaw,selected,float(np.median(residual[selected]))
+ 
+ 
+-def depth_surface_samples(depth,camera,extrinsic,stride=6):
++def _depth_surface_grid(depth,camera,extrinsic):
+     h,w=depth.shape;v,u=np.mgrid[:h,:w];k=np.asarray(camera['K']);off=camera['pixel_center_offset']
+     cloud=np.stack(((u+off-k[0,2])*depth/k[0,0],(v+off-k[1,2])*depth/k[1,1],depth),axis=-1)
+     cloud=cloud@extrinsic[:3,:3].T+extrinsic[:3,3]
+@@ -149,34 +150,32 @@
+     for other in [depth[:-2,1:-1],depth[2:,1:-1],depth[1:-1,:-2],depth[1:-1,2:]]:
+         smooth&=np.isfinite(other)&(np.abs(other-z)<.04+.02*z)
+     good=smooth&np.isfinite(z)&np.isfinite(normals).all(axis=2)&(length>1e-9)&(np.abs(normals[:,:,2])<.8)
++    return cloud[1:-1,1:-1],normals,good
++
++
++def depth_surface_samples(depth,camera,extrinsic,stride=6):
++    cloud,normals,good=_depth_surface_grid(depth,camera,extrinsic)
+     selected=np.zeros(good.shape,bool);selected[::stride,::stride]=True;good&=selected
+-    return cloud[1:-1,1:-1][good],normals[good]
+-
+-
+-def fit_stationary_depth_yaw(old_depth,current_depth,camera,extrinsic,seed=0.):
+-    """One-DOF point-to-plane fit; an all-floor view has no yaw information."""
+-    source,_=depth_surface_samples(old_depth,camera,extrinsic)
+-    target,normals=depth_surface_samples(current_depth,camera,extrinsic)
+-    if min(len(source),len(target))<50:return None
+-    tree=cKDTree(target);yaw=float(seed)
+-    for _ in range(10):
+-        cs,sn=math.cos(yaw),math.sin(yaw);rotated=source.copy();rotated[:,:2]=source[:,:2]@np.array([[cs,-sn],[sn,cs]])
+-        distance,index=tree.query(rotated,k=1,workers=1);n=normals[index];r=((rotated-target[index])*n).sum(axis=1)
+-        j=n[:,0]*rotated[:,1]-n[:,1]*rotated[:,0]
+-        valid=(distance<.18)&(np.abs(r)<.08)
+-        if valid.sum()<50 or valid.mean()<.25:return None
+-        weights=np.minimum(1.,.02/np.maximum(np.abs(r[valid]),1e-8));h=float((weights*j[valid]**2).sum())
+-        if h/valid.sum()<.002:return None
+-        delta=-float((weights*j[valid]*r[valid]).sum())/h
+-        yaw+=float(np.clip(delta,-.08,.08))
+-        if abs(delta)<1e-5:break
+-    residual=float(np.median(np.abs(r[valid])))
+-    if residual>.015:return None
+-    return yaw,int(valid.sum()),residual
++    return cloud[good],normals[good]
++
++
++def depth_surface_pyramid(depth,camera,extrinsic):
++    return SurfaceSamplePyramid(*_depth_surface_grid(depth,camera,extrinsic))
++
++
++def fit_stationary_depth_yaw(old_depth,current_depth,camera,extrinsic,seed=0.,*,yaw_limit=.15,diagnostics=None):
++    """Search bounded measured yaw; an all-floor view has no yaw information."""
++    previous=depth_surface_pyramid(old_depth,camera,extrinsic)
++    current=depth_surface_pyramid(current_depth,camera,extrinsic)
++    return register_stationary_depth_pair(previous,current,yaw_limit=yaw_limit,seed=seed,diagnostics=diagnostics)
+ 
+ 
+ class MaskedOdometry(RGBDOdometry):
+-    def __init__(self,c,adapter):super().__init__(c);self.adapter=adapter;self.stationary_rotation=False
++    def __init__(self,c,adapter):
++        super().__init__(c);self.adapter=adapter;self.stationary_rotation=False
++        self._stationary_samples_cache=None;self._stationary_yaw_rate=0.
++        self.stationary_yaw_diagnostic={}
++        self.allow_stationary_depth_origin=False
+     def _features(self,frame):
+         valid=np.isfinite(frame.depth_m)&(frame.depth_m>=self.camera['depth_min_m'])&(frame.depth_m<=self.camera['depth_max_m'])
+         z=np.where(valid,frame.depth_m,0).astype(np.float32)
+@@ -185,7 +184,26 @@
+         return self.orb.detectAndCompute(cv2.cvtColor(frame.rgb,cv2.COLOR_RGB2GRAY),mask)
+ 
+     def step(self,frame):
+-        if not self.stationary_rotation or self.reference is None:return super().step(frame)
++        self.stationary_yaw_diagnostic={'status':'not_run','sequence':frame.sequence}
++        if not self.stationary_rotation:return super().step(frame)
++        if self.reference is None:
++            result=super().step(frame)
++            self._stationary_samples_cache=None
++            if (not self.allow_stationary_depth_origin or result.tracked or self.initialized or result.reason not in
++                    ('insufficient_rgbd_features','features_not_spatially_distributed')):
++                return result
++            # The startup origin is a local coordinate convention. Only this
++            # already-constrained stationary stage may bootstrap from depth;
++            # it still needs measured yaw information, never just a clear floor.
++            samples=depth_surface_pyramid(frame.depth_m,self.camera,self.extrinsic)
++            fit=register_stationary_depth_pair(samples,samples,yaw_limit=0.,
++                diagnostics=self.stationary_yaw_diagnostic)
++            if fit is None:return result
++            kp,desc=self._features(frame)
++            self.reference=(kp,desc,frame.depth_m.copy(),frame.time_s)
++            self._stationary_samples_cache=(self.reference[2],samples)
++            self.initialized=True
++            return Tracking(self.pose.copy(),True,fit[1],'depth_yaw_origin_initialized',fit[2])
+         frame.validate(self.config)
+         if frame.time_s<=self.last_time or frame.sequence<=self.last_sequence:raise ValueError('RGB-D time and sequence must increase')
+         self.last_time=frame.time_s;self.last_sequence=frame.sequence
+@@ -206,15 +224,29 @@
+         if len(old_points)>=self.p['min_inliers']:
+             old_base=transform(np.asarray(old_points),self.extrinsic);current_base=transform(np.asarray(current_points),self.extrinsic)
+             fit=fit_stationary_yaw(old_base,current_base,self.p['min_inliers'],self.config['development']['startup']['stationary_geometry_residual_limit_m'])
+-        dense=fit_stationary_depth_yaw(old_depth,frame.depth_m,self.camera,self.extrinsic,0.)
++        cache=self._stationary_samples_cache
++        previous=(cache[1] if cache is not None and cache[0] is old_depth else
++            depth_surface_pyramid(old_depth,self.camera,self.extrinsic))
++        current=depth_surface_pyramid(frame.depth_m,self.camera,self.extrinsic)
++        yaw_limit=self.p['max_yaw_rate_rad_s']*dt+self.p['rotation_slack_rad']
++        dense=register_stationary_depth_pair(previous,current,yaw_limit=yaw_limit,
++            seed=self._stationary_yaw_rate*dt,diagnostics=self.stationary_yaw_diagnostic)
+         if dense is not None:
+             yaw,count,residual=dense;reason='measured_depth_stationary_yaw_icp'
+         elif fit is not None:
+             yaw,selected,residual=fit;count=int(selected.sum());reason='measured_rgbd_stationary_yaw_constraint'
+-        else:return reject('stationary_rgbd_geometry_rejected')
++        else:
++            visual=self.stationary_rgb_yaw(frame,old_time,yaw_limit) if getattr(self,'allow_stationary_rgb_yaw',False) else None
++            if visual is None:return reject('stationary_rgbd_geometry_rejected')
++            yaw,count,detail=visual;residual=None;reason='measured_rgb_stationary_pivot_yaw'
++            self.stationary_yaw_diagnostic=dict(status='accepted',source='native_rgb_pivot_bearings',
++                yaw_rad=yaw,inliers=count,visual=detail,depth_attempt=self.stationary_yaw_diagnostic,
++                inferred_metric_depth=False,translation_estimated=False)
+         if abs(yaw)>self.p['max_yaw_rate_rad_s']*dt+self.p['rotation_slack_rad']:return reject('stationary_rgbd_rotation_jump')
+         self.pose[2]=wrap(self.pose[2]+yaw)
+         self.reference=(kp,desc,frame.depth_m.copy(),frame.time_s)
++        self._stationary_samples_cache=(self.reference[2],current)
++        self._stationary_yaw_rate=yaw/dt
+         return Tracking(self.pose.copy(),True,count,reason,residual)
+ 
+ 
+--- baseline/depth_method/femto_dev/pivot_yaw.py
++++ candidate/depth_method/femto_dev/pivot_yaw.py
+@@ -0,0 +1,69 @@
++"""Measured RGB yaw for an explicitly constrained stationary base pivot.
++
++The fixed camera orbits the base axis. Its epipolar geometry, including the
++camera offset, supplies a scalar yaw constraint without estimating depth or
++translation. This is not a general monocular odometry fallback.
++"""
++import math
++import numpy as np
++from scipy.optimize import least_squares
++
++
++def rotation(yaw):
++    c,s=math.cos(yaw),math.sin(yaw)
++    return np.array([[c,-s,0.],[s,c,0.],[0.,0.,1.]])
++
++
++def fit_rgb_pivot_yaw(old,current,k,base_from_camera,*,yaw_limit,geometry,image_shape):
++    old,current=np.asarray(old,float),np.asarray(current,float)
++    minimum=geometry['min_inliers'];limit=geometry['max_reprojection_px']
++    if (old.shape!=current.shape or old.ndim!=2 or old.shape[1]!=2 or
++        len(old)<minimum or not np.isfinite(old).all() or not np.isfinite(current).all() or
++        not np.isfinite(yaw_limit) or not 0<yaw_limit<math.pi/2):return None
++    invk=np.linalg.inv(k);ext=np.asarray(base_from_camera);rbc=ext[:3,:3];offset=ext[:2,3]
++    if np.linalg.norm(offset)<1e-6:return None
++    p=np.column_stack((old,np.ones(len(old))));q=np.column_stack((current,np.ones(len(current))))
++    azimuth=math.atan2(offset[1],offset[0]);basis=rotation(azimuth)
++    a=p@invk.T@rbc.T@basis;b=q@invk.T@rbc.T@basis
++    informative=(np.abs(a[:,2])>.02)&(np.abs(b[:,2])>.02)&(a[:,2]*b[:,2]>0)
++    if informative.sum()<minimum:return None
++    individual=2*np.arctan2(-(a[:,0]*b[:,2]-a[:,2]*b[:,0]),a[:,1]*b[:,2]+a[:,2]*b[:,1])
++    individual=np.arctan2(np.sin(individual),np.cos(individual))
++    candidates=individual[informative&(np.abs(individual)<=yaw_limit)]
++    if len(candidates)<minimum:return None
++    tangent=np.array([-offset[1],offset[0],0.])/np.linalg.norm(offset)
++
++    def residual(yaw):
++        t=rotation(yaw/2)@tangent
++        cross=np.array([[0.,-t[2],t[1]],[t[2],0.,-t[0]],[-t[1],t[0],0.]])
++        fundamental=invk.T@rbc.T@cross@rotation(yaw)@rbc@invk
++        left=q@fundamental.T;right=p@fundamental
++        denominator=np.sqrt((left[:,:2]**2).sum(1)+(right[:,:2]**2).sum(1))
++        return (p*left).sum(1)/np.maximum(denominator,1e-12)
++
++    grid=np.unique(np.r_[np.linspace(-yaw_limit,yaw_limit,max(3,int(np.ceil(2*yaw_limit/.02))+1)),np.median(candidates)])
++    def cost(yaw):return float(np.mean(np.minimum(abs(residual(yaw)),limit)**2))
++    starts=[]
++    for angle in sorted(grid,key=cost):
++        if all(abs(angle-s)>.02 for s in starts):starts.append(float(angle))
++        if len(starts)==3:break
++    solutions=[]
++    for start in starts:
++        result=least_squares(lambda x:residual(x[0])[informative],[start],bounds=(-yaw_limit,yaw_limit),
++            loss='huber',f_scale=1.,max_nfev=30)
++        yaw=float(result.x[0]);errors=abs(residual(yaw));selected=informative&(errors<limit)
++        if selected.sum()<minimum or selected.mean()<geometry['min_inlier_ratio']:continue
++        spreads=[np.prod(np.ptp(pixels[selected],axis=0))/np.prod(image_shape[:2]) for pixels in (old,current)]
++        if min(spreads)<geometry['min_feature_spread_fraction']:continue
++        derivative=(residual(yaw+1e-5)-residual(yaw-1e-5))/(2e-5)
++        information=float((derivative[selected]**2).sum())
++        if information<(limit/geometry['rotation_slack_rad'])**2:continue
++        solutions.append(dict(yaw=yaw,inliers=int(selected.sum()),fraction=float(selected.mean()),
++            median_epipolar_px=float(np.median(errors[selected])),information=information,
++            cost=cost(yaw),spread_fraction=float(min(spreads))))
++    if not solutions:return None
++    solutions.sort(key=lambda item:item['cost']);best=solutions[0]
++    if any(abs(item['yaw']-best['yaw'])>.02 and item['cost']<=best['cost']*1.05+1e-6 for item in solutions[1:]):return None
++    return best['yaw'],best['inliers'],dict(best,model='fixed_camera_offset_stationary_base_pivot',
++        camera_offset_xy_m=offset.tolist(),matched_bearings=len(old),metric_depth_inferred=False,
++        translation_estimated=False,calibrated_uncertainty=False)
+--- baseline/depth_method/femto_dev/stage2_slam.py
++++ candidate/depth_method/femto_dev/stage2_slam.py
+@@ -163,6 +163,8 @@
+     def __init__(self, config, adapter):
+         super().__init__(config, adapter)
+         self.settings = config['development']['stage2_navigation']['slam']
++        self.allow_stationary_depth_origin=self.settings.get('stationary_depth_origin_enabled',False)
++        self.allow_stationary_rgb_yaw=self.settings.get('stationary_rgb_yaw_enabled',False)
+         self.graph = PoseGraph(self.settings)
+         self.keyframes = []
+         self.map_from_odom = np.zeros(3)
+@@ -435,6 +437,7 @@
+             deferred_normal_loop_queries=self.deferred_loop_queries,
+             local_registration_quality=self.local_quality,
+             frontend_quality=self.frontend_quality,
++            stationary_yaw_registration=dict(self.stationary_yaw_diagnostic),
+             local_graph_optimizations=self.local_graph_optimizations,
+             local_graph_rejections=self.local_graph_rejections,local_graph_constraints=self.local_graph_constraints,
+             insufficient_excursion_loop_candidates=self.insufficient_excursion_loop_candidates,
+--- baseline/depth_method/femto_dev/stationary_yaw.py
++++ candidate/depth_method/femto_dev/stationary_yaw.py
+@@ -0,0 +1,138 @@
++"""Bounded, measured stationary-yaw registration, independent of RGB texture.
++
++The caller supplies a physical inter-observation yaw bound, never a commanded
++pose. Coarse hypotheses share one measured cloud pair and one nearest-neighbour
++index. Every refined hypothesis must pass the original geometry thresholds.
++"""
++import math
++import numpy as np
++from scipy.spatial import cKDTree
++
++
++class SurfaceSamplePyramid:
++    """One normal calculation, lazy exact subsets of the measured pixel grid."""
++    def __init__(self, cloud, normals, good):
++        self.cloud=cloud;self.normals=normals;self.good=good;self.samples={}
++        self.measured_samples=int(good.sum())
++
++    def select(self,stride):
++        if stride not in self.samples:
++            selected=np.zeros(self.good.shape,bool)
++            selected[::stride,::stride]=self.good[::stride,::stride]
++            self.samples[stride]=(self.cloud[selected],self.normals[selected])
++        return self.samples[stride]
++
++
++def register_stationary_depth_pair(previous,current,*,yaw_limit,seed=0.,diagnostics=None):
++    info=diagnostics if diagnostics is not None else {};attempts=[]
++    for stride in (6,3,1):
++        source,_=previous.select(stride);target,normals=current.select(stride);trial={}
++        fit=register_stationary_yaw(source,target,normals,yaw_limit=yaw_limit,seed=seed,diagnostics=trial)
++        attempts.append(dict(trial,sample_stride=stride))
++        info.clear();info.update(trial,sample_stride=stride,density_attempts=attempts,
++            normals_computed_once_per_observation=True)
++        if fit is not None:return fit
++        # Dense retries address missing sample support, not a contradictory
++        # measurement, a physical motion violation, or an ambiguous solution.
++        if (min(previous.measured_samples,current.measured_samples)<50 or
++            min(len(source),len(target))>=200 or
++            trial.get('reason') in ('ambiguous_measured_yaw','invalid_surface_samples')):
++            break
++    return None
++
++
++def register_stationary_yaw(source, target, normals, *, yaw_limit, seed=0., diagnostics=None):
++    info = diagnostics if diagnostics is not None else {}
++    info.clear()
++    info.update(status='rejected', source_samples=len(source), target_samples=len(target),
++                yaw_limit_rad=float(yaw_limit), coarse_hypotheses=0, refined_hypotheses=0)
++    if (not np.isfinite(yaw_limit) or not 0 <= yaw_limit < math.pi / 2 or
++            not np.isfinite(seed) or min(len(source), len(target)) < 50):
++        info['reason'] = 'insufficient_samples_or_invalid_motion_bound'
++        return None
++    source, target, normals = (np.asarray(a, float) for a in (source, target, normals))
++    if (source.ndim != 2 or source.shape[1] != 3 or target.shape != normals.shape or
++            not all(np.isfinite(a).all() for a in (source, target, normals))):
++        info['reason'] = 'invalid_surface_samples'
++        return None
++    tree = cKDTree(target)
++
++    def correspondence(yaw):
++        c, s = math.cos(yaw), math.sin(yaw)
++        rotated = source.copy()
++        # A positive base yaw rotates old observed points clockwise in the
++        # current base frame. This is the original row-vector convention.
++        rotated[:, :2] = source[:, :2] @ np.array([[c, -s], [s, c]])
++        distance, ids = tree.query(rotated, k=1, workers=1)
++        n = normals[ids]
++        residual = ((rotated - target[ids]) * n).sum(axis=1)
++        good = (distance < .18) & (np.abs(residual) < .08)
++        jacobian = n[:, 0] * rotated[:, 1] - n[:, 1] * rotated[:, 0]
++        # Include unmatched samples so a tiny, easy subset cannot win.
++        cost = float(np.mean(np.minimum(np.abs(residual), .08) ** 2) +
++                     (1. - good.mean()) * .08 ** 2)
++        return residual, jacobian, good, cost
++
++    def refine(yaw):
++        info['refined_hypotheses'] += 1
++        for _ in range(10):
++            residual, jacobian, good, _ = correspondence(yaw)
++            if good.sum() < 50 or good.mean() < .25:
++                return None
++            weights = np.minimum(1., .02 / np.maximum(np.abs(residual[good]), 1e-8))
++            h = float((weights * jacobian[good] ** 2).sum())
++            if h / good.sum() < .002:
++                return None
++            delta = -float((weights * jacobian[good] * residual[good]).sum()) / h
++            proposal = yaw + float(np.clip(delta, -.08, .08))
++            if abs(proposal) > yaw_limit + 1e-10:
++                return None
++            yaw = proposal
++            if abs(delta) < 1e-5:
++                break
++        # Re-evaluate at the final angle, not at the previous iteration.
++        residual, jacobian, good, cost = correspondence(yaw)
++        if good.sum() < 50 or good.mean() < .25:
++            return None
++        weights = np.minimum(1., .02 / np.maximum(np.abs(residual[good]), 1e-8))
++        if float((weights * jacobian[good] ** 2).sum()) / good.sum() < .002:
++            return None
++        median = float(np.median(np.abs(residual[good])))
++        if median > .015:
++            return None
++        return dict(yaw=float(yaw), count=int(good.sum()), residual=median, cost=cost)
++
++    count = max(1, int(math.ceil(2 * yaw_limit / .03)))
++    angles = np.unique(np.r_[np.linspace(-yaw_limit, yaw_limit, count + 1),
++                             0., np.clip(seed, -yaw_limit, yaw_limit)])
++    coarse = []
++    for yaw in angles:
++        residual, jacobian, good, cost = correspondence(float(yaw))
++        if good.sum() >= 50 and good.mean() >= .25:
++            coarse.append((cost, abs(yaw - seed), float(yaw)))
++    info['coarse_hypotheses'] = len(angles)
++    if not coarse:
++        info['reason'] = 'no_measured_correspondence_hypothesis'
++        return None
++    # Refine the best seed and the best seed outside its immediate basin.
++    # Nearby seeds usually converge to the same yaw; keep work bounded.
++    starts = []
++    for _, _, yaw in sorted(coarse):
++        if all(abs(yaw - old) >= .025 for old in starts):
++            starts.append(yaw)
++        if len(starts) == 4:
++            break
++    fits = [fit for angle in starts if (fit := refine(angle)) is not None]
++    if not fits:
++        info['reason'] = 'refinement_failed_original_geometry_checks'
++        return None
++    fits.sort(key=lambda x: (x['cost'], -x['count']))
++    best = fits[0]
++    if any(abs(other['yaw'] - best['yaw']) > .02 and
++           other['cost'] <= best['cost'] * 1.05 + 1e-6 and
++           other['count'] >= .95 * best['count'] for other in fits[1:]):
++        info['reason'] = 'ambiguous_measured_yaw'
++        return None
++    info.update(status='accepted', yaw_rad=best['yaw'], inliers=best['count'],
++                valid_fraction=best['count'] / len(source), residual_m=best['residual'])
++    return best['yaw'], best['count'], best['residual']
+--- baseline/depth_method/femto_dev/three_stage.py
++++ candidate/depth_method/femto_dev/three_stage.py
+@@ -289,6 +289,8 @@
+         super().__init__(c,adapter);self.native_reference=None;self.native_frame=None
+         self.native_orb=cv2.ORB_create(nfeatures=5000,fastThreshold=8)
+         self.reference_gray=None;self.reference_pixels=None;self.projection_sequence=None
++        self._raw_features_cache=None;self.raw_reference_pixels=None;self.raw_reference_time=None
++        self.allow_stationary_rgb_yaw=False
+         self.frontend_quality={'status':'legacy_feature_or_depth_fallback'}
+ 
+     def surface_samples(self,depth):
+@@ -316,17 +318,51 @@
+         camera=deepcopy(self.camera);camera['pitch_down_deg']=self.config['development']['rgb']['pitch_down_deg']
+         return transform(xyz[good],base_from_optical(camera)),valid_out
+ 
++    def raw_native_features(self):
++        f=self.native_frame
++        if self._raw_features_cache is None or self._raw_features_cache[0] is not f:
++            gray=cv2.cvtColor(f.rgb,cv2.COLOR_RGB2GRAY)
++            kp,desc=self.native_orb.detectAndCompute(gray,None)
++            pixels=np.array([item.pt for item in kp],dtype=np.float32).reshape(-1,2)
++            self._raw_features_cache=(f,gray,pixels,desc)
++        return self._raw_features_cache[1:]
++
+     def native_features(self):
+-        f=self.native_frame
+-        kp,desc=self.native_orb.detectAndCompute(cv2.cvtColor(f.rgb,cv2.COLOR_RGB2GRAY),None)
++        _,pixels,desc=self.raw_native_features()
+         if desc is None:self.feature_pixels=np.empty((0,2));return np.empty((0,3)),None
+-        pixels=np.array([k.pt for k in kp]);points,valid=self.points_for_pixels(pixels);self.feature_pixels=pixels[valid]
++        points,valid=self.points_for_pixels(pixels);self.feature_pixels=pixels[valid]
+         return points,desc[valid] if valid.any() else None
+ 
+     def store_reference(self,points,desc,time_s,pixels):
+         self.native_reference=(points,desc,time_s,self.pose.copy());self.reference_pixels=pixels.astype(np.float32).copy()
+         self.reference_gray=cv2.cvtColor(self.native_frame.rgb,cv2.COLOR_RGB2GRAY)
+         self.depth_reference=self.aligned_depth_current.copy()
++        if self.allow_stationary_rgb_yaw:
++            _,pixels,_=self.raw_native_features()
++            self.raw_reference_pixels=pixels.copy();self.raw_reference_time=time_s
++
++    def stationary_rgb_yaw(self,frame,old_time,yaw_limit):
++        from .pivot_yaw import fit_rgb_pivot_yaw
++        if (not self.stationary_rotation or not self.allow_stationary_rgb_yaw or
++            self.raw_reference_time!=old_time or self.raw_reference_pixels is None or
++            len(self.raw_reference_pixels)<self.p['min_inliers']):return None
++        gray,_,_=self.raw_native_features();prior=self.raw_reference_pixels.reshape(-1,1,2)
++        forward,status,error=cv2.calcOpticalFlowPyrLK(self.reference_gray,gray,prior,None,
++            winSize=(21,21),maxLevel=3,criteria=(cv2.TERM_CRITERIA_COUNT|cv2.TERM_CRITERIA_EPS,30,.01))
++        if forward is None:return None
++        backward,backstatus,_=cv2.calcOpticalFlowPyrLK(gray,self.reference_gray,forward,None,winSize=(21,21),maxLevel=3)
++        if backward is None:return None
++        points=forward.reshape(-1,2);h,w=gray.shape
++        good=(status.ravel().astype(bool)&backstatus.ravel().astype(bool)&
++            (np.linalg.norm(backward-prior,axis=2).ravel()<.7)&(error.ravel()<20)&
++            np.isfinite(points).all(1)&(points[:,0]>=0)&(points[:,0]<w)&(points[:,1]>=0)&(points[:,1]<h))
++        # Duplicate converged tracks do not multiply geometric support.
++        ids=np.flatnonzero(good)
++        if len(ids):ids=ids[np.unique(np.rint(points[ids]).astype(int),axis=0,return_index=True)[1]]
++        k=self.adapter.kr.copy();k[:2,2]-=.5
++        camera=dict(self.camera,pitch_down_deg=self.config['development']['rgb']['pitch_down_deg'])
++        return fit_rgb_pivot_yaw(prior.reshape(-1,2)[ids],points[ids],k,base_from_optical(camera),
++            yaw_limit=yaw_limit,geometry=self.p,image_shape=gray.shape)
+ 
+     def step(self,frame):
+         self.aligned_depth_current=frame.depth_m

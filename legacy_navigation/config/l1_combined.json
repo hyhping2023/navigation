@@ -1,0 +1,61 @@
+{
+  "cad_stl": "assets/l1_air/mechanical-files/L1/STL/l1.stl",
+  "cad_sha256": "873e43d695d62784be620292585d433456783d94d36668ff8cefaee86b84febe",
+  "sdk_usd": "generated/l1_air/usd/l1_air/l1_air.usda",
+  "sdk_urdf": "generated/l1_air/l1_air.urdf",
+  "generated_folder": "generated/l1_air/combined",
+  "base_scene": "scenes/kitchen_l1_navigation.usda",
+  "output_scene": "scenes/kitchen_l1_combined.usda",
+  "cad_unit_scale_to_m": 0.001,
+  "rotation_cad_to_sdk": [
+    [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "translation_cad_m_to_sdk_m": [
+    1.0318765343635539,
+    0.3161123930275846,
+    -0.3587029074398975
+  ],
+  "cad_base_cover_y_m": 0.345637,
+  "base_component_max_y_cutoff_m": 0.4,
+  "sdk_baseplate_xy_bounds_m": [
+    [
+      -0.155,
+      -0.095
+    ],
+    [
+      0.095,
+      0.095
+    ]
+  ],
+  "camera_eye_m": [
+    0.4,
+    0.1,
+    1.25
+  ],
+  "camera_target_m": [
+    -0.9,
+    -0.95,
+    0.51
+  ],
+  "registration_evidence": {
+    "report": "generated/l1_air/combined/alignment_fit.json",
+    "description": "Rigid axis mapping and translation only, fitted against shared arm surface samples. Sampling distances are not metrology or exact surface distances.",
+    "median_sample_to_sample_distance_m": 0.001896386888107548,
+    "p95_sample_to_sample_distance_m": 0.008414514004958875
+  },
+  "camera_focal_length_mm": 16
+}

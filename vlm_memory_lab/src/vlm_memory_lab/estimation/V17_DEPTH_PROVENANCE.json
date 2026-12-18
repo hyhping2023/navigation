@@ -1,0 +1,18 @@
+[
+  {
+    "source": "depth_method/candidates/rgbd-v4-target-centered-v17/source/depth_method/rgbd_v2/depth_samples.py",
+    "source_sha256": "c43af960cc8dd2d79e1d4e874447f3090aa19e9abb647b2c7faa561d8743ba86",
+    "function": "sparse_surface_samples",
+    "function_sha256": "588a5f66dd0b38ffe5822394899374f69373793dcc1bbdc4dbe9062595747cce",
+    "start_line": 5,
+    "end_line": 17
+  },
+  {
+    "source": "depth_method/candidates/rgbd-v4-target-centered-v17/source/depth_method/femto_dev/three_stage.py",
+    "source_sha256": "17128f7107276d3eb57d08e819a85fe0ed1d9de19ae4fff08637318f0970add2",
+    "function": "fit_depth_se2_clouds",
+    "function_sha256": "003aee796776701812ac35e72e8ee33ddf19fa74f453bae8a2bff6e567f390e0",
+    "start_line": 259,
+    "end_line": 289
+  }
+]

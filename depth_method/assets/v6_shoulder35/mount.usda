@@ -1,0 +1,36 @@
+#usda 1.0
+(
+    customLayerData = {
+        string scope = "V6 landscape Femto Bolt shoulder-height mount"
+    }
+)
+
+over "World"
+{
+    over "L1Air"
+    {
+        over "DemoPhysics"
+        {
+            over "Base"
+            {
+                over "FemtoBoltMount"
+                {
+                    double3 xformOp:translate:v6Shoulder = (0, 0, -0.020577828884124738)
+                    uniform token[] xformOpOrder = ["xformOp:translate:v6Shoulder"]
+                    over "DeviceProxy"
+                    {
+                        float xformOp:rotateY = 29
+                    }
+                    over "RGB"
+                    {
+                        matrix4d xformOp:transform = ((0,-1,0,0),(0.48480962024633706,0,0.87461970713939574,0),(-0.87461970713939574,0,0.48480962024633706,0),(0.13,0,0.98,1))
+                    }
+                    over "Depth"
+                    {
+                        matrix4d xformOp:transform = ((0,-1,0,0),(0.57357643635104605,0,0.8191520442889918,0),(-0.8191520442889918,0,0.57357643635104605,0),(0.13,0,0.98,1))
+                    }
+                }
+            }
+        }
+    }
+}

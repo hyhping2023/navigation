@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "dataset_id": "l1_navigation_rgbd_v1",
+  "data_root": "/home/ubuntu/data/l1_navigation_rgbd_v1",
+  "scene": "scenes/kitchen_l1_rgbd.usda",
+  "sensors_config": "config/sensors.json",
+  "observation_rate_hz": 10,
+  "planned_control_rate_hz": 30,
+  "planned_physics_rate_hz": 120,
+  "status": "200 random tasks launched; startup RGB-D and scene restoration validation passed; batch completion pending",
+  "directories": [
+    "episodes",
+    "failed",
+    "replay",
+    "calibration",
+    "validation",
+    "manifests",
+    "snapshots"
+  ],
+  "demo_config": "config/recording_demo.json",
+  "environment_revision": "front_wall_restored_20261017T104437Z",
+  "active_batch": "/home/ubuntu/data/l1_navigation_rgbd_v1/batches/hybrid_random200_20261017"
+}

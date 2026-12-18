@@ -1,0 +1,1634 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def "Looks"
+    {
+        def Material "WarmWhite"
+        {
+            token outputs:surface.connect = </World/Looks/WarmWhite/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.79, 0.8, 0.76)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.85
+                token outputs:surface
+            }
+        }
+
+        def Material "SageTrim"
+        {
+            token outputs:surface.connect = </World/Looks/SageTrim/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.28, 0.43, 0.4)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.65
+                token outputs:surface
+            }
+        }
+
+        def Material "Floor"
+        {
+            token outputs:surface.connect = </World/Looks/Floor/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.55, 0.59, 0.58)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.45
+                token outputs:surface
+            }
+        }
+
+        def Material "FloorSeams"
+        {
+            token outputs:surface.connect = </World/Looks/FloorSeams/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.42, 0.46, 0.45)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "Steel"
+        {
+            token outputs:surface.connect = </World/Looks/Steel/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.43, 0.48, 0.49)
+                float inputs:metallic = 0.8
+                float inputs:roughness = 0.34
+                token outputs:surface
+            }
+        }
+
+        def Material "DeskWood"
+        {
+            token outputs:surface.connect = </World/Looks/DeskWood/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.62, 0.4, 0.2)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "ChairBlue"
+        {
+            token outputs:surface.connect = </World/Looks/ChairBlue/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.12, 0.28, 0.38)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.45
+                token outputs:surface
+            }
+        }
+
+        def Material "Dark"
+        {
+            token outputs:surface.connect = </World/Looks/Dark/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.065, 0.085, 0.09)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.6
+                token outputs:surface
+            }
+        }
+
+        def Material "White"
+        {
+            token outputs:surface.connect = </World/Looks/White/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.85, 0.87, 0.84)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "WindowSky"
+        {
+            token outputs:surface.connect = </World/Looks/WindowSky/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.48, 0.68, 0.77)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.25
+                token outputs:surface
+            }
+        }
+
+        def Material "Blackboard"
+        {
+            token outputs:surface.connect = </World/Looks/Blackboard/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1, 1, 1)
+                color3f inputs:diffuseColor.connect = </World/Looks/Blackboard/Texture.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+
+            def Shader "Texture"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @/data2/share/huangyehua/navigation/classroom_scene/assets/generated/chalkboard.png@
+                float2 inputs:st.connect = </World/Looks/Blackboard/UV.outputs:result>
+                color3f outputs:rgb
+            }
+
+            def Shader "UV"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+        }
+    }
+
+    def "Workstations"
+    {
+        def Xform "TableA"
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (1.75, 5.5, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Asset" (
+                prepend references = @/data2/share/huangyehua/navigation/classroom_scene/assets/nvidia/table_metal_stainless_a03/simready_usd/sm_table_metal_stainless_a03_01.usd@
+            )
+            {
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.0005650225211776272, 0.0009982590563551996, 0.7947681546, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "Geometry"
+                {
+                    over "sm_table_metal_stainless_a03_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        bool physics:rigidBodyEnabled = 0
+
+                        over "VisualMaterials"
+                        {
+                            over "opaque__plastic__black_a" (
+                                instanceable = false
+                            )
+                            {
+                            }
+
+                            over "opaque__metal__steel_a" (
+                                instanceable = false
+                            )
+                            {
+                            }
+                        }
+
+                        over "sm_table_metal_stainless_a03_mesh_00"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+                    }
+                }
+            }
+        }
+
+        def Xform "TableB"
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (2.3, 4.25, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Asset" (
+                prepend references = @/data2/share/huangyehua/navigation/classroom_scene/assets/nvidia/table_metal_stainless_a03/simready_usd/sm_table_metal_stainless_a03_01.usd@
+            )
+            {
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.0005650225211776272, 0.0009982590563551996, 0.7947681546, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "Geometry"
+                {
+                    over "sm_table_metal_stainless_a03_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        bool physics:rigidBodyEnabled = 0
+
+                        over "VisualMaterials"
+                        {
+                            over "opaque__plastic__black_a" (
+                                instanceable = false
+                            )
+                            {
+                            }
+
+                            over "opaque__metal__steel_a" (
+                                instanceable = false
+                            )
+                            {
+                            }
+                        }
+
+                        over "sm_table_metal_stainless_a03_mesh_00"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+                    }
+                }
+            }
+        }
+
+        def Xform "CuttingBoard"
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (2.3, 4.1, 0.852)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Asset" (
+                prepend references = @/data2/share/huangyehua/navigation/legacy_navigation/assets/lightwheel/Collected_KichenRoom/InteractiveAsset/SM_P_Choppingboard_01/Collected_SM_P_Choppingboard_01/SM_P_Choppingboard_01.usd@
+            )
+            {
+                matrix4d xformOp:transform = ( (0.01, 0, 0, 0), (0, 0.01, 0, 0), (0, 0, 0.01, 0), (-0.11878661077003926, 0.1300000238418579, 0, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "Xform"
+                {
+                    over "SM_P_Choppingboard_01"
+                    {
+                        over "SM_P_Choppingboard_01" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                        )
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+                    }
+                }
+            }
+        }
+
+        def Xform "Sink"
+        {
+            float xformOp:rotateZ = 270
+            double3 xformOp:translate = (2.3, 2.7, 0.5066809639334678)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Asset" (
+                prepend references = @/data2/share/huangyehua/navigation/classroom_scene/assets/derived/Sink054.usda@
+            )
+            {
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0.2940422594547272, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "Sink054_Body001"
+                {
+                    uniform token physics:approximation = "none"
+                    bool physics:rigidBodyEnabled = 0
+                }
+
+                over "Sink054_Funnel001"
+                {
+                    uniform token physics:approximation = "none"
+                    bool physics:rigidBodyEnabled = 0
+
+                    over "PrismaticJoint" (
+                        active = false
+                    )
+                    {
+                    }
+                }
+
+                over "Sink054_Shelf001"
+                {
+                    uniform token physics:approximation = "none"
+                    bool physics:rigidBodyEnabled = 0
+
+                    over "PrismaticJoint" (
+                        active = false
+                    )
+                    {
+                    }
+                }
+
+                over "Sink054_Shelf002"
+                {
+                    uniform token physics:approximation = "none"
+                    bool physics:rigidBodyEnabled = 0
+
+                    over "PrismaticJoint" (
+                        active = false
+                    )
+                    {
+                    }
+                }
+
+                over "Sink054_handle"
+                {
+                    uniform token physics:approximation = "none"
+                    bool physics:rigidBodyEnabled = 0
+
+                    over "D6Joint" (
+                        active = false
+                    )
+                    {
+                    }
+                }
+
+                over "Sink054_spout"
+                {
+                    bool physics:rigidBodyEnabled = 0
+
+                    over "RevoluteJoint" (
+                        active = false
+                    )
+                    {
+                    }
+
+                    over "Sink054_spout"
+                    {
+                        uniform token physics:approximation = "none"
+                    }
+                }
+            }
+        }
+
+        def "SinkFrame"
+        {
+            def Cube "Leg0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Steel>
+                double size = 1
+                float3 xformOp:scale = (0.035, 0.035, 0.83)
+                double3 xformOp:translate = (2.025, 2.3, 0.415)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Foot0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Dark>
+                double size = 1
+                float3 xformOp:scale = (0.065, 0.065, 0.03)
+                double3 xformOp:translate = (2.025, 2.3, 0.015)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Leg1" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Steel>
+                double size = 1
+                float3 xformOp:scale = (0.035, 0.035, 0.83)
+                double3 xformOp:translate = (2.575, 2.3, 0.415)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Foot1" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Dark>
+                double size = 1
+                float3 xformOp:scale = (0.065, 0.065, 0.03)
+                double3 xformOp:translate = (2.575, 2.3, 0.015)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Leg2" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Steel>
+                double size = 1
+                float3 xformOp:scale = (0.035, 0.035, 0.83)
+                double3 xformOp:translate = (2.025, 3.1, 0.415)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Foot2" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Dark>
+                double size = 1
+                float3 xformOp:scale = (0.065, 0.065, 0.03)
+                double3 xformOp:translate = (2.025, 3.1, 0.015)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Leg3" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Steel>
+                double size = 1
+                float3 xformOp:scale = (0.035, 0.035, 0.83)
+                double3 xformOp:translate = (2.575, 3.1, 0.415)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Foot3" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Dark>
+                double size = 1
+                float3 xformOp:scale = (0.065, 0.065, 0.03)
+                double3 xformOp:translate = (2.575, 3.1, 0.015)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Beam0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Steel>
+                double size = 1
+                float3 xformOp:scale = (0.65, 0.04, 0.05)
+                double3 xformOp:translate = (2.3, 2.28, 0.825)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Beam1" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Steel>
+                double size = 1
+                float3 xformOp:scale = (0.65, 0.04, 0.05)
+                double3 xformOp:translate = (2.3, 3.12, 0.825)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Beam2" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Steel>
+                double size = 1
+                float3 xformOp:scale = (0.04, 0.9, 0.05)
+                double3 xformOp:translate = (2, 2.7, 0.825)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Beam3" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Steel>
+                double size = 1
+                float3 xformOp:scale = (0.04, 0.9, 0.05)
+                double3 xformOp:translate = (2.6, 2.7, 0.825)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Beam4" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Steel>
+                double size = 1
+                float3 xformOp:scale = (0.55, 0.025, 0.025)
+                double3 xformOp:translate = (2.3, 2.3, 0.18)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Beam5" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/Steel>
+                double size = 1
+                float3 xformOp:scale = (0.55, 0.025, 0.025)
+                double3 xformOp:translate = (2.3, 3.1, 0.18)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "MiniFridge"
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (1.25, 5.5, 0.851)
+            double3 xformOp:translate:designOffset = (0.3, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:translate:designOffset"]
+
+            def Xform "Asset" (
+                delete apiSchemas = ["PhysicsArticulationRootAPI"]
+                prepend references = @/data2/share/huangyehua/navigation/classroom_scene/assets/palatial/D00201/simready_usd/D00201.usd@
+            )
+            {
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0.02755015343427658, 0, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "body" (
+                    delete apiSchemas = ["PhysicsArticulationRootAPI"]
+                )
+                {
+                    bool physics:rigidBodyEnabled = 0
+
+                    over "Colliders"
+                    {
+                        over "Collider_0"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_1"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_2"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_3"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_4"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_5"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_6"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_7"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_8"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_9"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_10"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_11"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_12"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_13"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_14"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_15"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_16"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_17"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_18"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_19"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_20"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_21"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_22"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_23"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_24"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_25"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_26"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_27"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_28"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_29"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_30"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_31"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_32"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_33"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_34"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_35"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_36"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_37"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_38"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_39"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_40"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_41"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_42"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_43"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_44"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_45"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_46"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_47"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_48"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_49"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_50"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_51"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_52"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_53"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_54"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_55"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_56"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_57"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_58"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_59"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_60"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_61"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_62"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_63"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_64"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_65"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_66"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_67"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_68"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_69"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_70"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_71"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_72"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_73"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_74"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_75"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_76"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_77"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_78"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_79"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_80"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_81"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_82"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_83"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_84"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_85"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_86"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_87"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_88"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_89"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_90"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_91"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_92"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_93"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_94"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_95"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_96"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_97"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_98"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_99"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_100"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_101"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_102"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_103"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+                    }
+                }
+
+                over "Joints"
+                {
+                    def PhysicsFixedJoint "base_fixed" (
+                        active = false
+                    )
+                    {
+                        rel physics:body1 = </World/Workstations/MiniFridge/Asset/body>
+                        point3f physics:localPos0 = (1.25, 5.52755, 0.851)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                    }
+
+                    def PhysicsFixedJoint "shelf_fixed" (
+                        active = false
+                    )
+                    {
+                        rel physics:body0 = </World/Workstations/MiniFridge/Asset/body>
+                        rel physics:body1 = </World/Workstations/MiniFridge/Asset/interior_shelf>
+                        point3f physics:localPos0 = (0, 0, 0)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                    }
+
+                    over "door_hinge" (
+                        active = false
+                        prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+                    )
+                    {
+                        float drive:angular:physics:damping = 2
+                        float drive:angular:physics:maxForce = 8
+                        float drive:angular:physics:stiffness = 8
+                        float drive:angular:physics:targetPosition = 0
+                    }
+
+                    over "temp_dial_spindle" (
+                        active = false
+                        prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+                    )
+                    {
+                        float drive:angular:physics:damping = 0.02
+                        float drive:angular:physics:maxForce = 0.2
+                        float drive:angular:physics:stiffness = 0.1
+                    }
+                }
+
+                over "door"
+                {
+                    bool physics:rigidBodyEnabled = 0
+
+                    over "Colliders"
+                    {
+                        over "Collider_0"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_1"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_2"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_3"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_4"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_5"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_6"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_7"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_8"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_9"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_10"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_11"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_12"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_13"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_14"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_15"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_16"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_17"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_18"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_19"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_20"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_21"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_22"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_23"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_24"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_25"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_26"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_27"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_28"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_29"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_30"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_31"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_32"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_33"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_34"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_35"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_36"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_37"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_38"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_39"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_40"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_41"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_42"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_43"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_44"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_45"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_46"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_47"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_48"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_49"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_50"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_51"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_52"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_53"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_54"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_55"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_56"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_57"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_58"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_59"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_60"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_61"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_62"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_63"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_64"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_65"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_66"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_67"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_68"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_69"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_70"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_71"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_72"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_73"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_74"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_75"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_76"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_77"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_78"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_79"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_80"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_81"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_82"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_83"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_84"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_85"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_86"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_87"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_88"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_89"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_90"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+
+                        over "Collider_91"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+                    }
+                }
+
+                over "temp_dial"
+                {
+                    bool physics:rigidBodyEnabled = 0
+
+                    over "Colliders"
+                    {
+                        over "Collider_0"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+                    }
+                }
+
+                over "interior_shelf"
+                {
+                    bool physics:rigidBodyEnabled = 0
+
+                    over "Colliders"
+                    {
+                        over "Collider_0"
+                        {
+                            uniform token physics:approximation = "none"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

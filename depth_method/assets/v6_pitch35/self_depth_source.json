@@ -1,0 +1,9 @@
+{
+  "camera_pitch_deg": 35,
+  "renderer": "isaacsim_rtx",
+  "scope": "robot surface returns above the true isolated calibration ground",
+  "finite_robot_pixels": 15190,
+  "floor_and_environment_pixels": 0,
+  "source": "depth_method/outputs/v6_angle_case12_20261203/calibration/smoke_depth.npy",
+  "source_sha256": "b591f4029aa0328e63f2023abbb93f30dbd2cb17c2ff5f01e66ddf413be560b1"
+}

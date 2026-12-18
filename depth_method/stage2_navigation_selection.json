@@ -1,0 +1,7 @@
+{
+  "selected_version": "rgbd-v2final",
+  "policy_revision": "rgbd-v2-staged-recovery-dev-v18",
+  "final_selection": "final_selection.json",
+  "entry": "scripts/run_v2final.py",
+  "real_time_accepted": false
+}

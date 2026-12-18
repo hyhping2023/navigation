@@ -1,0 +1,687 @@
+{
+  "root": "/data2/share/huangyehua/navigation/our_method/outputs",
+  "scope": "Only our_method/outputs; code, weights, datasets and independent projects excluded",
+  "created_at_utc": "2026-10-24T10:31:42.734661+00:00",
+  "kept_entries": [
+    "README.md",
+    "development_v76_edge_alignment3_r10_20261024",
+    "development_v76_edge_alignment3_r11_20261024",
+    "development_v76_edge_alignment3_r12_20261024",
+    "development_v76_edge_alignment3_r9_20261023",
+    "development_v76_edge_alignment_offline_20261023",
+    "development_v76_edge_handoff_offline_20261024",
+    "development_v76_laser10_r5_20261023",
+    "development_v76_laser3_r2_20261023",
+    "development_v76_laser3_r3_20261023",
+    "development_v76_laser3_r4_20261023",
+    "development_v76_offline_20261023",
+    "development_v76_practical3_r1_20261023",
+    "development_v76_startup096_r13_20261024",
+    "development_v76_startup096_r14_20261024",
+    "development_v76_target_depth3_r6_20261023",
+    "development_v76_target_depth3_r7_20261023",
+    "development_v76_target_depth3_r8_20261023",
+    "development_v76_target_depth_offline_20261023",
+    "development_v76_three_stage096_r15_20261024",
+    "development_v76_three_stage096_r16_20261024",
+    "test_v76_r12_10_20261024",
+    "test_v76_r16_three_stage_10_20261024",
+    "v76_checks_r13_20261024",
+    "v76_checks_r15_20261024",
+    "v76_checks_r16_20261024",
+    "v76_finalization_20261024"
+  ],
+  "delete": [
+    {
+      "name": ".mplconfig",
+      "files": 1,
+      "bytes": 105271
+    },
+    {
+      "name": "c1_mount_research_20261021",
+      "files": 4,
+      "bytes": 22484011
+    },
+    {
+      "name": "c1_native_probe_20261021",
+      "files": 9,
+      "bytes": 189514
+    },
+    {
+      "name": "cleanup_20261020_front_axis",
+      "files": 4,
+      "bytes": 3862545
+    },
+    {
+      "name": "cleanup_20261020_front_axis_alignment",
+      "files": 2,
+      "bytes": 858184
+    },
+    {
+      "name": "cleanup_20261020_front_axis_pilots",
+      "files": 2,
+      "bytes": 292052
+    },
+    {
+      "name": "cleanup_20261020_front_axis_retry",
+      "files": 2,
+      "bytes": 477776
+    },
+    {
+      "name": "cleanup_20261021_bounded_exit",
+      "files": 2,
+      "bytes": 501615
+    },
+    {
+      "name": "cleanup_20261022_v72_before_test10",
+      "files": 2,
+      "bytes": 10249268
+    },
+    {
+      "name": "default_selection_20261021.json",
+      "files": 1,
+      "bytes": 570
+    },
+    {
+      "name": "default_selection_20261021_bounded_exit.json",
+      "files": 1,
+      "bytes": 692
+    },
+    {
+      "name": "default_selection_20261021_rolling.json",
+      "files": 1,
+      "bytes": 866
+    },
+    {
+      "name": "depth_benchmark_fixed_camera_20261021",
+      "files": 1386,
+      "bytes": 983743349
+    },
+    {
+      "name": "development_20261020",
+      "files": 4,
+      "bytes": 15305285
+    },
+    {
+      "name": "development_v61_safety_search_fixed3",
+      "files": 2907,
+      "bytes": 1118814569
+    },
+    {
+      "name": "development_v71_forward3_20261022",
+      "files": 170,
+      "bytes": 1744654
+    },
+    {
+      "name": "development_v71_forward3_fixed_20261022",
+      "files": 260,
+      "bytes": 204174851
+    },
+    {
+      "name": "development_v71_forward3_recovery_20261022",
+      "files": 6332,
+      "bytes": 3789571104
+    },
+    {
+      "name": "development_v72_axis_fridge_20261022",
+      "files": 174,
+      "bytes": 1697825
+    },
+    {
+      "name": "development_v72_axis_fridge_braking_20261022",
+      "files": 212,
+      "bytes": 26333583
+    },
+    {
+      "name": "development_v72_axis_fridge_capture_20261022",
+      "files": 209,
+      "bytes": 42085976
+    },
+    {
+      "name": "development_v72_axis_fridge_fixed_20261022",
+      "files": 208,
+      "bytes": 20602836
+    },
+    {
+      "name": "development_v72_axis_fridge_live_20261022",
+      "files": 210,
+      "bytes": 30355789
+    },
+    {
+      "name": "development_v72_axis_fridge_motion_20261022",
+      "files": 209,
+      "bytes": 20120190
+    },
+    {
+      "name": "development_v72_axis_fridge_precision_20261022",
+      "files": 178,
+      "bytes": 1742731
+    },
+    {
+      "name": "development_v72_axis_fridge_prefix_20261022",
+      "files": 209,
+      "bytes": 34034315
+    },
+    {
+      "name": "development_v72_axis_fridge_sweep_20261022",
+      "files": 208,
+      "bytes": 63652402
+    },
+    {
+      "name": "development_v72_axis_fridge_tracking_20261022",
+      "files": 1117,
+      "bytes": 555066037
+    },
+    {
+      "name": "development_v73_pursuit_boundary2_20261022",
+      "files": 2711,
+      "bytes": 1523043884
+    },
+    {
+      "name": "development_v73_pursuit_boundary2_r2_20261022",
+      "files": 1815,
+      "bytes": 965089895
+    },
+    {
+      "name": "development_v73_pursuit_boundary2_r3_20261022",
+      "files": 3061,
+      "bytes": 1765074716
+    },
+    {
+      "name": "development_v73_pursuit_boundary2_r4_20261022",
+      "files": 2690,
+      "bytes": 1524005730
+    },
+    {
+      "name": "development_v74_continuous3_r1_20261023",
+      "files": 4468,
+      "bytes": 2643657604
+    },
+    {
+      "name": "development_v74_continuous3_r2_20261023",
+      "files": 3857,
+      "bytes": 2356730333
+    },
+    {
+      "name": "development_v74_continuous3_r3_20261023",
+      "files": 4075,
+      "bytes": 2553284661
+    },
+    {
+      "name": "development_v74_offline_20261023",
+      "files": 50,
+      "bytes": 3475573
+    },
+    {
+      "name": "development_v74_region6_r4_20261023",
+      "files": 10049,
+      "bytes": 6678594755
+    },
+    {
+      "name": "development_v75_brake3_r10_20261023",
+      "files": 4245,
+      "bytes": 2714571981
+    },
+    {
+      "name": "development_v75_corridor3_r4_20261023",
+      "files": 4599,
+      "bytes": 2970237320
+    },
+    {
+      "name": "development_v75_handoff3_r7_20261023",
+      "files": 5084,
+      "bytes": 3241210900
+    },
+    {
+      "name": "development_v75_inspection3_r6_20261023",
+      "files": 5659,
+      "bytes": 3669078924
+    },
+    {
+      "name": "development_v75_late3_r9_20261023",
+      "files": 4653,
+      "bytes": 3061659720
+    },
+    {
+      "name": "development_v75_metric3_r1_20261023",
+      "files": 4057,
+      "bytes": 2552407163
+    },
+    {
+      "name": "development_v75_offline_20261023",
+      "files": 136,
+      "bytes": 13348208
+    },
+    {
+      "name": "development_v75_pair2_r5_20261023",
+      "files": 3281,
+      "bytes": 2064078110
+    },
+    {
+      "name": "development_v75_recovery6_r8_20261023",
+      "files": 8767,
+      "bytes": 5685498765
+    },
+    {
+      "name": "development_v75_station3_r11_20261023",
+      "files": 272,
+      "bytes": 1964229
+    },
+    {
+      "name": "development_v75_transitions3_r2_20261023",
+      "files": 4441,
+      "bytes": 2861063060
+    },
+    {
+      "name": "development_v75_world6_r3_20261023",
+      "files": 7287,
+      "bytes": 4734931642
+    },
+    {
+      "name": "development_v7_sensor_smoke2_20261022",
+      "files": 32,
+      "bytes": 1872043
+    },
+    {
+      "name": "development_v7_sensor_smoke_20261022",
+      "files": 31,
+      "bytes": 1085203
+    },
+    {
+      "name": "environment_freeze.txt",
+      "files": 1,
+      "bytes": 629
+    },
+    {
+      "name": "environment_setup.log",
+      "files": 1,
+      "bytes": 27071
+    },
+    {
+      "name": "environment_v3_setup.log",
+      "files": 1,
+      "bytes": 7648
+    },
+    {
+      "name": "history_20261021",
+      "files": 1421,
+      "bytes": 263490388
+    },
+    {
+      "name": "implementation_status.json",
+      "files": 1,
+      "bytes": 2366
+    },
+    {
+      "name": "offline_check.log",
+      "files": 1,
+      "bytes": 6848
+    },
+    {
+      "name": "rolling_iterations_20261021.json",
+      "files": 1,
+      "bytes": 961
+    },
+    {
+      "name": "sam31_download.log",
+      "files": 1,
+      "bytes": 608
+    },
+    {
+      "name": "test_v62_moge2_10_20261021",
+      "files": 11471,
+      "bytes": 10717539648
+    },
+    {
+      "name": "test_v6_10_render1280_sub2_20261021",
+      "files": 4834,
+      "bytes": 1914913129
+    },
+    {
+      "name": "test_v72_axis_10_20261022",
+      "files": 13873,
+      "bytes": 8239906307
+    },
+    {
+      "name": "test_v73_boundary_10_20261022",
+      "files": 21204,
+      "bytes": 13006601012
+    },
+    {
+      "name": "test_v7_c1_10_20261022",
+      "files": 27411,
+      "bytes": 17333452720
+    },
+    {
+      "name": "train_calibration",
+      "files": 33,
+      "bytes": 19152203
+    },
+    {
+      "name": "train_calibration.log",
+      "files": 1,
+      "bytes": 7403
+    },
+    {
+      "name": "unit_tests.xml",
+      "files": 1,
+      "bytes": 1334
+    },
+    {
+      "name": "unit_tests_v2.xml",
+      "files": 1,
+      "bytes": 1559
+    },
+    {
+      "name": "v2_candidate_regression.json",
+      "files": 1,
+      "bytes": 133
+    },
+    {
+      "name": "v3_new_feature_tests.xml",
+      "files": 1,
+      "bytes": 1777
+    },
+    {
+      "name": "v3_offline_check.log",
+      "files": 1,
+      "bytes": 8977
+    },
+    {
+      "name": "v3_unit_tests.xml",
+      "files": 1,
+      "bytes": 3214
+    },
+    {
+      "name": "v4_planning_check.json",
+      "files": 1,
+      "bytes": 2690
+    },
+    {
+      "name": "v4_replay_check.log",
+      "files": 1,
+      "bytes": 15236
+    },
+    {
+      "name": "v4_replay_final.log",
+      "files": 1,
+      "bytes": 15234
+    },
+    {
+      "name": "v4_unit_tests.xml",
+      "files": 1,
+      "bytes": 4937
+    },
+    {
+      "name": "v51_model_replay.log",
+      "files": 1,
+      "bytes": 3471
+    },
+    {
+      "name": "v51_model_replay_final.log",
+      "files": 1,
+      "bytes": 21045
+    },
+    {
+      "name": "v51_unit_tests.xml",
+      "files": 1,
+      "bytes": 8801
+    },
+    {
+      "name": "v52_model_replay.log",
+      "files": 1,
+      "bytes": 23986
+    },
+    {
+      "name": "v52_unit_tests.xml",
+      "files": 1,
+      "bytes": 10274
+    },
+    {
+      "name": "v53_model_replay.log",
+      "files": 1,
+      "bytes": 13584
+    },
+    {
+      "name": "v53_model_replay_final.log",
+      "files": 1,
+      "bytes": 24290
+    },
+    {
+      "name": "v53_station_replan_maps.json",
+      "files": 1,
+      "bytes": 2181
+    },
+    {
+      "name": "v53_unit_tests.xml",
+      "files": 1,
+      "bytes": 11351
+    },
+    {
+      "name": "v541_station_regression.json",
+      "files": 1,
+      "bytes": 619
+    },
+    {
+      "name": "v541_station_regression_inputs",
+      "files": 5,
+      "bytes": 743979
+    },
+    {
+      "name": "v542_correction_map_check.json",
+      "files": 1,
+      "bytes": 965
+    },
+    {
+      "name": "v542_correction_regression_inputs",
+      "files": 7,
+      "bytes": 1377821
+    },
+    {
+      "name": "v542_return_map_check.json",
+      "files": 1,
+      "bytes": 906
+    },
+    {
+      "name": "v542_stove_mask_diagnostic",
+      "files": 6,
+      "bytes": 196414
+    },
+    {
+      "name": "v543_alignment_regression.json",
+      "files": 1,
+      "bytes": 413
+    },
+    {
+      "name": "v543_alignment_regression_inputs",
+      "files": 4,
+      "bytes": 700197
+    },
+    {
+      "name": "v553_exit_validation",
+      "files": 2,
+      "bytes": 30736
+    },
+    {
+      "name": "v5_model_replay.log",
+      "files": 1,
+      "bytes": 16792
+    },
+    {
+      "name": "v5_model_replay_final.log",
+      "files": 1,
+      "bytes": 16930
+    },
+    {
+      "name": "v5_planning_check.json",
+      "files": 1,
+      "bytes": 5111
+    },
+    {
+      "name": "v5_unit_tests.xml",
+      "files": 1,
+      "bytes": 7644
+    },
+    {
+      "name": "v6_implementation_checks.json",
+      "files": 1,
+      "bytes": 1416
+    },
+    {
+      "name": "v6_safety_exploration_diagnosis",
+      "files": 2,
+      "bytes": 4675
+    },
+    {
+      "name": "validation_v4_fixed",
+      "files": 2449,
+      "bytes": 890549743
+    },
+    {
+      "name": "validation_v543_fridge_budget8",
+      "files": 1420,
+      "bytes": 450175293
+    },
+    {
+      "name": "validation_v543_front_axis_fixed",
+      "files": 2275,
+      "bytes": 863893528
+    },
+    {
+      "name": "validation_v552_rolling_fridge",
+      "files": 930,
+      "bytes": 281520356
+    },
+    {
+      "name": "validation_v553_fixed3",
+      "files": 1533,
+      "bytes": 554235439
+    },
+    {
+      "name": "validation_v5_target_turn_fixed",
+      "files": 1720,
+      "bytes": 636357190
+    },
+    {
+      "name": "validation_v6_fixed3",
+      "files": 1263,
+      "bytes": 497091152
+    }
+  ],
+  "delete_entries": 107,
+  "delete_files": 191243,
+  "delete_bytes": 116206242613,
+  "applied": true,
+  "removed": [
+    ".mplconfig",
+    "c1_mount_research_20261021",
+    "c1_native_probe_20261021",
+    "cleanup_20261020_front_axis",
+    "cleanup_20261020_front_axis_alignment",
+    "cleanup_20261020_front_axis_pilots",
+    "cleanup_20261020_front_axis_retry",
+    "cleanup_20261021_bounded_exit",
+    "cleanup_20261022_v72_before_test10",
+    "default_selection_20261021.json",
+    "default_selection_20261021_bounded_exit.json",
+    "default_selection_20261021_rolling.json",
+    "depth_benchmark_fixed_camera_20261021",
+    "development_20261020",
+    "development_v61_safety_search_fixed3",
+    "development_v71_forward3_20261022",
+    "development_v71_forward3_fixed_20261022",
+    "development_v71_forward3_recovery_20261022",
+    "development_v72_axis_fridge_20261022",
+    "development_v72_axis_fridge_braking_20261022",
+    "development_v72_axis_fridge_capture_20261022",
+    "development_v72_axis_fridge_fixed_20261022",
+    "development_v72_axis_fridge_live_20261022",
+    "development_v72_axis_fridge_motion_20261022",
+    "development_v72_axis_fridge_precision_20261022",
+    "development_v72_axis_fridge_prefix_20261022",
+    "development_v72_axis_fridge_sweep_20261022",
+    "development_v72_axis_fridge_tracking_20261022",
+    "development_v73_pursuit_boundary2_20261022",
+    "development_v73_pursuit_boundary2_r2_20261022",
+    "development_v73_pursuit_boundary2_r3_20261022",
+    "development_v73_pursuit_boundary2_r4_20261022",
+    "development_v74_continuous3_r1_20261023",
+    "development_v74_continuous3_r2_20261023",
+    "development_v74_continuous3_r3_20261023",
+    "development_v74_offline_20261023",
+    "development_v74_region6_r4_20261023",
+    "development_v75_brake3_r10_20261023",
+    "development_v75_corridor3_r4_20261023",
+    "development_v75_handoff3_r7_20261023",
+    "development_v75_offline_20261023",
+    "development_v75_inspection3_r6_20261023",
+    "development_v75_pair2_r5_20261023",
+    "development_v75_station3_r11_20261023",
+    "development_v75_metric3_r1_20261023",
+    "development_v75_late3_r9_20261023",
+    "development_v7_sensor_smoke2_20261022",
+    "development_v7_sensor_smoke_20261022",
+    "environment_freeze.txt",
+    "environment_setup.log",
+    "environment_v3_setup.log",
+    "history_20261021",
+    "implementation_status.json",
+    "offline_check.log",
+    "rolling_iterations_20261021.json",
+    "sam31_download.log",
+    "development_v75_transitions3_r2_20261023",
+    "development_v75_recovery6_r8_20261023",
+    "development_v75_world6_r3_20261023",
+    "test_v6_10_render1280_sub2_20261021",
+    "test_v62_moge2_10_20261021",
+    "train_calibration",
+    "train_calibration.log",
+    "unit_tests.xml",
+    "unit_tests_v2.xml",
+    "v2_candidate_regression.json",
+    "v3_new_feature_tests.xml",
+    "v3_offline_check.log",
+    "v3_unit_tests.xml",
+    "v4_planning_check.json",
+    "v4_replay_check.log",
+    "v4_replay_final.log",
+    "v4_unit_tests.xml",
+    "v51_model_replay.log",
+    "v51_model_replay_final.log",
+    "v51_unit_tests.xml",
+    "v52_model_replay.log",
+    "v52_unit_tests.xml",
+    "v53_model_replay.log",
+    "v53_model_replay_final.log",
+    "v53_station_replan_maps.json",
+    "v53_unit_tests.xml",
+    "v541_station_regression.json",
+    "v541_station_regression_inputs",
+    "v542_correction_map_check.json",
+    "v542_correction_regression_inputs",
+    "v542_return_map_check.json",
+    "v542_stove_mask_diagnostic",
+    "v543_alignment_regression.json",
+    "v543_alignment_regression_inputs",
+    "v553_exit_validation",
+    "v5_model_replay.log",
+    "v5_model_replay_final.log",
+    "v5_planning_check.json",
+    "v5_unit_tests.xml",
+    "v6_implementation_checks.json",
+    "v6_safety_exploration_diagnosis",
+    "validation_v4_fixed",
+    "validation_v543_fridge_budget8",
+    "validation_v543_front_axis_fixed",
+    "test_v72_axis_10_20261022",
+    "validation_v552_rolling_fridge",
+    "validation_v553_fixed3",
+    "validation_v5_target_turn_fixed",
+    "validation_v6_fixed3",
+    "test_v73_boundary_10_20261022",
+    "test_v7_c1_10_20261022"
+  ],
+  "failed": [],
+  "directory_workers": 4,
+  "completed_at_utc": "2026-10-24T11:05:54.857670+00:00"
+}

@@ -1,0 +1,30 @@
+{
+  "source": "/data2/share/huangyehua/navigation/our_method/outputs/startup_escape_20261028_v7/workers/worker_00/policy_outputs/episode_001_sink",
+  "source_frame": 116,
+  "source_time_s": 11.6,
+  "source_npz_sha256": "88a866c9846db5a75f90fa4900b6cb491a33b6ba5ed5d424d6ca235262d271ae",
+  "source_manifest_sha256": "1da1d4c005936a63ab4b144a3b04687f79d33051eb96649495a0fc747eb43296",
+  "fixture_sha256": "4282ff4b113744b266e992293a4c4d291baae2f698dc192554c690d04a9d39e8",
+  "source_view_times_s": [
+    11.6,
+    6.6,
+    6.9,
+    7.4,
+    7.8,
+    8.1,
+    8.4,
+    8.7,
+    9.0,
+    9.3,
+    9.5,
+    9.7,
+    9.9,
+    10.1,
+    10.3,
+    10.8,
+    11.1,
+    11.4
+  ],
+  "source_eligibility_verified_by": "r16_tools.replay.restore / RayReplay.context",
+  "control_inputs": "Original C1 map, estimated pose, command-model velocity and source rays; no world/reference pose."
+}

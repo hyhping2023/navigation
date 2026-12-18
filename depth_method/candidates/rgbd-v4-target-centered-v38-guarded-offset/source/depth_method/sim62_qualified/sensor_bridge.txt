@@ -1,0 +1,68 @@
+        import subprocess
+        render_folder=out/'lab3_camera';render_folder.mkdir(exist_ok=True)
+        def sensor_request():
+            sync_render_cameras()
+            cache=UsdGeom.XformCache();cameras={}
+            for label in ('RGB','Depth'):
+                prim=stage.GetPrimAtPath(render_camera_paths[label]);cam=UsdGeom.Camera(prim)
+                cameras[label]=dict(matrix=np.asarray(cache.GetLocalToWorldTransform(prim)).tolist(),
+                    focal_length=float(cam.GetFocalLengthAttr().Get()),
+                    horizontal_aperture=float(cam.GetHorizontalApertureAttr().Get()),
+                    vertical_aperture=float(cam.GetVerticalApertureAttr().Get()))
+            links=robot._physics_articulation_view.get_link_transforms().numpy()[0]
+            bodies={}
+            for path,transform in zip(robot.link_paths[0],links):
+                m=Gf.Matrix4d(1.);m.SetRotate(Gf.Quatd(float(transform[6]),Gf.Vec3d(*map(float,transform[3:6]))))
+                m.SetTranslateOnly(Gf.Vec3d(*map(float,transform[:3])));bodies[path]=np.asarray(m).tolist()
+            return dict(cameras=cameras,bodies=bodies,policy_input=False)
+        template=render_folder/'camera_template.json'
+        template.write_text(json.dumps(sensor_request()))
+        bridge_root=Path('/workspace/navigation/depth_method/compat/isaaclab3_sim62')
+        ipc_folder=Path(job.get('shared_renderer',str(render_folder)))
+        if job.get('shared_renderer'):
+            class SharedHandle:
+                def poll(self):return 1 if (ipc_folder/'EXIT.json').exists() else None
+            render_service=SharedHandle()
+            ready=json.loads((ipc_folder/'ready.json').read_text())
+            if not ready['passed'] or ready['backend']!=job['renderer']:raise RuntimeError('Shared renderer contract mismatch')
+            if job['renderer']=='isaacsim_rtx' and ready.get('robot_visual_binding_version',0)<3:
+                raise RuntimeError('RTX service lacks complete instanced robot hierarchy propagation; start a fresh service')
+            (render_folder/'ready.json').write_text(json.dumps(dict(ready,shared_service=str(ipc_folder))))
+        else:
+            service_log=(render_folder/'service.log').open('w')
+            kit_args=f"--/renderer/activeGpu={job.get('gpu',0)} --/renderer/multiGpu/enabled=false --/plugins/carb.tasking.plugin/threadCount=4 --/plugins/omni.tbb.globalcontrol/maxThreadCount=4 --/app/settings/persistent=false"
+            render_service=subprocess.Popen([sys.executable,str(bridge_root/'renderer_service.py'),
+                '--output',str(render_folder),'--scene',job['scene'],'--camera-template',str(template),
+                '--backend',job.get('renderer','isaacsim_rtx'),'--device','cuda:0','--kit_args='+kit_args],
+                stdout=service_log,stderr=subprocess.STDOUT,env=SIM62_CLEAN_ENV)
+            startup=time.monotonic()
+            while not(render_folder/'ready.json').exists():
+                if render_service.poll() is not None:raise RuntimeError('Lab3 renderer failed; see lab3_camera/service.log')
+                if time.monotonic()-startup>600:raise TimeoutError('Lab3 renderer startup timeout')
+                time.sleep(.05)
+        class Buffer:
+            data=None
+            def get_data(self):return self.data
+        rgb=Buffer();depth=Buffer();capture_sequence=0
+        async def render():
+            nonlocal capture_sequence
+            before=SM.get_simulation_time()
+            prefix=(out.name+'_'+__import__('hashlib').sha256(str(out).encode()).hexdigest()[:12]+'_')+f'{capture_sequence:06d}';capture_sequence+=1
+            request=ipc_folder/(prefix+'.request.json');tmp=request.with_suffix('.tmp')
+            tmp.write_text(json.dumps(sensor_request()));tmp.replace(request)
+            response=ipc_folder/(prefix+'.response.npz');error=ipc_folder/(prefix+'.error.json')
+            began_capture=time.monotonic()
+            while not response.exists():
+                if error.exists():raise RuntimeError(error.read_text())
+                if render_service.poll() is not None:raise RuntimeError('Lab3 renderer exited')
+                if time.monotonic()-began_capture>90:raise TimeoutError('Lab3 camera capture timeout')
+                time.sleep(.001)
+            with np.load(response) as data:
+                rgb.data=data['rgb'].copy();depth.data=data['depth'].copy()
+                with (render_folder/'timings.jsonl').open('a') as stream:
+                    stream.write(json.dumps(dict(sequence=capture_sequence-1,render_wall_s=float(data['render_wall_s']),transport_wall_s=time.monotonic()-began_capture))+'\n')
+            response.unlink();request.unlink()
+            if abs(SM.get_simulation_time()-before)>1e-6:raise RuntimeError('Rendering advanced authoritative physics')
+            if config['development']['stage2_navigation'].get('operable'):
+                from rgbd_v4.clock_contract import configure as configure_physics_clock
+                configure_physics_clock(stage,SM)

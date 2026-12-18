@@ -1,0 +1,8 @@
+{
+  "depth_method/scripts/run_v4.py": "3c0c8390879deb1957c1ce47bcb9fbc39c6160caacc82515bf02770db9161ef2",
+  "depth_method/scripts/run_v4final.py": "6a62a6fa4576922b078e001d5d5a56f87180ec0e51d030e1cb08b432bd404395",
+  "depth_method/scripts/run_v4final_sim62.py": "5fb31b1e1bf07dbb78f8947b22a57b383d8a90538e53b91916aaac8480b277ee",
+  "depth_method/v4_final_selection.json": "8d193a65ebb93fd32e6a28948a85e096bec51e0675d162de2daa68d50518e2ab",
+  "depth_method/releases/rgbd-v4final/release_selection.json": "ac21caf4758971306b3ad05d1609f265d165fded698ec29ad3e5b45ab58af085",
+  "depth_method/releases/rgbd-v4final/sim62_three_goal.py": "57bbe6e074d976d5b3ad99bd75d3b5599325e763ffe1bc248c20dfd6afe745fd"
+}

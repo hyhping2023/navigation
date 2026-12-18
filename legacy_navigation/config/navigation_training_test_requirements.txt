@@ -1,0 +1,2 @@
+-r navigation_training_requirements.txt
+imageio-ffmpeg==0.6.0

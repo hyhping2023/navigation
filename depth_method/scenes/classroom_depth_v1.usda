@@ -1,0 +1,12 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@../../classroom_scene/scenes/classroom_v5_rgbd.usda@]
+    customLayerData = {
+        string navigationRevision = "rgbd-v1"
+        string sensorContract = "RGB and metric optical-axis depth only; no lidar"
+        string arms = "Retained in fixed navigation posture"
+    }
+)

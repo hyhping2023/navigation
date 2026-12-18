@@ -1,0 +1,35 @@
+"""Wait for matching complete checks, then execute the single registered batch."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import time
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path,required=True)
+    args=parser.parse_args();out=args.output.resolve();candidate=Path(__file__).resolve().parent
+    root=candidate.parents[2];began=time.monotonic()
+    while True:
+        gate_path=out/'engineering/engineering_gate.json';prepared=out/'preparation_receipt.json'
+        if gate_path.exists():
+            gate=json.loads(gate_path.read_text())
+            if not gate['all_checks_passed']:raise RuntimeError('Complete engineering gate failed; native not started')
+            if prepared.exists():break
+        if time.monotonic()-began>1200:raise TimeoutError('Preparation/full checks unavailable')
+        time.sleep(2)
+    snapshot=out/'candidate_source';snapshot.mkdir(exist_ok=False);hashes={}
+    for source in candidate.iterdir():
+        if source.is_file():
+            shutil.copy2(source,snapshot/source.name);hashes[source.name]=hashlib.sha256(source.read_bytes()).hexdigest()
+    shutil.copytree(candidate/'tests',snapshot/'tests')
+    (out/'candidate_auxiliary_sha256.json').write_text(json.dumps(hashes,indent=2)+'\n')
+    command=[str(root/'our_method/.venv/bin/python'),str(candidate/'batch.py'),'--mode','native','--output',str(out)]
+    print('Matching all_checks passed; executing the registered native case once.',flush=True)
+    subprocess.run(command,cwd=root,env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1'),check=True)
+
+
+if __name__=='__main__': main()

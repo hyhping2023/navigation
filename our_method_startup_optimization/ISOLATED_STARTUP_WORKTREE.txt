@@ -1,0 +1,1 @@
+Isolated startup optimization source while the v8 parent runtime remains frozen. Large data, weights and outputs are shared read-only except explicitly new output directories.

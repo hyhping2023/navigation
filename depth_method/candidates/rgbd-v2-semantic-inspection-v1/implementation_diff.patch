@@ -1,0 +1,179 @@
+--- parent/depth_method/femto_dev/stage2_nav3d.py
++++ candidate/depth_method/femto_dev/stage2_nav3d.py
+@@ -77,6 +77,15 @@
+     if not 0 < settings['views']['translation_speed_m_s'] <= .12:
+         raise ValueError('Invalid observation translation speed')
+     views=settings['views']
++    inspection=settings.get('semantic_inspection_progress',{})
++    if inspection.get('enabled',False) and not (
++            0<inspection['arrival_tolerance_rad']<=views['yaw_tolerance_rad'] and
++            0<inspection['arrival_fraction']<.5 and
++            type(inspection['maximum_no_gain_inspections']) is int and
++            1<=inspection['maximum_no_gain_inspections']<=views['maximum_views'] and
++            .04<=inspection['retry_translation_m']<=.15 and
++            views['deduplicate_yaw_rad']<=inspection['retry_yaw_rad']<=.65):
++        raise ValueError('Invalid bounded semantic inspection progress contract')
+     if settings['evidence'].get('query_local_current_frame_free',False) and not settings['evidence'].get('local_history_queries',False):
+         raise ValueError('Local current-frame fusion requires source-backed local history queries')
+     if views.get('budget_hypothesis_generation',False) and (
+@@ -171,6 +180,8 @@
+         self.observation_approach_diagnostics=[]
+         self.body_planner.session=None
+         self.semantic_search_state=None
++        self.semantic_inspection_retry=None
++        self._last_zero_timing_s=None
+         self.semantic_observation_effect=None
+         self.semantic_confirmation_since=None
+         self.bearing_confirmation_hold=None
+@@ -601,6 +612,69 @@
+         self.view_count+=1
+         return True
+ 
++    def _semantic_inspection_retry_allowed(self,pose):
++        settings=self.settings.get('semantic_inspection_progress',{})
++        retry=getattr(self,'semantic_inspection_retry',None)
++        if not settings.get('enabled',False) or retry is None:return True
++        reference=self.odometry.source_pose(retry['anchor_id'],np.asarray(retry['pose']))
++        if (np.linalg.norm(pose[:2]-reference[:2])>=settings['retry_translation_m'] or
++                abs(wrap(pose[2]-reference[2]))>=settings['retry_yaw_rad']):
++            self.semantic_inspection_retry=None
++            return True
++        return retry['without_view_gain']<settings['maximum_no_gain_inspections']
++
++    def _finish_semantic_inspection(self,state,pose):
++        settings=self.settings.get('semantic_inspection_progress',{})
++        if not settings.get('enabled',False) or state.get('purpose')!='inspect_current_cropped_target':return
++        start=(None if 'turn_start_pose' not in state else
++            self.odometry.source_pose(state['anchor_id'],np.asarray(state['turn_start_pose'])))
++        new_view=(start is not None and abs(wrap(pose[2]-start[2]))>=
++            self.settings['views']['deduplicate_yaw_rad'])
++        if self.target.complete_anchor or new_view:
++            self.semantic_inspection_retry=None
++            return
++        self._semantic_inspection_retry_allowed(pose)
++        if self.semantic_inspection_retry is None:
++            self.semantic_inspection_retry=dict(anchor_id=self.odometry.anchor_id,
++                pose=np.asarray(pose).tolist(),without_view_gain=0)
++        self.semantic_inspection_retry['without_view_gain']+=1
++
++    def _bounded_semantic_wait(self,frame):
++        settings=self.settings.get('semantic_inspection_progress',{})
++        if not settings.get('enabled',False) or not settings.get('pause_bounded_semantic_hold',False):return False
++        state=self.semantic_search_state
++        if state is not None and state.get('mode')=='hold':
++            elapsed=frame.time_s-state['started']
++            return (0<=elapsed<self.settings['views']['one_view_budget_s'] and
++                self.view_total_s+elapsed<self.settings['views']['total_budget_s'] and
++                state.get('until') is not None and frame.time_s<state['until'] and
++                state['until']-frame.time_s<=state.get('hold_s',self.settings['views']['hold_s'])+1e-9 and
++                frame.sequence in state.get('observed_sequences',[]))
++        pending=getattr(self,'bearing_confirmation_hold',None)
++        if pending is not None:
++            elapsed=frame.time_s-pending['started']
++            return (0<=elapsed<self.settings['target_bearing_views'].get('first_detection_hold_s',0.) and
++                self.view_total_s+elapsed<self.settings['views']['total_budget_s'] and
++                bool(self.target_bearings.recent(frame.time_s)))
++        since=self.semantic_confirmation_since
++        return (since is not None and 0<=frame.time_s-since<=1.5 and
++            self.target.fix is not None and 0<=frame.time_s-self.target.fix['time_s']<=1.)
++
++    def _update_zero_progress_timeout(self,frame,command,tracked):
++        previous=getattr(self,'_last_zero_timing_s',None)
++        if command.any():
++            self.zero_since=None
++        elif self.zero_since is None:
++            self.zero_since=frame.time_s
++        elif tracked and self._bounded_semantic_wait(frame):
++            # Pause only the elapsed interval of a measured, bounded stop.
++            # New semantic labels/frames alone never renew the zero timer.
++            if previous is not None:self.zero_since+=max(0.,frame.time_s-previous)
++        elif self.view is None and frame.time_s-self.zero_since>=self.settings['zero_command_timeout_s']:
++            self.terminal=True
++            self.status='nav3d_no_certified_progress'
++        self._last_zero_timing_s=frame.time_s
++
+     def _semantic_search_guidance(self,frame,pose,stopped=False):
+         p=self.settings.get('semantic_search',{})
+         if not p.get('enabled',False) or self.category not in p.get('categories',['board']):return None
+@@ -611,8 +685,9 @@
+             if frame.time_s-self.semantic_confirmation_since<=1.5:return dict(hold=True)
+         else:self.semantic_confirmation_since=None
+         state=self.semantic_search_state
+-        request=self.target_bearings.request(frame.time_s,pose)
+-        if self._pause_for_first_bearing(frame,pose,request):return dict(hold=True)
++        allow_inspection=self._semantic_inspection_retry_allowed(pose)
++        request=self.target_bearings.request(frame.time_s,pose) if allow_inspection else None
++        if allow_inspection and self._pause_for_first_bearing(frame,pose,request):return dict(hold=True)
+         if request is not None and (state is None or state.get('purpose')!='inspect_current_cropped_target'):
+             requested_goal=request['goal'];angle=wrap(requested_goal[2]-pose[2])
+             spent=self.view_total_s+(frame.time_s-state['started'] if state is not None and
+@@ -645,6 +720,12 @@
+                         ultimate_bearing_goal_yaw=float(requested_goal[2]),partial_bearing_prefix=True,
+                         bearing_source_sequence=request['source_sequence'],bearing_source_time_s=request['source_time_s'],
+                         hold_s=self.settings['target_bearing_views']['hold_s'])
++                    inspection=self.settings.get('semantic_inspection_progress',{})
++                    if inspection.get('enabled',False):
++                        state.update(turn_start_pose=np.asarray(pose).tolist(),
++                            turn_angle_rad=wrap(selected[2]-pose[2]),
++                            turn_tolerance_rad=min(inspection['arrival_tolerance_rad'],
++                                abs(wrap(selected[2]-pose[2]))*inspection['arrival_fraction']))
+                     self.semantic_search_state=state;self.view_count+=1;self.route=None
+                     self.exploration_departure=None
+         if state is not None:
+@@ -694,8 +775,9 @@
+                     state.get('purpose')=='inspect_current_cropped_target' else 'measured_support_inspection_complete'),
+                     observed_sequences=state['observed_sequences'],instance_id=state['instance_id'],
+                     target_observed=self.target.fix is not None,free_space_authority=False)
++                self._finish_semantic_inspection(state,pose)
+                 self.semantic_search_state=None
+-                return dict(hold=True)
++                return None if not self._semantic_inspection_retry_allowed(pose) else dict(hold=True)
+             if state['mode']=='advance' and np.linalg.norm(goal[:2]-pose[:2])>.12:
+                 return dict(goal=goal,role='semantic_support_approach')
+             if state['mode']=='advance':
+@@ -703,11 +785,18 @@
+                 self.semantic_search_state=None
+                 return self._semantic_search_guidance(frame,pose,stopped)
+             goal[:2]=pose[:2]
+-            if abs(wrap(goal[2]-pose[2]))<=.06:
++            tolerance=state.get('turn_tolerance_rad',.06)
++            start=(None if 'turn_start_pose' not in state else
++                self.odometry.source_pose(state['anchor_id'],np.asarray(state['turn_start_pose'])))
++            measured_progress=(True if start is None else
++                math.copysign(1.,state['turn_angle_rad'])*wrap(pose[2]-start[2])>=
++                abs(state['turn_angle_rad'])-tolerance-1e-9)
++            if abs(wrap(goal[2]-pose[2]))<=tolerance and measured_progress:
+                 state.update(mode='hold',until=None,observed_sequences=[])
+                 return dict(hold=True)
+             if frame.time_s-state['started']>=self.settings['views']['one_view_budget_s']:
+                 self.view_total_s+=frame.time_s-state['started'];self.semantic_search_state=None
++                self._finish_semantic_inspection(state,pose)
+                 self.semantic_search_memory.inspected(state['instance_id'])
+                 return dict(hold=True)
+             return dict(goal=goal,role='semantic_support_heading')
+@@ -1754,13 +1843,7 @@
+             self.status = 'panorama_timeout'
+             self.terminal = True
+         if self.stage >= 2 and not self.terminal:
+-            if command.any():
+-                self.zero_since = None
+-            elif self.zero_since is None:
+-                self.zero_since = frame.time_s
+-            elif self.view is None and frame.time_s-self.zero_since >= self.settings['zero_command_timeout_s']:
+-                self.terminal = True
+-                self.status = 'nav3d_no_certified_progress'
++            self._update_zero_progress_timeout(frame,command,tracking.tracked)
+         phase_started=time.perf_counter()
+         self.goal_assessment = self._packet_goal_assessment(tracking.tracked)
+         timing['endpoint_assessment_s']=time.perf_counter()-phase_started
+@@ -1802,7 +1885,9 @@
+             stage2_observation_approach=self.observation_approach_diagnostics,
+             stage2_semantic_search=dict(state=self.semantic_search_state,
+                 evidence=self.semantic_search_memory.diagnostics(),last_effect=self.semantic_observation_effect,
+-                candidate_queries=self.semantic_support_queries),
++                candidate_queries=self.semantic_support_queries,
++                **(dict(inspection_retry=self.semantic_inspection_retry) if
++                    self.settings.get('semantic_inspection_progress',{}).get('enabled',False) else {})),
+             stage2_target_bearing_views=self.target_bearings.diagnostics(),
+             stage2_target_bearing_confirmation=getattr(self,'bearing_confirmation_hold',None),
+             stage2_approach_corridor=self.approach_corridor_diagnostics,

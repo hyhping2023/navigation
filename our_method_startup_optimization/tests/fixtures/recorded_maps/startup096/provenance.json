@@ -1,0 +1,11 @@
+{
+  "role": "Minimal recorded sensor/map regression inputs; no retained alternative policy or result",
+  "sources": [
+    {
+      "original": "outputs/development_v76_startup096_r14_20261024/policy_outputs/episode_001_sink/frame_000000.npz",
+      "source_sha256": "bfbfdd60edb9edc0c488166d0d562113aa987f3b8981fc82e565c85a0df4b345",
+      "fixture": "frame_000000.npz",
+      "fixture_sha256": "93a893b7b32859f7a4afb6948fcc32c930c98e86b4301ed2296e62948c00daf7"
+    }
+  ]
+}

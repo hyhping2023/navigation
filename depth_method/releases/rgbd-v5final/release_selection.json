@@ -1,0 +1,78 @@
+{
+  "selected_version": "rgbd-v5final",
+  "finalized_on": "2026-11-19",
+  "parent": "rgbd-v4final",
+  "parent_release_sha256": "ac21caf4758971306b3ad05d1609f265d165fded698ec29ad3e5b45ab58af085",
+  "parent_source_manifest": {
+    "path": "depth_method/releases/rgbd-v4final/source_sha256.json",
+    "sha256": "2ec005d89231f64ac15a55cd04a2d30aee4878a4737802c37651f54bdc729485"
+  },
+  "launcher_sha256": "76cb15fb315ea405fc5d2e0e2ec56f0a69f797edc4e825ce1b9d5b77b6fc88a7",
+  "files": {
+    "__init__.py": "835162fe259c8a2d2e56b291ac06fb3e53743b85c91eeaa9e6f9f59ae6a1b637",
+    "inventory.py": "b0b42a915152fa46b65dbcf343ae3396cff00fa7b720493e4b2f3ab2b0091b99",
+    "memory.py": "4de06dfadb06570897b8b080ef193ed43ae8079dd90e886b52f9a1f34c669c3a",
+    "policy.py": "f3668908442afa9da4fbc2de0cd4fb74c0c87cc213caf3c9e861e04212cfddae",
+    "survey.json": "bc05246a9f14c4846fa3f03b5449e1abd906b4c9e0c7b369e8e73584392412e0",
+    "transport.py": "47b1a1c69847272ae9ca051c4dfe68b23eb7f737512221a0a7f1b247f2b45dc8",
+    "worker.py": "f847102aedb6a9d51bc196c378807cbaae7a21e4298861b9e4525898270b291f"
+  },
+  "source_binding": {
+    "path": "depth_method/releases/rgbd-v5final/validated_v5_binding.json",
+    "sha256": "5c0c928ffe3756ef47d604eb9b7bb60bff6fa6ee5f0fcbaba54fe38d8e961976"
+  },
+  "engineering": {
+    "v5_regression_checks": 17,
+    "v5_regressions": {
+      "path": "depth_method/outputs/v5_service_staging_20261119/unit.log",
+      "sha256": "e792a2b8145a275e8269a7429133728ffda8c2abd252f887cab77f46349d75b2"
+    },
+    "parent_checks": 2671,
+    "parent_admission": {
+      "path": "depth_method/outputs/v5_service_staging_20261119/check.json",
+      "sha256": "148e77b998a5062ba542d724ce6072e20d07532cdc215fafde811c81c1e72c42"
+    }
+  },
+  "navigation": {
+    "case": "kitchen20_12",
+    "goals": [
+      "board",
+      "sink",
+      "board"
+    ],
+    "acceptance_basis": "practical_success",
+    "per_goal_practical_success": [
+      true,
+      true,
+      true
+    ],
+    "tested_scenario_runs": 1,
+    "simulation_seconds": 180.9,
+    "contacts": 0,
+    "frames": 1810,
+    "semantic_calls": 364,
+    "renderer": "isaacsim_rtx",
+    "isaac_sim": "6.2",
+    "isaac_lab": "3.0",
+    "report": {
+      "path": "depth_method/outputs/v5_service_staging_20261119/index.html",
+      "sha256": "c490ad77851551d29c0a26c3a5ce6157eacee7ba89714b98969ffb8692cb537e"
+    },
+    "result": {
+      "path": "depth_method/outputs/v5_service_staging_20261119/trial/runs/kitchen20_12/result.json",
+      "sha256": "bd2de14c272f120f0ea52559ec8ecc0e1a12e3fec4f7bbed534bde98fb21bceb"
+    },
+    "scoring": {
+      "path": "depth_method/outputs/v5_service_staging_20261119/trial/runs/kitchen20_12/scoring_eval_only.json",
+      "sha256": "abbfeafd258bcffc2bfe9bdac526faca8f242873eba01a69334100f2ee4c401f"
+    },
+    "native_lease_validation": {
+      "path": "depth_method/outputs/v5_service_staging_20261119/trial/runs/kitchen20_12/native_lease_validation.json",
+      "sha256": "e2f231935d348d6801db8af4fd967b6a85ebda06cd00e71f9906c06e93fd34c7"
+    },
+    "browser_validation": {
+      "path": "depth_method/outputs/v5_service_staging_20261119/browser.json",
+      "sha256": "cf2cf0c7452f8059f979396acb1fc0ec045d467bc87134fbc0d414b7b6128cb7"
+    }
+  }
+}

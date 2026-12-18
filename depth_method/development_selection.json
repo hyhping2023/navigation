@@ -1,0 +1,12 @@
+{
+  "selected_development": "rgbd-v2final",
+  "policy_revision": "rgbd-v2-staged-recovery-dev-v18",
+  "config": "config/method_v2final.json",
+  "entry": "scripts/run_v2final.py",
+  "summary": "outputs/depth_v2final/index.html",
+  "frozen": true,
+  "real_time_accepted": false,
+  "old_r49_default_superseded_by_user_finalization": true,
+  "full_navigation_accepted": false,
+  "final_selection": "final_selection.json"
+}

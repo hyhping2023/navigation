@@ -1,0 +1,38 @@
+{
+  "changed_files": [
+    {
+      "path": "depth_method/config/femto_depth_v2_yaw_recovery_v1.json",
+      "kind": "added"
+    },
+    {
+      "path": "depth_method/config/femto_depth_v2_yaw_recovery_v2.json",
+      "kind": "added"
+    },
+    {
+      "path": "depth_method/femto_dev/navigation.py",
+      "kind": "modified"
+    },
+    {
+      "path": "depth_method/femto_dev/pivot_yaw.py",
+      "kind": "added"
+    },
+    {
+      "path": "depth_method/femto_dev/stage2_slam.py",
+      "kind": "modified"
+    },
+    {
+      "path": "depth_method/femto_dev/stationary_yaw.py",
+      "kind": "added"
+    },
+    {
+      "path": "depth_method/femto_dev/three_stage.py",
+      "kind": "modified"
+    }
+  ],
+  "original_thresholds_changed": false,
+  "profile_flags": [
+    "stationary_depth_origin_enabled",
+    "stationary_rgb_yaw_enabled"
+  ],
+  "explicit_development_only": true
+}

@@ -1,0 +1,19 @@
+{
+  "generation": "rgbd-v4",
+  "candidate": "rgbd-v4-target-centered-dev-v17",
+  "entry": "depth_method/candidates/rgbd-v4-target-centered-v17/run.py",
+  "status": "user_frozen_final",
+  "selected_final_version": "rgbd-v4final",
+  "source_files": 485,
+  "source_manifest_sha256": "b6e7b4bb25dd0867e99d73f1181b381ea025cac341239a0cfcfc9347dacc1d8a",
+  "arrival_protocol": "workarea_front_aligned_v1",
+  "engineering_checks_total": 2284,
+  "engineering_checks_passed": 2284,
+  "all_engineering_checks_passed": true,
+  "actual_navigation_runs": 0,
+  "completed_navigation_results": 0,
+  "real_time_accepted": false,
+  "hardware_accepted": false,
+  "previous_reference_report": "classroom_scene/evaluations/kitchen20_v4_operable_20261113_v16_stability/index.html",
+  "final_selection": "depth_method/v4_final_selection.json"
+}

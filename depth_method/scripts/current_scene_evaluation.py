@@ -1,0 +1,147 @@
+"""Input adapter for the registered classroom suite; frozen v18 policy unchanged."""
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def scene_input_content(scene):
+    """USD anchors dependencies to the opened path, not a symlink's target."""
+    return ('#usda 1.0\n(\n    defaultPrim = "World"\n    metersPerUnit = 1\n'
+        '    upAxis = "Z"\n    startTimeCode = 0\n    endTimeCode = 21600\n'
+        '    timeCodesPerSecond = 120\n    subLayers = [@' + str(scene.resolve()) + '@]\n)\n')
+
+
+def verify_current(entry):
+    selection = read(entry.ROOT / 'classroom_scene/current_evaluation.json')
+    if selection['selected_scene'] != 'scanned_kitchen_v1':
+        raise ValueError('Unexpected evaluation scene')
+    for name, digest in selection['map_and_suite_sha256'].items():
+        if entry.sha(entry.ROOT / name) != digest:
+            raise ValueError('Current scene/suite drift: ' + name)
+    cases_path = entry.ROOT / selection['cases']
+    geometry_path = entry.ROOT / selection.get('geometry_preflight',
+        str(Path(selection['map_directory']) / 'geometry_preflight.json'))
+    # Scene geometry and task initial conditions have independent revisions.
+    # Never silently take the old cases bundled beside the unchanged USD map.
+    registered = selection['map_and_suite_sha256']
+    for path in [cases_path, geometry_path]:
+        name = str(path.relative_to(entry.ROOT))
+        if registered.get(name) != entry.sha(path):
+            raise ValueError('Unregistered current task input: ' + name)
+    cases = read(cases_path)
+    if cases['revision'] != selection['selected_suite']:
+        raise ValueError('Selected task revision differs from its manifest')
+    if len(cases['cases']) != 20 or len({c['id'] for c in cases['cases']}) != 20:
+        raise ValueError('Expected 20 unique preregistered cases')
+    geometry = read(geometry_path)
+    if not geometry['passed'] or geometry['start_region_room_xy_m'] != cases['start_region_room_xy_m']:
+        raise ValueError('Scene setup geometry has not passed')
+    if 'setup_preflight' in selection:
+        preflight = read(entry.ROOT / selection['setup_preflight'])
+        if (not preflight.get('passed') or preflight.get('case_count') != len(cases['cases']) or
+            preflight.get('cases_sha256') != entry.sha(cases_path) or
+            preflight.get('suite_revision') != cases['revision'] or
+            preflight.get('scene_sha256') != entry.sha(entry.ROOT / selection['scene_usd']) or
+            {c['id'] for c in preflight.get('cases', [])} != {c['id'] for c in cases['cases']} or
+            any(not c.get('passed') or not c.get('support_verified') or c.get('environment_overlap_hits')
+                for c in preflight.get('cases', []))):
+            raise ValueError('Current start condition lacks matching native setup checks')
+    return selection, cases
+
+
+def prepare(entry, output, case_id=None):
+    release, hashes = entry.verify()
+    selection, cases = verify_current(entry)
+    selected = cases['cases'] if case_id is None else [c for c in cases['cases'] if c['id'] == case_id]
+    if not selected:
+        raise ValueError('Case is not in the current kitchen20 suite: ' + str(case_id))
+    output = output.resolve()
+    for protected in [entry.RELEASE, entry.D / 'outputs/depth_v2final', entry.ROOT / selection['map_directory'],
+                      (entry.ROOT / selection['cases']).parent]:
+        if protected.resolve() in [output, *output.parents]:
+            raise ValueError('Cannot overwrite frozen evidence or current map')
+    output.mkdir(parents=True, exist_ok=False)
+    shutil.copytree(entry.RELEASE / 'source', output / 'frozen_source', symlinks=True)
+    entry.write(output / 'frozen_source_sha256.json', hashes)
+    entry.write(output / 'setup_manifest.json', dict(cases, cases=selected))
+    # Frozen launcher reads a fixed scene input path. A per-run workspace
+    # supplies that input without patching any of the 348 frozen source files.
+    overlay = output / 'input_workspace'
+    overlay.mkdir()
+    for name in ['our_method', 'classroom_scene', 'legacy_navigation', 'exports']:
+        (overlay / name).symlink_to(entry.ROOT / name, target_is_directory=True)
+    (overlay / 'depth_method/scenes').mkdir(parents=True)
+    (overlay / 'depth_method/scenes/classroom_femto_nav.usda').write_text(scene_input_content(Path(cases['scene'])))
+    for name in ['assets', 'config']:
+        (overlay / 'depth_method' / name).symlink_to(entry.D / name, target_is_directory=True)
+    entry.write(output / 'scene_input_override.json', dict(
+        frozen_launcher_relative_input='depth_method/scenes/classroom_femto_nav.usda',
+        resolved_scene=cases['scene'], workspace=str(overlay), policy_sources_modified=0,
+        input_layer_kind='absolute_sublayer_wrapper',
+        applies_to='setup/evaluator scene input only; no scene geometry passed to policy'))
+    entry.write(output / 'current_scene_selection.json', selection)
+    experiment = dict(selected_version='rgbd-v2final', revision=release['policy_revision'], config=entry.PROFILE,
+        evaluation_suite=cases['revision'], selected_scene=selection['selected_scene'],
+        cases=[c['id'] for c in selected], native_seconds_limit=120., validation_scope='all_checks',
+        release_manifest_sha256=entry.sha(entry.RELEASE / 'release.json'), source_files=len(hashes),
+        current_scene_selection_sha256=entry.sha(entry.ROOT / 'classroom_scene/current_evaluation.json'),
+        inference_pauses_simulation=True, real_time_accepted=False, navigation_acceptance=False,
+        automatic_retry=False, prepared_only=True, native_actuation_started=False)
+    entry.write(output / 'experiment.json', experiment)
+    entry.write(output / 'engineering_gate_required.json', dict(status='not_run', scope='all_checks',
+        all_checks_passed=False, release_manifest_sha256=experiment['release_manifest_sha256'],
+        source_sha256=hashes, current_scene_setup_checks_do_not_replace_engineering_gate=True))
+    return dict(prepared=str(output), cases=len(selected), selected_scene=selection['selected_scene'],
+        model_calls=0, native_actuation_started=False, real_time_accepted=False)
+
+
+def native(entry, output, gate_path, gpu, semantic_gpu):
+    release, hashes = entry.verify()
+    selection, cases = verify_current(entry)
+    output = output.resolve()
+    experiment = read(output / 'experiment.json')
+    if gate_path is None:
+        raise ValueError('Current strict all_checks receipt required; no model or motion started')
+    gate = read(gate_path)
+    if (gate.get('scope') != 'all_checks' or gate.get('all_checks_passed') is not True or
+        gate.get('release_manifest_sha256') != entry.sha(entry.RELEASE / 'release.json') or
+        gate.get('source_sha256') != hashes):
+        raise ValueError('Strict frozen-source engineering gate not passed; no model or motion started')
+    if (experiment.get('release_manifest_sha256') != entry.sha(entry.RELEASE / 'release.json') or
+        experiment.get('current_scene_selection_sha256') != entry.sha(entry.ROOT / 'classroom_scene/current_evaluation.json') or
+        experiment.get('revision') != release['policy_revision'] or experiment.get('config') != entry.PROFILE or
+        experiment.get('validation_scope') != 'all_checks' or experiment.get('native_seconds_limit') != 120. or
+        experiment.get('evaluation_suite') != cases['revision'] or experiment.get('selected_scene') != selection['selected_scene']):
+        raise ValueError('Prepared experiment inputs changed')
+    expected = dict(cases, cases=[next(c for c in cases['cases'] if c['id'] == name) for name in experiment['cases']])
+    if read(output / 'setup_manifest.json') != expected:
+        raise ValueError('Current case conditions changed')
+    if read(output / 'frozen_source_sha256.json') != hashes or any(
+        entry.sha(output / 'frozen_source' / name) != digest for name, digest in hashes.items()):
+        raise ValueError('Prepared frozen source changed')
+    override = read(output / 'scene_input_override.json')
+    overlay = output / 'input_workspace'
+    input_layer=overlay / 'depth_method/scenes/classroom_femto_nav.usda'
+    if (override['workspace'] != str(overlay) or override['resolved_scene'] != cases['scene'] or
+        override.get('input_layer_kind') != 'absolute_sublayer_wrapper' or input_layer.is_symlink() or
+        input_layer.read_text() != scene_input_content(Path(cases['scene']))):
+        raise ValueError('Per-run scene override changed')
+    for name in ['our_method', 'classroom_scene', 'legacy_navigation', 'exports']:
+        if (overlay / name).resolve() != (entry.ROOT / name).resolve():
+            raise ValueError('Workspace asset alias changed: ' + name)
+    for name in ['assets', 'config']:
+        if (overlay / 'depth_method' / name).resolve() != (entry.D / name).resolve():
+            raise ValueError('Workspace depth alias changed: ' + name)
+    entry.write(output / 'engineering_gate.json', gate)
+    path = entry.RELEASE / 'source/depth_method/scripts/run_nav3d_development.py'
+    spec = importlib.util.spec_from_file_location('frozen_current_scene_runner', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.ROOT = overlay
+    module.PYTHON = entry.ROOT / 'our_method/.venv/bin/python'
+    module.native(output, [gpu], semantic_gpu)

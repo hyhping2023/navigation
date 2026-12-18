@@ -1,0 +1,60 @@
+{
+  "method": "PhysX overlap_box on static kitchen collision geometry",
+  "resolution_m": 0.05,
+  "size_px": [
+    109,
+    92
+  ],
+  "height_band_m": [
+    0.05,
+    1.4
+  ],
+  "occupied_cells": 3380,
+  "cells_without_floor": 276,
+  "reachable_cells": 5018,
+  "colliders_hit": 83,
+  "inflation_applied": false,
+  "chassis_dimensions_required": true,
+  "goals": [
+    {
+      "name": "spawn",
+      "position_m": [
+        -0.9,
+        -0.95
+      ],
+      "raw_map_reachable": true
+    },
+    {
+      "name": "island_front",
+      "position_m": [
+        0.5,
+        -0.95
+      ],
+      "raw_map_reachable": true
+    },
+    {
+      "name": "sink_approach",
+      "position_m": [
+        1.3,
+        1.2
+      ],
+      "raw_map_reachable": true
+    },
+    {
+      "name": "stove_approach",
+      "position_m": [
+        0.5,
+        1.35
+      ],
+      "raw_map_reachable": true
+    },
+    {
+      "name": "fridge_approach",
+      "position_m": [
+        -1.05,
+        0.6
+      ],
+      "raw_map_reachable": true
+    }
+  ]
+}

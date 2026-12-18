@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "scene_composition_errors": [],
+  "static_layout_checks": true,
+  "source_files_unchanged": 3,
+  "tall_objects_blackboard_horizontal_gap_m": 0.11349983990192425,
+  "original_room_surface_intersections": {
+    "TableA": 0,
+    "TableB": 0,
+    "MiniFridge": 0,
+    "CuttingBoard": 0,
+    "Sink": 0,
+    "SinkFrame": 0
+  },
+  "objects_with_colliders": {
+    "TableA": 1,
+    "TableB": 1,
+    "MiniFridge": 198,
+    "CuttingBoard": 1,
+    "Sink": 6,
+    "SinkFrame": 14
+  },
+  "source_snapshot_sha256": "638666353350eed3de106c647eeee1b851a50171bbdaa410b48bd5e5daa9929b"
+}

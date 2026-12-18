@@ -1,0 +1,273 @@
+#usda 1.0
+(
+    customLayerData = {
+        string calibration = "No real device intrinsics, distortion or optical-centre translation available"
+        string lidar = "disabled"
+        string scope = "Static nominal camera mounting and view preview; no navigation evaluation"
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @/data2/share/huangyehua/navigation/depth_method/scenes/classroom_depth_v1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "L1Air"
+    {
+        over "DemoPhysics"
+        {
+            over "Base"
+            {
+                over "FrozenVisual"
+                {
+                    over "SDKModel"
+                    {
+                        over "Geometry"
+                        {
+                            over "xarm_body_link0"
+                            {
+                                over "NavigationRGBD" (
+                                    active = false
+                                )
+                                {
+                                }
+
+                                over "NavigationCameraHousing" (
+                                    active = false
+                                )
+                                {
+                                }
+                            }
+                        }
+                    }
+                }
+
+                over "NavigationRGBD" (
+                    active = false
+                )
+                {
+                }
+
+                def Xform "FemtoBoltMount"
+                {
+                    def Cube "Backplate" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </World/FemtoPreviewMaterials/Bracket>
+                        double size = 1
+                        float3 xformOp:scale = (0.012, 0.105, 0.08)
+                        double3 xformOp:translate = (0.072, 0, 0.974)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cube "Standoff" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </World/FemtoPreviewMaterials/Bracket>
+                        double size = 1
+                        float3 xformOp:scale = (0.028, 0.075, 0.016)
+                        double3 xformOp:translate = (0.086, 0, 0.974)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Xform "DeviceProxy" (
+                        customData = {
+                            string geometryStatus = "Nominal outer dimensions and illustrative lenses; not manufacturer CAD or hole pattern"
+                        }
+                    )
+                    {
+                        float xformOp:rotateY = 14
+                        double3 xformOp:translate = (0.125, 0, 0.98)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+
+                        def Cube "Housing" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </World/FemtoPreviewMaterials/Device>
+                            double size = 1
+                            float3 xformOp:scale = (0.04026, 0.1153, 0.06495)
+                            double3 xformOp:translate = (-0.02013, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+
+                        def Cube "FrontFace" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </World/FemtoPreviewMaterials/Front>
+                            double size = 1
+                            float3 xformOp:scale = (0.0005, 0.11, 0.059)
+                            double3 xformOp:translate = (0.0002, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                        }
+
+                        def Cylinder "RGBLens" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            uniform token axis = "X"
+                            double height = 0.001
+                            rel material:binding = </World/FemtoPreviewMaterials/Glass>
+                            double radius = 0.009
+                            double3 xformOp:translate = (0.0006, -0.027, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Cylinder "DepthLens" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            uniform token axis = "X"
+                            double height = 0.001
+                            rel material:binding = </World/FemtoPreviewMaterials/Glass>
+                            double radius = 0.011
+                            double3 xformOp:translate = (0.0006, 0.027, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+
+                        def Cylinder "Illuminator" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            uniform token axis = "X"
+                            double height = 0.001
+                            rel material:binding = </World/FemtoPreviewMaterials/Glass>
+                            double radius = 0.006
+                            double3 xformOp:translate = (0.0006, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate"]
+                        }
+                    }
+
+                    def Camera "RGB"
+                    {
+                        float2 clippingRange = (0.01, 30)
+                        float focalLength = 18
+                        float horizontalAperture = 30.207586
+                        float verticalAperture = 17.17112
+                        matrix4d xformOp:transform = ( (0, -1, 0, 0), (0.24192189559966773, 0, 0.9702957262759965, 0), (-0.9702957262759965, 0, 0.24192189559966773, 0), (0.13, 0, 0.98, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Camera "Depth"
+                    {
+                        float2 clippingRange = (0.01, 30)
+                        float focalLength = 18
+                        float horizontalAperture = 62.35383
+                        float verticalAperture = 62.35383
+                        matrix4d xformOp:transform = ( (0, -1, 0, 0), (0.3420201433256687, 0, 0.9396926207859084, 0), (-0.9396926207859084, 0, 0.3420201433256687, 0), (0.13, 0, 0.98, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+
+                def "FemtoInspection"
+                {
+                    def Camera "Front"
+                    {
+                        float2 clippingRange = (0.01, 30)
+                        float horizontalAperture = 15.5
+                        token projection = "orthographic"
+                        float verticalAperture = 11.625
+                        matrix4d xformOp:transform = ( (0, 1, -0, 0), (-0.04495450658148169, 0, 0.9989890351440378, -0), (0.9989890351440378, -0, 0.04495450658148169, 0), (2, 0, 0.64, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Camera "Side"
+                    {
+                        float2 clippingRange = (0.01, 30)
+                        float horizontalAperture = 15.5
+                        token projection = "orthographic"
+                        float verticalAperture = 11.625
+                        matrix4d xformOp:transform = ( (1, 0, -0, 0), (0, 0.04495450658148169, 0.9989890351440378, 0), (0, -0.9989890351440378, 0.04495450658148169, 0), (0, -2, 0.64, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Camera "MountDetail"
+                    {
+                        float2 clippingRange = (0.01, 30)
+                        float focalLength = 35
+                        float horizontalAperture = 36
+                        float verticalAperture = 27
+                        matrix4d xformOp:transform = ( (0.7219882051154242, 0.691905363235615, 0, 0), (-0.19197374240063306, 0.20032042685283444, 0.9607381583002694, -0), (0.6647398843930636, -0.6936416184971097, 0.2774566473988439, 0), (0.65, -0.6, 1.2000000000000002, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+
+                    def Camera "ThreeQuarter"
+                    {
+                        float2 clippingRange = (0.01, 30)
+                        float focalLength = 35
+                        float horizontalAperture = 36
+                        float verticalAperture = 27
+                        matrix4d xformOp:transform = ( (0.728199992692803, 0.685364699004991, -5.551115123125784e-17, 0), (-0.20454493019956618, 0.21732898833703912, 0.9544262582085921, -0), (0.6541300651795914, -0.6950131942533159, 0.2984468422381887, 0), (1.6000000000000005, -1.7000000000000002, 1.3, 1.0000000000000002) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+            }
+        }
+    }
+
+    def "FemtoPreviewMaterials"
+    {
+        def Material "Device"
+        {
+            token outputs:surface.connect = </World/FemtoPreviewMaterials/Device/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.055, 0.065, 0.08)
+                float inputs:metallic = 0.2
+                float inputs:roughness = 0.45
+                token outputs:surface
+            }
+        }
+
+        def Material "Front"
+        {
+            token outputs:surface.connect = </World/FemtoPreviewMaterials/Front/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.012, 0.018, 0.025)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.45
+                token outputs:surface
+            }
+        }
+
+        def Material "Glass"
+        {
+            token outputs:surface.connect = </World/FemtoPreviewMaterials/Glass/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.015, 0.1, 0.15)
+                float inputs:metallic = 0.5
+                float inputs:roughness = 0.45
+                token outputs:surface
+            }
+        }
+
+        def Material "Bracket"
+        {
+            token outputs:surface.connect = </World/FemtoPreviewMaterials/Bracket/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.92, 0.32, 0.055)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.45
+                token outputs:surface
+            }
+        }
+    }
+}
+

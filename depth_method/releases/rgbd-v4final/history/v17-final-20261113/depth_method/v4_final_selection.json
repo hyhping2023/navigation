@@ -1,0 +1,11 @@
+{
+  "selected_version": "rgbd-v4final",
+  "policy_revision": "rgbd-v4-target-centered-dev-v17",
+  "entry": "depth_method/scripts/run_v4final.py",
+  "release": "depth_method/releases/rgbd-v4final/release_selection.json",
+  "release_sha256": "189da3b8a3ebc88a8840322a4d58488ed69e54d86a951d8006298126df5d4fcd",
+  "source_manifest_sha256": "b6e7b4bb25dd0867e99d73f1181b381ea025cac341239a0cfcfc9347dacc1d8a",
+  "navigation_validated": false,
+  "user_requested_final": true,
+  "entry_sha256": "b0e9574e75e821794c92c9d82d761c1a50406a6fd7d2371a7d7daa245572b7bf"
+}

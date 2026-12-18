@@ -1,0 +1,15 @@
+{
+  "selected_version": "rgbd-v4final",
+  "policy_revision": "rgbd-v4-target-centered-dev-v38",
+  "policy_variant": "guarded_fridge_offset",
+  "frozen_source_files": 566,
+  "engineering_passed": 2671,
+  "engineering_total": 2671,
+  "navigation_completed_results": 1,
+  "navigation_practical_passed": false,
+  "source_verified": true,
+  "native_actuation_started": false,
+  "model_calls": 0,
+  "real_time_accepted": false,
+  "hardware_accepted": false
+}

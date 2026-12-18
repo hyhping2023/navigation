@@ -1,0 +1,71 @@
+{
+  "design_revision": "femto-bolt-fixed-design-v1",
+  "status": "hardware_identified_design_only_not_runtime_configuration",
+  "hardware": {"manufacturer": "Orbbec", "model": "Femto Bolt", "confirmed_by_user": true},
+  "supersedes_generic_hardware_assumptions": "fixed_mount_blindspot_v1.json",
+  "runtime_activation": false,
+  "camera_devices": 1,
+  "active_pan_tilt": false,
+  "lidar_allowed": false,
+  "imu_enabled_for_this_baseline": false,
+  "preferred_depth": {
+    "mode": "WFOV_2x2_binned",
+    "width": 512, "height": 512, "fps": 30,
+    "nominal_hfov_deg": 120, "nominal_vfov_deg": 120,
+    "specified_operating_range_m": [0.25, 2.88],
+    "raw_distortion": true,
+    "full_rectangular_frame_is_valid": false,
+    "validity": "device_calibration_ray_table_and_actual_valid_depth_not_nominal_rectangle"
+  },
+  "comparison_depth": {
+    "mode": "NFOV_unbinned",
+    "width": 640, "height": 576, "fps": 30,
+    "nominal_hfov_deg": 75, "nominal_vfov_deg": 65,
+    "specified_operating_range_m": [0.5, 3.86],
+    "selected_for_navigation": false
+  },
+  "rgb": {
+    "width": 1280, "height": 720, "fps": 30,
+    "nominal_hfov_deg": 80, "nominal_vfov_deg": 51,
+    "raw_distortion": true
+  },
+  "mount_design": {
+    "depth_optical_center_height_base_m_assumed": 0.98,
+    "depth_optical_center_forward_base_m_assumed": 0.13,
+    "preferred_depth_optical_pitch_down_deg": 20,
+    "comparison_depth_optical_pitch_down_deg": [15, 20, 25],
+    "nominal_depth_down_tilt_relative_to_rgb_deg": 6,
+    "nominal_rgb_optical_pitch_for_preferred_depth_deg": 14,
+    "mechanical_bracket_angle_deg": null,
+    "calibration_status": "no_device_calibration_or_robot_mount_measurement_available",
+    "illuminator_tilt_is_optical_extrinsic": false
+  },
+  "input_design": {
+    "navigation": "full_native_depth_or_calibrated_uncolored_point_cloud",
+    "semantics": "native_rgb_plus_measured_depth_projection_in_rgb_overlap_only",
+    "odometry": "rgb_features_with_valid_projected_metric_depth",
+    "depth_to_rgb_crop_is_navigation_input": false,
+    "native_depth_to_rgb_extrinsic": null,
+    "depth_intrinsic_distortion_or_ray_table": null,
+    "rgb_intrinsic_distortion": null,
+    "depth_units": "read_sdk_depth_scale_then_convert_to_metres",
+    "pixel_center_convention": "SDK_integer_pixel_centres_do_not_reuse_ideal_simulation_plus_half_pixel",
+    "invalid_or_outside_range": "unknown_no_hole_filling_for_free_space",
+    "time_domain": "synchronized_sensor_times_mapped_to_receiver_clock"
+  },
+  "policy_design": {
+    "architecture": "same_three_stages",
+    "planning": "3d_height_evidence_with_SE2_base_planning",
+    "full_panorama_before_first_motion_required": false,
+    "safety": "measured_full_robot_sweep_and_all_braking_branches_unknown_blocks_new_swept_volume",
+    "rear_blindness_and_self_occlusion_resolved": false,
+    "runtime_input_adapter_implemented": false,
+    "mode_switching_during_navigation": false
+  },
+  "sources": {
+    "specifications": "https://doc.orbbec.com/documentation/Orbbec%20Femto%20Bolt%20Documentation/Femto%20Bolt%20Hardware%20Specifications",
+    "coordinates": "https://doc.orbbec.com/documentation/Orbbec%20Femto%20Bolt%20Documentation/Coordinate%20Systems%20%28iToF%20Camera%29",
+    "distortion": "https://github.com/orbbec/OrbbecSDK_v2/blob/main/docs/tutorial/orbbec_camera_distortion.md",
+    "calibration_example": "https://github.com/orbbec/pyorbbecsdk/blob/v2-main/examples/beginner/04_camera_calibration.py"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "selected_version": "rgbd-v5final",
+  "entry": "depth_method/scripts/run_v5final.py",
+  "entry_sha256": "845900cb8ed35353d230a27f012bcc8b36f6104b4ccdc950978ef18356c4f408",
+  "release": "depth_method/releases/rgbd-v5final/release_selection.json",
+  "release_sha256": "5ee09e225572d433a415135c634f6edcd48c6443a9523cf1ba79c30b535b71ab",
+  "navigation_validated_case": "kitchen20_12",
+  "user_requested_final": true
+}

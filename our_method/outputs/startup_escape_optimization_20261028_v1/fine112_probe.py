@@ -1,0 +1,202 @@
+"""Bounded bidirectional SE(2) connections to observed full-rotation sites.
+
+This planner and follower are owned only by the first startup stage. Every
+saved edge, live command, expiry and early braking branch is checked again.
+"""
+import heapq
+import math
+import time
+
+import numpy as np
+
+from .arc_planner import checked_arc_prefix
+from .curvature_map import advance
+from .motion_lease import leased_motion_safe, discrete_motion_commands
+from .rotation_clearance import RotationClearance
+from .waypoint_navigator import wrap
+
+
+def edge_twist(a, b):
+    angle = wrap(b[2] - a[2]); direction = np.array([math.cos(a[2]+angle/2),math.sin(a[2]+angle/2)])
+    distance = float((b[:2]-a[:2]) @ direction) / float(np.sinc(angle/(2*np.pi)))
+    return distance, angle
+
+
+class StartupRoute:
+    def __init__(self, config):
+        self.config=config;self.path=np.empty((0,3));self.cursor=0;self.info={}
+        self.active=False;self.started=0.;self.reverse_started=False
+        self.reserved_reverse=0.;self.selected_goal=None
+
+    def plan(self, checker, pose, distance_left, reverse_left, reverse_actions_left=2,
+             initial_direction=0, time_left=math.inf):
+        path=self.spatial_plan(checker,pose,distance_left,reverse_left,
+                               reverse_actions_left,initial_direction)
+        if not self.config.get('startup_active_observation',{}).get('time_aware_route'):
+            return path
+        self.info.update(objective='estimated_execution_seconds_over_checked_spatial_proposals',
+            available_execution_s=float(time_left) if math.isfinite(time_left) else None)
+        if path is None:return None
+        from .startup_route_shortcuts import shorten, route_metrics
+        path,details=shorten(checker,path,self.goals,distance_left,reverse_left,
+                             reverse_actions_left,initial_direction)
+        self.info.update(details)
+        self.info['wall_s']+=details['shortcut_wall_s']
+        metrics=route_metrics(path,initial_direction)
+        self.info.update(estimated_execution_s=metrics['seconds'],path_poses=len(path),
+            path_length_m=metrics['distance'],reverse_length_m=metrics['reverse'],
+            reverse_maneuvers=metrics['reverse_actions'],endpoint_xy=path[-1,:2].tolist())
+        if metrics['seconds']>time_left+1e-9:
+            self.info.update(complete=False,reason='route_time_would_consume_panorama_reserve')
+            return None
+        self.reserved_reverse=metrics['reverse'];self.selected_goal=path[-1].copy()
+        return path
+
+    def spatial_plan(self, checker, pose, distance_left, reverse_left, reverse_actions_left=2, initial_direction=0):
+        began=time.monotonic();g=checker.grid
+        # A full-body rotation disk must already be observed. The final exact
+        # padded 211-pose test also applies all native obstacle/ray vetoes.
+        body=type(checker)(g,checker.anchor);body.margin=0.
+        circle=RotationClearance(g,body)
+        xy=g.xy(np.argwhere(circle.known));distance=np.linalg.norm(xy-pose[:2],axis=1)
+        selected=(distance>=.025)&(distance<=min(distance_left,.45))
+        selected &= np.linalg.norm(xy-checker.anchor,axis=1)<=checker.settings['maximum_radius_m']
+        xy=xy[selected];xy=xy[np.argsort(np.linalg.norm(xy-pose[:2],axis=1))]
+        goals=[]
+        for point in xy[:160]:
+            if checker.rotation_clear(point): goals.append(point)
+            if len(goals)>=20:break
+        self.info=dict(planner='startup_bounded_bidirectional_SE2_to_full_rotation_site',
+            goal_candidates=len(goals),complete=False,expanded_states=0,
+            maximum_path_m=distance_left,maximum_reverse_m=reverse_left)
+        if not goals:return None
+        goals=np.asarray(goals)
+        self.goals=goals.copy()
+        search_began=time.monotonic()
+        def heuristic(q):
+            delta=goals-q[:2];heading=np.arctan2(delta[:,1],delta[:,0])-q[2]
+            error=np.abs(np.arctan2(np.sin(heading),np.cos(heading)))
+            return float(np.min(np.linalg.norm(delta,axis=1)+.07*np.minimum(error,math.pi-error)))
+        def key(q,reverse,direction,blocks):
+            # Budgeted search merges nearby states; exact cumulative budgets
+            # remain on each admitted node and are never rounded for safety.
+            return (round(q[0]/.015),round(q[1]/.015),round(q[2]/.10)%63,round(reverse/.02),direction,blocks)
+        start=np.asarray(pose,float).copy();nodes=[(start,-1,0.,0.,0.,initial_direction,0)]
+        costs={key(start,0.,initial_direction,0):0.};queue=[(heuristic(start),0)];found=None
+        primitives=[(d,a) for d in (.025,-.02) for a in (0.,-.10,.10,-.20,.20)]+[(0.,-.12),(0.,.12)]
+        while queue and self.info['expanded_states']<5000:
+            _,index=heapq.heappop(queue);q,parent,cost,travel,reverse,direction,blocks=nodes[index]
+            if cost>costs.get(key(q,reverse,direction,blocks),math.inf)+1e-9:continue
+            self.info['expanded_states']+=1
+            if self.info['expanded_states']%8==0 and time.monotonic()-search_began>30.:break
+            if np.linalg.norm(goals-q[:2],axis=1).min()<.035 and checker.rotation_clear(q[:2]):
+                found=index;break
+            for distance,angle in primitives:
+                total=travel+abs(distance);back=reverse+max(0.,-distance)
+                if total>distance_left+1e-9 or back>reverse_left+1e-9:continue
+                next_direction=int(np.sign(distance)) if distance else direction
+                next_blocks=blocks+int(distance<0. and direction>=0)
+                if next_blocks>reverse_actions_left:continue
+                following=advance(q,[distance,angle],1.);k=key(following,back,next_direction,next_blocks)
+                next_cost=cost+abs(distance)*(1.15 if distance<0. else 1.)+.10*abs(angle)+.004
+                if next_cost>=costs.get(k,math.inf)-1e-9:continue
+                if not checker.batch_poses([following]).all() or not checker.motion(q,[distance,angle],1.):continue
+                costs[k]=next_cost;nodes.append((following,index,next_cost,total,back,next_direction,next_blocks))
+                heapq.heappush(queue,(next_cost+1.25*heuristic(following),len(nodes)-1))
+        self.info['wall_s']=time.monotonic()-began
+        if found is None:return None
+        route=[];index=found
+        while index>=0:
+            route.append(nodes[index][0]);index=nodes[index][1]
+        path=np.asarray(route[::-1]);compressed=[path[0]]
+        for endpoint in path[1:]:
+            if len(compressed)>1:
+                d1,a1=edge_twist(compressed[-2],compressed[-1]);d2,a2=edge_twist(compressed[-1],endpoint)
+                same_turn=abs(d1)+abs(d2)<1e-9 and a1*a2>0.
+                same_arc=(d1*d2>0. and abs(a1/d1-a2/d2)<1e-7)
+                if same_turn or same_arc:compressed[-1]=endpoint;continue
+            compressed.append(endpoint)
+        path=np.asarray(compressed);_,rejected=checked_arc_prefix(checker,path)
+        if rejected is not None:return None
+        self.info.update(complete=True,path_poses=len(path),path_length_m=nodes[found][3],
+            reverse_length_m=nodes[found][4],full_edge_sweeps_checked=True,
+            reverse_maneuvers=nodes[found][6],
+            endpoint_full_rotation_checked=True,endpoint_xy=path[-1,:2].tolist())
+        self.reserved_reverse=nodes[found][4];self.selected_goal=path[-1].copy()
+        return path
+
+    def begin(self,path,t):
+        self.path=np.asarray(path,float).copy();self.cursor=0;self.active=True;self.started=t
+        self.reverse_started=False;self.observe_since=None;self.last_scan=-math.inf;self.scan_count=0
+
+    def command(self,checker,pose,previous,t,remaining_distance,remaining_reverse):
+        """Track signed arcs; native leases validate feedback as well as feedforward."""
+        while self.cursor<len(self.path)-1:
+            a,b=self.path[self.cursor:self.cursor+2];distance,angle=edge_twist(a,b)
+            if abs(distance)<1e-8:
+                error=wrap(b[2]-pose[2])
+                if abs(error)<.025:
+                    if np.max(abs(previous))<=.02:
+                        self.cursor+=1;continue
+                    return np.zeros(2),'brake_for_route_turn_end'
+                if abs(previous[0])>.005:return np.zeros(2),'brake_for_route_turn'
+                desired=np.array([0.,np.clip(4.*error,-.60,.60)])
+                variants=[('feedback',desired)]
+                variants.extend(('slow_turn',np.array([0.,np.sign(error)*speed]))
+                    for speed in (.30,.20,.10,.06) if speed<abs(desired[1]))
+            else:
+                curvature=angle/distance
+                if abs(curvature)<1e-8:
+                    progress=float((pose[:2]-a[:2]) @ [math.cos(a[2]),math.sin(a[2])])
+                else:
+                    center=a[:2]+np.array([-math.sin(a[2]),math.cos(a[2])])/curvature
+                    initial=math.atan2(a[1]-center[1],a[0]-center[0])
+                    current=math.atan2(pose[1]-center[1],pose[0]-center[0])
+                    progress=wrap(current-initial)/curvature
+                fraction=progress/distance
+                if fraction>=.94 or np.linalg.norm(pose[:2]-b[:2])<.008:
+                    self.cursor+=1;continue
+                reference=advance(a,[distance,angle],np.clip(fraction,0.,1.))
+                tangent=np.array([math.cos(reference[2]),math.sin(reference[2])])
+                lateral=float(np.cross(tangent,pose[:2]-reference[:2]));error=wrap(reference[2]-pose[2])
+                if abs(lateral)>.025 or abs(error)>.12:return np.zeros(2),'route_tracking_replan'
+                cap=.08 if distance>0 else .06
+                if abs(curvature)>1e-8:cap=min(cap,.30/abs(curvature))
+                # Stop before a pure turn, direction switch, or route endpoint.
+                available=max(0.,abs(distance-progress))
+                for j in range(self.cursor+1,len(self.path)-1):
+                    d,_=edge_twist(*self.path[j:j+2])
+                    if d*distance<=1e-9:break
+                    available+=abs(d)
+                if distance*previous[0]<-1e-8:return np.zeros(2),'brake_for_route_direction_change'
+                speed=min(cap,max(.012,available*3.),max(0.,remaining_distance)*2.)
+                if distance<0:speed=min(speed,max(0.,remaining_reverse)*2.)
+                v=np.sign(distance)*speed
+                # Millimetre ICP jitter must not force a turn when the map
+                # certifies straight travel but cannot certify that correction.
+                feedback_error=0. if abs(error)<.01 else error
+                feedback_lateral=0. if abs(lateral)<.004 else lateral
+                desired=np.array([v,np.clip(curvature*v+2.5*feedback_error-4.*v*feedback_lateral,-.30,.30)])
+                variants=[('feedback',desired),('feedforward',np.array([v,np.clip(curvature*v,-.30,.30)])),
+                          ('straight_checked_prefix',np.array([v,0.]))]
+            candidates=[]
+            for label,value in variants:
+                for factor in (1.,.7,.4):
+                    command=value*factor
+                    cost=float(np.linalg.norm((command-desired)/[.08,.30]))
+                    if abs(desired[0])>1e-9:cost+=.2*(1.-abs(command[0]/desired[0]))
+                    candidates.append((cost,label,command))
+            for _,label,command in sorted(candidates,key=lambda item:item[0]):
+                execution=self.config['execution']
+                sequence=discrete_motion_commands(execution,previous,command,
+                    execution['command_lease_s']+1./execution['control_hz'])
+                travel=float(np.abs(sequence[:,0]).sum()/execution['control_hz'])
+                reverse=float(np.maximum(0.,-sequence[:,0]).sum()/execution['control_hz'])
+                if travel>remaining_distance+1e-9 or reverse>remaining_reverse+1e-9:continue
+                if leased_motion_safe(checker,pose,previous,command):
+                    self.info.update(execution_status='route_follow',route_cursor=self.cursor,
+                        command_source=label,actual_command_vw=command.tolist())
+                    return command,'route_follow'
+            self.info.update(execution_status='route_current_map_replan',route_cursor=self.cursor)
+            return np.zeros(2),'route_current_map_replan'
+        return np.zeros(2),'route_complete'

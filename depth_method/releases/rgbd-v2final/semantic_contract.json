@@ -1,0 +1,59 @@
+{
+  "original_worker_receipts": [
+    {
+      "model": "facebook/sam3.1",
+      "revision": "616acbee0b9ed4177f1f389e3c13594a0a1f6398",
+      "detector_tensors_loaded": 1166,
+      "strict_load": true,
+      "temporal_mode": "current_frame_detection_and_causal_projected_visual_tracking",
+      "future_frames_used": false,
+      "gpu": 6,
+      "worker": 0,
+      "requests_include": "current_RGB_category_sequence_time_only",
+      "independent_context_surfaces": true,
+      "code_sha256": {
+        "depth_method/scripts/serve_femto_three_stage_semantics.py": "81009517101c14d449b163d5d74326bdd62a9feb0c36a5e70981ee5bd9a74fa3",
+        "depth_method/rgbdnav/targets.py": "7436fd341b8a137f2dadd221eb420883c65fedb44973ab450f3dacbdc5bd3ce5",
+        "our_method/rgbnav/perception.py": "30ed2618767928a8617573664e8ec32890ceb02d9edf385fe21a7b3216173649"
+      }
+    },
+    {
+      "model": "facebook/sam3.1",
+      "revision": "616acbee0b9ed4177f1f389e3c13594a0a1f6398",
+      "detector_tensors_loaded": 1166,
+      "strict_load": true,
+      "temporal_mode": "current_frame_detection_and_causal_projected_visual_tracking",
+      "future_frames_used": false,
+      "gpu": 6,
+      "worker": 0,
+      "requests_include": "current_RGB_category_sequence_time_only",
+      "independent_context_surfaces": true,
+      "code_sha256": {
+        "depth_method/scripts/serve_femto_three_stage_semantics.py": "81009517101c14d449b163d5d74326bdd62a9feb0c36a5e70981ee5bd9a74fa3",
+        "depth_method/rgbdnav/targets.py": "7436fd341b8a137f2dadd221eb420883c65fedb44973ab450f3dacbdc5bd3ce5",
+        "our_method/rgbnav/perception.py": "30ed2618767928a8617573664e8ec32890ceb02d9edf385fe21a7b3216173649"
+      }
+    },
+    {
+      "model": "facebook/sam3.1",
+      "revision": "616acbee0b9ed4177f1f389e3c13594a0a1f6398",
+      "detector_tensors_loaded": 1166,
+      "strict_load": true,
+      "temporal_mode": "current_frame_detection_and_causal_projected_visual_tracking",
+      "future_frames_used": false,
+      "gpu": 6,
+      "worker": 0,
+      "requests_include": "current_RGB_category_sequence_time_only",
+      "independent_context_surfaces": true,
+      "code_sha256": {
+        "depth_method/scripts/serve_femto_three_stage_semantics.py": "81009517101c14d449b163d5d74326bdd62a9feb0c36a5e70981ee5bd9a74fa3",
+        "depth_method/rgbdnav/targets.py": "7436fd341b8a137f2dadd221eb420883c65fedb44973ab450f3dacbdc5bd3ce5",
+        "our_method/rgbnav/perception.py": "30ed2618767928a8617573664e8ec32890ceb02d9edf385fe21a7b3216173649"
+      }
+    }
+  ],
+  "shared_model_dependencies_kept_at_original_locations": true,
+  "weight_payloads_not_copied_or_changed": true,
+  "weight_payloads_not_rehashed_this_finalization": true,
+  "new_model_calls": 0
+}

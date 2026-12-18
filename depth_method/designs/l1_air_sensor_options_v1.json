@@ -1,0 +1,84 @@
+{
+  "design_revision": "l1-air-sensor-options-v1",
+  "date": "2026-10-29",
+  "status": "design_only_no_hardware_or_navigation_acceptance",
+  "robot": {
+    "manufacturer": "VLAI Robotics",
+    "model": "L1 Air",
+    "mobile_base_confirmed_by_user": true,
+    "edition_as_reported_by_user": "developer_basic",
+    "factory_camera_model": null,
+    "factory_camera_included": null,
+    "dedicated_mid360_mount_confirmed": false,
+    "mount_hole_pattern_mm": null
+  },
+  "options": [
+    {"id": "mid360_only", "lidar": "Livox MID-360", "camera": null, "rgb_semantic_target_task_supported_without_extra_vision": false},
+    {"id": "femto_only", "lidar": null, "camera": "Orbbec Femto Bolt", "role": "independent_rgbd_research_route"},
+    {"id": "mid360_plus_femto", "lidar": "Livox MID-360", "camera": "Orbbec Femto Bolt", "role": "recommended_engineering_candidate_not_tested"}
+  ],
+  "recommendation": {
+    "candidate": "mid360_plus_femto",
+    "basis": "surround_geometry_and_pose_complement_front_dense_depth_and_rgb_station_semantics",
+    "both_required_for_every_task": false,
+    "both_mounted_only_at_base_recommended": false,
+    "reuse_suitable_existing_camera_before_duplicate_purchase": true
+  },
+  "mid360_specification": {
+    "horizontal_fov_deg": 360,
+    "vertical_fov_deg": [-7, 52],
+    "nominal_near_blind_zone_m": 0.1,
+    "range_0p1_to_0p2_m_precision_guaranteed": false,
+    "near_thin_or_low_reflectivity_detection_guaranteed": false,
+    "point_rate_first_return_per_s": 200000,
+    "typical_frame_rate_hz": 10,
+    "interface": "100BASE-TX_Ethernet",
+    "supply_voltage_dc_v": [9, 27],
+    "average_power_w": 6.5,
+    "dimensions_mm": [65, 65, 60],
+    "mass_g": 265
+  },
+  "placement_candidates_not_calibrated": {
+    "mid360": {
+      "attachment": "non_lifting_base_external_rigid_bracket",
+      "optical_center_height_m": [0.25, 0.35],
+      "orientation_for_geometry_analysis": "upright_level",
+      "body_occlusion_measured": false,
+      "final_mount_transform": null
+    },
+    "femto_bolt": {
+      "attachment": "upper_front_clear_of_retained_arms",
+      "reference_design": "femto_bolt_fixed_v1.json",
+      "nominal_optical_center_height_m": 0.98,
+      "nominal_depth_axis_pitch_down_deg": 20,
+      "final_bracket_angle_deg": null,
+      "camera_on_lift_requires_dynamic_extrinsics_or_locked_lift": true
+    }
+  },
+  "development_routes": {
+    "rgbd_only": {"current_revision": "rgbd-v1", "lidar_allowed": false, "unchanged": true},
+    "future_fusion_candidate": {
+      "release_created": false,
+      "implemented": false,
+      "mid360_internal_imu_if_lidar_inertial_odometry_selected": "new_explicit_input_condition_not_enabled",
+      "architecture_stages": 3,
+      "map": "3d_height_and_visibility_projected_to_2d",
+      "planning_state": "SE2"
+    }
+  },
+  "evidence_limits": {
+    "connected_to_user_robot": false,
+    "new_native_simulation_runs": 0,
+    "new_hardware_runs": 0,
+    "performance_comparison_measured": false,
+    "current_radar_release": "v8final_C1_plus_RGB_not_MID360",
+    "current_depth_release": "rgbd-v1_engineering_prototype_not_navigation_accepted"
+  },
+  "sources": {
+    "l1_product": "https://www.vlai.cn/l1.html",
+    "l1_camera_software_support": "https://github.com/VLAIRobotics/l1_air_release/blob/l1_air/publish/modules/src/multi_realsense/README.md",
+    "l1_mechanical_reference": "https://github.com/VLAIRobotics/mechanical-files",
+    "mid360_specification": "https://www.livoxtech.com/mid-360/specs",
+    "femto_bolt_specification": "https://doc.orbbec.com/documentation/Orbbec%20Femto%20Bolt%20Documentation/Femto%20Bolt%20Hardware%20Specifications"
+  }
+}

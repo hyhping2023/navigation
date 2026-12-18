@@ -1,0 +1,5 @@
+{
+  "source": "outputs/c1_native_probe_20261021",
+  "role": "Historical sensor investigation receipt, not runtime scan input or a certified hardware calibration",
+  "actual_runtime_profile": "config/c1_self_occlusion.json"
+}

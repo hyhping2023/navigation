@@ -1,0 +1,11 @@
+{
+  "source_evaluation": "/data2/share/huangyehua/navigation/our_method/outputs/startup_escape_20261028_v11",
+  "case_id": "task_000112_a00",
+  "map_time_s": 13.3,
+  "source_raw_npz": "/data2/share/huangyehua/navigation/our_method/outputs/startup_escape_20261028_v11/workers/worker_00/policy_outputs/episode_001_sink/frame_000133.npz",
+  "source_raw_npz_sha256": "8ac4b1260373710d649fcd2a29eae61e058a248881f3e907e780962d80812ba0",
+  "source_manifest_sha256": "5ac00d4396d65084395a8a88cb9bba9367ec849a69843f82e64d2ebc5c9904da",
+  "fixture_sha256": "697ab7c0c9851d728dbf2a1016bbf4624e82bfa62c5e49425e41f761c9c093e2",
+  "purpose": "Current C1 circle certificate allowed early stop 9.5cm before fine route goal; later panorama blocked at 5.03rad. Keep the selected goal when using a fine connection.",
+  "no_world_pose_or_reference_for_control": true
+}

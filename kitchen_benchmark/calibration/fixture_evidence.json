@@ -1,0 +1,377 @@
+{
+  "control": "calibration_fixtures_v3",
+  "raw_sha256": "74cc248419c0c9140d43ede03a181d8cc49cf9d63e321f9503314ac09987ec0f",
+  "hz": 60,
+  "ticks": 181,
+  "controls": {
+    "CalGap": {
+      "terminal": {
+        "xyz": [
+          2.800000058046288,
+          3.0000000061523786,
+          0.5120000243186951
+        ],
+        "world_quat_xyzw": [
+          0.0,
+          0.0,
+          -0.05007678270339966,
+          0.9987453818321228
+        ],
+        "speed_m_s": 0.0
+      },
+      "pairs": {
+        "/World/KitchenFrame/CalGapPedestal": {
+          "loaded_near_manifold_ticks": 0,
+          "tick_range": [
+            0,
+            180
+          ],
+          "ticks": 181,
+          "loaded_close_ticks": 0,
+          "peak_impulse_Ns": 0.0,
+          "separation_m": [
+            0.0020000245422124863,
+            0.0020000245422124863
+          ],
+          "loaded_points_bounds_xyz": null,
+          "max_loaded_normal_z": null
+        }
+      }
+    },
+    "CalLoaded": {
+      "terminal": {
+        "xyz": [
+          2.9600006527008205,
+          3.0000003276290284,
+          0.5099995732307434
+        ],
+        "world_quat_xyzw": [
+          -1.1817927770607639e-05,
+          3.5323180782143027e-05,
+          -0.05007678270339966,
+          0.9987453818321228
+        ],
+        "speed_m_s": 0.0
+      },
+      "pairs": {
+        "/World/KitchenFrame/CalLoadedPedestal": {
+          "loaded_near_manifold_ticks": 181,
+          "tick_range": [
+            0,
+            180
+          ],
+          "ticks": 181,
+          "loaded_close_ticks": 181,
+          "peak_impulse_Ns": 0.0048288158141076565,
+          "separation_m": [
+            -1.3923272490501404e-06,
+            5.392357707023621e-07
+          ],
+          "loaded_points_bounds_xyz": [
+            [
+              2.949999640844996,
+              2.990000014886269,
+              0.5
+            ],
+            [
+              2.969999568305076,
+              3.010000040248099,
+              0.5
+            ]
+          ],
+          "max_loaded_normal_z": 1.0
+        }
+      }
+    },
+    "CalPanel": {
+      "terminal": {
+        "xyz": [
+          1.6499167588871095,
+          0.9369822682416329,
+          1.3410091400146484
+        ],
+        "world_quat_xyzw": [
+          0.014112243428826332,
+          -0.008060264401137829,
+          -0.06439343094825745,
+          0.9977922439575195
+        ],
+        "speed_m_s": 0.0
+      },
+      "pairs": {
+        "/World/KitchenFrame/KitchenCorner/Workstations/MiniFridge/Asset/door/Colliders/Collider_22": {
+          "loaded_near_manifold_ticks": 0,
+          "tick_range": [
+            0,
+            180
+          ],
+          "ticks": 181,
+          "loaded_close_ticks": 0,
+          "peak_impulse_Ns": 0.0,
+          "separation_m": [
+            0.0013577751815319061,
+            0.0014438899233937263
+          ],
+          "loaded_points_bounds_xyz": null,
+          "max_loaded_normal_z": null
+        },
+        "/World/KitchenFrame/KitchenCorner/Workstations/MiniFridge/Asset/door/Colliders/Collider_27": {
+          "loaded_near_manifold_ticks": 181,
+          "tick_range": [
+            0,
+            180
+          ],
+          "ticks": 181,
+          "loaded_close_ticks": 181,
+          "peak_impulse_Ns": 0.0001635007218003742,
+          "separation_m": [
+            -7.98795372247696e-06,
+            -6.974674761295319e-06
+          ],
+          "loaded_points_bounds_xyz": [
+            [
+              1.649921859115774,
+              0.9369607099975443,
+              1.3340089321136475
+            ],
+            [
+              1.6499983645521814,
+              0.9369772697100368,
+              1.3340097665786743
+            ]
+          ],
+          "max_loaded_normal_z": 1.0000004768371582
+        },
+        "/World/KitchenFrame/KitchenCorner/Workstations/MiniFridge/Asset/door/Colliders/Collider_39": {
+          "loaded_near_manifold_ticks": 0,
+          "tick_range": [
+            0,
+            180
+          ],
+          "ticks": 181,
+          "loaded_close_ticks": 0,
+          "peak_impulse_Ns": 0.0,
+          "separation_m": [
+            0.0023949136957526207,
+            0.0024931849911808968
+          ],
+          "loaded_points_bounds_xyz": null,
+          "max_loaded_normal_z": null
+        },
+        "/World/KitchenFrame/KitchenCorner/Workstations/MiniFridge/Asset/door/Colliders/Collider_43": {
+          "loaded_near_manifold_ticks": 0,
+          "tick_range": [
+            0,
+            180
+          ],
+          "ticks": 181,
+          "loaded_close_ticks": 0,
+          "peak_impulse_Ns": 0.0,
+          "separation_m": [
+            0.00524533074349165,
+            0.005376996472477913
+          ],
+          "loaded_points_bounds_xyz": null,
+          "max_loaded_normal_z": null
+        },
+        "/World/KitchenFrame/KitchenCorner/Workstations/MiniFridge/Asset/door/Colliders/Collider_53": {
+          "loaded_near_manifold_ticks": 0,
+          "tick_range": [
+            0,
+            180
+          ],
+          "ticks": 181,
+          "loaded_close_ticks": 0,
+          "peak_impulse_Ns": 0.0,
+          "separation_m": [
+            0.006775510497391224,
+            0.00682765431702137
+          ],
+          "loaded_points_bounds_xyz": null,
+          "max_loaded_normal_z": null
+        }
+      }
+    },
+    "CalHandle": {
+      "terminal": {
+        "xyz": [
+          1.8153048079442642,
+          1.0085374937425988,
+          1.1201448440551758
+        ],
+        "world_quat_xyzw": [
+          0.010258633643388748,
+          0.0014611289370805025,
+          -0.2127692699432373,
+          0.9770476222038269
+        ],
+        "speed_m_s": 0.0
+      },
+      "pairs": {
+        "/World/KitchenFrame/KitchenCorner/Workstations/MiniFridge/Asset/door/Colliders/Collider_91": {
+          "loaded_near_manifold_ticks": 161,
+          "tick_range": [
+            0,
+            180
+          ],
+          "ticks": 181,
+          "loaded_close_ticks": 161,
+          "peak_impulse_Ns": 0.0004500721146539239,
+          "separation_m": [
+            -1.5972182154655457e-06,
+            0.008656713180243969
+          ],
+          "loaded_points_bounds_xyz": [
+            [
+              1.8134358764786118,
+              1.001390072278905,
+              1.1200416088104248
+            ],
+            [
+              1.814891586362807,
+              1.0015304273598444,
+              1.1201362609863281
+            ]
+          ],
+          "max_loaded_normal_z": 0.0003145512891933322
+        }
+      }
+    },
+    "Cup_A2": {
+      "terminal": {
+        "xyz": [
+          0.8701144313087444,
+          3.55066113205722,
+          0.5788504481315613
+        ],
+        "world_quat_xyzw": [
+          -0.00015389696636702865,
+          0.0030362482648342848,
+          -0.0457242950797081,
+          0.9989495277404785
+        ],
+        "speed_m_s": 0.0
+      },
+      "pairs": {
+        "/World/KitchenFrame/KitchenCorner/Workstations/Sink/Asset/Sink054_Funnel001": {
+          "loaded_near_manifold_ticks": 181,
+          "tick_range": [
+            0,
+            180
+          ],
+          "ticks": 181,
+          "loaded_close_ticks": 4,
+          "peak_impulse_Ns": 0.025469574312122475,
+          "separation_m": [
+            -7.82819333835505e-05,
+            0.006419044919312
+          ],
+          "loaded_points_bounds_xyz": [
+            [
+              0.8534651652972344,
+              3.5128102544740503,
+              0.5287837982177734
+            ],
+            [
+              0.8791912312798518,
+              3.5832935539816027,
+              0.5287840962409973
+            ]
+          ],
+          "max_loaded_normal_z": 0.9998922944068909
+        }
+      }
+    },
+    "Cup_A1": {
+      "terminal": {
+        "xyz": [
+          0.9200035570321317,
+          3.340000352565036,
+          0.05000024288892746
+        ],
+        "world_quat_xyzw": [
+          2.957125389002613e-06,
+          2.63729771177168e-06,
+          -0.050082605332136154,
+          0.9987450838088989
+        ],
+        "speed_m_s": 0.0
+      },
+      "pairs": {
+        "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Floor___solid_gray_blue/Floor___flat_solid_gray_blue_geometry_002": {
+          "loaded_near_manifold_ticks": 172,
+          "tick_range": [
+            9,
+            180
+          ],
+          "ticks": 172,
+          "loaded_close_ticks": 172,
+          "peak_impulse_Ns": 0.26809659600257874,
+          "separation_m": [
+            -0.030387014150619507,
+            4.5448564378602896e-07
+          ],
+          "loaded_points_bounds_xyz": [
+            [
+              0.8825001473118935,
+              3.3032865414663686,
+              0.0
+            ],
+            [
+              0.9574994876401972,
+              3.3775006347602523,
+              8.195638656616211e-08
+            ]
+          ],
+          "max_loaded_normal_z": 1.0
+        }
+      }
+    },
+    "CalRim": {
+      "terminal": {
+        "xyz": [
+          0.7429424811343165,
+          3.28503476041286,
+          0.03732108324766159
+        ],
+        "world_quat_xyzw": [
+          -0.2689586579799652,
+          0.6539133787155151,
+          0.06673833727836609,
+          0.7039918303489685
+        ],
+        "speed_m_s": 0.0
+      },
+      "pairs": {
+        "/World/ClassroomAxis/Classroom/Classroom_scan_aligned/Floor___solid_gray_blue/Floor___flat_solid_gray_blue_geometry_002": {
+          "loaded_near_manifold_ticks": 168,
+          "tick_range": [
+            12,
+            180
+          ],
+          "ticks": 169,
+          "loaded_close_ticks": 168,
+          "peak_impulse_Ns": 0.5962771177291883,
+          "separation_m": [
+            -0.00048828125,
+            0.010604262351989746
+          ],
+          "loaded_points_bounds_xyz": [
+            [
+              0.6812516601939927,
+              3.248215811047768,
+              -3.129243850708008e-07
+            ],
+            [
+              0.790751702701989,
+              3.3279234321801114,
+              2.8312206268310547e-07
+            ]
+          ],
+          "max_loaded_normal_z": 1.0
+        }
+      }
+    }
+  },
+  "classification_check": "loaded_close_ticks: same point has impulse >1e-8 N s and separation <=0.5 mm; loaded_near_manifold_ticks: both tests hold for one shape pair and tick (points may differ). Includes retained sleeping contacts."
+}

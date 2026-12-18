@@ -1,0 +1,21 @@
+{
+  "id": "classroom_initial_evidence_probe_v1",
+  "scope": "static-scene evidence availability ablation; no general motor authorization",
+  "anchor_id": "capture_120",
+  "source_kind": "privileged_fixed_setup_prior",
+  "fixed_center_local_xy_m": [0.0, 0.0],
+  "radius_m": 0.5,
+  "z_range_m": [0.02, 1.15],
+  "source_position_budget_m": 0.005,
+  "lifetime_s": 15.0,
+  "cropped_front_x_m": 0.34,
+  "crop_purpose": "Deliberately withhold a subset of initially verified space to require real depth handoff; not a measured rear camera.",
+  "static_scene_required": true,
+  "prior_is_written_to_depth_map": false,
+  "trajectory_alone_generates_free_evidence": false,
+  "query_position_budget_m": 0.01,
+  "query_yaw_budget_rad": 0.01,
+  "partition_minimum_xy_m": 0.005,
+  "partition_maximum_depth": 16,
+  "partition_maximum_nodes": 1023
+}

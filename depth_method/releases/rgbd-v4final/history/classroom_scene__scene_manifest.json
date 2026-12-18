@@ -1,0 +1,28 @@
+{
+  "scene_version": "scanned-kitchen-v1",
+  "scene_usd": "maps/scanned_kitchen_v1/navigation.usda",
+  "environment_usd": "maps/scanned_kitchen_v1/environment_isaac_sim.usda",
+  "layout_config": "tasks/scanned_kitchen_blackboard_v2/cases20.json",
+  "selection": "current_evaluation.json",
+  "source_design": "designs/scanned_kitchen_corner_20261108_v4",
+  "room_size_m": [
+    9.842000007629395,
+    6.685999870300293
+  ],
+  "objects": [
+    "TableA",
+    "TableB",
+    "MiniFridge",
+    "CuttingBoard",
+    "Sink",
+    "SinkFrame"
+  ],
+  "navigation_runs": 65,
+  "semantic_model_calls": 16144,
+  "old_scene_manifest": "history/retired_maps_20261108/scene_manifest.json",
+  "status": "blackboard_v2_v3_development_evaluated",
+  "latest_report": "evaluations/kitchen20_v4_operable_20261113_v16_stability/index.html",
+  "task_revision": "scanned-kitchen20-v2",
+  "geometry_preflight": "tasks/scanned_kitchen_blackboard_v2/geometry_preflight.json",
+  "previous_condition_navigation_runs": 14
+}

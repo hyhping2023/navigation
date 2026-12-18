@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-10-29T09:31:14.648763+00:00",
+  "scene_id": "three-room-kitchen-bathroom-restroom-v1",
+  "status": "built_and_native_static_checks_passed",
+  "scene": "scenes/three_room_v1.usda",
+  "layout": "config/layout_v1.json",
+  "preview": "index.html",
+  "final_inspection": "outputs/scene_review_20261029_v3/inspection.json",
+  "size_xy_m": [
+    12,
+    8
+  ],
+  "room_labels": [
+    "kitchen",
+    "bathroom_shower",
+    "restroom_wc"
+  ],
+  "corridor_width_m": 2,
+  "door_clear_width_m": 1.2,
+  "isolation": "Independent directory and entry; shared kitchen dependencies read-only; existing scenes and navigation defaults unchanged",
+  "robot_spawned": false,
+  "lidar_spawned": false,
+  "cameras": "ordinary USD preview cameras, not calibrated RGB-D sensor streams",
+  "static_route_pose_samples": 1177,
+  "spawn_rotation_headings": 36,
+  "native_captures_final": 9,
+  "new_model_calls": 0,
+  "new_navigation_episodes": 0,
+  "navigation_success_rate": null,
+  "prior_outputs": [
+    {
+      "path": "outputs/scene_review_20261029_v1",
+      "status": "failed_before_simulator_launch"
+    },
+    {
+      "path": "outputs/scene_review_20261029_v2",
+      "status": "completed_native_inspection_lower_resolution"
+    },
+    {
+      "path": "outputs/scene_review_20261029_v3",
+      "status": "completed_native_inspection_final_1440x900"
+    }
+  ],
+  "setup_metadata_policy": "Authored coordinates and inspection routes are setup-only, not policy input",
+  "delivery_validation": "logs/delivery_validation.json"
+}

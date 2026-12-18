@@ -1,0 +1,1 @@
+v38 controlled fridge experiment. The nearest safe lateral staging point is considered only after the original stage-two centered candidates fail on the current map. The selected plan carries the limited stage-three offset permission. The existing practical scoring and protected v38 candidate remain unchanged.

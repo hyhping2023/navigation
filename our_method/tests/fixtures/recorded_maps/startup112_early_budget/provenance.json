@@ -1,0 +1,9 @@
+{
+  "case_id": "task_000112_a00",
+  "time_s": 6.5,
+  "source_raw_npz": "/data2/share/huangyehua/navigation/our_method/outputs/startup_escape_20261028_v12/workers/worker_00/policy_outputs/episode_001_sink/frame_000065.npz",
+  "source_raw_sha256": "4ee76259424c0311d3dcf219ee04bbdf84ed74348b2bf4390d37fc4077c49837",
+  "source_manifest_sha256": "ed23d385aa24fbddc1fccea734e3e47be594fbc6899b702d062df35f1cc5c8fa",
+  "fixture_sha256": "6829407eb078cb631ab2d12c1b4a1d51893af560e7805ce93d99d8be79e9f5bf",
+  "scope": "Original C1 map: fixed 18s combined planning cutoff missed a fine connection; no world pose or reference used"
+}

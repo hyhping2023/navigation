@@ -1,0 +1,49 @@
+"""Publish development evidence only after all three fixed trials and audits pass."""
+from pathlib import Path
+import json,hashlib,html,datetime,sys,shutil
+H=Path(__file__).resolve().parent;R=H.parents[2];B=H.with_name('depth_v2_door_stability_20261106_v3')
+sys.path.insert(0,str(R/'depth_method/scripts'));from run_nav3d_development import protected_assets
+read=lambda p:json.loads(p.read_text());write=lambda p,d:p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
+def sha(p):
+ d=hashlib.sha256()
+ with p.open('rb') as f:
+  for chunk in iter(lambda:f.read(1<<20),b''):d.update(chunk)
+ return d.hexdigest()
+s=read(H/'native_series_complete.json');m=read(H/'stability_metrics.json');t=m['totals'];assert s['stable_by_predeclared_single_case_criterion'] and t['strict']==3 and t['contacts']==0
+for p in ['all_trial_audits_complete.json','browser_validation.json','manual_review.json','executed_entry_audit.json','extent_projection_audit.json','arrival_region_audit.json']:assert read(H/p)['passed']
+frozen=read(H/'run_01/frozen_source_sha256.json');assert all(sha(R/p)==v for p,v in frozen.items())
+for i in [1,2,3]:
+ run=H/f'run_{i:02d}';assert read(run/'frozen_source_sha256.json')==frozen
+ assert read(run/'validation_final.json')['passed'] and read(run/'validation_final.json')['current_source_matches_frozen']
+ assert read(run/'completion_receipt.json')['all_safety_replays_passed']
+ assert all(x['confirmed_quiescent'] for x in read(run/'native/owned_process_cleanup.json'))
+for previous in ['depth_v2_precision_entry_20261106_v15','depth_v2_entry_checkpoint_20261106_v16','depth_v2_extent_frame_20261106_v17']:
+ folder=H.with_name(previous)
+ for name in ['all_executed_baseline_audits_complete.json','browser_validation.json','manual_review.json']:assert read(folder/name)['passed']
+ assert (folder/'final_artifact_inventory.json').exists()
+old=read(B/'previous_evidence_sha256.json');assert all(sha(R/p)==v for p,v in old.items())
+earlier=read(H.with_name('depth_v2_sink_precision_20261106_v14')/'previous_evidence_sha256.json')
+assert all(sha(R/p)==v for p,v in earlier.items())
+base=R/'depth_method/outputs/depth_v2_recovery_20261105_v1';defaults=read(base/'default_registration_before_sha256.json');assert all(sha(R/p)==v for p,v in defaults.items())
+oldbatch=read(base/'old_evidence_preservation.json');assert oldbatch['passed']
+assert all(sha(R/'depth_method/outputs/depth_v2_staged_batch_20261105_v1'/x['path'])==x['sha256'] for x in oldbatch['checked'])
+protected=protected_assets();assert protected['passed'],protected
+gate=read(H/'run_01/engineering_gate.json')
+assert read(B/'baseline_series_closed.json')['executed']==2 and read(B/'all_executed_baseline_audits_complete.json')['passed']
+rows=''.join('<tr>'+''.join('<td>'+html.escape(str(v))+'</td>' for v in [x['trial'],f"{x['identity_s']:.1f}",f"{x['handover_s']:.1f}",f"{x['refinement_s']:.1f}",f"{x['sim_seconds']:.1f}",f"{x['wall_seconds']/60:.1f}",f"{x['gap_cm']:.2f}",f"{x['lateral_cm']:.2f}",f"{x['yaw_deg']:.2f}",'通过',x['contacts']])+'</tr>' for x in m['trials'])
+page=f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>门口09 v18稳定性报告</title><style>body{{font:16px/1.8 system-ui;max-width:1150px;margin:30px auto;padding:0 20px;color:#173748}}section{{padding:22px;background:#eef4f8;border-radius:12px;margin:20px 0}}.scroll{{overflow:auto}}table{{width:100%;border-collapse:collapse}}td,th{{padding:10px;border-bottom:1px solid #ccdce7;white-space:nowrap}}p{{overflow-wrap:anywhere}}</style><body><h1>门口09：外侧转正后接近，v18保留</h1><p>同一个旧起点，三次预先编号、固定源码的新会话：严格3/3、实用3/3、接触0。按用户要求，停止针对这个基准继续调参。</p><section><div class="scroll"><table><thead><tr><th>试验</th><th>身份确认仿真秒</th><th>交接仿真秒</th><th>精调仿真秒</th><th>到位仿真秒</th><th>墙钟分钟</th><th>前缘厘米</th><th>横向厘米</th><th>偏角度</th><th>原严格</th><th>接触</th></tr></thead><tbody>{rows}</tbody></table></div><p>到位和身份确认时间均为仿真秒，墙钟时间来自各原始结果；同步推理及历史地图重建仍会暂停物理，不能据此宣称实机快速或实时。三次是同一已查看开发起点的重复，不是三个不同case，不是留出集或全36例成功率。每个编号只启动一次，无自动重试；原120秒整例及45秒精调保持。</p><p><a href="Staged_Approach_Report.html">本轮完整视频 / SAM / 区间点云 / 实际单图 / 时间线</a> · <a href="../depth_v2_door_stability_20261106_v3/Staged_Approach_Report.html">未改v14的一过一败基线</a> · <a href="../depth_v2_sink_precision_20261106_v14/Repair_Report.html">更早v14原报告</a> · <a href="../depth_v2_precision_entry_20261106_v15/Staged_Approach_Report.html">v15一过一败原报告</a> · <a href="../depth_v2_entry_checkpoint_20261106_v16/Staged_Approach_Report.html">v16原88.1秒失败报告</a> · <a href="../depth_v2_extent_frame_20261106_v17/Staged_Approach_Report.html">v17原74.4秒失败报告</a></p></section><section><h2>实际修复</h2><p>旧v14新基线第1次84.2秒失败，第2次83.0秒严格通过，接触0；确认不稳定后停止第3次，原计划3次/实际2次/未启动1次。队列暂停发生在第二次已开始后，不伪称预登记早停。原失败完整保留，不与本轮成功混合计分。</p><p>失败时目标已找到；斜向接近让宽矩形底座过早贴近台面，仍需约28度转向，当前地图因此否决。v18保留v15的原合格测量目标外侧8厘米的中间位姿对中，停稳转正，再沿法线前进。每帧核查剩余完整几何连接，每条实际指令仍需原生租约与全部提前制动。处于原横向容差内时不再引入新的斜向舵角。另在线补齐外沿匹配的原有限语义交集、法向、中心侧谓词。</p><p>v15的两次新基线严格1/2、接触0：73.3秒通过，89.1秒原精调期限超时，第3次按预先规则未启动。v18保留v16的已启动对中段连续交接：依据仍有效的原参考、原0.6秒内真实合格外沿和当前地图/租约继续，不因SAM暂时失去确认而反向打断；到中间点及最终到达仍需新语义确认。身份/几何来源时间与原截止不续期。</p><p>v16第1次88.1秒原精调期限超时、零接触，后两次未启动；来源629不变时，当前外沿法向变化被错误用于重新投影旧盆体点，额外引入约1.70厘米、累计判为2.87厘米并反复换目标。原始深度独立重建确认，用原观测法向为1.17厘米。v17修正这个坐标问题，点与原法向一起随SLAM变换；真实中心变化仍按原2.5厘米门拒绝，来源年龄/位姿预算不续期。</p><p>v17第1次74.4秒无认证进展、零接触，后两次未启动。精确名义目标可通过静态检查，末段采样/停车包络却碰到保留的80厘米高障碍。原控制本就允许在前后25毫米窗口内停车；同一旧图在向外12.5毫米处的完整连接、首动作和停止租约均通过。v18规划到原窗口内部并追加停车认证；原目标、实际控制的到达判据、评分、4厘米余量及全部障碍保留。</p><p>本轮达到了单例三次严格完成条件，耗时仍有波动：第三次阶段二外沿重测引起补位与转向交替，比第二次更慢。历史地图重建及同步推理依然占用较多墙钟时间，见表中实测；不宣称速度稳定或受控提速，按用户要求停止本基准调参。</p><p>地图、深度像素、4厘米余量、固定起点条件、来源时间/预算、原速度与评分、无倒车保持。未增加自由地图或放宽到达条件；完整高度射线图仍不等于整列体积全空证明。</p></section><section><h2>核验与范围</h2><p>完整工程{gate['passed']}/{gate['total']}，相关121项通过；冻结{len(frozen)}份运行及{len(read(H/'run_01/engineering_test_source_sha256.json'))}份测试来源。三次共享相同源码工程证据，不报为三次工程执行。{t['frames']}帧/{t['semantic_calls']}次真实SAM、{t['nonzero_commands']}条非零指令与全部提前制动、每次原始深度关联来源及原有限语义谓词独立核验通过。</p><p>原两次1393/1395准备失败与已记录时序失败保持，本次同步范围门通过不代表修复独立实时进程；阈值未改，实时未通过结论保留。当前是同步仿真单例开发稳定性观察，不是实机、实时或通用导航验收。r49、rgbd-v1、v8final及旧评分保持。</p></section></body></html>'''
+(H/'Stability_Summary.html').write_text(page)
+record=dict(policy_revision='rgbd-v2-staged-recovery-dev-v18',status='single_known_case_three_strict_passes_stop_tuning',case='door_cold_start_09',totals=t,trials=m['trials'],baseline=read(B/'baseline_series_closed.json'),v15_baseline=read(H.with_name('depth_v2_precision_entry_20261106_v15')/'baseline_series_closed.json'),v16_baseline=read(H.with_name('depth_v2_entry_checkpoint_20261106_v16')/'baseline_series_closed.json'),v17_baseline=read(H.with_name('depth_v2_extent_frame_20261106_v17')/'baseline_series_closed.json'),report=str((H/'Stability_Summary.html').relative_to(R)),full_report=str((H/'Staged_Approach_Report.html').relative_to(R)),report_sha256=sha(H/'Stability_Summary.html'),full_report_sha256=sha(H/'Staged_Approach_Report.html'),runtime_source_files=len(frozen),test_source_files=len(read(H/'run_01/engineering_test_source_sha256.json')),engineering_gate=gate,shared_engineering_evidence=True,original_scores_preserved=True,source_and_all_brakes_verified=True,finite_semantic_predicates_implemented=True,native_attempts=3,native_automatic_retries=0,distinct_cases=1,heldout=False,hardware=False,full36=False,real_time_accepted=False,default_releases_changed=False,completed_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+registry=R/'depth_method/depth_v2_arrival_region_development_selection.json';assert not registry.exists();write(registry,record);write(H/'delivery_receipt.json',record)
+write(H/'earlier_evidence_sha256.json',earlier)
+write(H/'preservation_final.json',dict(passed=True,old_authoritative_files=len(old),earlier_authoritative_files=len(earlier),default_registrations=len(defaults),old_batch_files=len(oldbatch['checked']),protected_assets=protected))
+line=f"- 2026-11-06独立 `rgbd-v2-staged-recovery-dev-v18`，同一旧门口09固定源码三次严格/实用3/3、接触0，按用户要求停止本基准调参。旧v14与v15各一过一败/均零接触，各原计划3次实际2次/未启动1次；v15第二次89.1秒原精调超时；v16单次88.1秒与v17单次74.4秒失败/零接触，各后两次未启动，失败保持，不混计。v18规划只证明到原到达窗口内部并要求停车租约，原目标/控制到达条件/评分不变；保留v17每份盆体旧点按原观测法向计算切向中心并共同随SLAM修正，消除同一629来源额外约1.70厘米的错误投影，保持原2.5厘米门；保留外侧8厘米先对中转正再法线接近；新增有近期真实合格外沿的已启动对中段连续交接，不续期身份或预算，中间点与最终仍需新语义确认；每帧完整几何后缀、当前实际租约/全部提前制动保持；在线补齐原有限语义交集、法向与中心侧谓词。{gate['passed']}/{gate['total']}工程、121相关、{len(frozen)}运行/{len(read(H/'run_01/engineering_test_source_sha256.json'))}测试来源；{t['frames']}帧/{t['semantic_calls']}SAM/{t['nonzero_commands']}非零及全部提前制动/原始深度来源核验与三段全片嵌入，浏览器播放/跳转与人工抽帧审查通过。原速度/评分、45秒精调/120秒整例、4厘米余量、无倒车和固定起点保持。旧1393/1395准备失败与时序阈值/实时未通过结论保持；本次同步范围门通过不等于实时修复。只有同已知起点3次，非3个不同case/留出集/全36例/实机验收；默认r49/rgbd-v1/v8final、12份原核心/17份更早核心/44旧批次/7默认与126/20/18保护资产保持。"
+for name,prefix in [('AGENTS.md',''),('README.md',''),('depth_method/README.md','../')]:
+ p=R/name;text=p.read_text();marker='<!-- depth-arrival-region-20261106:begin -->';assert marker not in text
+ block=marker+'\n'+line+f" [报告]({prefix}{record['report']})；[独立登记]({prefix}{registry.relative_to(R)})。\n<!-- depth-arrival-region-20261106:end -->\n"
+ at=text.index('\n')+1;assert p.read_text()==text;p.write_text(text[:at]+'\n'+block+text[at:])
+sources=[R/'depth_method/scripts/audit_depth_v2_full_height.py',R/'depth_method/scripts/validate_nav3d_experiment.py',registry,R/'AGENTS.md',R/'README.md',R/'depth_method/README.md',R/'depth_method/docs/DEPTH_V2_PRECISION_ENTRY.md',R/'depth_method/docs/DEPTH_V2_ENTRY_CHECKPOINT.md',R/'depth_method/docs/DEPTH_V2_EXTENT_FRAME.md',R/'depth_method/docs/DEPTH_V2_ARRIVAL_REGION.md']+list(H.glob('*.py'))+list(H.glob('*.cjs'))+list(H.glob('review_trial_*/*.py'))
+for p in sources:
+ dest=H/'review_source_snapshot'/p.relative_to(R);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,dest)
+write(H/'review_source_sha256.json',{str(p.relative_to(R)):sha(p) for p in sources})
+print(json.dumps(dict(passed=True,stop_tuning=True,totals=t)))

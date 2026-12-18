@@ -1,0 +1,10 @@
+{
+  "base_profile": "femto_depth_v2_staged_recovery_v18.json",
+  "candidate_profile": "femto_depth_v2_yaw_recovery_v1.json",
+  "changes": {
+    "revision": "rgbd-v2-yaw-recovery-dev-v1",
+    "slam.stationary_depth_origin_enabled": true
+  },
+  "other_settings_identical": true,
+  "original_match_residual_motion_reference_age_and_scoring_thresholds_changed": false
+}

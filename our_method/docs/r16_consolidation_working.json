@@ -1,0 +1,80 @@
+{
+  "retained_tests": [
+    "test_angular_coverage.py",
+    "test_arrival_source_ledger_replay.py",
+    "test_axis_arrival_audit.py",
+    "test_axis_arrival_visual_replay.py",
+    "test_background_perception.py",
+    "test_bearing_clearance_navigation.py",
+    "test_clearance_recovery.py",
+    "test_current_edge_handoff.py",
+    "test_current_edge_parking.py",
+    "test_curvature.py",
+    "test_edge_alignment.py",
+    "test_edge_angular_parking.py",
+    "test_edge_route_priority.py",
+    "test_endpoint_braking.py",
+    "test_exact_observation_pockets.py",
+    "test_final_v76.py",
+    "test_frontal_confirmation.py",
+    "test_laser_bearings.py",
+    "test_laser_front.py",
+    "test_laser_only_pipeline.py",
+    "test_laser_search_refinement.py",
+    "test_moge_depth.py",
+    "test_practical_motion.py",
+    "test_ray_refinement.py",
+    "test_ray_replay.py",
+    "test_recovery_progress_budget.py",
+    "test_rendering_evaluation.py",
+    "test_source_observation_ledger.py",
+    "test_station_confirmation.py",
+    "test_supported_docking.py",
+    "test_target_background_guard.py",
+    "test_target_only_depth.py",
+    "test_target_turn.py",
+    "test_three_stage_startup.py",
+    "test_tracking_extent.py",
+    "test_tracking_extent_audit.py",
+    "test_v6_dashboard.py",
+    "test_v7_lidar.py",
+    "test_visual_tracking.py"
+  ],
+  "helper_sources": {
+    "diagnostic_folders.py": "experimental/v75r9/diagnostic_folders.py",
+    "finalize.py": "experimental/v75r9/finalize_with_restart_mapping.py",
+    "analyze_startup.py": "experimental/v76/analyze_startup_survey.py",
+    "analyze_practical.py": "experimental/v76/analyze_practical.py",
+    "audit_laser_runtime.py": "experimental/v76/audit_laser_runtime.py",
+    "finish_report.py": "experimental/v76/finish_three_stage_ten_report.py"
+  },
+  "runtime_modified": false,
+  "obsolete_test_files": [
+    "test_adaptive_entry.py",
+    "test_cached_target_parking.py",
+    "test_late_station.py",
+    "test_paired_approach_prototype.py",
+    "test_progress_command_horizon.py"
+  ],
+  "obsolete_test_reason": "Historical alternative navigators and pre-edge parking behavior; final R16 lease, target-depth, current-pose capture and edge-alignment tests retained.",
+  "obsolete_test_functions": {
+    "test_practical_motion.py": [
+      "test_close_laser_observation_can_correct_a_biased_surface_without_small_replans",
+      "test_missing_current_target_image_cannot_complete_the_task",
+      "test_small_position_error_stops_once_and_requires_two_current_images",
+      "test_wrong_direction_cannot_pass_just_because_position_is_close"
+    ],
+    "test_laser_only_pipeline.py": [
+      "test_one_bounded_turn_centers_the_current_view_without_position_shuttling"
+    ],
+    "test_supported_docking.py": [
+      "test_confirmed_edge_allows_one_stop_without_demanding_appliance_body_depth"
+    ],
+    "test_current_edge_handoff.py": [
+      "test_old_r9_candidate_expiry_is_unchanged"
+    ],
+    "test_curvature.py": [
+      "test_confirmed_visible_target_can_end_scan_early"
+    ]
+  }
+}

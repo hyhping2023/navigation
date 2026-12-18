@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isaac Sim</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden;
+    background: #181818; color: #eee; font: 14px sans-serif; }
+  body { display: flex; flex-direction: column; }
+  #status { flex: 0 0 28px; min-height: 0; padding: 4px 12px; display: flex;
+    align-items: center; gap: 12px; }
+  #message { flex: 1; white-space: nowrap; overflow: hidden; }
+  #picture { flex: 1; min-height: 0; display: flex;
+    align-items: flex-start; justify-content: flex-start; }
+  video { display: block; object-fit: contain; outline: none; }
+</style>
+<div id="status"><span id="message">正在连接 Isaac Sim…</span>
+  <span id="resolution"></span><button onclick="location.reload()">重新连接</button></div>
+<div id="picture"><video id="remote-video" autoplay muted playsinline tabindex="0"></video></div>
+<audio id="remote-audio" autoplay></audio>
+<script src="connection.js"></script>
+<script src="package/dist/omniverse-webrtc-streaming-library.umd.cjs"></script>
+<script>
+const {AppStreamer, StreamType} = OVWebStreamingLibrary;
+const connection = window.ISAACSIM_STREAM_CONNECTION || {};
+const params = new URLSearchParams(location.search);
+const picture = document.getElementById('picture');
+const video = document.getElementById('remote-video');
+let connected = false;
+let requested;
+let resizeTimer;
+
+function size() {
+  // H.264 requires even dimensions. Keep native CSS pixels at desktop DPR=1.
+  return {width: Math.max(320, Math.floor(picture.clientWidth / 2) * 2),
+          height: Math.max(240, Math.floor(picture.clientHeight / 2) * 2)};
+}
+function layout() {
+  const {width, height} = size();
+  video.style.width = width + 'px';
+  video.style.height = height + 'px';
+  document.getElementById('resolution').textContent =
+    `${video.videoWidth || width} × ${video.videoHeight || height} · 60 FPS 目标`;
+}
+function status(event) {
+  console.log('STREAM_EVENT', event);
+  document.getElementById('message').textContent =
+    'Isaac Sim · ' + (event?.info || event?.message || event?.action || '已连接');
+}
+async function matchSize() {
+  layout();
+  const next = size();
+  if (!connected || (next.width === requested.width && next.height === requested.height)) return;
+  try {
+    // A session cannot exceed the H.264 maximum negotiated at connection time.
+    if (next.width > negotiated.width || next.height > negotiated.height) {
+      connected = false;
+      await AppStreamer.terminate(false);
+      location.reload();
+      return;
+    }
+    await AppStreamer.resize(next.width, next.height);
+    requested = next;
+  } catch (error) { console.warn('Resize failed', error); }
+}
+requested = size();
+const negotiated = {...requested};
+layout();
+video.addEventListener('resize', layout);
+new ResizeObserver(() => {
+  layout();
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(matchSize, 400);
+}).observe(picture);
+AppStreamer.connect({streamSource: StreamType.DIRECT, streamConfig: {
+  videoElementId: 'remote-video', audioElementId: 'remote-audio',
+  signalingServer: params.get('signalingServer') || location.hostname || '127.0.0.1',
+  signalingPort: Number(params.get('signalingPort') || connection.signalingPort || 49100),
+  mediaServer: params.get('mediaServer') || connection.mediaServer || '127.0.0.1',
+  mediaPort: Number(params.get('mediaPort') || connection.mediaPort || 47998),
+  authenticate: true, maxReconnects: 20, nativeTouchEvents: true,
+  width: requested.width, height: requested.height, fps: 60,
+  onStart: event => {connected = true; status(event); matchSize();},
+  onUpdate: status, onStop: event => {connected = false; status(event);},
+  onTerminate: event => {connected = false; status(event);},
+  onCustomEvent: console.log
+}}).then(status).catch(error => {
+  console.error(error); status({message: '连接失败，请重新连接'});
+});
+</script>
+</html>

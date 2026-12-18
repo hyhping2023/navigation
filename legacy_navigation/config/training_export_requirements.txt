@@ -1,0 +1,5 @@
+numpy==1.26.4
+pillow==13.0.0
+av==19.0.1
+decord==0.6.0
+imageio-ffmpeg==0.6.0

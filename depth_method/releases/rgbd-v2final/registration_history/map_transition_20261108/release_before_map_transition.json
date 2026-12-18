@@ -1,0 +1,22 @@
+{
+  "selected_version": "rgbd-v2final",
+  "policy_revision": "rgbd-v2-staged-recovery-dev-v18",
+  "release_kind": "frozen_synchronous_simulation_baseline_not_hardware_or_realtime_acceptance",
+  "source_manifest_sha256": "4b90eefa9c8ea4586ead2d8c6310231b40040a87f5c2c4a912ad4629c1a33b9c",
+  "entry_sha256": "aeec322d83caa13ad39972451482104f5227d5049a183b436cba340d419e6ad3",
+  "required_assets_sha256": {
+    "depth_method/assets/validation/full36_cases.json": "9e5b5629ca93edd78caef74868cc81901604734a1ac3456097f61431a04614d3",
+    "depth_method/scenes/classroom_femto_nav.usda": "ad16d4b186292e89cd4885113f611b18be83f00ea36e1f43fa1ba0e976a83446",
+    "depth_method/config/method_v2final.json": "2097a34555784de2cbf9fa39462022e21b775a16eeaa7a9d6ed35f6031f87300",
+    "depth_method/config/method.json": "2097a34555784de2cbf9fa39462022e21b775a16eeaa7a9d6ed35f6031f87300"
+  },
+  "frozen_source_files": 348,
+  "navigation_algorithm_changed": false,
+  "parameters_changed": false,
+  "infrastructure_change": "Original scene input relocated, content unchanged; source_changes.json records launcher path-only patch",
+  "independent_runtime_v2_selected": false,
+  "real_time_accepted": false,
+  "hardware_accepted": false,
+  "broad_navigation_acceptance": false,
+  "created_utc": "2026-11-08T01:16:31.653508+00:00"
+}

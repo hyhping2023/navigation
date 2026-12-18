@@ -1,0 +1,201 @@
+{
+  "frozen_at_utc": "2026-10-29T09:47:36.756076+00:00",
+  "views": [
+    {
+      "id": "K01",
+      "expected_category": "kitchen",
+      "eye": [
+        4.2,
+        3.2,
+        0.98
+      ],
+      "target": [
+        2.9,
+        6.8,
+        0.65
+      ],
+      "phase": "enroll"
+    },
+    {
+      "id": "K02",
+      "expected_category": "kitchen",
+      "eye": [
+        4.1,
+        2.5,
+        1.1
+      ],
+      "target": [
+        2.6,
+        6.8,
+        0.8
+      ],
+      "phase": "validation"
+    },
+    {
+      "id": "K03",
+      "expected_category": "kitchen",
+      "eye": [
+        3.3,
+        3.1,
+        0.98
+      ],
+      "target": [
+        2.2,
+        6.8,
+        0.75
+      ],
+      "phase": "validation"
+    },
+    {
+      "id": "K04",
+      "expected_category": "kitchen",
+      "eye": [
+        5,
+        2.5,
+        0.98
+      ],
+      "target": [
+        3,
+        6.6,
+        0.65
+      ],
+      "phase": "validation"
+    },
+    {
+      "id": "S01",
+      "expected_category": "shower_room",
+      "eye": [
+        9.4,
+        5.3,
+        0.98
+      ],
+      "target": [
+        10.7,
+        7.1,
+        0.65
+      ],
+      "phase": "enroll"
+    },
+    {
+      "id": "S02",
+      "expected_category": "shower_room",
+      "eye": [
+        8.9,
+        4.6,
+        1.1
+      ],
+      "target": [
+        10.6,
+        7,
+        0.8
+      ],
+      "phase": "validation"
+    },
+    {
+      "id": "S03",
+      "expected_category": "shower_room",
+      "eye": [
+        9.6,
+        5.5,
+        1.1
+      ],
+      "target": [
+        11,
+        7.1,
+        0.7
+      ],
+      "phase": "validation"
+    },
+    {
+      "id": "S04",
+      "expected_category": "shower_room",
+      "eye": [
+        9,
+        5,
+        0.98
+      ],
+      "target": [
+        10.5,
+        6.9,
+        0.65
+      ],
+      "phase": "validation"
+    },
+    {
+      "id": "W01",
+      "expected_category": "restroom",
+      "eye": [
+        9.2,
+        1.5,
+        0.98
+      ],
+      "target": [
+        10.7,
+        2.8,
+        0.55
+      ],
+      "phase": "enroll"
+    },
+    {
+      "id": "W02",
+      "expected_category": "restroom",
+      "eye": [
+        8.8,
+        0.9,
+        1.1
+      ],
+      "target": [
+        10.7,
+        2.8,
+        0.65
+      ],
+      "phase": "validation"
+    },
+    {
+      "id": "W03",
+      "expected_category": "restroom",
+      "eye": [
+        9.5,
+        1.4,
+        0.98
+      ],
+      "target": [
+        10.8,
+        2.85,
+        0.55
+      ],
+      "phase": "validation"
+    },
+    {
+      "id": "W04",
+      "expected_category": "restroom",
+      "eye": [
+        9.0,
+        1.0,
+        0.98
+      ],
+      "target": [
+        10.8,
+        2.8,
+        0.55
+      ],
+      "phase": "validation"
+    },
+    {
+      "id": "H01",
+      "expected_category": null,
+      "eye": [
+        7,
+        1.1,
+        0.98
+      ],
+      "target": [
+        7,
+        7.4,
+        0.9
+      ],
+      "phase": "negative_control"
+    }
+  ],
+  "note": "Capture/scoring metadata only, not provided to model or memory; 12 room views and one corridor; no geometry edits."
+}

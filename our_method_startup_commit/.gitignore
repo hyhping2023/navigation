@@ -1,0 +1,7 @@
+.venv/
+run/
+outputs/
+__pycache__/
+*.pyc
+rgbnav/weights/
+third_party/

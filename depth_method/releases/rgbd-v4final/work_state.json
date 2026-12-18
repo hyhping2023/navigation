@@ -1,0 +1,10 @@
+{
+  "phase": "v38_published_as_v4final",
+  "complete": true,
+  "final_release": "depth_method/v4_final_selection.json",
+  "navigation_results": 1,
+  "practical_success": false,
+  "engine_checks_reused": 2671,
+  "navigation_runs_added": 0,
+  "model_calls_added": 0
+}

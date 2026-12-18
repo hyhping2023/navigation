@@ -1,0 +1,13 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    endTimeCode = 21600
+    metersPerUnit = 1
+    startTimeCode = 0
+    subLayers = [
+        @classroom_v4_rgbd.usda@
+    ]
+    timeCodesPerSecond = 120
+    upAxis = "Z"
+)
+

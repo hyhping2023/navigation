@@ -1,0 +1,12 @@
+{
+  "source_evaluation": "/data2/share/huangyehua/navigation/our_method/outputs/startup_information_20261028_v3",
+  "case_id": "task_000112_a00",
+  "time_s": 19.4,
+  "source_raw_npz": "/data2/share/huangyehua/navigation/our_method/outputs/startup_information_20261028_v3/workers/worker_00/policy_outputs/episode_001_sink/frame_000194.npz",
+  "source_raw_sha256": "18cff7740b50a71d89aa9bb233a5ee944da854abe62d5b10c529fcc01e3daea6",
+  "source_manifest_sha256": "08bcab9004a78c4031fc6b0df8a7c449c69fc669a2b0751aee9e1be9c68553c9",
+  "prior_route_frame": "/data2/share/huangyehua/navigation/our_method/outputs/startup_information_20261028_v3/workers/worker_00/policy_outputs/episode_001_sink/frame_000139.npz",
+  "prior_route_sha256": "e9517b5f11125f5ac85a8be5b6dbaaafb9aeeb497f5094a1dcc12fa5d0cc9210",
+  "fixture_sha256": "3dabb451e7345b5edfd9ad0349a7cb96b224287af26f72b4fc5c2c7e984d3c76",
+  "scope": "Actual stopped goal-arrival map; inconsistent original-goal versus accepted-terminal arrival comparisons caused an unnecessary peek. Original C1 only."
+}

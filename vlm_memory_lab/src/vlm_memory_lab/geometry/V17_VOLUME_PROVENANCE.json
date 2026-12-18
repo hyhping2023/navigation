@@ -1,0 +1,21 @@
+{
+  "source": "depth_method/candidates/rgbd-v4-target-centered-v17/source/depth_method/rgbd_v2/pixel_volume.py",
+  "source_sha256": "35638c0bd24d2ad6a1bec1c9d3da564d3ce6add85ccfc2fcd51db221ee0baf5e",
+  "functions": {
+    "pixel_cell_depth_bounds": {
+      "first_line": 12,
+      "last_line": 51,
+      "ast_sha256": "738efdd451112a5b43f074d4e0226a994515d93845646a628297195994be75c2",
+      "source_text_sha256": "7516357f10f8a42b90370cdb7cfea625aca9044530c170982d9349f2d2a9b36d"
+    },
+    "convex_volume_pixel_proof": {
+      "first_line": 54,
+      "last_line": 85,
+      "ast_sha256": "e19e9dcaace7f9a7a9a5cd5a7ee6f5252257a8e1c0c66b0bde4dcfa3e3da3699",
+      "source_text_sha256": "dfa72c075eb110dd74965ee6ca7586c601b457c1c718c27f54e3da495d036e94"
+    }
+  },
+  "adapter": "Only transform is locally defined with the same row-point/column-transform convention; both original function bodies are unchanged.",
+  "ast_hash_python_version": "3.14.8",
+  "cross_python_verification": "Exact function text SHA-256 plus same-interpreter AST equality; AST serialization is version dependent."
+}

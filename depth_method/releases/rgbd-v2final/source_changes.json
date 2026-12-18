@@ -1,0 +1,12 @@
+{
+  "navigation_algorithm_changed": false,
+  "parameters_changed": false,
+  "changed": [
+    {
+      "path": "depth_method/scripts/launch_femto_nav3d.py",
+      "reason": "Relocate unchanged required scene input out of deleted experiment results",
+      "before": "09993a0d63e37ef03dfd1833bcadda9942384a71a470dcb7639447a8f5580590",
+      "after": "d4b7a0072f5a05d4c55af42de85b9db6d6915d4156aa6efc7b3cebb788dd9909"
+    }
+  ]
+}
